@@ -60,6 +60,7 @@ namespace UrbanUI.WPF.Win32.WinApi
 
 
             this._windowSource?.GetHwndSource(this.Hwnd)?.AddHook(this.HwndSourceHook);
+            RemoveSystemMenuStyle();
          }
          else
             throw new Exception("Window Handle is not initialized yet.");
@@ -174,6 +175,28 @@ namespace UrbanUI.WPF.Win32.WinApi
                }
                ForceNativeWindowRedraw();
                break;
+            case InteropValues.WM_STYLECHANGING:
+               // WPF re-applies WS_SYSMENU whenever WindowStyle or ResizeMode changes, which brings back the
+               // native caption buttons behind a translucent backdrop. Strip it before the change lands.
+               if (wParam.ToInt32() == InteropValues.GWL_STYLE)
+               {
+                  int styleNew = Marshal.ReadInt32(lParam, 4);
+                  if ((styleNew & InteropValues.WS_SYSMENU) != 0)
+                     Marshal.WriteInt32(lParam, 4, styleNew & ~InteropValues.WS_SYSMENU);
+               }
+               handled = false;
+               break;
+
+            case InteropValues.WM_SYSCHAR:
+               // Without WS_SYSMENU the default Alt+Space handling is gone, so open the system menu ourselves.
+               if (wParam.ToInt32() == ' ')
+               {
+                  Point anchor = this._windowSource.PointToScreen(new Point(0, 32));
+                  ShowSystemMenu(new POINT { X = (int)anchor.X, Y = (int)anchor.Y });
+                  handled = true;
+               }
+               break;
+
             case InteropValues.WM_SETTINGCHANGE:
             case InteropValues.WM_THEMECHANGED:
             case InteropValues.WM_DWMCOMPOSITIONCHANGED:
@@ -237,6 +260,21 @@ namespace UrbanUI.WPF.Win32.WinApi
          }
 
          return false;
+      }
+
+      /// <summary>
+      /// Clears WS_SYSMENU so DWM stops drawing its own caption buttons once the frame is extended into
+      /// the client area. The system menu is still reachable through <see cref="ShowSystemMenu"/>.
+      /// </summary>
+      internal void RemoveSystemMenuStyle()
+      {
+         if (this.Hwnd == IntPtr.Zero)
+            return;
+         int style = InteropMethods.GetWindowLong(this.Hwnd, InteropValues.GWL_STYLE);
+         if ((style & InteropValues.WS_SYSMENU) == 0)
+            return;
+         InteropMethods.SetWindowLong(this.Hwnd, InteropValues.GWL_STYLE, style & ~InteropValues.WS_SYSMENU);
+         ForceNativeWindowRedraw();
       }
 
       internal void ShowSystemMenu(POINT deviceScreenPoint)

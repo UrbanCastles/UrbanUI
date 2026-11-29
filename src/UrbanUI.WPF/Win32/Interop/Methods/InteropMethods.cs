@@ -66,6 +66,10 @@ namespace UrbanUI.WPF.Win32.Interop.Methods
       [DllImport(InteropValues.ExternDll.User32)]
       [return: MarshalAs(UnmanagedType.Bool)]
       internal static extern bool SetWindowCompositionAttribute(IntPtr hwnd, ref WINDOWCOMPOSITIONATTRIBDATA data);
+      [DllImport(InteropValues.ExternDll.User32, EntryPoint = "GetWindowLong")]
+      internal static extern int GetWindowLong(IntPtr hWnd, int nIndex);
+      [DllImport(InteropValues.ExternDll.User32, EntryPoint = "SetWindowLong")]
+      internal static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
       [DllImport(InteropValues.ExternDll.User32)]
       internal static extern IntPtr GetSystemMenu(IntPtr hWnd, [MarshalAs(UnmanagedType.Bool)] bool bRevert);
       [DllImport(InteropValues.ExternDll.User32)]

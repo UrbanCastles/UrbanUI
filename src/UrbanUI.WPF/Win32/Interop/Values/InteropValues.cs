@@ -124,6 +124,8 @@
       internal const int WM_THEMECHANGED = 0x031A;
       internal const int WM_DWMCOMPOSITIONCHANGED = 0x031E;
       internal const int WM_SYSCOMMAND = 0x0112;
+      internal const int WM_SYSCHAR = 0x0106;
+      internal const int WM_STYLECHANGING = 0x007C;
       internal const uint TPM_LEFTBUTTON = 0x0000;
       internal const uint TPM_RETURNCMD = 0x0100;
       #endregion Window UI
