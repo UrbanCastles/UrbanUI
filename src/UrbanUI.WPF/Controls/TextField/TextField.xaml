@@ -5,7 +5,7 @@
     <ControlTemplate x:Key="UrbanUI.WPF.TextFieldTemplate" TargetType="{x:Type local:TextField}">
         <StackPanel SnapsToDevicePixels="True">
             <ContentPresenter x:Name="HeaderHost"
-                              Margin="0,0,0,6"
+                              Margin="{DynamicResource UrbanUI.Thickness.FieldHeader}"
                               Content="{TemplateBinding Header}"
                               TextElement.Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
             <Grid MinHeight="{DynamicResource UrbanUI.Size.ControlHeight}">
@@ -20,7 +20,7 @@
                         CornerRadius="0,0,2,2"
                         Visibility="Collapsed"
                         Background="{DynamicResource UrbanUI.Brush.Accent}"/>
-                <Grid Margin="{TemplateBinding Padding}">
+                <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
@@ -28,7 +28,7 @@
                     </Grid.ColumnDefinitions>
                     <Path x:Name="IconHost"
                           Width="16" Height="16"
-                          Margin="0,0,8,0"
+                          Margin="10,0,0,0"
                           VerticalAlignment="Center"
                           Data="{TemplateBinding Icon}"
                           Stroke="{DynamicResource UrbanUI.Brush.Text.Secondary}"
@@ -36,6 +36,8 @@
                           StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
                     <TextBlock x:Name="Placeholder"
                                Grid.Column="1"
+                               Margin="{TemplateBinding Padding}"
+                               Padding="2,0,0,0"
                                VerticalAlignment="Center"
                                IsHitTestVisible="False"
                                Visibility="Collapsed"
@@ -50,7 +52,7 @@
                     <Button x:Name="PART_ClearButton"
                             Grid.Column="2"
                             Width="24" Height="24"
-                            Margin="6,0,0,0"
+                            Margin="0,0,6,0"
                             Padding="0"
                             Focusable="False"
                             IsTabStop="False"
@@ -119,6 +121,7 @@
             </Trigger>
             <Trigger Property="IsKeyboardFocusWithin" Value="True">
                 <Setter TargetName="Underline" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource UrbanUI.Brush.Accent}"/>
                 <Setter TargetName="Placeholder" Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}"/>
             </Trigger>
             <Trigger Property="HasError" Value="True">
@@ -139,7 +142,7 @@
         <Setter Property="SelectionBrush" Value="{DynamicResource UrbanUI.Brush.Accent}"/>
         <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Text}"/>
         <Setter Property="FontSize" Value="{DynamicResource UrbanUI.FontSize.Body}"/>
-        <Setter Property="FocusVisualStyle" Value="{DynamicResource UrbanUI.Style.FocusVisual}"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="Padding" Value="10,4"/>
         <Setter Property="Template" Value="{StaticResource UrbanUI.WPF.TextFieldTemplate}"/>
     </Style>

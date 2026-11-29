@@ -15,6 +15,7 @@
     <sys:Double x:Key="UrbanUI.Size.ScrollBar.Thumb.Expanded">6</sys:Double>
     <sys:Double x:Key="UrbanUI.Size.ScrollBar.Arrow">8</sys:Double>
     <Thickness x:Key="UrbanUI.Thickness.Focus">2</Thickness>
+    <Thickness x:Key="UrbanUI.Thickness.FieldHeader">0,0,0,8</Thickness>
     <FontFamily x:Key="UrbanUI.FontFamily.Text">Segoe UI Variable Text, Segoe UI</FontFamily>
     <FontFamily x:Key="UrbanUI.FontFamily.Display">Segoe UI Variable Display, Segoe UI</FontFamily>
     <FontFamily x:Key="UrbanUI.FontFamily.Mono">Consolas, Courier New</FontFamily>

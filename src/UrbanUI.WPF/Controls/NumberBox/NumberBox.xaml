@@ -29,7 +29,7 @@
     <ControlTemplate x:Key="UrbanUI.WPF.NumberBoxTemplate" TargetType="{x:Type local:NumberBox}">
         <StackPanel SnapsToDevicePixels="True">
             <ContentPresenter x:Name="HeaderHost"
-                              Margin="0,0,0,6"
+                              Margin="{DynamicResource UrbanUI.Thickness.FieldHeader}"
                               Content="{TemplateBinding Header}"
                               TextElement.Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
             <Grid MinHeight="{DynamicResource UrbanUI.Size.ControlHeight}">
@@ -50,7 +50,7 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock x:Name="Placeholder"
-                               Margin="6,0,0,0"
+                               Margin="8,0,0,0"
                                VerticalAlignment="Center"
                                IsHitTestVisible="False"
                                Visibility="Collapsed"
@@ -127,7 +127,7 @@
         <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
         <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Text}"/>
         <Setter Property="FontSize" Value="{DynamicResource UrbanUI.FontSize.Body}"/>
-        <Setter Property="FocusVisualStyle" Value="{DynamicResource UrbanUI.Style.FocusVisual}"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="IsTabStop" Value="False"/>
         <Setter Property="Template" Value="{StaticResource UrbanUI.WPF.NumberBoxTemplate}"/>
     </Style>
