@@ -1,0 +1,56 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:UrbanUI.WPF.Controls">
+    <ControlTemplate x:Key="UrbanUI.WPF.BadgeTemplate" TargetType="{x:Type local:Badge}">
+        <Border x:Name="Pill"
+                MinWidth="16" Height="16"
+                CornerRadius="8"
+                Padding="5,0"
+                Background="{DynamicResource UrbanUI.Brush.Accent}">
+            <TextBlock x:Name="Label"
+                       VerticalAlignment="Center" HorizontalAlignment="Center"
+                       FontSize="{DynamicResource UrbanUI.FontSize.Caption}"
+                       FontWeight="SemiBold"
+                       Text="{TemplateBinding DisplayText}"
+                       Foreground="{DynamicResource UrbanUI.Brush.Accent.Foreground}"/>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsDot" Value="True">
+                <Setter TargetName="Pill" Property="MinWidth" Value="8"/>
+                <Setter TargetName="Pill" Property="Width" Value="8"/>
+                <Setter TargetName="Pill" Property="Height" Value="8"/>
+                <Setter TargetName="Pill" Property="CornerRadius" Value="4"/>
+                <Setter TargetName="Pill" Property="Padding" Value="0"/>
+                <Setter TargetName="Label" Property="Visibility" Value="Collapsed"/>
+            </Trigger>
+            <Trigger Property="Appearance" Value="Neutral">
+                <Setter TargetName="Pill" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Pressed}"/>
+                <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+            </Trigger>
+            <Trigger Property="Appearance" Value="Success">
+                <Setter TargetName="Pill" Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Success.Background}"/>
+                <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Status.Success.Foreground}"/>
+            </Trigger>
+            <Trigger Property="Appearance" Value="Warning">
+                <Setter TargetName="Pill" Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Warning.Background}"/>
+                <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Status.Warning.Foreground}"/>
+            </Trigger>
+            <Trigger Property="Appearance" Value="Danger">
+                <Setter TargetName="Pill" Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Danger.Background}"/>
+                <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Status.Danger.Foreground}"/>
+            </Trigger>
+            <Trigger Property="Appearance" Value="Informational">
+                <Setter TargetName="Pill" Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Info.Background}"/>
+                <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Status.Info.Foreground}"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <Style x:Key="UrbanUI.WPF.BadgeStyle" TargetType="{x:Type local:Badge}">
+        <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Text}"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Template" Value="{StaticResource UrbanUI.WPF.BadgeTemplate}"/>
+    </Style>
+    <Style TargetType="{x:Type local:Badge}" BasedOn="{StaticResource UrbanUI.WPF.BadgeStyle}"/>
+</ResourceDictionary>
