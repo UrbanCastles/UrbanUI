@@ -19,8 +19,8 @@ namespace UrbanUI.WPF.Tests.Docs
 {
    /// <summary>
    /// Renders each minimal example of <c>DocSamples.xaml</c> in Dark and Light at 192 DPI and compares it with
-   /// <c>docs\images\&lt;name&gt;-dark.png</c> and <c>-light.png</c>. The app draws its own visuals with RenderTargetBitmap; nothing
-   /// reads the screen. Set <c>URBANUI_UPDATE_DOC_IMAGES=1</c> to write the images instead; those runs report Inconclusive.
+   /// <c>docs\images\&lt;name&gt;-dark.png</c> and <c>-light.png</c>. The images are drawn with RenderTargetBitmap.
+   /// Set <c>URBANUI_UPDATE_DOC_IMAGES=1</c> to write the images instead; those runs report Inconclusive.
    /// </summary>
    [TestClass]
    [TestCategory("Docs")]

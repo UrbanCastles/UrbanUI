@@ -4,7 +4,7 @@ A rounded glass panel that blurs and bends the edge of your own content behind i
 
 ## Purpose and when to use it
 
-Use `LiquidGlass` for floating surfaces that sit over rich content: a toolbar over a map, a header over a scrolling feed, a lens over artwork. The glass paints another element of your app (its `BackdropSource`) with a `VisualBrush`, blurs it, bends it near the edge with a small pixel shader and lays a tint and rim on top. It never reads the screen or other windows.
+Use `LiquidGlass` for floating surfaces that sit over rich content: a toolbar over a map, a header over a scrolling feed, a lens over artwork. The glass paints another element of your app (its `BackdropSource`) with a `VisualBrush`, blurs it, bends it near the edge with a small pixel shader and lays a tint and rim on top. It shows content from your own app only.
 
 Use it sparingly. Every glass redraws when its source changes, so it suits a few panels per view, not every card in a list. For a see-through window, use `UrbanWindow.Backdrop` instead (see [docs/urbanwindow.md](../../../../docs/urbanwindow.md)); for the full guide, see [docs/glass.md](../../../../docs/glass.md).
 

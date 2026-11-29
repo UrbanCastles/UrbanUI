@@ -7,7 +7,7 @@ using System.Windows.Shapes;
 using UrbanUI.WPF.Tests.Infrastructure;
 namespace UrbanUI.WPF.Tests.Visual
 {
-   /// <summary>Lays out and renders elements in-process with <see cref="RenderTargetBitmap"/>, the app drawing its own visuals (never a screen capture).</summary>
+   /// <summary>Lays out and renders elements in-process with <see cref="RenderTargetBitmap"/>.</summary>
    internal static class PageRenderer
    {
       /// <summary>The tallest render, in DIP. Longer pages are cut here.</summary>

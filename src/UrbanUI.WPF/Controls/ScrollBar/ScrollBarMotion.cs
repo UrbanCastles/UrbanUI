@@ -78,7 +78,7 @@ namespace UrbanUI.WPF.Controls
          Thumb thumb = bar.Track?.Thumb;
          SetExpanded(bar, bar.IsMouseOver || (thumb != null && thumb.IsDragging));
       }
-      /// <summary>Expands or collapses the scroll bar. Tests call it directly, since they never send input.</summary>
+      /// <summary>Expands or collapses the scroll bar. Also used by the tests.</summary>
       internal static void SetExpanded(ScrollBar bar, bool expanded)
       {
          bar.ApplyTemplate();

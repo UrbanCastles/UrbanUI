@@ -188,7 +188,7 @@ Set `Backdrop` on an `UrbanWindow` to show the desktop through it:
 
 ## Liquid glass
 
-`LiquidGlass` shows a blurred, edge-refracted view of another element of your app behind a rounded glass panel, with a light sheen on the bezel. It uses a `VisualBrush`, WPF's `BlurEffect` and a small precompiled `ps_2_0` pixel shader, and never reads the screen.
+`LiquidGlass` shows a blurred, edge-refracted view of another element of your app behind a rounded glass panel, with a light sheen on the bezel. It uses a `VisualBrush`, WPF's `BlurEffect` and a small precompiled `ps_2_0` pixel shader.
 
 ```xml
 <Grid Width="360" Height="180">
@@ -235,7 +235,7 @@ dotnet run --project samples\UrbanUI.Showcase
 
 These are in-process renders of the showcase window, made by the `ReadmeImages` tests. Window glass is illustrative: it is drawn over a stand-in wallpaper.
 
-Press `Ctrl+Shift+F12` in the showcase (or pick "Export page renders" in the command palette) to save every page in Dark, Light and High Contrast as PNG files under `%LOCALAPPDATA%\UrbanUI.Showcase\renders\<date-time>`. The app renders its own pages; nothing else on the screen is read.
+Press `Ctrl+Shift+F12` in the showcase (or pick "Export page renders" in the command palette) to save every page in Dark, Light and High Contrast as PNG files under `%LOCALAPPDATA%\UrbanUI.Showcase\renders\<date-time>`. The app renders its own pages.
 
 Manual checklist:
 
@@ -263,7 +263,7 @@ dotnet build UrbanUI.sln
 dotnet test tests\UrbanUI.WPF.Tests\UrbanUI.WPF.Tests.csproj
 ```
 
-The tests never send input or read the screen. Window, visual and snapshot tests show their windows briefly while they run (not topmost, without taking focus) and close them again. Set `URBANUI_TESTS_HEADLESS=1` to run them without windows, for example on a build agent without a desktop. Pixels come only from `RenderTargetBitmap` of the tests' own visuals and are written to PNG files in the test results folder.
+Window, visual and snapshot tests show their windows briefly while they run and close them again. Set `URBANUI_TESTS_HEADLESS=1` to run them without windows, for example on a build agent without a desktop. Rendered images come from `RenderTargetBitmap` and are written to PNG files in the test results folder.
 
 - **Visual audit.** `--filter TestCategory=VisualAudit` renders every showcase page and the shell in Dark, Light and High Contrast and checks text and icon contrast (WCAG 4.5:1 for body text, 3:1 for large text and icons), icon sizes (at most 24 DIP) and clipped or truncated content. The renders go to the `renders` folder of the test results.
 - **Golden images.** `GoldenImageTests` (same category) compare a set of pages and a controls gallery with the PNGs in `tests\UrbanUI.WPF.Tests\Visual\Baselines`. A render fails when more than 0.5 % of its pixels differ by more than 24 in any channel, and a diff image is written to the test results. After an intended visual change, run them once with `URBANUI_UPDATE_BASELINES=1` to rewrite the baselines (those runs report Inconclusive), look at the new PNGs and commit them.

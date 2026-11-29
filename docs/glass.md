@@ -113,7 +113,7 @@ Values outside a range are clamped. `NaN` and infinity are rejected with an `Arg
 
 ## 6. How the glass sees the content behind it
 
-The glass paints `BackdropSource` with a `VisualBrush`, cropped to its own bounds. It never looks at the screen or at other windows.
+The glass paints `BackdropSource` with a `VisualBrush`, cropped to its own bounds, so it shows content from your own app only.
 
 The source must be a separate layer. It must not be the glass itself, one of its ancestors or one of its descendants, because then the glass would have to draw itself. In that case the glass shows only its tint and rim and writes a warning to `UrbanDiagnostics.Source`.
 
@@ -182,7 +182,7 @@ fxc /T ps_2_0 /E main /O3 /Fo LiquidGlass.ps LiquidGlass.hlsl
 
 ## 11. Why there is no desktop refraction
 
-`LiquidGlass` bends only content from your own app, not the desktop or other windows behind it. It would need to capture the screen, which is slow and is treated as suspicious by security software. For see-through windows, use the window materials above, which Windows composes itself.
+`LiquidGlass` bends only content from your own app, not the desktop or other windows behind it. Refracting the desktop would mean copying the screen on every frame, which is too slow for a UI control. For see-through windows, use the window materials above, which Windows composes itself.
 ## 6. The Glass preset
 `UrbanThemeMode.Glass` is a palette for a whole app drawn on an `AcrylicBlur` window. It is the dark palette with translucent surfaces: layers, control fills and strokes are white at low alpha, dividers are 1 px lines at about 12% white, and secondary text is 78% white. Apply it like any other mode with `ThemeManager.ApplyTheme(UrbanThemeMode.Glass)`, or set `Theme="Glass"` on the `ControlsDictionary`.
 The window side is the style `UrbanUI.Style.GlassWindow`. It sets `Backdrop` to `AcrylicBlur`, `BackdropTintOpacity` to 0.4, a 1 px `BorderBrush` from `UrbanUI.Brush.Glass.Stroke` (about 20% white) and round corners. It also sets `BackdropTintEnd` to `UrbanUI.Brush.Glass.TintEnd`.
