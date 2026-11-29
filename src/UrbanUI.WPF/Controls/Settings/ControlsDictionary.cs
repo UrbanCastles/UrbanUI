@@ -61,7 +61,13 @@ namespace UrbanUI.WPF.Controls
       public bool StyleNativeControls
       {
          get => _styleNativeControls;
-         set => _styleNativeControls = value;
+         set
+         {
+            _styleNativeControls = value;
+            MergedDictionaries[NativeSlot] = value
+               ? new ResourceDictionary { Source = new Uri(BaseUri + "Themes/NativeControls.Implicit.xaml", UriKind.Absolute) }
+               : new ResourceDictionary();
+         }
       }
 
       /// <summary>Gets or sets whether theme changes are also pushed to windows as a legacy theme. The default is false.</summary>
