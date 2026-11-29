@@ -4,6 +4,7 @@
     <CornerRadius x:Key="UrbanUI.CornerRadius.Small">2</CornerRadius>
     <CornerRadius x:Key="UrbanUI.CornerRadius.Control">4</CornerRadius>
     <CornerRadius x:Key="UrbanUI.CornerRadius.Overlay">8</CornerRadius>
+    <CornerRadius x:Key="UrbanUI.CornerRadius.Glass">16</CornerRadius>
     <sys:Double x:Key="UrbanUI.Size.ControlHeight">32</sys:Double>
     <sys:Double x:Key="UrbanUI.Size.Icon.Small">16</sys:Double>
     <sys:Double x:Key="UrbanUI.Size.Icon.Medium">20</sys:Double>

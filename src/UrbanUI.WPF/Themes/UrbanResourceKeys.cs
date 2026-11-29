@@ -257,12 +257,22 @@ namespace UrbanUI.WPF.Themes
       public const string ShadowBrush = "UrbanUI.Brush.Shadow";
       /// <summary>Color key <c>UrbanUI.Color.Shadow</c>.</summary>
       public const string ShadowColor = "UrbanUI.Color.Shadow";
+      /// <summary>Brush key <c>UrbanUI.Brush.Glass.Tint</c>: the tint laid over the backdrop of a <c>LiquidGlass</c>.</summary>
+      public const string GlassTintBrush = "UrbanUI.Brush.Glass.Tint";
+      /// <summary>Color key <c>UrbanUI.Color.Glass.Tint</c>.</summary>
+      public const string GlassTintColor = "UrbanUI.Color.Glass.Tint";
+      /// <summary>Brush key <c>UrbanUI.Brush.Glass.Stroke</c>: the rim stroke of a <c>LiquidGlass</c>.</summary>
+      public const string GlassStrokeBrush = "UrbanUI.Brush.Glass.Stroke";
+      /// <summary>Color key <c>UrbanUI.Color.Glass.Stroke</c>.</summary>
+      public const string GlassStrokeColor = "UrbanUI.Color.Glass.Stroke";
       /// <summary>Resource key <c>UrbanUI.CornerRadius.Small</c>.</summary>
       public const string CornerRadiusSmall = "UrbanUI.CornerRadius.Small";
       /// <summary>Resource key <c>UrbanUI.CornerRadius.Control</c>.</summary>
       public const string CornerRadiusControl = "UrbanUI.CornerRadius.Control";
       /// <summary>Resource key <c>UrbanUI.CornerRadius.Overlay</c>.</summary>
       public const string CornerRadiusOverlay = "UrbanUI.CornerRadius.Overlay";
+      /// <summary>Resource key <c>UrbanUI.CornerRadius.Glass</c>: the default corner radius of a <c>LiquidGlass</c>.</summary>
+      public const string CornerRadiusGlass = "UrbanUI.CornerRadius.Glass";
       /// <summary>Resource key <c>UrbanUI.Size.ControlHeight</c>.</summary>
       public const string SizeControlHeight = "UrbanUI.Size.ControlHeight";
       /// <summary>Resource key <c>UrbanUI.Size.Icon.Small</c>: the 16 DIP icon size.</summary>

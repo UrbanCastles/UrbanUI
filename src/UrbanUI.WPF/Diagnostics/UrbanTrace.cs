@@ -40,5 +40,23 @@ namespace UrbanUI.WPF.Diagnostics
          }
          Warn(key, message);
       }
+
+      internal static void VerboseOnce(object owner, string key, string message)
+      {
+         if (owner == null)
+         {
+            Verbose(key, message);
+            return;
+         }
+         HashSet<string> keys = _reported.GetOrCreateValue(owner);
+         lock (keys)
+         {
+            if (!keys.Add(key))
+            {
+               return;
+            }
+         }
+         Verbose(key, message);
+      }
    }
 }

@@ -126,4 +126,8 @@
     <SolidColorBrush x:Key="UrbanUI.Brush.Avatar.Foreground" Color="{StaticResource UrbanUI.Color.Avatar.Foreground}"/>
     <Color x:Key="UrbanUI.Color.Shadow">#FF000000</Color>
     <SolidColorBrush x:Key="UrbanUI.Brush.Shadow" Color="{StaticResource UrbanUI.Color.Shadow}"/>
+    <Color x:Key="UrbanUI.Color.Glass.Tint">#A6202020</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Glass.Tint" Color="{StaticResource UrbanUI.Color.Glass.Tint}"/>
+    <Color x:Key="UrbanUI.Color.Glass.Stroke">#33FFFFFF</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Glass.Stroke" Color="{StaticResource UrbanUI.Color.Glass.Stroke}"/>
 </ResourceDictionary>

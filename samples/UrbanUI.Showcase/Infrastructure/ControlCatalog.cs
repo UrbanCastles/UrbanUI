@@ -28,6 +28,13 @@ namespace UrbanUI.Showcase.Infrastructure
          },
          new CatalogEntry
          {
+            Id = "liquid-glass", Title = "Liquid Glass", Category = "Controls", Icon = UrbanIcons.Drop, PageType = typeof(LiquidGlassPage),
+            Summary = "Refract and blur your own content behind a glass panel.",
+            Covers = new[] { typeof(LiquidGlass) },
+            Keywords = new[] { "glass", "refraction", "lens", "blur", "frosted" }
+         },
+         new CatalogEntry
+         {
             Id = "foundations", Title = "Foundations", Category = "Design", Icon = UrbanIcons.Palette, PageType = typeof(FoundationsPage),
             Summary = "Palette, typography, radii, durations and icons.",
             Covers = new[] { typeof(PathIconer) },

@@ -126,4 +126,8 @@
     <SolidColorBrush x:Key="UrbanUI.Brush.Avatar.Foreground" Color="{DynamicResource {x:Static SystemColors.HighlightTextColorKey}}"/>
     <x:Static x:Key="UrbanUI.Color.Shadow" Member="SystemColors.ControlDarkDarkColor"/>
     <SolidColorBrush x:Key="UrbanUI.Brush.Shadow" Color="{DynamicResource {x:Static SystemColors.ControlDarkDarkColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Glass.Tint" Member="SystemColors.WindowColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Glass.Tint" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Glass.Stroke" Member="SystemColors.WindowTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Glass.Stroke" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
 </ResourceDictionary>

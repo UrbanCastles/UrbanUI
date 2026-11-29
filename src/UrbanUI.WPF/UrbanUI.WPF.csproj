@@ -62,4 +62,10 @@
     <InternalsVisibleTo Include="UrbanUI.WPF.Tests" />
   </ItemGroup>
 
+  <!-- Precompiled ps_2_0 bytecode of the LiquidGlass shader (see tools\ShaderBuild). The .hlsl and .sha256 files stay unpacked. -->
+  <ItemGroup>
+    <None Remove="Controls\LiquidGlass\Shaders\LiquidGlass.ps" />
+    <EmbeddedResource Include="Controls\LiquidGlass\Shaders\LiquidGlass.ps" LogicalName="UrbanUI.WPF.Shaders.LiquidGlass.ps" />
+  </ItemGroup>
+
 </Project>

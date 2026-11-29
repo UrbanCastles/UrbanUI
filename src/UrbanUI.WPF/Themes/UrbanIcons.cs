@@ -91,6 +91,9 @@ namespace UrbanUI.WPF.Themes
       /// <summary>Gets the Person icon.</summary>
       public static Geometry Person { get; } = Create("M8,2 A2.8,2.8 0 1 1 8,7.6 A2.8,2.8 0 1 1 8,2 Z M2.5,14 C2.5,10.5 5,9 8,9 C11,9 13.5,10.5 13.5,14");
 
+      /// <summary>Gets the Drop icon.</summary>
+      public static Geometry Drop { get; } = Create("M8,1.8 C8,1.8 3.5,7 3.5,10 A4.5,4.5 0 0 0 12.5,10 C12.5,7 8,1.8 8,1.8 Z");
+
       private static Geometry Create(string data)
       {
          Geometry geometry = Geometry.Parse(data);
