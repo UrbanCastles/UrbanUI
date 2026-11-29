@@ -40,10 +40,10 @@ namespace UrbanUI.WPF.Controls
 
       #region Depedencies
       public static readonly DependencyProperty ScrollBrushProperty =
-          DependencyProperty.Register("ScrollBrush", typeof(Brush), typeof(RichTextBox), new PropertyMetadata(Brushes.Gray));
+          DependencyProperty.Register("ScrollBrush", typeof(Brush), typeof(RichTextBox), new PropertyMetadata(null));
 
       public static readonly DependencyProperty ScrollTrackBrushProperty =
-          DependencyProperty.Register("ScrollTrackBrush", typeof(Brush), typeof(RichTextBox), new PropertyMetadata(Brushes.Transparent));
+          DependencyProperty.Register("ScrollTrackBrush", typeof(Brush), typeof(RichTextBox), new PropertyMetadata(null));
 
       public static readonly DependencyProperty TextSelectionEnabledProperty =
          DependencyProperty.Register("TextSelectionEnabled", typeof(bool), typeof(RichTextBox), new PropertyMetadata(false));
@@ -77,8 +77,6 @@ namespace UrbanUI.WPF.Controls
       {
          _theme = theme;
 
-         this.ScrollBrush = theme.ItemHighlightBackground;
-         this.ScrollTrackBrush = Brushes.Transparent;
 
          if (_ContentHost != null)
          {

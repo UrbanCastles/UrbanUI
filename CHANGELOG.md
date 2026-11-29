@@ -90,7 +90,7 @@
 | `Avatar` initials use `Avatar.Foreground` (white) instead of `Text.Primary` | Initials stay white in Light |
 | The showcase starts with the `AcrylicBlur` backdrop instead of `Mica` | Glass on every Windows 10 and 11 machine |
 | `UrbanWindow` merges implicit `ScrollViewer` and `ScrollBar` styles into its resources (`UseModernScrollBars`, default `true`) | Stock scroll bars in an `UrbanWindow` become the thin overlay bars, and content can run under the vertical bar. Set `UseModernScrollBars="False"` to keep the stock bars |
-| The UrbanUI `ScrollViewer` takes its scroll bar colors from the `ScrollBar.*` tokens. `ScrollBrush` and `ScrollTrackBrush` default to `null` and override the tokens only when set, and the legacy theme no longer writes them | The thumb stays visible in every theme. It used to follow the legacy `ItemHighlightBackground`, which was close to the surface color |
+| The UrbanUI `ScrollViewer` and `RichTextBox` take their scroll bar colors from the `ScrollBar.*` tokens. `ScrollBrush` and `ScrollTrackBrush` default to `null` and override the tokens only when set, and the legacy theme no longer writes them | The thumb stays visible in every theme. It used to follow the legacy `ItemHighlightBackground`, which was close to the surface color |
 
 ### Deprecated
 
