@@ -47,7 +47,10 @@
 <TextBlock Text="Window.Backdrop = AcrylicBlur; Window.CornerPreference = Round"/>]]></sc:ExampleBlock.Xaml>
             </sc:ExampleBlock>
             <sc:ExampleBlock Title="A second glass window" Description="Every UrbanWindow has its own chrome and backdrop. The new window copies this one's material and tint, and opens only when you click.">
-                <urban:Button Content="Open another glass window" ButtonAppearance="Primary" HorizontalAlignment="Left" Click="OnOpenWindow"/>
+                <StackPanel HorizontalAlignment="Left">
+                    <urban:Button Content="Open another glass window" ButtonAppearance="Primary" HorizontalAlignment="Left" Click="OnOpenWindow"/>
+                    <urban:Button Content="Open the glass app sample" HorizontalAlignment="Left" Margin="0,8,0,0" Click="OnOpenSample"/>
+                </StackPanel>
                 <sc:ExampleBlock.Xaml><![CDATA[
 <TextBlock Text="new UrbanWindow { Backdrop = WindowBackdropType.AcrylicBlur, BackdropTint = tint }"/>]]></sc:ExampleBlock.Xaml>
             </sc:ExampleBlock>

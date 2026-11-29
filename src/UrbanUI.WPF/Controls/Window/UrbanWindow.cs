@@ -108,6 +108,24 @@ namespace UrbanUI.WPF.Controls
       }
       #endregion DP: BackdropTint
 
+      #region DP: BackdropTintEnd
+      /// <summary>Identifies the <see cref="BackdropTintEnd"/> dependency property.</summary>
+      public static readonly DependencyProperty BackdropTintEndProperty = DependencyProperty.Register(
+                                                                                                    nameof(BackdropTintEnd),
+                                                                                                    typeof(Brush),
+                                                                                                    typeof(UrbanWindow),
+                                                                                                    new PropertyMetadata(null, OnBackdropTintChanged));
+      /// <summary>
+      /// Gets or sets the brush the tint fades to at the bottom right while a backdrop is active. The tint then runs diagonally from
+      /// <see cref="BackdropTint"/> (lighter and more see-through at the top left) to this brush. Only solid color brushes are used.
+      /// Null keeps a flat tint.
+      /// </summary>
+      public Brush BackdropTintEnd
+      {
+         get => (Brush)GetValue(BackdropTintEndProperty);
+         set => SetValue(BackdropTintEndProperty, value);
+      }
+      #endregion DP: BackdropTintEnd
       #region DP: ActualBackdrop
       private static readonly DependencyPropertyKey ActualBackdropPropertyKey = DependencyProperty.RegisterReadOnly(
                                                                                                                   nameof(ActualBackdrop),
@@ -424,7 +442,7 @@ namespace UrbanUI.WPF.Controls
       {
          DetachTemplateParts();
          base.OnApplyTemplate();
-         if (ReadLocalValue(BorderBrushProperty) == DependencyProperty.UnsetValue)
+         if (DependencyPropertyHelper.GetValueSource(this, BorderBrushProperty).BaseValueSource == BaseValueSource.Default)
          {
             BorderBrush = Brushes.Transparent;
          }
@@ -636,7 +654,15 @@ namespace UrbanUI.WPF.Controls
          }
          SetValue(ActualBackdropTintOpacityPropertyKey, tint);
          Brush backdropTint = BackdropTint;
-         SetValue(ActualBackdropTintPropertyKey, IsBackdropActive && backdropTint != null ? backdropTint : Background);
+         Brush actual = IsBackdropActive && backdropTint != null ? backdropTint : Background;
+         if (IsBackdropActive && BackdropTintEnd != null && BrushColor.TryGetColor(actual, out Color startColor) && BrushColor.TryGetColor(BackdropTintEnd, out Color endColor))
+         {
+            startColor.A = (byte)(startColor.A * 0.6);
+            var gradient = new LinearGradientBrush(startColor, endColor, new Point(0, 0), new Point(1, 1));
+            gradient.Freeze();
+            actual = gradient;
+         }
+         SetValue(ActualBackdropTintPropertyKey, actual);
       }
 
       private void ApplyFrameColors()

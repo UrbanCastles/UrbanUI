@@ -33,6 +33,10 @@ namespace UrbanUI.WPF.Themes
       public const string SurfaceWindowBrush = "UrbanUI.Brush.Surface.Window";
       /// <summary>Color key <c>UrbanUI.Color.Surface.Window</c>.</summary>
       public const string SurfaceWindowColor = "UrbanUI.Color.Surface.Window";
+      /// <summary>Brush key <c>UrbanUI.Brush.Surface.Inset</c>: a recessed area inside a layer, such as a preview well. It matches the window surface, and is see-through in the glass palette.</summary>
+      public const string SurfaceInsetBrush = "UrbanUI.Brush.Surface.Inset";
+      /// <summary>Color key <c>UrbanUI.Color.Surface.Inset</c>.</summary>
+      public const string SurfaceInsetColor = "UrbanUI.Color.Surface.Inset";
       /// <summary>Brush key <c>UrbanUI.Brush.Surface.Pane</c>.</summary>
       public const string SurfacePaneBrush = "UrbanUI.Brush.Surface.Pane";
       /// <summary>Color key <c>UrbanUI.Color.Surface.Pane</c>.</summary>
@@ -265,6 +269,10 @@ namespace UrbanUI.WPF.Themes
       public const string GlassStrokeBrush = "UrbanUI.Brush.Glass.Stroke";
       /// <summary>Color key <c>UrbanUI.Color.Glass.Stroke</c>.</summary>
       public const string GlassStrokeColor = "UrbanUI.Color.Glass.Stroke";
+      /// <summary>Brush key <c>UrbanUI.Brush.Glass.TintEnd</c>: the deeper end of the window tint gradient in the glass window style.</summary>
+      public const string GlassTintEndBrush = "UrbanUI.Brush.Glass.TintEnd";
+      /// <summary>Color key <c>UrbanUI.Color.Glass.TintEnd</c>.</summary>
+      public const string GlassTintEndColor = "UrbanUI.Color.Glass.TintEnd";
       /// <summary>Brush key <c>UrbanUI.Brush.ScrollBar.Thumb</c>: the scroll bar thumb and line arrows at rest.</summary>
       public const string ScrollBarThumbBrush = "UrbanUI.Brush.ScrollBar.Thumb";
       /// <summary>Color key <c>UrbanUI.Color.ScrollBar.Thumb</c>.</summary>
@@ -373,6 +381,8 @@ namespace UrbanUI.WPF.Themes
       public const string SizeScrollBarArrow = "UrbanUI.Size.ScrollBar.Arrow";
       /// <summary>Resource key <c>UrbanUI.Thickness.Focus</c>.</summary>
       public const string ThicknessFocus = "UrbanUI.Thickness.Focus";
+      /// <summary>Resource key <c>UrbanUI.Thickness.FieldHeader</c>.</summary>
+      public const string ThicknessFieldHeader = "UrbanUI.Thickness.FieldHeader";
       /// <summary>Resource key <c>UrbanUI.FontFamily.Text</c>.</summary>
       public const string FontFamilyText = "UrbanUI.FontFamily.Text";
       /// <summary>Resource key <c>UrbanUI.FontFamily.Mono</c>: the monospaced font of <c>CodeBlock</c>.</summary>

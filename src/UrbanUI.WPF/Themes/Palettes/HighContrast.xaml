@@ -14,6 +14,8 @@
     <SolidColorBrush x:Key="UrbanUI.Brush.Accent.Subtle" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
     <x:Static x:Key="UrbanUI.Color.Surface.Window" Member="SystemColors.WindowColor"/>
     <SolidColorBrush x:Key="UrbanUI.Brush.Surface.Window" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Surface.Inset" Member="SystemColors.WindowColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Surface.Inset" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
     <x:Static x:Key="UrbanUI.Color.Surface.Pane" Member="SystemColors.WindowColor"/>
     <SolidColorBrush x:Key="UrbanUI.Brush.Surface.Pane" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
     <x:Static x:Key="UrbanUI.Color.Surface.Layer" Member="SystemColors.WindowColor"/>
@@ -130,6 +132,8 @@
     <SolidColorBrush x:Key="UrbanUI.Brush.Glass.Tint" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
     <x:Static x:Key="UrbanUI.Color.Glass.Stroke" Member="SystemColors.WindowTextColor"/>
     <SolidColorBrush x:Key="UrbanUI.Brush.Glass.Stroke" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Glass.TintEnd" Member="SystemColors.WindowColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Glass.TintEnd" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
     <x:Static x:Key="UrbanUI.Color.ScrollBar.Thumb" Member="SystemColors.WindowTextColor"/>
     <SolidColorBrush x:Key="UrbanUI.Brush.ScrollBar.Thumb" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
     <x:Static x:Key="UrbanUI.Color.ScrollBar.Thumb.Hover" Member="SystemColors.HighlightColor"/>

@@ -302,6 +302,10 @@ namespace UrbanUI.Showcase.Pages
          window.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "UrbanUI.Brush.Text.Primary");
          window.Show();
       }
+      private void OnOpenSample(object sender, RoutedEventArgs e)
+      {
+         new GlassSampleWindow().Show();
+      }
       /// <summary>One system row of the fallback matrix.</summary>
       internal sealed class FallbackRow
       {

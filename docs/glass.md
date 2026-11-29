@@ -183,3 +183,14 @@ fxc /T ps_2_0 /E main /O3 /Fo LiquidGlass.ps LiquidGlass.hlsl
 ## 11. Why there is no desktop refraction
 
 `LiquidGlass` bends only content from your own app, not the desktop or other windows behind it. It would need to capture the screen, which is slow and is treated as suspicious by security software. For see-through windows, use the window materials above, which Windows composes itself.
+## 6. The Glass preset
+`UrbanThemeMode.Glass` is a palette for a whole app drawn on an `AcrylicBlur` window. It is the dark palette with translucent surfaces: layers, control fills and strokes are white at low alpha, dividers are 1 px lines at about 12% white, and secondary text is 78% white. Apply it like any other mode with `ThemeManager.ApplyTheme(UrbanThemeMode.Glass)`, or set `Theme="Glass"` on the `ControlsDictionary`.
+The window side is the style `UrbanUI.Style.GlassWindow`. It sets `Backdrop` to `AcrylicBlur`, `BackdropTintOpacity` to 0.4, a 1 px `BorderBrush` from `UrbanUI.Brush.Glass.Stroke` (about 20% white) and round corners. It also sets `BackdropTintEnd` to `UrbanUI.Brush.Glass.TintEnd`.
+| Property | Type | Default | Meaning |
+|---|---|---|---|
+| `BackdropTintEnd` | `Brush` | `null` | When set, the tint runs diagonally from `BackdropTint` at the top left to this brush at the bottom right. The start is drawn at 60% of its alpha, so the corner is lighter and more see-through. Only solid color brushes are used. |
+The tint is drawn by WPF over the blur that Windows makes, so the wallpaper stays visible. `AcrylicBlur` keeps the glass when the window is inactive. The drop shadow and the rounded corners come from Windows 11. On Windows 10 the corners are square.
+Contrast is checked over dark wallpapers (black, deep blue, mid blue) at 4.5:1 for primary and secondary text, and for the code block tokens. Over a pure white wallpaper primary text reaches about 2.5:1, so use a darker `BackdropTint` or a higher `BackdropTintOpacity` for apps that run over bright backgrounds.
+The showcase switches its whole shell to glass when you pick Glass in Settings. Glass Studio also opens a sample window, "the glass app sample", that uses only UrbanUI controls: a title bar with a device chip, a nav rail, a side column, a search field and a file transfer table with progress bars.
+![The glass app sample over a stand-in wallpaper (illustrative)](images/readme-glass-sample.png)
+The image is rendered in-process over a stand-in wallpaper. It does not show the real blur. To see the real thing, turn Transparency effects on in Windows Settings under Personalization, Colors, then open Glass Studio and the glass app sample.

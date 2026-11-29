@@ -4,6 +4,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using UrbanUI.Showcase;
+using UrbanUI.Showcase.Pages;
 using UrbanUI.WPF.Tests.Infrastructure;
 using UrbanUI.WPF.Tests.Theming;
 using UrbanUI.WPF.Tests.Visual;
@@ -83,7 +84,34 @@ namespace UrbanUI.WPF.Tests.Docs
             return bitmap;
          });
       }
-      /// <summary>A soft stand-in for a desktop wallpaper, so the see-through window material reads as glass in a render.</summary>
+      [TestMethod]
+      public void GlassSampleMatchesItsImage()
+      {
+         if (TestWindow.IsHeadless)
+         {
+            Assert.Inconclusive("README images need a shown window; they are skipped with " + TestWindow.HeadlessVariable + "=1.");
+         }
+         DocImageSupport.Compare(TestContext, "readme-glass-sample", () =>
+         {
+            BitmapSource bitmap = null;
+            ThemeScope.Apply(UrbanThemeMode.Glass, ThemeTestSupport.DefaultAccent, () =>
+            {
+               var window = new GlassSampleWindow { Width = Width, Height = Height };
+               try
+               {
+                  DocImageSupport.UseFixedBackdropEnvironment(window);
+                  TestWindow.ShowWindow(window);
+                  TestWindow.Pump();
+                  bitmap = PageRenderer.Snapshot(window, Wallpaper(UrbanThemeMode.Dark), PageDpi);
+               }
+               finally
+               {
+                  WpfTestHost.CloseWindow(window);
+               }
+            });
+            return bitmap;
+         });
+      }      /// <summary>A soft stand-in for a desktop wallpaper, so the see-through window material reads as glass in a render.</summary>
       private static Brush Wallpaper(UrbanThemeMode mode)
       {
          bool dark = mode == UrbanThemeMode.Dark;

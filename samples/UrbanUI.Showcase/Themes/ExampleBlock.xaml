@@ -76,7 +76,7 @@
                                 <ToggleButton Grid.Column="1" Content="XAML" VerticalAlignment="Top" Padding="10,3" Style="{StaticResource Showcase.SubtleToggleStyle}"
                                               IsChecked="{Binding IsCodeVisible, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"/>
                             </Grid>
-                            <Border Background="{DynamicResource UrbanUI.Brush.Surface.Window}" BorderBrush="{DynamicResource UrbanUI.Brush.Divider}"
+                            <Border Background="{DynamicResource UrbanUI.Brush.Surface.Inset}" BorderBrush="{DynamicResource UrbanUI.Brush.Divider}"
                                     BorderThickness="0,1,0,0" Padding="20">
                                 <Grid>
                                     <Grid.ColumnDefinitions>

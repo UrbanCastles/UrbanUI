@@ -12,7 +12,7 @@ namespace UrbanUI.Showcase.Pages
    /// <summary>Theme, accent, backdrop and motion preferences.</summary>
    public partial class SettingsPage : UserControl
    {
-      private static readonly UrbanThemeMode[] Modes = { UrbanThemeMode.Dark, UrbanThemeMode.Light, UrbanThemeMode.System };
+      private static readonly UrbanThemeMode[] Modes = { UrbanThemeMode.Dark, UrbanThemeMode.Light, UrbanThemeMode.Glass, UrbanThemeMode.System };
       private bool _syncing;
       /// <summary>Creates the page.</summary>
       public SettingsPage()

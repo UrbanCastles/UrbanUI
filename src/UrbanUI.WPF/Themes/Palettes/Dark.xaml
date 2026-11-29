@@ -14,6 +14,8 @@
     <SolidColorBrush x:Key="UrbanUI.Brush.Accent.Subtle" Color="{StaticResource UrbanUI.Color.Accent.Subtle}"/>
     <Color x:Key="UrbanUI.Color.Surface.Window">#FF202020</Color>
     <SolidColorBrush x:Key="UrbanUI.Brush.Surface.Window" Color="{StaticResource UrbanUI.Color.Surface.Window}"/>
+    <Color x:Key="UrbanUI.Color.Surface.Inset">#FF202020</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Surface.Inset" Color="{StaticResource UrbanUI.Color.Surface.Inset}"/>
     <Color x:Key="UrbanUI.Color.Surface.Pane">#FF1C1C1C</Color>
     <SolidColorBrush x:Key="UrbanUI.Brush.Surface.Pane" Color="{StaticResource UrbanUI.Color.Surface.Pane}"/>
     <Color x:Key="UrbanUI.Color.Surface.Layer">#FF2B2B2B</Color>
@@ -130,6 +132,8 @@
     <SolidColorBrush x:Key="UrbanUI.Brush.Glass.Tint" Color="{StaticResource UrbanUI.Color.Glass.Tint}"/>
     <Color x:Key="UrbanUI.Color.Glass.Stroke">#33FFFFFF</Color>
     <SolidColorBrush x:Key="UrbanUI.Brush.Glass.Stroke" Color="{StaticResource UrbanUI.Color.Glass.Stroke}"/>
+    <Color x:Key="UrbanUI.Color.Glass.TintEnd">#FF101010</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Glass.TintEnd" Color="{StaticResource UrbanUI.Color.Glass.TintEnd}"/>
     <Color x:Key="UrbanUI.Color.ScrollBar.Thumb">#FF9A9A9A</Color>
     <SolidColorBrush x:Key="UrbanUI.Brush.ScrollBar.Thumb" Color="{StaticResource UrbanUI.Color.ScrollBar.Thumb}"/>
     <Color x:Key="UrbanUI.Color.ScrollBar.Thumb.Hover">#FFC2C2C2</Color>

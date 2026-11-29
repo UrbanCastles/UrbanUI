@@ -96,6 +96,7 @@ A `System.Windows.Window` that implements the legacy `ITheme` interface (`SetThe
 | `Backdrop` | `WindowBackdropType` | `None` | Requested material |
 | `BackdropTint` | `Brush` | `null` | Tint drawn over an active material. Null uses `Background`. Ignored while the window is solid |
 | `BackdropTintOpacity` | `double` | `NaN` | Opacity of the tint over the material. `NaN` picks a value for the material; other values are kept between 0 and 1 |
+| `BackdropTintEnd` | `Brush` | `null` | Solid brush the tint fades to at the bottom right. The start is drawn at 60% of its alpha. `UrbanUI.Style.GlassWindow` sets it (see the [glass guide](../../../../docs/glass.md)) |
 | `ActualBackdrop` | `WindowBackdropType` | `None` | Material in effect after the fallback (read-only, known once the window handle exists) |
 | `ActualBackdropTint` | `Brush` | `Background` | Tint in effect: `BackdropTint` while a material is active, otherwise `Background` (read-only) |
 | `ActualBackdropTintOpacity` | `double` | `1` | Tint opacity in effect (read-only) |

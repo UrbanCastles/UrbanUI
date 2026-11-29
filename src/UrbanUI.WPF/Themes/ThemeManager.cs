@@ -74,7 +74,7 @@ namespace UrbanUI.WPF.Themes
       /// <summary>Gets the mode that was requested last.</summary>
       public static UrbanThemeMode Mode => _mode;
 
-      /// <summary>Gets the mode in effect: Dark, Light or HighContrast.</summary>
+      /// <summary>Gets the mode in effect: Dark, Light, HighContrast or Glass.</summary>
       public static UrbanThemeMode ActualMode => _actualMode;
 
       /// <summary>Gets the accent color in effect.</summary>
@@ -160,7 +160,7 @@ namespace UrbanUI.WPF.Themes
             Key = "urbanui-" + suffix,
             Name = name,
             Details = name,
-            IsDarkTheme = _actualMode == UrbanThemeMode.Dark
+            IsDarkTheme = _actualMode == UrbanThemeMode.Dark || _actualMode == UrbanThemeMode.Glass
          };
          foreach (LegacyThemeEntry entry in LegacyThemeMap.Entries)
          {

@@ -27,6 +27,7 @@ namespace UrbanUI.Showcase
          InitializeComponent();
          Backdrop = ShowcaseSettings.Current.Backdrop;
          BackdropTintOpacity = ShowcaseSettings.Current.BackdropTintOpacity ?? double.NaN;
+         ApplyGlassShell();
          BuildNavigation();
          BuildPalette();
          ConfigureSearch();
@@ -209,6 +210,29 @@ namespace UrbanUI.Showcase
       private void OnThemeChanged(object sender, ThemeChangedEventArgs e)
       {
          UpdateThemeButton();
+         ApplyGlassShell();
+      }
+      /// <summary>In Glass mode the whole window is acrylic glass: the Glass tint gradient, the light outline and no opaque surface. Other modes keep the saved backdrop.</summary>
+      private void ApplyGlassShell()
+      {
+         if (ThemeManager.ActualMode == UrbanThemeMode.Glass)
+         {
+            Backdrop = WindowBackdropType.AcrylicBlur;
+            BackdropTintOpacity = 0.4;
+            SetResourceReference(BackdropTintProperty, "UrbanUI.Brush.Surface.Window");
+            SetResourceReference(BackdropTintEndProperty, "UrbanUI.Brush.Glass.TintEnd");
+            SetResourceReference(BorderBrushProperty, "UrbanUI.Brush.Glass.Stroke");
+            BorderThickness = new Thickness(1);
+         }
+         else
+         {
+            Backdrop = ShowcaseSettings.Current.Backdrop;
+            BackdropTintOpacity = ShowcaseSettings.Current.BackdropTintOpacity ?? double.NaN;
+            ClearValue(BackdropTintProperty);
+            ClearValue(BackdropTintEndProperty);
+            BorderBrush = System.Windows.Media.Brushes.Transparent;
+            BorderThickness = new Thickness(0);
+         }
       }
       private void UpdateThemeButton()
       {

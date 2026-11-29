@@ -1,12 +1,13 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:UrbanUI.WPF.Controls"
-                    xmlns:converters="clr-namespace:UrbanUI.WPF.Converters">
+                    xmlns:converters="clr-namespace:UrbanUI.WPF.Converters"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
     <ControlTemplate x:Key="UrbanUI.WPF.WindowStyle" TargetType="{x:Type controls:UrbanWindow}">
         <AdornerDecorator>
             <Grid RenderOptions.BitmapScalingMode="Linear" RenderOptions.EdgeMode="Unspecified">
-                <controls:ClipBorder x:Name="PART_MainGridContainer" Background="Transparent" BorderBrush="{TemplateBinding BorderBrush}">
+                <controls:ClipBorder x:Name="PART_MainGridContainer" Background="Transparent" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                     <Grid>
                         <Border x:Name="PART_BackdropTint" Background="{TemplateBinding ActualBackdropTint}" Opacity="{TemplateBinding ActualBackdropTintOpacity}" IsHitTestVisible="False"/>
                         <Grid>
@@ -40,7 +41,11 @@
                                        FontStyle="{TemplateBinding FontStyle}"
                                        FontStretch="{TemplateBinding FontStretch}"/>
                                 </StackPanel>
-                                <ContentPresenter x:Name="PART_TitleBarContent" Grid.Column="1" Margin="8,0" Content="{TemplateBinding TitleBarContent}" VerticalAlignment="Center"/>
+                                <ContentPresenter x:Name="PART_TitleBarContent" Grid.Column="1" Margin="8,0" Content="{TemplateBinding TitleBarContent}" VerticalAlignment="Center">
+                                    <ContentPresenter.Resources>
+                                        <sys:Double x:Key="UrbanUI.Size.ControlHeight">28</sys:Double>
+                                    </ContentPresenter.Resources>
+                                </ContentPresenter>
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Height="30" MaxHeight="30">
                                     <controls:Button x:Name="PART_minimizeButton" Width="46" PathIconWidth="11" PathIconHeight="11" IsTabStop="False" AutomationProperties.Name="{DynamicResource UrbanUI.String.Minimize}" IconPath="M2048 819v205H0V819h2048z"/>
                                     <controls:Button x:Name="PART_maximizeButton" Width="46" PathIconWidth="11" PathIconHeight="11" IsTabStop="False" AutomationProperties.Name="{DynamicResource UrbanUI.String.Maximize}" IconPath="M3 3v10h10V3H3zm9 9H4V4h8v8z"/>
@@ -87,6 +92,14 @@
     </Style>
 
     <Style BasedOn="{StaticResource UrbanUI.WPF.WindowStyleTemplate}" TargetType="{x:Type controls:UrbanWindow}"/>
+    <Style x:Key="UrbanUI.Style.GlassWindow" BasedOn="{StaticResource UrbanUI.WPF.WindowStyleTemplate}" TargetType="{x:Type controls:UrbanWindow}">
+        <Setter Property="Backdrop" Value="AcrylicBlur"/>
+        <Setter Property="BackdropTintOpacity" Value="0.4"/>
+        <Setter Property="BackdropTintEnd" Value="{DynamicResource UrbanUI.Brush.Glass.TintEnd}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource UrbanUI.Brush.Glass.Stroke}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerPreference" Value="Round"/>
+    </Style>
 
 
 </ResourceDictionary>

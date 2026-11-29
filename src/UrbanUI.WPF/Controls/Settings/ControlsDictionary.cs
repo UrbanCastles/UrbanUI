@@ -83,14 +83,15 @@ namespace UrbanUI.WPF.Controls
       {
          _theme = requested;
          _accent = accent;
-         string palette = actual == UrbanThemeMode.Light ? "Light" : (actual == UrbanThemeMode.HighContrast ? "HighContrast" : "Dark");
+         string palette = actual == UrbanThemeMode.Light ? "Light" : (actual == UrbanThemeMode.HighContrast ? "HighContrast" : (actual == UrbanThemeMode.Glass ? "Glass" : "Dark"));
          var paletteDictionary = new ResourceDictionary { Source = new Uri(BaseUri + "Themes/Palettes/" + palette + ".xaml", UriKind.Absolute) };
          var accentDictionary = new ResourceDictionary();
          if (actual != UrbanThemeMode.HighContrast)
          {
             Color surface = (Color)paletteDictionary["UrbanUI.Color.Surface.Window"];
+            surface.A = 255;
             Color text = (Color)paletteDictionary["UrbanUI.Color.Text.Primary"];
-            AccentPalette.Fill(accentDictionary, AccentPalette.Generate(accent, actual == UrbanThemeMode.Dark, surface, text));
+            AccentPalette.Fill(accentDictionary, AccentPalette.Generate(accent, actual == UrbanThemeMode.Dark || actual == UrbanThemeMode.Glass, surface, text));
          }
          MergedDictionaries[PaletteSlot] = paletteDictionary;
          MergedDictionaries[AccentSlot] = accentDictionary;
