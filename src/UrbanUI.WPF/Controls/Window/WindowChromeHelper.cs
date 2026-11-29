@@ -1,77 +1,88 @@
 ﻿using System;
-using System.Runtime.InteropServices;
 using System.Windows.Media;
 using System.Windows.Shell;
+using UrbanUI.WPF.Diagnostics;
 using UrbanUI.WPF.Win32.Helper;
-using UrbanUI.WPF.Win32.Interop.Methods;
 using UrbanUI.WPF.Win32.Interop.Values;
-
 namespace UrbanUI.WPF.Controls.Window
 {
-    internal class WindowChromeHelper
-    {
-      private IntPtr hwnd;
-      private static WindowChromeHelper _instance;
+   /// <summary>
+   /// Applies native frame attributes to one window handle.
+   /// </summary>
+   internal sealed class WindowChromeHelper
+   {
+      private readonly IDwmApi _dwm;
 
-      public static void Initialize(IntPtr windowHandle)
+      internal WindowChromeHelper(IntPtr hwnd, IDwmApi dwm)
       {
-         if (_instance == null)
+         Hwnd = hwnd;
+         _dwm = dwm ?? throw new ArgumentNullException(nameof(dwm));
+      }
+
+      internal IntPtr Hwnd { get; }
+
+      /// <summary>Sets the corner preference. Windows 11 only; returns false elsewhere.</summary>
+      internal bool SetCornerPreference(WindowCornerPreference preference)
+      {
+         if (Hwnd == IntPtr.Zero || !OSVersionHelper.IsWindows11_OrGreater)
          {
-            _instance = new WindowChromeHelper();
-            _instance.SetWindowHandle(windowHandle);
+            return false;
          }
-         else if(windowHandle != IntPtr.Zero)
-            _instance.SetWindowHandle(windowHandle);
+         return SetAttribute(InteropValues.DWMWA_WINDOW_CORNER_PREFERENCE, (int)preference);
       }
 
-      public static WindowChromeHelper getInstance(System.Windows.Window sourceWindow = null)
+      /// <summary>Sets the caption color, or restores the system default when <paramref name="color"/> is null. Windows 11 only.</summary>
+      internal bool SetCaptionColor(Color? color)
       {
-         if(_instance == null)
+         if (Hwnd == IntPtr.Zero || !OSVersionHelper.IsWindows11_OrGreater)
          {
-            if(sourceWindow != null)
-            {
-               Initialize(sourceWindow.GetHandle());
-            }
-            else
-               Initialize(IntPtr.Zero);
+            return false;
          }
-
-         return _instance;
+         int value = color.HasValue
+            ? color.Value.R | (color.Value.G << 8) | (color.Value.B << 16)
+            : InteropValues.DWMWA_COLOR_DEFAULT;
+         return SetAttribute(InteropValues.DWMWA_CAPTION_COLOR, value);
       }
 
-      public void SetWindowHandle(IntPtr hwnd)
+      /// <summary>Switches the frame between light and dark rendering where the system supports it.</summary>
+      internal bool SetDarkMode(bool isDark)
       {
-         this.hwnd = hwnd;
-      }
-
-
-      public void SetNativeFrameColor(Color color)
-      {
-         if (hwnd == IntPtr.Zero)
-            return;
-
-         uint colorRef = (uint)((color.R) | (color.G << 8) | (color.B << 16));
-         InteropMethods.DwmSetWindowAttribute(hwnd, InteropValues.DWMWA_CAPTION_COLOR, ref colorRef, Marshal.SizeOf<uint>());
-      }
-
-      public void SetCornerPreference(WindowCornerPreference cornerPreference)
-      {
-         if (hwnd == IntPtr.Zero)
-            return;
-
-         try
+         if (Hwnd == IntPtr.Zero)
          {
-            uint prefValue = (uint)cornerPreference;
-            InteropMethods.DwmSetWindowAttribute(hwnd, InteropValues.DWMWA_WINDOW_CORNER_PREFERENCE, ref prefValue, sizeof(uint));
+            return false;
          }
-         catch { }
+         Version os = OSVersionHelper.OSVersion;
+         int attribute;
+         if (OSVersionHelper.IsWin10_20H1OrGreater(os))
+         {
+            attribute = InteropValues.DWMWA_USE_IMMERSIVE_DARK_MODE;
+         }
+         else if (OSVersionHelper.IsWin10_1809OrGreater(os))
+         {
+            attribute = InteropValues.DWMWA_USE_IMMERSIVE_DARK_MODE_BEFORE_20H1;
+         }
+         else
+         {
+            return false;
+         }
+         return SetAttribute(attribute, isDark ? 1 : 0);
       }
 
-      internal void InitializeWindowChromeSetups(System.Windows.Window window)
+      private bool SetAttribute(int attribute, int value)
+      {
+         int hr = _dwm.SetWindowAttribute(Hwnd, attribute, value);
+         if (hr != 0)
+         {
+            UrbanTrace.WarnOnce(this, "Chrome." + attribute, "DwmSetWindowAttribute(" + attribute + ") failed with HRESULT 0x" + hr.ToString("X8") + ".");
+            return false;
+         }
+         return true;
+      }
+
+      internal static void InitializeWindowChrome(System.Windows.Window window)
       {
          if (window == null)
             return;
-
          var windowChrome = WindowChrome.GetWindowChrome(window);
          if (windowChrome != null)
          {
@@ -94,39 +105,38 @@ namespace UrbanUI.WPF.Controls.Window
             WindowChrome.SetWindowChrome(window, windowChrome);
          }
       }
-
-      public void SetWindowBackdrop(WindowBackdropType backdropType)
-      {
-         if (hwnd == IntPtr.Zero)
-            return;
-
-         try
-         {
-            uint backdropValue = (uint)backdropType;
-            InteropMethods.DwmSetWindowAttribute(hwnd, InteropValues.DWMWA_SYSTEMBACKDROP_TYPE, ref backdropValue, sizeof(uint));
-         }
-         catch { }
-      }
-
    }
 
-
+   /// <summary>
+   /// Controls how the corners of an <see cref="UrbanUI.WPF.Controls.UrbanWindow"/> are drawn. Honored on Windows 11 only.
+   /// </summary>
    public enum WindowCornerPreference
    {
-      Default = 0,      // Let the system decide
-      DoNotRound = 1,   // Force square corners
-      Round = 2,        // Fully rounded corners
-      RoundSmall = 3    // Slightly rounded corners
+      /// <summary>Let the system decide.</summary>
+      Default = 0,
+      /// <summary>Square corners.</summary>
+      DoNotRound = 1,
+      /// <summary>Fully rounded corners.</summary>
+      Round = 2,
+      /// <summary>Slightly rounded corners.</summary>
+      RoundSmall = 3
    }
 
-
+   /// <summary>
+   /// The material drawn behind an <see cref="UrbanUI.WPF.Controls.UrbanWindow"/>. When the system cannot provide the
+   /// requested material the window falls back to a solid background.
+   /// </summary>
    public enum WindowBackdropType
    {
-      Auto = 0,       // Let system decide
-      None = 1,       // No backdrop (solid background)
-      Mica = 2,       // Mica material
-      Acrylic = 3,    // Acrylic blur (less commonly supported)
-      Tabbed = 4      // Mica Alt (used for tabbed interfaces)
+      /// <summary>The platform-recommended material: Mica on Windows 11, none elsewhere.</summary>
+      Auto = 0,
+      /// <summary>A solid background. This is the default.</summary>
+      None = 1,
+      /// <summary>Mica, a wallpaper-tinted material that looks opaque.</summary>
+      Mica = 2,
+      /// <summary>A see-through blurred glass material.</summary>
+      Acrylic = 3,
+      /// <summary>Mica Alt, for tabbed or title-bar-heavy layouts.</summary>
+      Tabbed = 4
    }
 }
-

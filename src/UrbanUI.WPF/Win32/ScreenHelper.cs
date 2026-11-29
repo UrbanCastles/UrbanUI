@@ -92,12 +92,14 @@ namespace UrbanUI.WPF.Win32
                }
 
                // Handle min tracking sizes
-               double minWidth = window.MinWidth > 0 ? window.MinWidth : mmi.ptReserved.X;
-               double minHeight = window.MinHeight > 0 ? window.MinHeight : mmi.ptReserved.Y;
-
-
-               mmi.ptMinTrackSize.X = (int)(minWidth * dpiX);
-               mmi.ptMinTrackSize.Y = (int)(minHeight * dpiY);
+               if (window.MinWidth > 0)
+               {
+                  mmi.ptMinTrackSize.X = (int)(window.MinWidth * dpiX);
+               }
+               if (window.MinHeight > 0)
+               {
+                  mmi.ptMinTrackSize.Y = (int)(window.MinHeight * dpiY);
+               }
             }
          }
 

@@ -51,7 +51,6 @@
       internal const int SIZE_MAXSHOW = 3;
       internal const int SIZE_MINIMIZED = 1;
       internal const int SIZE_RESTORED = 0;
-      internal static double DPI_SCALE => SystemDPI.GetCurrentDPIScaleFactor();
       #endregion Window Size Procs
 
       #region Window UI
@@ -111,8 +110,22 @@
       internal const int DWMWA_TEXT_COLOR = 36;                // Windows 11
       internal const int DWMWA_VISIBLE_FRAME_BORDER_THICKNESS = 37;
       internal const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
-      internal const int DWMWA_WINDOW_CORNER_ATTRIBUTE = 34;
-
+      internal const int DWMWA_BORDER_COLOR = 34;
+      internal const int DWMWA_USE_IMMERSIVE_DARK_MODE_BEFORE_20H1 = 19;
+      internal const int DWMWA_COLOR_DEFAULT = unchecked((int)0xFFFFFFFF);
+      internal const int DWMSBT_NONE = 1;
+      internal const int DWMSBT_MAINWINDOW = 2;
+      internal const int DWMSBT_TRANSIENTWINDOW = 3;
+      internal const int DWMSBT_TABBEDWINDOW = 4;
+      internal const int WCA_ACCENT_POLICY = 19;
+      internal const int ACCENT_DISABLED = 0;
+      internal const int ACCENT_ENABLE_BLURBEHIND = 3;
+      internal const int WM_SETTINGCHANGE = 0x001A;
+      internal const int WM_THEMECHANGED = 0x031A;
+      internal const int WM_DWMCOMPOSITIONCHANGED = 0x031E;
+      internal const int WM_SYSCOMMAND = 0x0112;
+      internal const uint TPM_LEFTBUTTON = 0x0000;
+      internal const uint TPM_RETURNCMD = 0x0100;
       #endregion Window UI
    }
 }
