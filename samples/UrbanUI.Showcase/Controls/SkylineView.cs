@@ -147,6 +147,7 @@ namespace UrbanUI.Showcase.Controls
                AutoReverse = true,
                RepeatBehavior = RepeatBehavior.Forever
             };
+            Timeline.SetDesiredFrameRate(animation, 20);
             rectangle.BeginAnimation(UIElement.OpacityProperty, animation);
          }
       }

@@ -6,12 +6,9 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="24,20,24,32" MaxWidth="1040" HorizontalAlignment="Stretch">
             <Grid Height="300" Margin="0,0,0,24">
-                <sc:SkylineView/>
-                <Border VerticalAlignment="Top" HorizontalAlignment="Left" Margin="24,24,24,0" Padding="24,16,28,20"
-                        CornerRadius="{DynamicResource UrbanUI.CornerRadius.Overlay}">
-                    <Border.Background>
-                        <SolidColorBrush Color="{DynamicResource UrbanUI.Color.Surface.Layer}" Opacity="0.82"/>
-                    </Border.Background>
+                <sc:SkylineView x:Name="Skyline"/>
+                <urban:LiquidGlass BackdropSource="{Binding ElementName=Skyline}" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                   Margin="24" Padding="28,22" CornerRadius="24" BlurRadius="14" RefractionDepth="12" BezelWidth="22" TintOpacity="0.8">
                     <StackPanel>
                         <TextBlock Style="{DynamicResource UrbanUI.Text.Display}" Text="UrbanUI Skyline"/>
                         <TextBlock Style="{DynamicResource UrbanUI.Text.Subtitle}" Text="A glass city for WPF. Change the theme and watch the sky follow."
@@ -19,10 +16,10 @@
                         <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
                             <urban:Badge Text="Glass" Margin="0,0,8,0"/>
                             <urban:Badge x:Name="PageCount" Appearance="Neutral" Margin="0,0,16,0"/>
-                            <urban:Hyperlink Content="UrbanUI on GitHub" Link="https://github.com/UrbanCastles/UrbanUI"/>
+                            <urban:Hyperlink Content="UrbanUI on GitHub" Link="https://github.com/UrbanCastles/UrbanUI" ButtonAppearance="Transparent"/>
                         </StackPanel>
                     </StackPanel>
-                </Border>
+                </urban:LiquidGlass>
             </Grid>
             <TextBlock Style="{DynamicResource UrbanUI.Text.Title}" Text="Districts" Margin="0,0,0,12"/>
             <WrapPanel x:Name="Districts"/>

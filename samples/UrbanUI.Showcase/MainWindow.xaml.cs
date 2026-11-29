@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -31,6 +32,7 @@ namespace UrbanUI.Showcase
          ConfigureSearch();
          InputBindings.Add(new KeyBinding(new RelayCommand(_ => Palette.IsOpen = !Palette.IsOpen), Key.K, ModifierKeys.Control));
          InputBindings.Add(new KeyBinding(new RelayCommand(_ => NavigateTo("settings")), Key.OemComma, ModifierKeys.Control));
+         InputBindings.Add(new KeyBinding(new RelayCommand(_ => ExportRenders()), Key.F12, ModifierKeys.Control | ModifierKeys.Shift));
          ThemeManager.ThemeChanged += OnThemeChanged;
          Closed += (s, e) => ThemeManager.ThemeChanged -= OnThemeChanged;
          UpdateThemeButton();
@@ -67,9 +69,10 @@ namespace UrbanUI.Showcase
             });
          }
          items.Add(new CommandPaletteItem { Title = "Switch theme", Category = "Command", Icon = UrbanIcons.Sun, Keywords = "dark light mode", Command = new RelayCommand(_ => ToggleTheme()) });
-         items.Add(new CommandPaletteItem { Title = "Switch backdrop", Category = "Command", Icon = UrbanIcons.Glass, Keywords = "mica acrylic tabbed material", Command = new RelayCommand(_ => CycleBackdrop()) });
+         items.Add(new CommandPaletteItem { Title = "Switch backdrop", Category = "Command", Icon = UrbanIcons.Glass, Keywords = "mica acrylic tabbed material blur transparent glass", Command = new RelayCommand(_ => CycleBackdrop()) });
          items.Add(new CommandPaletteItem { Title = "Open Glass Studio", Category = "Command", Icon = UrbanIcons.Window, Command = new RelayCommand(_ => NavigateTo("glass-studio")) });
          items.Add(new CommandPaletteItem { Title = "Copy accent color", Category = "Command", Icon = UrbanIcons.Copy, Keywords = "hex", Command = new RelayCommand(_ => CopyAccent()) });
+         items.Add(new CommandPaletteItem { Title = "Export page renders", Subtitle = "Ctrl+Shift+F12", Category = "Command", Icon = UrbanIcons.Copy, Keywords = "png image snapshot review", Command = new RelayCommand(_ => ExportRenders()) });
          Palette.ItemsSource = items;
       }
       private void ConfigureSearch()
@@ -164,7 +167,11 @@ namespace UrbanUI.Showcase
       }
       private void CycleBackdrop()
       {
-         WindowBackdropType[] order = { WindowBackdropType.None, WindowBackdropType.Mica, WindowBackdropType.Acrylic, WindowBackdropType.Tabbed };
+         WindowBackdropType[] order =
+         {
+            WindowBackdropType.None, WindowBackdropType.Mica, WindowBackdropType.Acrylic, WindowBackdropType.Tabbed,
+            WindowBackdropType.AcrylicBlur, WindowBackdropType.Blur, WindowBackdropType.Transparent
+         };
          int index = Array.IndexOf(order, Backdrop);
          Backdrop = order[(index + 1) % order.Length];
          ShowcaseSettings.Current.Backdrop = Backdrop;
@@ -183,6 +190,20 @@ namespace UrbanUI.Showcase
          {
             Trace.TraceWarning("UrbanUI.Showcase: the clipboard is busy: " + ex.Message);
             Snacks.Show("Not copied", "The clipboard is busy.", InfoBarSeverity.Warning);
+         }
+      }
+      private void ExportRenders()
+      {
+         string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "UrbanUI.Showcase", "renders", DateTime.Now.ToString("yyyyMMdd-HHmmss"));
+         try
+         {
+            RenderSetExporter.Export(folder, new[] { UrbanThemeMode.Dark, UrbanThemeMode.Light, UrbanThemeMode.HighContrast });
+            Snacks.Show("Renders exported", folder, InfoBarSeverity.Success);
+         }
+         catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+         {
+            Trace.TraceWarning("UrbanUI.Showcase: page renders could not be written: " + ex.Message);
+            Snacks.Show("Not exported", ex.Message, InfoBarSeverity.Warning);
          }
       }
       private void OnThemeChanged(object sender, ThemeChangedEventArgs e)

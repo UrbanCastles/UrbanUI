@@ -8,8 +8,16 @@
             <sc:PageHeader Category="Window" Title="Glass Studio" Description="Change the window backdrop, tint and corners live, and see what each system falls back to."/>
             <sc:ExampleBlock Title="Window material" Description="These controls change the window you are looking at. Nothing here is saved.">
                 <StackPanel Width="620">
-                    <urban:SettingsCard Header="Backdrop" Description="None, Mica, Acrylic, Tabbed or Auto" HeaderIcon="{x:Static urban:UrbanIcons.Glass}" Margin="0,0,0,4">
+                    <urban:SettingsCard Header="Backdrop" Description="Eight materials, from solid to clear glass" HeaderIcon="{x:Static urban:UrbanIcons.Glass}" Margin="0,0,0,4">
                         <ComboBox x:Name="BackdropBox" Width="160"/>
+                    </urban:SettingsCard>
+                    <TextBlock x:Name="BackdropHint" Style="{DynamicResource UrbanUI.Text.Caption}" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                               TextWrapping="Wrap" Margin="12,2,12,10"/>
+                    <urban:SettingsCard Header="Tint color" Description="The color under the material" HeaderIcon="{x:Static urban:UrbanIcons.Palette}" Margin="0,0,0,4">
+                        <StackPanel Orientation="Horizontal">
+                            <urban:ToggleSwitch x:Name="ThemeTint" OnContent="Theme surface" OffContent="Custom" IsChecked="True" Margin="0,0,16,0"/>
+                            <sc:SwatchPicker x:Name="TintPicker" IsEnabled="False" VerticalAlignment="Center"/>
+                        </StackPanel>
                     </urban:SettingsCard>
                     <urban:SettingsCard Header="Tint opacity" Description="How much of the theme color covers the material" HeaderIcon="{x:Static urban:UrbanIcons.Palette}" Margin="0,0,0,4">
                         <StackPanel Orientation="Horizontal">
@@ -17,23 +25,31 @@
                             <Slider x:Name="TintSlider" Minimum="0" Maximum="1" Value="0.6" Width="160" VerticalAlignment="Center"/>
                         </StackPanel>
                     </urban:SettingsCard>
+                    <TextBlock x:Name="TintWarning" Style="{DynamicResource UrbanUI.Text.Caption}" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                               TextWrapping="Wrap" Margin="12,2,12,6" Visibility="Collapsed"
+                               Text="Low tint: text can be hard to read over bright windows behind this one."/>
                     <urban:SettingsCard Header="Corner preference" Description="Honored on Windows 11 only" HeaderIcon="{x:Static urban:UrbanIcons.Window}" Margin="0,0,0,12">
                         <ComboBox x:Name="CornerBox" Width="160"/>
                     </urban:SettingsCard>
                     <urban:InfoBar x:Name="StatusBar" Severity="Informational" IsClosable="False" Title="Status"/>
                 </StackPanel>
                 <sc:ExampleBlock.Xaml><![CDATA[
-<urban:Button Content="Glass window" ButtonAppearance="Secondary"/>]]></sc:ExampleBlock.Xaml>
+<Grid.Resources>
+    <Style TargetType="urban:UrbanWindow">
+        <Setter Property="Backdrop" Value="AcrylicBlur"/>
+        <Setter Property="BackdropTint" Value="#0B1A2E"/>
+    </Style>
+</Grid.Resources>]]></sc:ExampleBlock.Xaml>
             </sc:ExampleBlock>
             <sc:ExampleBlock Title="Fallback matrix" Description="What each backdrop becomes on each system. The row for this machine is highlighted.">
                 <Border x:Name="MatrixHost"/>
                 <sc:ExampleBlock.Xaml><![CDATA[
-<TextBlock Text="Window.Backdrop = Mica; Window.CornerPreference = Round"/>]]></sc:ExampleBlock.Xaml>
+<TextBlock Text="Window.Backdrop = AcrylicBlur; Window.CornerPreference = Round"/>]]></sc:ExampleBlock.Xaml>
             </sc:ExampleBlock>
-            <sc:ExampleBlock Title="A second glass window" Description="Every UrbanWindow has its own chrome and backdrop. The new window opens only when you click.">
+            <sc:ExampleBlock Title="A second glass window" Description="Every UrbanWindow has its own chrome and backdrop. The new window copies this one's material and tint, and opens only when you click.">
                 <urban:Button Content="Open another glass window" ButtonAppearance="Primary" HorizontalAlignment="Left" Click="OnOpenWindow"/>
                 <sc:ExampleBlock.Xaml><![CDATA[
-<TextBlock Text="new UrbanWindow { Backdrop = WindowBackdropType.Acrylic }"/>]]></sc:ExampleBlock.Xaml>
+<TextBlock Text="new UrbanWindow { Backdrop = WindowBackdropType.AcrylicBlur, BackdropTint = tint }"/>]]></sc:ExampleBlock.Xaml>
             </sc:ExampleBlock>
         </StackPanel>
     </ScrollViewer>

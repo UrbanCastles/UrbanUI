@@ -22,7 +22,7 @@ namespace UrbanUI.Showcase.Infrastructure
       /// <summary>Gets or sets the accent color as a hex string.</summary>
       public string Accent { get; set; } = DefaultAccent;
       /// <summary>Gets or sets the default window backdrop.</summary>
-      public WindowBackdropType Backdrop { get; set; } = WindowBackdropType.Mica;
+      public WindowBackdropType Backdrop { get; set; } = WindowBackdropType.AcrylicBlur;
       /// <summary>Gets or sets the backdrop tint opacity. Null keeps the automatic value.</summary>
       public double? BackdropTintOpacity { get; set; }
       /// <summary>Gets or sets whether animations run.</summary>
@@ -104,7 +104,7 @@ namespace UrbanUI.Showcase.Infrastructure
          }
          if (!Enum.IsDefined(typeof(WindowBackdropType), Backdrop))
          {
-            Backdrop = WindowBackdropType.Mica;
+            Backdrop = WindowBackdropType.AcrylicBlur;
          }
          if (BackdropTintOpacity.HasValue && (double.IsNaN(BackdropTintOpacity.Value) || BackdropTintOpacity.Value < 0 || BackdropTintOpacity.Value > 1))
          {
