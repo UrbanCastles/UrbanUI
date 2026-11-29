@@ -74,5 +74,6 @@ namespace UrbanUI.WPF.Controls
 
          uri = parsed;
          return true;
-      }   }
+      }
+   }
 }

@@ -15,6 +15,7 @@
 - `net8.0-windows` target in addition to `net462` and `net6.0-windows`.
 - `UrbanDiagnostics.Source`, a `TraceSource` for library warnings. No listeners are added by default.
 - Showcase app (`samples\UrbanUI.Showcase`) and an MSTest project (`tests\UrbanUI.WPF.Tests`).
+- The package now ships an XML documentation file. Compiler warning CS1591 (missing XML comments) stays suppressed, so some members of the original controls are still undocumented.
 
 ### Fixed
 
