@@ -1,26 +1,28 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Multi-target .NET Framework 4.6.2 + .NET 6.0 -->
-    <TargetFrameworks>net462;net6.0-windows</TargetFrameworks>
+    <!-- Multi-target .NET Framework 4.6.2, .NET 6 and .NET 8 -->
+    <TargetFrameworks>net462;net6.0-windows;net8.0-windows</TargetFrameworks>
     <UseWPF>true</UseWPF>
-    <EnableDpiAwareness>PerMonitorV2</EnableDpiAwareness>
+    <LangVersion>12.0</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
 
     <!-- NuGet Package Info -->
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <PackageId>UrbanUI.WPF</PackageId>
-    <Version>0.8.2.27</Version>
+    <Version>0.9.0</Version>
     <Authors>Reymark Cruz Urbano</Authors>
     <Company>Urban Castle</Company>
     <Description>Urban UI - Transform Your WPF Applications with Modern Design</Description>
-    <PackageTags>wpf ui controls xaml usercontrol theme</PackageTags>
+    <PackageTags>wpf ui controls xaml fluent mica acrylic glass theme dark-mode</PackageTags>
     <RepositoryUrl>https://github.com/UrbanCastles/UrbanUI</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/UrbanCastles/UrbanUI</PackageProjectUrl>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>
@@ -55,9 +57,15 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Page>
   </ItemGroup>
-
   <ItemGroup>
-    <Folder Include="Win32\Interop\Classes\" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <InternalsVisibleTo Include="UrbanUI.WPF.Tests" />
+  </ItemGroup>
+
+  <!-- Precompiled ps_2_0 bytecode of the LiquidGlass shader (see tools\ShaderBuild). The .hlsl and .sha256 files stay unpacked. -->
+  <ItemGroup>
+    <None Remove="Controls\LiquidGlass\Shaders\LiquidGlass.ps" />
+    <EmbeddedResource Include="Controls\LiquidGlass\Shaders\LiquidGlass.ps" LogicalName="UrbanUI.WPF.Shaders.LiquidGlass.ps" />
   </ItemGroup>
 
 </Project>

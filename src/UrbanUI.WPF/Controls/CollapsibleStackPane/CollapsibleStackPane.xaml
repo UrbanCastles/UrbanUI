@@ -18,7 +18,7 @@
                     <RowDefinition Height="auto"/>
                 </Grid.RowDefinitions>
                 <Grid Name="row1Grid" Grid.Row="0">
-                    <local:SideBarMenuItem x:Name="collapseController" IsToggling="True" IconMargin="5,0" FocusMarkerCorderRadius="4" Toggled="collapseController_Toggled" IsActiveFocusableMenu="True" 
+                    <local:SideBarMenuItem x:Name="collapseController" IsToggling="True" IconMargin="5,0" FocusMarkerCornerRadius="4" Toggled="collapseController_Toggled" IsActiveFocusableMenu="True" 
                                     FontSize="{Binding FontSize, ElementName=collapsibleStackPane}"
                                     FontFamily="{Binding FontFamily, ElementName=collapsibleStackPane}"
                                     FontWeight="{Binding FontWeight, ElementName=collapsibleStackPane}"

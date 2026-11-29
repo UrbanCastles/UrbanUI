@@ -1,0 +1,116 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <CornerRadius x:Key="UrbanUI.CornerRadius.Small">2</CornerRadius>
+    <CornerRadius x:Key="UrbanUI.CornerRadius.Control">4</CornerRadius>
+    <CornerRadius x:Key="UrbanUI.CornerRadius.Overlay">8</CornerRadius>
+    <CornerRadius x:Key="UrbanUI.CornerRadius.Glass">16</CornerRadius>
+    <CornerRadius x:Key="UrbanUI.CornerRadius.ScrollBar">3</CornerRadius>
+    <sys:Double x:Key="UrbanUI.Size.ControlHeight">32</sys:Double>
+    <sys:Double x:Key="UrbanUI.Size.Icon.Small">16</sys:Double>
+    <sys:Double x:Key="UrbanUI.Size.Icon.Medium">20</sys:Double>
+    <sys:Double x:Key="UrbanUI.Size.Icon.Large">24</sys:Double>
+    <sys:Double x:Key="UrbanUI.Size.ScrollBar">12</sys:Double>
+    <sys:Double x:Key="UrbanUI.Size.ScrollBar.Thumb">3</sys:Double>
+    <sys:Double x:Key="UrbanUI.Size.ScrollBar.Thumb.Expanded">6</sys:Double>
+    <sys:Double x:Key="UrbanUI.Size.ScrollBar.Arrow">8</sys:Double>
+    <Thickness x:Key="UrbanUI.Thickness.Focus">2</Thickness>
+    <Thickness x:Key="UrbanUI.Thickness.FieldHeader">0,0,0,8</Thickness>
+    <FontFamily x:Key="UrbanUI.FontFamily.Text">Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="UrbanUI.FontFamily.Display">Segoe UI Variable Display, Segoe UI</FontFamily>
+    <FontFamily x:Key="UrbanUI.FontFamily.Mono">Consolas, Courier New</FontFamily>
+    <sys:Double x:Key="UrbanUI.FontSize.Caption">12</sys:Double>
+    <sys:Double x:Key="UrbanUI.FontSize.Body">14</sys:Double>
+    <sys:Double x:Key="UrbanUI.FontSize.Subtitle">20</sys:Double>
+    <sys:Double x:Key="UrbanUI.FontSize.Title">28</sys:Double>
+    <sys:Double x:Key="UrbanUI.FontSize.TitleLarge">40</sys:Double>
+    <sys:Double x:Key="UrbanUI.FontSize.Display">68</sys:Double>
+    <Duration x:Key="UrbanUI.Duration.Fast">0:0:0.083</Duration>
+    <Duration x:Key="UrbanUI.Duration.Normal">0:0:0.167</Duration>
+    <Duration x:Key="UrbanUI.Duration.Slow">0:0:0.333</Duration>
+    <Duration x:Key="UrbanUI.Duration.ScrollBar.Expand">0:0:0.167</Duration>
+    <Duration x:Key="UrbanUI.Duration.ScrollBar.Collapse">0:0:0.333</Duration>
+    <sys:String x:Key="UrbanUI.String.On">On</sys:String>
+    <sys:String x:Key="UrbanUI.String.Off">Off</sys:String>
+    <sys:String x:Key="UrbanUI.String.Close">Close</sys:String>
+    <sys:String x:Key="UrbanUI.String.Cancel">Cancel</sys:String>
+    <sys:String x:Key="UrbanUI.String.Minimize">Minimize</sys:String>
+    <sys:String x:Key="UrbanUI.String.Maximize">Maximize</sys:String>
+    <sys:String x:Key="UrbanUI.String.Restore">Restore</sys:String>
+    <sys:String x:Key="UrbanUI.String.OpenNavigation">Open navigation</sys:String>
+    <sys:String x:Key="UrbanUI.String.CloseNavigation">Close navigation</sys:String>
+    <sys:String x:Key="UrbanUI.String.Search">Search</sys:String>
+    <sys:String x:Key="UrbanUI.String.ClearText">Clear text</sys:String>
+    <sys:String x:Key="UrbanUI.String.Increase">Increase</sys:String>
+    <sys:String x:Key="UrbanUI.String.Decrease">Decrease</sys:String>
+    <sys:String x:Key="UrbanUI.String.AddTab">Add tab</sys:String>
+    <sys:String x:Key="UrbanUI.String.CloseTab">Close tab</sys:String>
+    <sys:String x:Key="UrbanUI.String.Loading">Loading</sys:String>
+    <sys:String x:Key="UrbanUI.String.NoResults">No results</sys:String>
+    <sys:String x:Key="UrbanUI.String.Dismiss">Dismiss</sys:String>
+    <sys:String x:Key="UrbanUI.String.Copy">Copy</sys:String>
+    <sys:String x:Key="UrbanUI.String.Copied">Copied</sys:String>
+    <Style x:Key="UrbanUI.Style.FocusVisual" TargetType="{x:Type Control}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Control}">
+                    <Border Margin="-3"
+                            BorderBrush="{DynamicResource UrbanUI.Brush.Focus.Stroke}"
+                            BorderThickness="{DynamicResource UrbanUI.Thickness.Focus}"
+                            CornerRadius="6"
+                            IsHitTestVisible="False"
+                            SnapsToDevicePixels="True"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="UrbanUI.Text.Caption" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Text}"/>
+        <Setter Property="FontSize" Value="{DynamicResource UrbanUI.FontSize.Caption}"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="UrbanUI.Text.Body" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Text}"/>
+        <Setter Property="FontSize" Value="{DynamicResource UrbanUI.FontSize.Body}"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="UrbanUI.Text.BodyStrong" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Text}"/>
+        <Setter Property="FontSize" Value="{DynamicResource UrbanUI.FontSize.Body}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="UrbanUI.Text.Subtitle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Text}"/>
+        <Setter Property="FontSize" Value="{DynamicResource UrbanUI.FontSize.Subtitle}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="UrbanUI.Text.Title" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Text}"/>
+        <Setter Property="FontSize" Value="{DynamicResource UrbanUI.FontSize.Title}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="UrbanUI.Text.TitleLarge" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Text}"/>
+        <Setter Property="FontSize" Value="{DynamicResource UrbanUI.FontSize.TitleLarge}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="UrbanUI.Text.Display" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Text}"/>
+        <Setter Property="FontSize" Value="{DynamicResource UrbanUI.FontSize.Display}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+</ResourceDictionary>

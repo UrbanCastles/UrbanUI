@@ -54,6 +54,21 @@ namespace UrbanUI.WPF.Win32.Interop.Structs
 
 
       [StructLayout(LayoutKind.Sequential)]
+      internal struct WINDOWCOMPOSITIONATTRIBDATA
+      {
+         public int Attribute;
+         public IntPtr Data;
+         public int SizeOfData;
+      }
+      [StructLayout(LayoutKind.Sequential)]
+      internal struct ACCENT_POLICY
+      {
+         public int AccentState;
+         public int AccentFlags;
+         public uint GradientColor;
+         public int AnimationId;
+      }
+      [StructLayout(LayoutKind.Sequential)]
       public struct APPBARDATA
       {
          public int cbSize;

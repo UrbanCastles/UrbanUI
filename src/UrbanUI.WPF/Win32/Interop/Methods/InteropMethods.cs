@@ -64,6 +64,20 @@ namespace UrbanUI.WPF.Win32.Interop.Methods
           uint uFlags);
 
       [DllImport(InteropValues.ExternDll.User32)]
+      [return: MarshalAs(UnmanagedType.Bool)]
+      internal static extern bool SetWindowCompositionAttribute(IntPtr hwnd, ref WINDOWCOMPOSITIONATTRIBDATA data);
+      [DllImport(InteropValues.ExternDll.User32, EntryPoint = "GetWindowLong")]
+      internal static extern int GetWindowLong(IntPtr hWnd, int nIndex);
+      [DllImport(InteropValues.ExternDll.User32, EntryPoint = "SetWindowLong")]
+      internal static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
+      [DllImport(InteropValues.ExternDll.User32)]
+      internal static extern IntPtr GetSystemMenu(IntPtr hWnd, [MarshalAs(UnmanagedType.Bool)] bool bRevert);
+      [DllImport(InteropValues.ExternDll.User32)]
+      internal static extern int TrackPopupMenuEx(IntPtr hMenu, uint uFlags, int x, int y, IntPtr hwnd, IntPtr lptpm);
+      [DllImport(InteropValues.ExternDll.User32, SetLastError = true)]
+      [return: MarshalAs(UnmanagedType.Bool)]
+      internal static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+      [DllImport(InteropValues.ExternDll.User32)]
       internal static extern IntPtr BeginPaint(IntPtr hWnd, out PAINTSTRUCT lpPaint);
 
       [DllImport(InteropValues.ExternDll.User32)]
@@ -90,6 +104,8 @@ namespace UrbanUI.WPF.Win32.Interop.Methods
       [DllImport(InteropValues.ExternDll.Dwmapi, PreserveSig = true)]
       internal static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref uint attrValue, int attrSize);
 
+      [DllImport(InteropValues.ExternDll.Dwmapi, PreserveSig = true)]
+      internal static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
       [DllImport(InteropValues.ExternDll.Dwmapi, PreserveSig = true)]
       internal static extern int DwmGetWindowAttribute(IntPtr hwnd, int dwAttribute, out DwmWindowCornerPreference pvAttribute, int cbAttribute);
 

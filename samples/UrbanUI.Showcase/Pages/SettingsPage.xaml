@@ -1,0 +1,31 @@
+<UserControl x:Class="UrbanUI.Showcase.Pages.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+             xmlns:sc="clr-namespace:UrbanUI.Showcase.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20,24,32" MaxWidth="1040" HorizontalAlignment="Stretch">
+            <sc:PageHeader Category="App" Title="Settings" Description="Theme, accent, backdrop and motion for this app."/>
+            <urban:SettingsCard Header="Theme" Description="Dark, light, or follow Windows" HeaderIcon="{x:Static urban:UrbanIcons.Sun}" Margin="0,0,0,4">
+                <ComboBox x:Name="ModeBox" Width="140"/>
+            </urban:SettingsCard>
+            <urban:SettingsCard Header="Accent color" Description="Used for selection and primary actions" HeaderIcon="{x:Static urban:UrbanIcons.Palette}" Margin="0,0,0,4">
+                <sc:SwatchPicker x:Name="AccentPicker"/>
+            </urban:SettingsCard>
+            <urban:SettingsCard Header="Default backdrop" Description="The material of the main window" HeaderIcon="{x:Static urban:UrbanIcons.Glass}" Margin="0,0,0,4">
+                <ComboBox x:Name="BackdropBox" Width="140"/>
+            </urban:SettingsCard>
+            <urban:SettingsCard Header="Animations" Description="Turn motion off to reduce distraction" HeaderIcon="{x:Static urban:UrbanIcons.Eye}" Margin="0,0,0,24">
+                <urban:ToggleSwitch x:Name="MotionSwitch"/>
+            </urban:SettingsCard>
+            <TextBlock Style="{DynamicResource UrbanUI.Text.Title}" Text="About" Margin="0,0,0,12"/>
+            <urban:SettingsCard x:Name="VersionCard" Header="UrbanUI Showcase" HeaderIcon="{x:Static urban:UrbanIcons.Info}" Margin="0,0,0,4"/>
+            <urban:SettingsCard Header="License" Description="MIT License" HeaderIcon="{x:Static urban:UrbanIcons.Document}" Margin="0,0,0,4"/>
+            <urban:SettingsCard Header="Source code" Description="Report issues and read the docs" HeaderIcon="{x:Static urban:UrbanIcons.Home}">
+                <urban:Hyperlink Content="github.com/UrbanCastles/UrbanUI" Link="https://github.com/UrbanCastles/UrbanUI"/>
+            </urban:SettingsCard>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+
+

@@ -18,7 +18,7 @@ namespace UrbanUI.WPF.Controls
          get { return (Brush)GetValue(BackgroundProperty); }
          set { SetValue(BackgroundProperty, value); }
       }
-      public static new readonly DependencyProperty BackgroundProperty = DependencyProperty.Register("Background", typeof(Brush), typeof(Menu), new PropertyMetadata((Brush)new BrushConverter().ConvertFromString("#0078d7")));
+      public static new readonly DependencyProperty BackgroundProperty = DependencyProperty.Register("Background", typeof(Brush), typeof(Menu), new PropertyMetadata(BrushCache.Frozen("#0078d7")));
 
 
       #endregion DP:Background

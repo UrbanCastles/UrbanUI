@@ -6,3 +6,5 @@ bin
 obj
 packages
 ProjectEvaluation
+artifacts/
+TestResults/

@@ -1,0 +1,36 @@
+using System;
+using System.Collections.Generic;
+using UrbanUI.WPF.Controls.Window;
+
+namespace UrbanUI.WPF.Tests.Windowing
+{
+   /// <summary>
+   /// An <see cref="IDwmApi"/> that records every call and never touches the real window.
+   /// </summary>
+   internal sealed class RecordingDwmApi : IDwmApi
+   {
+      internal readonly List<(int State, int Flags, uint Color)> AccentCalls = new List<(int State, int Flags, uint Color)>();
+      internal readonly List<(int Attribute, int Value)> AttributeCalls = new List<(int Attribute, int Value)>();
+      internal int FrameExtensions;
+      internal int AttributeResult = 0;
+      internal bool AccentResult = true;
+
+      public int SetWindowAttribute(IntPtr hwnd, int attribute, int value)
+      {
+         AttributeCalls.Add((attribute, value));
+         return AttributeResult;
+      }
+
+      public bool SetAccentPolicy(IntPtr hwnd, int accentState, int accentFlags, uint gradientColorAbgr)
+      {
+         AccentCalls.Add((accentState, accentFlags, gradientColorAbgr));
+         return AccentResult;
+      }
+
+      public int ExtendFrameIntoClientArea(IntPtr hwnd, int left, int right, int top, int bottom)
+      {
+         FrameExtensions++;
+         return 0;
+      }
+   }
+}

@@ -43,19 +43,59 @@ namespace UrbanUI.WPF.Controls
                   {
                      RemoveCheckboxFromGrouping(menuItem);
                   }
-                  ElementToGroupNames.Add(menuItem, e.NewValue.ToString());
-                  menuItem.Checked += MenuItemChecked;
-                  menuItem.Unchecked += MenuItemUnChecked;
+                  menuItem.Loaded += MenuItemLoaded;
+                  menuItem.Unloaded += MenuItemUnloaded;
+                  AddCheckboxToGrouping(menuItem, newGroupName);
                }
             }
          }
       }
 
-      private static void RemoveCheckboxFromGrouping(MenuItem menuItem)
+      private static void AddCheckboxToGrouping(MenuItem menuItem, string groupName)
+      {
+         ElementToGroupNames[menuItem] = groupName;
+         menuItem.Checked -= MenuItemChecked;
+         menuItem.Unchecked -= MenuItemUnChecked;
+         menuItem.Checked += MenuItemChecked;
+         menuItem.Unchecked += MenuItemUnChecked;
+      }
+
+      private static void ReleaseGrouping(MenuItem menuItem)
       {
          ElementToGroupNames.Remove(menuItem);
          menuItem.Checked -= MenuItemChecked;
          menuItem.Unchecked -= MenuItemUnChecked;
+      }
+
+      private static void RemoveCheckboxFromGrouping(MenuItem menuItem)
+      {
+         ReleaseGrouping(menuItem);
+         menuItem.Loaded -= MenuItemLoaded;
+         menuItem.Unloaded -= MenuItemUnloaded;
+      }
+
+      private static void MenuItemLoaded(object sender, RoutedEventArgs e)
+      {
+         var menuItem = sender as MenuItem;
+         if (menuItem == null)
+         {
+            return;
+         }
+
+         string groupName = GetGroupName(menuItem);
+         if (!string.IsNullOrEmpty(groupName) && !ElementToGroupNames.ContainsKey(menuItem))
+         {
+            AddCheckboxToGrouping(menuItem, groupName);
+         }
+      }
+
+      private static void MenuItemUnloaded(object sender, RoutedEventArgs e)
+      {
+         var menuItem = sender as MenuItem;
+         if (menuItem != null)
+         {
+            ReleaseGrouping(menuItem);
+         }
       }
 
       static void MenuItemUnChecked(object sender, RoutedEventArgs e)
@@ -79,9 +119,12 @@ namespace UrbanUI.WPF.Controls
             _checkTriggerIsFromRechecking = false;
             return;
          }
-         foreach (var item in ElementToGroupNames)
+         var sourceWindow = System.Windows.Window.GetWindow(menuItem);
+         string sourceGroup = GetGroupName(menuItem);
+         foreach (var item in new List<KeyValuePair<MenuItem, string>>(ElementToGroupNames))
          {
-            if (item.Key != menuItem && item.Value == GetGroupName(menuItem) && item.Key.IsChecked)
+            if (item.Key != menuItem && item.Value == sourceGroup && item.Key.IsChecked
+                && System.Windows.Window.GetWindow(item.Key) == sourceWindow)
             {
                _uncheckTriggerIsFromGroupUnchecking = true;
                item.Key.IsChecked = false;

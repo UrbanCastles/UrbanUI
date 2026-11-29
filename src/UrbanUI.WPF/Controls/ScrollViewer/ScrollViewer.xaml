@@ -1,20 +1,51 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:pcontrol="clr-namespace:UrbanUI.WPF.Controls">
-
-    <Style TargetType="{x:Type pcontrol:ScrollViewer}">
+    <!-- The scroll bars lie over the content in the right and bottom edge instead of taking a column and a row of their own. -->
+    <ControlTemplate x:Key="UrbanUI.WPF.ScrollViewerTemplate" TargetType="{x:Type ScrollViewer}">
+        <Grid x:Name="Root" Background="{TemplateBinding Background}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"
+                                    Grid.ColumnSpan="2" Grid.RowSpan="2"
+                                    Margin="{TemplateBinding Padding}"
+                                    CanContentScroll="{TemplateBinding CanContentScroll}"
+                                    CanHorizontallyScroll="False"
+                                    CanVerticallyScroll="False"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"/>
+            <ScrollBar x:Name="PART_VerticalScrollBar"
+                       Grid.Column="1" Grid.Row="0"
+                       AutomationProperties.AutomationId="VerticalScrollBar"
+                       Cursor="Arrow"
+                       Style="{DynamicResource UrbanUI.Style.ScrollBar}"
+                       Minimum="0"
+                       Maximum="{TemplateBinding ScrollableHeight}"
+                       ViewportSize="{TemplateBinding ViewportHeight}"
+                       Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                       Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
+            <ScrollBar x:Name="PART_HorizontalScrollBar"
+                       Grid.Column="0" Grid.Row="1"
+                       Orientation="Horizontal"
+                       AutomationProperties.AutomationId="HorizontalScrollBar"
+                       Cursor="Arrow"
+                       Style="{DynamicResource UrbanUI.Style.ScrollBar}"
+                       Minimum="0"
+                       Maximum="{TemplateBinding ScrollableWidth}"
+                       ViewportSize="{TemplateBinding ViewportWidth}"
+                       Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                       Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}"/>
+        </Grid>
+    </ControlTemplate>
+    <Style x:Key="UrbanUI.Style.ScrollViewer" TargetType="{x:Type ScrollViewer}">
         <Setter Property="OverridesDefaultStyle" Value="True"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type pcontrol:ScrollViewer}">
-                    <Grid>
-                        <ScrollContentPresenter CanContentScroll="{TemplateBinding CanContentScroll}" />
-                        <ScrollBar Name="PART_VerticalScrollBar" Style="{DynamicResource UrbanUI.WPF.ScrollBar.ScrollBarStyle}" Value="{TemplateBinding VerticalOffset}" Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" HorizontalAlignment="Right"/>
-                        <ScrollBar Name="PART_HorizontalScrollBar" Style="{DynamicResource UrbanUI.WPF.ScrollBar.ScrollBarStyle}"  Orientation="Horizontal" Value="{TemplateBinding HorizontalOffset}" Maximum="{TemplateBinding ScrollableWidth}" ViewportSize="{TemplateBinding ViewportWidth}" Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" VerticalAlignment="Bottom"/>
-                    </Grid>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Template" Value="{StaticResource UrbanUI.WPF.ScrollViewerTemplate}"/>
     </Style>
-    
+    <Style TargetType="{x:Type pcontrol:ScrollViewer}" BasedOn="{StaticResource UrbanUI.Style.ScrollViewer}"/>
 </ResourceDictionary>

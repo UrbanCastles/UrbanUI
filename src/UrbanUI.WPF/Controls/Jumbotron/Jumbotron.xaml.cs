@@ -187,10 +187,7 @@ namespace UrbanUI.WPF.Controls
       #region Routing Events
       private void RaiseClickEvent()
       {
-         Dispatcher.Invoke(() =>
-         {
-            RaiseEvent(new RoutedEventArgs(ClickEvent, this));
-         });
+         RaiseEvent(new RoutedEventArgs(ClickEvent, this));
       }
 
       #region RE: Click

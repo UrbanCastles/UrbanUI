@@ -12,7 +12,7 @@ namespace UrbanUI.WPF.Controls
       #region Dependency Properties
 
       #region DP: ImageBackgroundColor
-      public static readonly DependencyProperty ImageBackgroundColorProperty = DependencyProperty.Register("ImageBackgroundColor", typeof(Brush), typeof(Card), new FrameworkPropertyMetadata(Brushes.Blue));
+      public static readonly DependencyProperty ImageBackgroundColorProperty = DependencyProperty.Register("ImageBackgroundColor", typeof(Brush), typeof(Card), new FrameworkPropertyMetadata(Brushes.Transparent));
 
       public Brush ImageBackgroundColor
       {
@@ -253,10 +253,7 @@ namespace UrbanUI.WPF.Controls
       #region Routing Events
       private void RaiseClickEvent()
       {
-         Dispatcher.Invoke(() =>
-         {
-            RaiseEvent(new RoutedEventArgs(ClickEvent, this));
-         });
+         RaiseEvent(new RoutedEventArgs(ClickEvent, this));
       }
 
       #region RE: Click
@@ -305,13 +302,6 @@ namespace UrbanUI.WPF.Controls
          }
       }
       #endregion On Apply Template
-
-      #region Control Triggers
-      private void FlatButton_Clicked(object sender, RoutedEventArgs e)
-      {
-         this.RaiseClickEvent();
-      }
-      #endregion Control Triggers
 
 
       #region Set Theme UIs

@@ -1,8 +1,10 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using UrbanUI.WPF.Diagnostics;
 using UrbanUI.WPF.Themes;
 
 namespace UrbanUI.WPF.Controls
@@ -31,19 +33,47 @@ namespace UrbanUI.WPF.Controls
             return;
          }
 
+         if (!TryGetLaunchUri(Link, out Uri uri))
+         {
+            UrbanTrace.Warn("Hyperlink", "Link was not launched because it is not an absolute http, https or mailto address.");
+            return;
+         }
+
          try
          {
-            ProcessStartInfo sInfo = new ProcessStartInfo(new Uri(Link).AbsoluteUri)
+            ProcessStartInfo sInfo = new ProcessStartInfo(uri.AbsoluteUri)
             {
                UseShellExecute = true
             };
 
             Process.Start(sInfo);
          }
-         catch (Exception e)
+         catch (Win32Exception e)
          {
-            Debug.WriteLine(e);
+            UrbanTrace.Warn("Hyperlink", "Link could not be launched: " + e.Message);
          }
+         catch (InvalidOperationException e)
+         {
+            UrbanTrace.Warn("Hyperlink", "Link could not be launched: " + e.Message);
+         }
+      }
+
+      internal static bool TryGetLaunchUri(string link, out Uri uri)
+      {
+         uri = null;
+         if (string.IsNullOrWhiteSpace(link) || !Uri.TryCreate(link, UriKind.Absolute, out Uri parsed))
+         {
+            return false;
+         }
+
+         string scheme = parsed.Scheme;
+         if (scheme != Uri.UriSchemeHttp && scheme != Uri.UriSchemeHttps && scheme != Uri.UriSchemeMailto)
+         {
+            return false;
+         }
+
+         uri = parsed;
+         return true;
       }
    }
 }

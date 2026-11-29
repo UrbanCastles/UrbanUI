@@ -1,0 +1,88 @@
+<UserControl x:Class="UrbanUI.Showcase.Pages.SurfacesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+             xmlns:sc="clr-namespace:UrbanUI.Showcase.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20,24,32" MaxWidth="1040" HorizontalAlignment="Stretch">
+            <sc:PageHeader Category="Controls" Title="Surfaces" Description="Cards, settings rows, avatars and containers."/>
+            <sc:ExampleBlock Title="Card" Description="The legacy card, themed from the current palette.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:Card TitleText="Quarterly report" SubText="Finance" MessageText="Revenue grew 12% over the previous quarter." Width="320" Height="150"/>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="SettingsCard" Description="A settings row with icon, description and any control on the right. Clickable rows show a chevron.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<StackPanel Width="560">
+    <urban:SettingsCard Header="Theme" Description="Choose how the app looks" HeaderIcon="{x:Static urban:UrbanIcons.Palette}" Margin="0,0,0,4">
+        <urban:ToggleSwitch IsChecked="True"/>
+    </urban:SettingsCard>
+    <urban:SettingsCard Header="Keyboard shortcuts" Description="View every shortcut" HeaderIcon="{x:Static urban:UrbanIcons.Keyboard}" IsClickEnabled="True"/>
+</StackPanel>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="Avatar" Description="Initials with a color picked from the name, or an image.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<StackPanel Orientation="Horizontal">
+    <urban:Avatar DisplayName="Rey Urbano" Size="48" Margin="0,0,12,0"/>
+    <urban:Avatar DisplayName="Ada Lovelace" Size="48" Margin="0,0,12,0"/>
+    <urban:Avatar DisplayName="Grace Hopper" Size="48" Margin="0,0,12,0"/>
+    <urban:Avatar DisplayName="Linus" Size="32" Margin="0,0,12,0"/>
+    <urban:Avatar DisplayName="Margaret Hamilton" Size="64"/>
+</StackPanel>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="CollapsibleStackPane" Description="A header that expands and collapses its content.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:CollapsibleStackPane Text="Advanced options" IsExpanded="True" Width="320">
+    <StackPanel Margin="12">
+        <CheckBox Content="Enable logging" Margin="0,0,0,6"/>
+        <CheckBox Content="Verbose output"/>
+    </StackPanel>
+</urban:CollapsibleStackPane>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="Jumbotron" Description="A large banner with a call to action.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:Jumbotron HeaderText="Welcome" IntroText="Build something sleek" TitleText="UrbanUI" MessageText="Modern controls for WPF." ButtonText="Get started" Width="560" Height="220"/>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="SlideUpGrid" Description="Content slides in when it changes.">
+                <StackPanel>
+                    <urban:Button Content="Next page" ButtonAppearance="Secondary" HorizontalAlignment="Left" Margin="0,0,0,10" Click="OnNextSlide"/>
+                    <Border Width="360" Height="120" ClipToBounds="True" BorderBrush="{DynamicResource UrbanUI.Brush.Divider}" BorderThickness="1" CornerRadius="{DynamicResource UrbanUI.CornerRadius.Control}">
+                        <urban:SlideUpGrid x:Name="Slider" Direction="Up" AnimationSpeed="300"/>
+                    </Border>
+                </StackPanel>
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:SlideUpGrid Direction="Up" AnimationSpeed="300" Width="360" Height="120">
+    <TextBlock Text="First page" Margin="16"/>
+</urban:SlideUpGrid>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="ClipBorder, ContentPresenter and Separator" Description="A border that clips its child to the corner radius, a content presenter that raises ContentChanged, and a themed separator.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<StackPanel Width="360">
+    <urban:ClipBorder CornerRadius="16" Height="80" Background="{DynamicResource UrbanUI.Brush.Accent}">
+        <Rectangle Fill="{DynamicResource UrbanUI.Brush.Accent.Foreground}" Opacity="0.25" Width="120" HorizontalAlignment="Left"/>
+    </urban:ClipBorder>
+    <Separator Margin="0,12"/>
+    <urban:ContentPresenter Content="Presented content"/>
+</StackPanel>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="ScrollViewer, Expander and ListBox" Description="The themed scroll bars and the styled stock containers.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<WrapPanel>
+    <urban:ScrollViewer Height="110" Width="240" VerticalScrollBarVisibility="Auto" Margin="0,0,24,0">
+        <TextBlock TextWrapping="Wrap" Margin="0,0,12,0" Text="UrbanUI scroll bars are slim until you reach for them. This text is long enough to scroll inside the frame, so the bar appears when the pointer moves over the area and shrinks back when it leaves."/>
+    </urban:ScrollViewer>
+    <Expander Header="Details" IsExpanded="True" Width="240" Margin="0,0,24,0">
+        <TextBlock Text="Expander content" Margin="12"/>
+    </Expander>
+    <ListBox Width="160" Height="110" SelectedIndex="1">
+        <ListBoxItem Content="Alpha"/>
+        <ListBoxItem Content="Beta"/>
+        <ListBoxItem Content="Gamma"/>
+    </ListBox>
+</WrapPanel>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+
+
+

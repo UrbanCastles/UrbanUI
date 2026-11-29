@@ -1,0 +1,46 @@
+<UserControl x:Class="UrbanUI.Showcase.Pages.LegacyThemesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+             xmlns:sc="clr-namespace:UrbanUI.Showcase.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20,24,32" MaxWidth="1040" HorizontalAlignment="Stretch">
+            <sc:PageHeader Category="App" Title="Legacy Themes" Description="Load themes from JSON and apply them to the legacy controls."/>
+            <sc:ExampleBlock Title="Themes loaded from JSON" Description="ThemesTool reads Assets/themes.json. ControlGenerator turns each theme into a card. Click a card to preview it.">
+                <StackPanel>
+                    <TextBlock x:Name="EmptyText" Visibility="Collapsed" Text="No themes could be loaded from Assets/themes.json."
+                               Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
+                    <WrapPanel x:Name="ThemeCards"/>
+                </StackPanel>
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:Card TitleText="Midnight" SubText="Dark theme" MessageText="Loaded from JSON" Width="240" Height="140"/>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="Preview" Description="ThemeManager.SetTheme gives this panel its own legacy theme. The rest of the app does not change.">
+                <Border x:Name="PreviewHost" Padding="20" CornerRadius="{DynamicResource UrbanUI.CornerRadius.Control}" Width="560" HorizontalAlignment="Left" Background="{DynamicResource UrbanUI.Brush.Surface.Layer}">
+                    <StackPanel>
+                        <TextBlock x:Name="PreviewTitle" Style="{DynamicResource UrbanUI.Text.BodyStrong}" Text="Select a theme" Margin="0,0,0,12"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <urban:Button Content="Primary" ButtonAppearance="Primary" Margin="0,0,8,0"/>
+                            <urban:Button Content="Secondary" ButtonAppearance="Secondary" Margin="0,0,8,0"/>
+                            <urban:Button Content="Disabled" IsEnabled="False"/>
+                        </StackPanel>
+                        <urban:SideBarMenuItem Text="Dashboard" IconPath="M2,8 L8,2.5 L14,8 L12.5,8 L12.5,13.5 L3.5,13.5 L3.5,8 Z" Height="40" IsActiveSelected="True" Width="220" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:Button Content="Themed button" ButtonAppearance="Primary"/>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="Apply to every legacy control" Description="ThemeManager.ApplyLegacyTheme maps the theme onto the app palette. Use Reset to return to the built-in palette.">
+                <StackPanel Orientation="Horizontal">
+                    <urban:Button x:Name="ApplyButton" Content="Apply selected theme" ButtonAppearance="Primary" IsEnabled="False" Margin="0,0,8,0" Click="OnApply"/>
+                    <urban:Button Content="Reset" ButtonAppearance="Secondary" Click="OnReset"/>
+                </StackPanel>
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:Button Content="ThemeManager.ApplyLegacyTheme(theme)" ButtonAppearance="Secondary"/>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+
+
+

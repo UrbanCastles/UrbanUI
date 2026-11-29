@@ -161,7 +161,7 @@
                         HorizontalAlignment="Left"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Vertical"
                         Toggle="{TemplateBinding IsSubmenuOpen}"
                         Visibility="Collapsed" />
@@ -171,7 +171,7 @@
                         VerticalAlignment="Bottom"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Horizontal"
                         Toggle="{TemplateBinding IsSubmenuOpen}"
                         Visibility="Collapsed" />
@@ -449,7 +449,7 @@
                         HorizontalAlignment="Left"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Vertical"
                         Toggle="{TemplateBinding IsChecked}"
                         Visibility="Collapsed" />
@@ -460,7 +460,7 @@
                         VerticalAlignment="Bottom"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Horizontal"
                         Toggle="{TemplateBinding IsChecked}"
                         Visibility="Collapsed" />
@@ -674,7 +674,7 @@
                         Margin="10,0,8,0"
                         VerticalAlignment="Center"
                         FontSize="11"
-                        Foreground="Gray"
+                        Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
                         Text="{TemplateBinding InputGestureText}" />
 
 
@@ -683,7 +683,7 @@
                         HorizontalAlignment="Left"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Vertical"
                         Toggle="{TemplateBinding IsChecked}"
                         Visibility="Collapsed" />
@@ -694,7 +694,7 @@
                         VerticalAlignment="Bottom"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Horizontal"
                         Toggle="{TemplateBinding IsChecked}"
                         Visibility="Collapsed" />
@@ -898,7 +898,7 @@
                         HorizontalAlignment="Left"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Vertical"
                         Toggle="{TemplateBinding IsSubmenuOpen}"
                         Visibility="Collapsed" />
@@ -908,7 +908,7 @@
                         VerticalAlignment="Bottom"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Horizontal"
                         Toggle="{TemplateBinding IsSubmenuOpen}"
                         Visibility="Collapsed" />
@@ -1033,7 +1033,7 @@
     <!--  MenuItem Style  -->
     <Style x:Key="WpfUiMenuItem" TargetType="{x:Type local:MenuItem}">
         <Setter Property="OverridesDefaultStyle" Value="True" />
-        <!--<Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />-->
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource UrbanUI.Style.FocusVisual}" />
         <Setter Property="KeyboardNavigation.IsTabStop" Value="True" />
         <Setter Property="Focusable" Value="True" />
         <Style.Triggers>
@@ -1045,15 +1045,15 @@
             </Trigger>
             <Trigger Property="Role" Value="SubmenuHeader">
                 <Setter Property="Template" Value="{StaticResource MenuItem.SubMenuHeaderControlTemplateStyle}" />
-                <Setter Property="Foreground" Value="#292929" />
-                <Setter Property="MouseEnterBackground" Value="#eff6fc" />
-                <Setter Property="MousePressedBackground" Value="#DCEEFD" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
+                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}" />
+                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
             </Trigger>
             <Trigger Property="Role" Value="SubmenuItem">
                 <Setter Property="Template" Value="{StaticResource MenuItem.SubMenuItemControlTemplateStyle}" />
-                <Setter Property="Foreground" Value="#292929" />
-                <Setter Property="MouseEnterBackground" Value="#eff6fc" />
-                <Setter Property="MousePressedBackground" Value="#DCEEFD" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
+                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}" />
+                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
             </Trigger>
         </Style.Triggers>
     </Style>

@@ -9,8 +9,8 @@
             <Path x:Name="iconPath" 
                   Stretch="Uniform" 
                   StrokeThickness="1" 
-                  RenderOptions.BitmapScalingMode="HighQuality" 
-                  RenderOptions.EdgeMode="Unspecified" 
+                  RenderOptions.BitmapScalingMode="{TemplateBinding RenderOptions.BitmapScalingMode}" 
+                  RenderOptions.EdgeMode="{TemplateBinding RenderOptions.EdgeMode}" 
                   VerticalAlignment="Center" 
                   HorizontalAlignment="Center"
                   Data="{TemplateBinding DataPath}"
@@ -20,6 +20,7 @@
 
     <Style TargetType="{x:Type local:PathIconer}" x:Key="UrbanUI.WPF.PathIconerStyle">
         <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Fill" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
         <Setter Property="Template" Value="{StaticResource UrbanUI.WPF.PathIconControlTemplateStyle}"/>
     </Style>
 

@@ -11,31 +11,30 @@ namespace UrbanUI.WPF.Themes
    {
       internal static Theme getDefaultThemeSetups()
       {
-         var brushConverter = new BrushConverter();
          return new Theme
          {
             Key = "defaultdark",
             Name = "Default Dark",
             Details = "Default Dark",
             IsDarkTheme = true,
-            ThemeBackground = (Brush)brushConverter.ConvertFromString("#19212e"),
-            ThemeForeground = (Brush)brushConverter.ConvertFromString("#ffffff"),
-            MenuBackground = (Brush)brushConverter.ConvertFromString("#19212e"),
-            MenuForeground = (Brush)brushConverter.ConvertFromString("#e5dfe8"),
-            MenuFocusBackground = (Brush)brushConverter.ConvertFromString("#352738"),
-            MenuFocusForeground = (Brush)brushConverter.ConvertFromString("#1aa84e"),
-            MenuHighlightBackground = (Brush)brushConverter.ConvertFromString("#352738"),
-            MenuHighlightForeground = (Brush)brushConverter.ConvertFromString("#ffffff"),
-            MenuFocusMarkerColor = (Brush)brushConverter.ConvertFromString("#1aa84e"),
-            MenuFocusIconColor = (Brush)brushConverter.ConvertFromString("#1aa84e"),
-            ItemBackground = (Brush)brushConverter.ConvertFromString("#2a3139"),
-            ItemForeground = (Brush)brushConverter.ConvertFromString("#e5dfe8"),
-            ItemFocusBackground = (Brush)brushConverter.ConvertFromString("#62686D"),
-            ItemFocusForeground = (Brush)brushConverter.ConvertFromString("#1aa84e"),
-            ItemHighlightBackground = (Brush)brushConverter.ConvertFromString("#62686D"),
-            ItemHighlightForeground = (Brush)brushConverter.ConvertFromString("#e5dfe8"),
-            DisabledBackground = (Brush)brushConverter.ConvertFromString("#2a3139"),
-            DisabledForeground = (Brush)brushConverter.ConvertFromString("#8e8e8e")
+            ThemeBackground = BrushCache.Frozen("#19212e"),
+            ThemeForeground = BrushCache.Frozen("#ffffff"),
+            MenuBackground = BrushCache.Frozen("#19212e"),
+            MenuForeground = BrushCache.Frozen("#e5dfe8"),
+            MenuFocusBackground = BrushCache.Frozen("#352738"),
+            MenuFocusForeground = BrushCache.Frozen("#1aa84e"),
+            MenuHighlightBackground = BrushCache.Frozen("#352738"),
+            MenuHighlightForeground = BrushCache.Frozen("#ffffff"),
+            MenuFocusMarkerColor = BrushCache.Frozen("#1aa84e"),
+            MenuFocusIconColor = BrushCache.Frozen("#1aa84e"),
+            ItemBackground = BrushCache.Frozen("#2a3139"),
+            ItemForeground = BrushCache.Frozen("#e5dfe8"),
+            ItemFocusBackground = BrushCache.Frozen("#62686D"),
+            ItemFocusForeground = BrushCache.Frozen("#1aa84e"),
+            ItemHighlightBackground = BrushCache.Frozen("#62686D"),
+            ItemHighlightForeground = BrushCache.Frozen("#e5dfe8"),
+            DisabledBackground = BrushCache.Frozen("#2a3139"),
+            DisabledForeground = BrushCache.Frozen("#8e8e8e")
          };
       }
    }

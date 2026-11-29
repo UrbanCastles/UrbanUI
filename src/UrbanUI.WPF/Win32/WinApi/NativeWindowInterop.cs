@@ -8,7 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
-using UrbanUI.WPF.Controls.Window;
+using UrbanUI.WPF.Diagnostics;
 using UrbanUI.WPF.Win32.Helper;
 using UrbanUI.WPF.Win32.Interop.Methods;
 using UrbanUI.WPF.Win32.Interop.Values;
@@ -35,10 +35,7 @@ namespace UrbanUI.WPF.Win32.WinApi
       internal NativeWindowInterop(UrbanUI.WPF.Controls.UrbanWindow window)
       {
          this._windowSource = window;
-         var Hwnd = this._windowSource.EnsureHandle();
-         WindowChromeHelper.Initialize(Hwnd);
-
-         this.Hwnd = Hwnd;
+         this.Hwnd = this._windowSource.EnsureHandle();
          _isHookInitialized = true;
       }
 
@@ -56,24 +53,25 @@ namespace UrbanUI.WPF.Win32.WinApi
             this._restoreButton = restoreButton;
             this._closeButton = closeButton;
 
-            if (this._windowSource == null || maximizeButton == null || restoreButton == null)
+            if (minimizeButton == null || maximizeButton == null || restoreButton == null || closeButton == null)
             {
-               throw new Exception("All parameters must have a value.");
+               UrbanTrace.Verbose("Window", "One or more caption buttons are missing; caption button hit testing is limited.");
             }
 
 
             this._windowSource?.GetHwndSource(this.Hwnd)?.AddHook(this.HwndSourceHook);
+            RemoveSystemMenuStyle();
          }
          else
             throw new Exception("Window Handle is not initialized yet.");
       }
 
-      private IntPtr HwndSourceHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+      internal IntPtr HwndSourceHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
       {
          switch (msg)
          {
             case InteropValues.WM_NCHITTEST:
-               var buttonType = GetButtonType(lParam, InteropValues.DPI_SCALE);
+               var buttonType = GetButtonType(lParam);
                IntPtr returnPtr = IntPtr.Zero;
 
                if (buttonType != _newButtonMouseEntered)
@@ -126,7 +124,7 @@ namespace UrbanUI.WPF.Win32.WinApi
 
                }
 
-               if (returnPtr != IntPtr.Zero && IsOnClientArea(hwnd, (uint)msg, wParam, lParam))
+               if (returnPtr != IntPtr.Zero)
                {
                   handled = true;
                   return returnPtr;
@@ -136,7 +134,7 @@ namespace UrbanUI.WPF.Win32.WinApi
                break;
 
             case InteropValues.WM_NCLBUTTONDOWN:
-               var buttonType_mousedown = GetButtonType(lParam, InteropValues.DPI_SCALE);
+               var buttonType_mousedown = GetButtonType(lParam);
                _lastButtonMouseDown = buttonType_mousedown;
                if (buttonType_mousedown != WindowHelper.ButtonType.NONE)
                {
@@ -171,7 +169,50 @@ namespace UrbanUI.WPF.Win32.WinApi
                break;
 
             case InteropValues.WM_SIZE:
+               if (wParam.ToInt32() == InteropValues.SIZE_MAXIMIZED)
+               {
+                  this._windowSource?.UpdateMaximizedPadding();
+               }
                ForceNativeWindowRedraw();
+               break;
+            case InteropValues.WM_STYLECHANGING:
+               // WPF re-applies WS_SYSMENU whenever WindowStyle or ResizeMode changes, which brings back the
+               // native caption buttons behind a translucent backdrop. Strip it before the change lands.
+               if (wParam.ToInt32() == InteropValues.GWL_STYLE)
+               {
+                  int styleNew = Marshal.ReadInt32(lParam, 4);
+                  if ((styleNew & InteropValues.WS_SYSMENU) != 0)
+                     Marshal.WriteInt32(lParam, 4, styleNew & ~InteropValues.WS_SYSMENU);
+               }
+               handled = false;
+               break;
+
+            case InteropValues.WM_SYSCHAR:
+               // Without WS_SYSMENU the default Alt+Space handling is gone, so open the system menu ourselves.
+               if (wParam.ToInt32() == ' ')
+               {
+                  Point anchor = this._windowSource.PointToScreen(new Point(0, 32));
+                  ShowSystemMenu(new POINT { X = (int)anchor.X, Y = (int)anchor.Y });
+                  handled = true;
+               }
+               break;
+
+            case InteropValues.WM_SETTINGCHANGE:
+            case InteropValues.WM_THEMECHANGED:
+            case InteropValues.WM_DWMCOMPOSITIONCHANGED:
+               this._windowSource?.QueueBackdropRefresh();
+               handled = false;
+               break;
+
+            case InteropValues.WM_ENTERSIZEMOVE:
+               // DragMove and edge resizing both run the modal move loop; use a lighter material while it runs.
+               this._windowSource?.OnSizeMoveChanged(true);
+               handled = false;
+               break;
+
+            case InteropValues.WM_EXITSIZEMOVE:
+               this._windowSource?.OnSizeMoveChanged(false);
+               handled = false;
                break;
 
             default:
@@ -181,30 +222,27 @@ namespace UrbanUI.WPF.Win32.WinApi
          return IntPtr.Zero;
       }
 
-      private WindowHelper.ButtonType GetButtonType(IntPtr lParam, double DPI_SCALE = 1.0)
+      private WindowHelper.ButtonType GetButtonType(IntPtr lParam)
       {
-         int x = lParam.ToInt32() & 0xffff;
-         int y = lParam.ToInt32() >> 16;
+         Point point = WindowGeometry.DecodeScreenPoint(lParam);
          var _buttonMaximize = this._windowSource.ResizeMode == ResizeMode.CanMinimize ? null : (this._windowSource.WindowState == WindowState.Maximized ? this._restoreButton : this._maximizeButton);
          var _buttonMinimize = this._windowSource.ResizeMode == ResizeMode.NoResize ? null : this._minimizeButton;
          var _buttonClose = this._closeButton;
-
-         if (getButtonRect(_buttonMaximize, DPI_SCALE).Contains(new Point(x, y)))
+         if (WindowGeometry.GetDeviceRect(_buttonMaximize).Contains(point))
          {
             return this._windowSource.WindowState == WindowState.Maximized ? WindowHelper.ButtonType.RESTOREBUTTON : WindowHelper.ButtonType.MAXIMIZEBUTTON;
          }
-         else if (getButtonRect(_buttonMinimize, DPI_SCALE).Contains(new Point(x, y)))
+         else if (WindowGeometry.GetDeviceRect(_buttonMinimize).Contains(point))
          {
             return WindowHelper.ButtonType.MINIMIZEBUTTON;
          }
-         else if (getButtonRect(_buttonClose, DPI_SCALE).Contains(new Point(x, y)))
+         else if (WindowGeometry.GetDeviceRect(_buttonClose).Contains(point))
          {
             return WindowHelper.ButtonType.CLOSEBUTTON;
          }
          else
             return WindowHelper.ButtonType.NONE;
       }
-
       private Button GetButton(WindowHelper.ButtonType buttonType)
       {
          switch (buttonType)
@@ -222,16 +260,6 @@ namespace UrbanUI.WPF.Win32.WinApi
          }
       }
 
-      private Rect getButtonRect(Button button, double DPI_SCALE = 1.0)
-      {
-         if (button == null)
-            return new Rect(0.0, 0.0, 0.0, 0.0);
-
-         var btWidth = button.Width is double.NaN ? button.ActualWidth : button.Width;
-         var btHeight = button.Height is double.NaN ? button.ActualHeight : button.ActualHeight;
-         return new Rect(button.PointToScreen(new Point()), new Size(btWidth * DPI_SCALE, btHeight * DPI_SCALE));
-      }
-
       public bool IsOnClientArea(IntPtr hWnd, uint uMsg, IntPtr wParam, IntPtr lParam)
       {
          if (uMsg == InteropValues.WM_NCHITTEST)
@@ -245,6 +273,34 @@ namespace UrbanUI.WPF.Win32.WinApi
          return false;
       }
 
+      /// <summary>
+      /// Clears WS_SYSMENU so DWM stops drawing its own caption buttons once the frame is extended into
+      /// the client area. The system menu is still reachable through <see cref="ShowSystemMenu"/>.
+      /// </summary>
+      internal void RemoveSystemMenuStyle()
+      {
+         if (this.Hwnd == IntPtr.Zero)
+            return;
+         int style = InteropMethods.GetWindowLong(this.Hwnd, InteropValues.GWL_STYLE);
+         if ((style & InteropValues.WS_SYSMENU) == 0)
+            return;
+         InteropMethods.SetWindowLong(this.Hwnd, InteropValues.GWL_STYLE, style & ~InteropValues.WS_SYSMENU);
+         ForceNativeWindowRedraw();
+      }
+
+      internal void ShowSystemMenu(POINT deviceScreenPoint)
+      {
+         if (this.Hwnd == IntPtr.Zero)
+            return;
+         IntPtr menu = InteropMethods.GetSystemMenu(this.Hwnd, false);
+         if (menu == IntPtr.Zero)
+            return;
+         int command = InteropMethods.TrackPopupMenuEx(menu, InteropValues.TPM_LEFTBUTTON | InteropValues.TPM_RETURNCMD, deviceScreenPoint.X, deviceScreenPoint.Y, this.Hwnd, IntPtr.Zero);
+         if (command != 0)
+         {
+            InteropMethods.PostMessage(this.Hwnd, InteropValues.WM_SYSCOMMAND, new IntPtr(command), IntPtr.Zero);
+         }
+      }
       internal void ForceNativeWindowRedraw()
       {
          if (IsHookInitialized())

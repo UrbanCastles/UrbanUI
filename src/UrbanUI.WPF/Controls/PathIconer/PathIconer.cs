@@ -21,7 +21,7 @@ namespace UrbanUI.WPF.Controls
          get { return (Brush)GetValue(FillProperty); }
          set { SetValue(FillProperty, value); }
       }
-      public static readonly DependencyProperty FillProperty = DependencyProperty.Register(nameof(Fill), typeof(Brush), typeof(PathIconer), new PropertyMetadata(Brushes.White));
+      public static readonly DependencyProperty FillProperty = DependencyProperty.Register(nameof(Fill), typeof(Brush), typeof(PathIconer), new PropertyMetadata(null));
       #endregion DP:Fill
    }
 }

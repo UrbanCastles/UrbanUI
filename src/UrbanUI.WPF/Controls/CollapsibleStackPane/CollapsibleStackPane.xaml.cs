@@ -17,7 +17,6 @@ namespace UrbanUI.WPF.Controls
       private SideBarMenuItem _collapseController;
       private Grid _contentGrid;
       private bool IsThereAwaitingThemeUpdateForContents = false;
-      private bool _isAnimating = false;
       private bool _isExpanded = false;
 
 
@@ -199,7 +198,6 @@ namespace UrbanUI.WPF.Controls
 
             if (doAnim)
             {
-               _isAnimating = true;
                this._collapseController.DisableClickEvents = true;
                DoubleAnimation animation = new DoubleAnimation
                {
@@ -218,7 +216,6 @@ namespace UrbanUI.WPF.Controls
                storyboard.Completed += (sender, e) =>
                {
                   _contentGrid.BeginAnimation(Grid.HeightProperty, null);
-                  _isAnimating = false;
 
                   if (expand)
                   {

@@ -1,0 +1,78 @@
+<UserControl x:Class="UrbanUI.Showcase.Pages.FeedbackPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+             xmlns:sc="clr-namespace:UrbanUI.Showcase.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20,24,32" MaxWidth="1040" HorizontalAlignment="Stretch">
+            <sc:PageHeader Category="Controls" Title="Feedback" Description="Info bars, progress, badges, skeletons and snackbars."/>
+            <sc:ExampleBlock Title="InfoBar" Description="Inline messages in four severities. Closable and with an optional action.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<StackPanel Width="560">
+    <urban:InfoBar Title="Heads up" Message="A new version is available." Severity="Informational" Margin="0,0,0,8"/>
+    <urban:InfoBar Title="Saved" Message="All changes were stored." Severity="Success" Margin="0,0,0,8"/>
+    <urban:InfoBar Title="Low disk space" Message="Free some space to keep syncing." Severity="Warning" Margin="0,0,0,8"/>
+    <urban:InfoBar Title="Sync failed" Message="Check your connection." Severity="Error"/>
+</StackPanel>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="ProgressRing and ProgressBar" Description="Determinate and indeterminate progress.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<StackPanel Orientation="Horizontal">
+    <urban:ProgressRing Width="40" Height="40" IsIndeterminate="False" Value="65" Margin="0,0,24,0"/>
+    <urban:ProgressRing Width="40" Height="40" IsIndeterminate="True" Margin="0,0,24,0"/>
+    <StackPanel Width="240" VerticalAlignment="Center">
+        <ProgressBar Value="45" Margin="0,0,0,12"/>
+        <ProgressBar IsIndeterminate="True"/>
+    </StackPanel>
+</StackPanel>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="Badge" Description="Counts, dots and short labels in five appearances.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<StackPanel Orientation="Horizontal">
+    <urban:Badge Value="3" Margin="0,0,12,0"/>
+    <urban:Badge Value="12" Appearance="Neutral" Margin="0,0,12,0"/>
+    <urban:Badge Value="7" Appearance="Success" Margin="0,0,12,0"/>
+    <urban:Badge Value="120" MaxValue="99" Appearance="Warning" Margin="0,0,12,0"/>
+    <urban:Badge Appearance="Danger" Margin="0,0,12,0"/>
+    <urban:Badge Text="New" Appearance="Accent"/>
+</StackPanel>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="Skeleton" Description="Placeholders that shimmer while content loads. Turn the switch to simulate loading.">
+                <StackPanel Width="360">
+                    <urban:ToggleSwitch x:Name="LoadingSwitch" Header="Simulate loading" IsChecked="True" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal">
+                        <urban:Skeleton Shape="Circle" Width="48" Height="48" IsActive="{Binding IsChecked, ElementName=LoadingSwitch}" Margin="0,0,12,0"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <urban:Skeleton Shape="TextLine" Width="220" Height="14" IsActive="{Binding IsChecked, ElementName=LoadingSwitch}" Margin="0,0,0,8"/>
+                            <urban:Skeleton Shape="TextLine" Width="150" Height="14" IsActive="{Binding IsChecked, ElementName=LoadingSwitch}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+                <sc:ExampleBlock.Xaml><![CDATA[
+<StackPanel Orientation="Horizontal">
+    <urban:Skeleton Shape="Circle" Width="48" Height="48" IsActive="True" Margin="0,0,12,0"/>
+    <StackPanel VerticalAlignment="Center">
+        <urban:Skeleton Shape="TextLine" Width="220" Height="14" IsActive="True" Margin="0,0,0,8"/>
+        <urban:Skeleton Shape="TextLine" Width="150" Height="14" IsActive="True"/>
+    </StackPanel>
+</StackPanel>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="Snackbar" Description="Short messages that queue and dismiss themselves. This host sits inside the sample frame.">
+                <Grid Width="560" Height="200">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+                        <urban:Button Content="Info" ButtonAppearance="Secondary" Margin="0,0,8,0" Click="OnSnackInfo"/>
+                        <urban:Button Content="Success" ButtonAppearance="Success" Margin="0,0,8,0" Click="OnSnackSuccess"/>
+                        <urban:Button Content="Error" ButtonAppearance="Danger" Margin="0,0,8,0" Click="OnSnackError"/>
+                    </StackPanel>
+                    <urban:SnackbarHost x:Name="SnackHost" Placement="BottomCenter"/>
+                </Grid>
+                <sc:ExampleBlock.Xaml><![CDATA[
+<Grid Width="560" Height="200">
+    <urban:Snackbar Title="Saved" Message="All changes were stored." Severity="Success" ActionContent="Undo" VerticalAlignment="Bottom" HorizontalAlignment="Center"/>
+</Grid>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+
+

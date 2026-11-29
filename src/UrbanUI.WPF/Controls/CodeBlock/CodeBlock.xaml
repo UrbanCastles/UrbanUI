@@ -1,0 +1,105 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:UrbanUI.WPF.Controls">
+    <Style x:Key="UrbanUI.WPF.CodeBlock.CopyButtonStyle" TargetType="{x:Type ButtonBase}">
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Text}"/>
+        <Setter Property="FontSize" Value="{DynamicResource UrbanUI.FontSize.Caption}"/>
+        <Setter Property="Padding" Value="10,3"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource UrbanUI.Style.FocusVisual}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ButtonBase}">
+                    <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource UrbanUI.CornerRadius.Control}"
+                            Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Frame" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Frame" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <ControlTemplate x:Key="UrbanUI.WPF.CodeBlockTemplate" TargetType="{x:Type local:CodeBlock}">
+        <Border x:Name="Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{DynamicResource UrbanUI.CornerRadius.Control}"
+                SnapsToDevicePixels="True">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border x:Name="PART_Header" BorderBrush="{DynamicResource UrbanUI.Brush.Divider}" BorderThickness="0,0,0,1" Padding="12,4,6,4" MinHeight="32">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ContentPresenter Content="{TemplateBinding Header}" VerticalAlignment="Center"
+                                          TextElement.Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                                          TextElement.FontFamily="{DynamicResource UrbanUI.FontFamily.Text}"
+                                          TextElement.FontSize="{DynamicResource UrbanUI.FontSize.Caption}"/>
+                        <TextBlock Grid.Column="1" Text="{TemplateBinding ResolvedLanguage}" VerticalAlignment="Center" Margin="8,0"
+                                   FontFamily="{DynamicResource UrbanUI.FontFamily.Text}" FontSize="{DynamicResource UrbanUI.FontSize.Caption}"
+                                   Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
+                        <Button x:Name="PART_CopyButton" Grid.Column="2" Content="{DynamicResource UrbanUI.String.Copy}"
+                                Command="{x:Static local:CodeBlock.CopyCommand}"
+                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                Style="{StaticResource UrbanUI.WPF.CodeBlock.CopyButtonStyle}"/>
+                    </Grid>
+                </Border>
+                <ScrollViewer x:Name="PART_Scroll" Grid.Row="1" Focusable="False" CanContentScroll="True"
+                              HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                              Style="{DynamicResource UrbanUI.Style.ScrollViewer}">
+                    <local:CodeSurface x:Name="PART_Surface"/>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="WrapLines" Value="True">
+                <Setter TargetName="PART_Scroll" Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+            </Trigger>
+            <Trigger Property="IsCopyButtonVisible" Value="False">
+                <Setter TargetName="PART_CopyButton" Property="Visibility" Value="Collapsed"/>
+            </Trigger>
+            <Trigger Property="IsCopied" Value="True">
+                <Setter TargetName="PART_CopyButton" Property="Content" Value="{DynamicResource UrbanUI.String.Copied}"/>
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsCopyButtonVisible" Value="False"/>
+                    <Condition Property="Header" Value="{x:Null}"/>
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_Header" Property="Visibility" Value="Collapsed"/>
+            </MultiTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <Style x:Key="UrbanUI.WPF.CodeBlockStyle" TargetType="{x:Type local:CodeBlock}">
+        <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Code.Background}"/>
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Code.Foreground}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource UrbanUI.Brush.Divider}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Mono}"/>
+        <Setter Property="FontSize" Value="{DynamicResource UrbanUI.FontSize.Caption}"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template" Value="{StaticResource UrbanUI.WPF.CodeBlockTemplate}"/>
+    </Style>
+    <Style TargetType="{x:Type local:CodeBlock}" BasedOn="{StaticResource UrbanUI.WPF.CodeBlockStyle}"/>
+</ResourceDictionary>

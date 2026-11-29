@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:UrbanUI.WPF.Controls">
+    <ControlTemplate x:Key="UrbanUI.WPF.SkeletonTemplate" TargetType="{x:Type local:Skeleton}">
+        <Border x:Name="PART_Fill" SnapsToDevicePixels="True" Background="{DynamicResource UrbanUI.Brush.Skeleton.Base}"/>
+    </ControlTemplate>
+    <Style x:Key="UrbanUI.WPF.SkeletonStyle" TargetType="{x:Type local:Skeleton}">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="MinWidth" Value="12"/>
+        <Setter Property="MinHeight" Value="12"/>
+        <Setter Property="Template" Value="{StaticResource UrbanUI.WPF.SkeletonTemplate}"/>
+        <Style.Triggers>
+            <Trigger Property="Shape" Value="TextLine">
+                <Setter Property="Height" Value="12"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style TargetType="{x:Type local:Skeleton}" BasedOn="{StaticResource UrbanUI.WPF.SkeletonStyle}"/>
+</ResourceDictionary>

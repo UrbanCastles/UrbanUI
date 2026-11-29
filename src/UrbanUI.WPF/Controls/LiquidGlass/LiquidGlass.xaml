@@ -1,0 +1,54 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:UrbanUI.WPF.Controls">
+    <ControlTemplate x:Key="UrbanUI.WPF.LiquidGlassTemplate" TargetType="{x:Type local:LiquidGlass}">
+        <Grid x:Name="PART_Root">
+            <Border x:Name="PART_HitArea"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="{TemplateBinding CornerRadius}"/>
+            <!-- The code sets the rounded clip, the padding margin, the backdrop brush and both effects. -->
+            <Grid x:Name="PART_BackdropHost" IsHitTestVisible="False">
+                <Border x:Name="PART_Refraction">
+                    <Border x:Name="PART_BackdropClip" ClipToBounds="True">
+                        <Rectangle x:Name="PART_Backdrop"/>
+                    </Border>
+                </Border>
+            </Grid>
+            <Border x:Name="PART_Tint"
+                    IsHitTestVisible="False"
+                    Background="{TemplateBinding Tint}"
+                    Opacity="{TemplateBinding TintOpacity}"
+                    CornerRadius="{TemplateBinding CornerRadius}"/>
+            <Border x:Name="PART_Solid"
+                    IsHitTestVisible="False"
+                    Visibility="Collapsed"
+                    Background="{DynamicResource UrbanUI.Brush.Surface.Layer}"
+                    BorderBrush="{DynamicResource UrbanUI.Brush.Control.StrokeStrong}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"/>
+            <Border x:Name="PART_Rim"
+                    IsHitTestVisible="False"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"/>
+            <ContentPresenter Margin="{TemplateBinding Padding}"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Grid>
+    </ControlTemplate>
+    <Style x:Key="UrbanUI.WPF.LiquidGlassStyle" TargetType="{x:Type local:LiquidGlass}">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Tint" Value="{DynamicResource UrbanUI.Brush.Glass.Tint}"/>
+        <Setter Property="CornerRadius" Value="{DynamicResource UrbanUI.CornerRadius.Glass}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource UrbanUI.Brush.Glass.Stroke}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="16"/>
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template" Value="{StaticResource UrbanUI.WPF.LiquidGlassTemplate}"/>
+    </Style>
+    <Style TargetType="{x:Type local:LiquidGlass}" BasedOn="{StaticResource UrbanUI.WPF.LiquidGlassStyle}"/>
+</ResourceDictionary>

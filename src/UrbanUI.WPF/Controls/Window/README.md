@@ -1,0 +1,167 @@
+# Window
+
+`UrbanWindow`: a custom-chrome window with its own title bar and caption buttons, Snap Layouts, per-monitor DPI, title bar content, rounded corners and see-through glass materials. The full guide is [docs/urbanwindow.md](../../../../docs/urbanwindow.md); it also holds the fallback matrix.
+
+## Purpose and when to use it
+
+Use `UrbanWindow` instead of `Window` for every top-level window of an UrbanUI app. It draws the title bar in the theme colors, hosts dialogs (`ContentDialog.ShowAsync`) out of the box, gives stock scroll viewers the thin UrbanUI scroll bars, and can show Mica, Acrylic, blur or clear glass behind your content with a solid fallback where Windows cannot show it.
+
+## Namespace and minimal example
+
+`UrbanWindow` lives in `UrbanUI.WPF.Controls`; `WindowBackdropType` and `WindowCornerPreference` live in `UrbanUI.WPF.Controls.Window`. Both are mapped to `xmlns:urban="https://github.com/UrbanCastles/UrbanUI"`. Merge `ControlsDictionary` into your application resources first ([Getting started](../../../../docs/getting-started.md)).
+
+```xml
+<urban:UrbanWindow x:Class="Contoso.MainWindow"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   Title="Contoso" Width="560" Height="340">
+    <Grid Margin="24">
+        <TextBlock Text="Hello from UrbanUI" Style="{DynamicResource UrbanUI.Text.Subtitle}"/>
+    </Grid>
+</urban:UrbanWindow>
+```
+
+<img src="../../../../docs/images/window-light.png" alt="UrbanWindow in the Light theme" width="560"> <img src="../../../../docs/images/window-dark.png" alt="UrbanWindow in the Dark theme" width="560">
+
+The code-behind class derives from `UrbanWindow`:
+
+```csharp
+public partial class MainWindow : UrbanWindow
+{
+    public MainWindow()
+    {
+        InitializeComponent();
+    }
+}
+```
+
+## Scenarios
+
+### Glass
+
+```xml
+<urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   Title="Contoso" Width="1100" Height="700"
+                   Backdrop="AcrylicBlur" BackdropTint="#0B1A2E" BackdropTintOpacity="0.4"
+                   CornerPreference="Round"/>
+```
+
+Read `ActualBackdrop` to see what Windows accepted, and `IsBackdropActive` to know whether any material shows. [docs/urbanwindow.md](../../../../docs/urbanwindow.md) explains each material, the tint and the fallbacks.
+
+### Content in the title bar
+
+`TitleBarContent` sits between the title and the caption buttons. Empty parts of the title bar still drag the window.
+
+```xml
+<urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   Title="Contoso">
+    <urban:UrbanWindow.TitleBarContent>
+        <urban:AutoSuggestBox Width="320" Height="30" PlaceholderText="Search" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </urban:UrbanWindow.TitleBarContent>
+</urban:UrbanWindow>
+```
+
+### Binding the material to settings
+
+```xml
+<urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   Backdrop="{Binding Settings.Backdrop}"
+                   BackdropTintOpacity="{Binding Settings.TintOpacity}"/>
+```
+
+```csharp
+private void UseGlass(bool on)
+{
+    Backdrop = on ? WindowBackdropType.AcrylicBlur : WindowBackdropType.None;
+    BackdropTintOpacity = double.NaN;
+}
+```
+
+### Restyling
+
+The window style is the implicit one for `UrbanWindow`, with the template `UrbanUI.WPF.WindowStyle`. A replacement template must keep the named parts (see below) and should bind `PART_BackdropTint` to `ActualBackdropTint` and `ActualBackdropTintOpacity`.
+
+## UrbanWindow
+
+A `System.Windows.Window` that implements the legacy `ITheme` interface (`SetThemeUI`, `GetTheme`).
+
+### Properties
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `Backdrop` | `WindowBackdropType` | `None` | Requested material |
+| `BackdropTint` | `Brush` | `null` | Tint drawn over an active material. Null uses `Background`. Ignored while the window is solid |
+| `BackdropTintOpacity` | `double` | `NaN` | Opacity of the tint over the material. `NaN` picks a value for the material; other values are kept between 0 and 1 |
+| `BackdropTintEnd` | `Brush` | `null` | Solid brush the tint fades to at the bottom right. The start is drawn at 60% of its alpha. `UrbanUI.Style.GlassWindow` sets it (see the [glass guide](../../../../docs/glass.md)) |
+| `ActualBackdrop` | `WindowBackdropType` | `None` | Material in effect after the fallback (read-only, known once the window handle exists) |
+| `ActualBackdropTint` | `Brush` | `Background` | Tint in effect: `BackdropTint` while a material is active, otherwise `Background` (read-only) |
+| `ActualBackdropTintOpacity` | `double` | `1` | Tint opacity in effect (read-only) |
+| `IsBackdropActive` | `bool` | `false` | Whether a material is showing (read-only) |
+| `CornerPreference` | `WindowCornerPreference` | `Default` | Window corners on Windows 11 |
+| `TitleBarContent` | `object` | `null` | Content in the title bar, between the title and the caption buttons |
+| `UseModernScrollBars` | `bool` | `true` | Whether stock `ScrollViewer` and `ScrollBar` controls in the window use the thin UrbanUI scroll bars. Controls with a style of their own keep it |
+
+The usual `Window` members (`Title`, `Icon`, `WindowState`, `ResizeMode`, `WindowStyle`) work as before; `WindowStyle="None"` hides the title bar, and `ResizeMode="CanResizeWithGrip"` shows the UrbanUI grip.
+
+### Methods
+
+| Method | Description |
+|---|---|
+| `SetThemeUI(Theme theme, bool UpdateContentThemes = false)` | Applies a legacy theme to the window chrome |
+| `GetTheme()` | Gets the legacy theme in use |
+
+### Events
+
+None of its own.
+
+### Template parts
+
+`PART_MainGridContainer`, `PART_BackdropTint`, `PART_TopBarGrid`, `PART_dragGrid`, `PART_windowIcon`, `PART_windowTitle`, `PART_TitleBarContent`, `PART_minimizeButton`, `PART_maximizeButton`, `PART_restoreButton`, `PART_closeButton`, `PART_ContentPresenter`, `PART_WindowResizeGrip` and `PART_DialogHost` (a `ContentDialogHost`).
+
+## WindowBackdropType
+
+| Value | Description |
+|---|---|
+| `Auto` | Mica on Windows 11, solid elsewhere |
+| `None` | Solid `Background` (the default) |
+| `Mica` | Opaque material tinted by the wallpaper (Windows 11) |
+| `Acrylic` | See-through blurred glass: the system material on Windows 11 22H2 and later, a plain blur before |
+| `Tabbed` | Mica Alt, for tab and title-bar heavy layouts |
+| `AcrylicBlur` | See-through acrylic drawn by the window with your tint. It stays glass while the window is inactive, and a lighter blur shows while you move or resize it |
+| `Blur` | A plain blur of what is behind the window, tinted by the app |
+| `Transparent` | A clear view of what is behind the window, tinted by the app. The window still gets every click |
+
+## WindowCornerPreference
+
+| Value | Description |
+|---|---|
+| `Default` | Let the system decide |
+| `DoNotRound` | Square corners |
+| `Round` | Fully rounded corners |
+| `RoundSmall` | Slightly rounded corners |
+
+Corners apply on Windows 11; Windows 10 windows stay square.
+
+## Theme tokens and restyling
+
+The title bar and the frame follow the token theme: `UrbanUI.Brush.Surface.Window` (the default `Background`), `UrbanUI.Brush.Text.Primary`, `UrbanUI.Brush.Caption.CloseHover` and `UrbanUI.Brush.Caption.CloseForeground` (the close button), and the caption strings `UrbanUI.String.Minimize`, `.Maximize`, `.Restore` and `.Close`. A `Background` set on the window itself wins over the theme. See [docs/theming.md](../../../../docs/theming.md).
+
+## Keyboard and accessibility
+
+- Right-clicking the title bar opens the system menu at the pointer, and the Windows snap shortcuts (Win+Up, Win+Down, Win+Left, Win+Right) work as with a normal window.
+- The caption buttons have accessible names from the string tokens and are not tab stops, so Tab goes straight into your content.
+- In high contrast, or with transparency effects turned off, the window drops to a solid `Background`.
+
+## Obsolete aliases
+
+None.
+
+## Related controls
+
+- [ContentDialog](../ContentDialog/README.md), [Snackbar](../Snackbar/README.md) and [ScrollBar](../ScrollBar/README.md).
+- [LiquidGlass](../LiquidGlass/README.md) for glass inside the window.
+- [Settings](../Settings/README.md) for `ControlsDictionary`.
