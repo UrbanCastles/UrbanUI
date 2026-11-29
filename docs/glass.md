@@ -76,20 +76,7 @@ Resizing pays one more cost that this does not remove: WPF redraws the window fr
 
 ## 4. Fallback matrix
 
-The first matching row applies. "solid" means the window keeps its normal `Background`. "S" is the Windows 11 system backdrop attribute, "L" is the older Mica attribute, and "A n" is accent state n. "x > y" means x is tried first and y if x fails.
-
-| Condition | `None` | `Auto` | `Mica` | `Tabbed` | `Acrylic` | `AcrylicBlur` | `Blur` | `Transparent` |
-|---|---|---|---|---|---|---|---|---|
-| High contrast, transparency effects off, or `AllowsTransparency=true` | solid | solid | solid | solid | solid | solid | solid | solid |
-| Windows 11 22H2 or later (22621+) | solid | S2 > L | S2 > L | S4 > S2 > L | S3 > A3 | A4 (move: A3) > A3 | A3 | A2 |
-| Windows 11 21H2 (22000-22620) | solid | L | L | L | A3 | A4 (move: A3) > A3 | A3 | A2 |
-| Windows 10 2004-21H2 (19041-21999) | solid | solid | solid | solid | A3 | A4 (move: A3) > A3 | A3 | A2 |
-| Windows 10 1809-1909 (17763-19040) | solid | solid | solid | solid | A3 | A4 (move: A3) > A3 | A3 | A2 |
-| Windows 10 1803 (17134-17762) | solid | solid | solid | solid | A3 | A4 (move: A3) > A3 | A3 | A2 |
-| Windows 10 1507-1709 (10240-17133) | solid | solid | solid | solid | A3 | A3 (reported as `Blur`) | A3 | A2 |
-| Windows 7, 8, 8.1 (net462 only) | solid | solid | solid | solid | solid | solid | solid | solid |
-
-When `AcrylicBlur` falls back to the plain blur, `ActualBackdrop` reports `Blur`. Window corners are rounded on Windows 11 and square on Windows 10, as before.
+Which material each Windows version can show, and what it falls back to, is in the [fallback matrix of the UrbanWindow guide](urbanwindow.md#fallback-matrix). That guide also covers title bar content and corners. In short: high contrast, transparency effects turned off and `AllowsTransparency=true` always give a solid window, the Windows 11 materials need Windows 11, and the accent-based materials (`AcrylicBlur`, `Blur`, `Transparent`) work from Windows 10 on.
 
 ## 5. LiquidGlass basics
 

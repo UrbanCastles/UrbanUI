@@ -1,0 +1,88 @@
+# PathIconer
+
+A small control that draws a geometry as a filled, uniformly stretched icon.
+
+## Purpose and when to use it
+
+Use `PathIconer` for filled vector icons from path data (SVG `d` strings, icon fonts exported to paths). It centers the geometry and keeps its aspect ratio inside the control's size. `Fill` follows `UrbanUI.Brush.Text.Primary` unless you set it.
+
+The `UrbanIcons` geometries are stroked outline icons; draw those with a `Path` and a `Stroke`, as the controls do, or pass them to a control's `Icon` property.
+
+## Namespace and minimal example
+
+`PathIconer` lives in `UrbanUI.WPF.Controls`. Map `xmlns:urban="https://github.com/UrbanCastles/UrbanUI"` and merge `ControlsDictionary` into your application resources ([Getting started](../../../../docs/getting-started.md)).
+
+```xml
+<StackPanel Orientation="Horizontal">
+    <urban:PathIconer DataPath="M12,2 L15,9 L22,9.5 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9.5 L9,9 Z"
+                      Width="{DynamicResource UrbanUI.Size.Icon.Large}" Height="{DynamicResource UrbanUI.Size.Icon.Large}" Margin="0,0,16,0"/>
+    <urban:PathIconer DataPath="M12,21 C12,21 3,14 3,8.5 A4.5,4.5 0 0 1 12,6.5 A4.5,4.5 0 0 1 21,8.5 C21,14 12,21 12,21 Z"
+                      Fill="{DynamicResource UrbanUI.Brush.Status.Danger.Foreground}"
+                      Width="{DynamicResource UrbanUI.Size.Icon.Large}" Height="{DynamicResource UrbanUI.Size.Icon.Large}"/>
+</StackPanel>
+```
+
+<img src="../../../../docs/images/pathiconer-light.png" alt="PathIconer in the Light theme" width="112"> <img src="../../../../docs/images/pathiconer-dark.png" alt="PathIconer in the Dark theme" width="112">
+
+## Scenarios
+
+### Icons from a view model
+
+`DataPath` is a `Geometry`; XAML converts path strings, and code can use `Geometry.Parse`.
+
+```xml
+<urban:PathIconer DataPath="{Binding StatusIcon}" Fill="{Binding StatusBrush}" Width="16" Height="16"/>
+```
+
+### Sizes and restyling
+
+Use the `UrbanUI.Size.Icon.Small`, `.Medium` and `.Large` tokens (16, 20 and 24) to keep icons consistent. Base a style on `UrbanUI.WPF.PathIconerStyle`.
+
+```xml
+<Grid>
+    <Grid.Resources>
+        <Style TargetType="{x:Type urban:PathIconer}" BasedOn="{StaticResource UrbanUI.WPF.PathIconerStyle}">
+            <Setter Property="Width" Value="{DynamicResource UrbanUI.Size.Icon.Medium}"/>
+            <Setter Property="Height" Value="{DynamicResource UrbanUI.Size.Icon.Medium}"/>
+            <Setter Property="Fill" Value="{DynamicResource UrbanUI.Brush.Accent.Text}"/>
+        </Style>
+    </Grid.Resources>
+</Grid>
+```
+
+## PathIconer
+
+A `Control`.
+
+### Properties
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `DataPath` | `Geometry` | `null` | The geometry to draw |
+| `Fill` | `Brush` | `UrbanUI.Brush.Text.Primary` (from the style) | Icon color. The property default is null; the style sets the token |
+
+### Events
+
+None.
+
+## Theme tokens and restyling
+
+| Key | Used for |
+|---|---|
+| `UrbanUI.Brush.Text.Primary` | Default `Fill` |
+| `UrbanUI.Size.Icon.Small`, `.Medium`, `.Large` | Suggested sizes |
+
+Style `UrbanUI.WPF.PathIconerStyle`, template `UrbanUI.WPF.PathIconControlTemplateStyle`. Before 0.9.0, `Fill` was white by default; see [docs/migration-0.8.md](../../../../docs/migration-0.8.md).
+
+## Keyboard and accessibility
+
+- Not a tab stop.
+- An icon that carries meaning needs a text label next to it or `AutomationProperties.Name`.
+
+## Obsolete aliases
+
+None.
+
+## Related controls
+
+- [Button](../Button/README.md) (`IconPath`) and [Menu](../Menu/README.md) (`SideBarMenuItem.IconPath`), which use `PathIconer` inside.

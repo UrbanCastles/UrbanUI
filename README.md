@@ -19,6 +19,10 @@ We're constantly evolving to bring you even more stunning designs and enhanced f
 [![.NET](https://img.shields.io/badge/.NET-net462%20%7C%20net6%20%7C%20net8-blue?logo=dotnet)](https://dotnet.microsoft.com/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey?logo=windows)](https://www.microsoft.com/windows/)
 
+<img src="docs/images/readme-home-dark.png" alt="The UrbanUI showcase in the Dark theme: navigation pane, the skyline hero and glass cards" width="900">
+
+*The showcase app, rendered in-process. Glass is shown over a stand-in wallpaper, because a render cannot see what Windows composes behind a window; on the desktop the window blurs whatever is behind it.*
+
 ## 📦 NuGet Package
 
 ```bash
@@ -30,7 +34,8 @@ dotnet add package UrbanUI.WPF
 - **Glass window:** `UrbanWindow` can use Mica, Mica Alt (Tabbed) and Acrylic system backdrops, or see-through acrylic, blur and clear glass that stays on when the window is inactive, with a solid fallback on systems that cannot show them.
 - **Liquid glass:** `LiquidGlass` bends and blurs your own content behind a rounded glass panel, with a light sheen on the edge.
 - **Token theme system:** Dark, Light, High Contrast and System modes, plus a single accent color from which the palette is derived. Every value is a `DynamicResource` key, so themes switch at run time.
-- **New controls:** ToggleSwitch, TextField, NumberBox, NavigationView, TabView, CommandPalette and more (see [New controls](#new-controls)).
+- **Modern controls:** NavigationView, TabView, CommandPalette, ContentDialog, NumberBox, ToggleSwitch and more (see [Controls](#controls)).
+- **Thin overlay scroll bars** that grow under the pointer, in every UrbanUI control and every `UrbanWindow`.
 - **Seamless Integration:** Opt-in styles for the stock WPF controls (CheckBox, ComboBox, Slider and others).
 - **Snap Layout Support:** Enjoy advanced layout management with our Snap Layout feature, offering an exceptional user experience.
 
@@ -44,26 +49,14 @@ UrbanUI.WPF targets `net462`, `net6.0-windows` and `net8.0-windows`. Glass backd
 
 ## Getting Started
 
-### XAML namespace
-
-Use the single XML namespace in any XAML file:
+Merge `ControlsDictionary` into `Application.Resources` in App.xaml:
 
 ```xml
-xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
-```
-
-The old form still works:
-
-```xml
-xmlns:urbanui="clr-namespace:UrbanUI.WPF.Controls;assembly=UrbanUI.WPF"
-```
-
-### App.xaml
-
-Merge `ControlsDictionary` into the application resources:
-
-```xml
-<Application xmlns:urban="https://github.com/UrbanCastles/UrbanUI" ...>
+<Application x:Class="Contoso.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+             StartupUri="MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -74,19 +67,74 @@ Merge `ControlsDictionary` into the application resources:
 </Application>
 ```
 
-### MainWindow.xaml
-
-Replace `Window` with `UrbanWindow`:
+Then make your window an `UrbanWindow`:
 
 ```xml
-<urban:UrbanWindow x:Class="MultiTool.MainWindow"
+<urban:UrbanWindow x:Class="Contoso.MainWindow"
                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                    xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
-                   Width="800" Height="600"
-                   Title="Multi-Tool">
+                   Title="Contoso" Width="900" Height="600"
+                   Backdrop="AcrylicBlur">
+    <Grid Margin="24">
+        <urban:TextField Header="Name" PlaceholderText="Type your name" Width="280" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+    </Grid>
 </urban:UrbanWindow>
 ```
+
+The single XML namespace `https://github.com/UrbanCastles/UrbanUI` maps every control; the older `clr-namespace:UrbanUI.WPF.Controls;assembly=UrbanUI.WPF` form still works. The [getting started guide](docs/getting-started.md) walks through it step by step.
+
+## Guides
+
+- [Getting started](docs/getting-started.md): install, App.xaml and a first `UrbanWindow`.
+- [UrbanWindow](docs/urbanwindow.md): title bar content, every window material, tint, corners and the fallback matrix.
+- [Liquid glass](docs/glass.md): the `LiquidGlass` control, its limits and its performance.
+- [Theming](docs/theming.md): tokens, `ThemeManager`, accents, custom themes and the legacy JSON themes.
+- [Styled stock controls](docs/native-controls.md): `StyleNativeControls` and the keyed styles.
+- [Migrating from 0.8.x](docs/migration-0.8.md): every visible change, with a before and an after.
+- [Showcase](#showcase): the gallery app with every control.
+
+## Controls
+
+Each control has a README with a minimal example, scenarios with binding and commands, every property and event, its theme tokens and its keyboard behavior.
+
+| Control | Description | Preview |
+|---|---|---|
+| [AutoSuggestBox](src/UrbanUI.WPF/Controls/AutoSuggestBox/README.md) | Text box with a suggestion list and query events | <img src="docs/images/autosuggestbox-light.png" width="160" alt="AutoSuggestBox"> |
+| [Avatar](src/UrbanUI.WPF/Controls/Avatar/README.md) | Picture or initials in a circle, with a stable color per name | <img src="docs/images/avatar-light.png" width="160" alt="Avatar"> |
+| [Badge](src/UrbanUI.WPF/Controls/Badge/README.md) | Count, text or dot marker with status colors | <img src="docs/images/badge-light.png" width="160" alt="Badge"> |
+| [BreadcrumbBar](src/UrbanUI.WPF/Controls/BreadcrumbBar/README.md) | Clickable path to the current location | <img src="docs/images/breadcrumbbar-light.png" width="160" alt="BreadcrumbBar"> |
+| [Button](src/UrbanUI.WPF/Controls/Button/README.md) | Flat button with theme-aware appearances and an optional icon | <img src="docs/images/button-light.png" width="160" alt="Button"> |
+| [Card](src/UrbanUI.WPF/Controls/Card/README.md) | Clickable content card with image, title and texts | <img src="docs/images/card-light.png" width="160" alt="Card"> |
+| [ClipBorder](src/UrbanUI.WPF/Controls/ClipBorder/README.md) | Border that clips its child to its rounded corners | <img src="docs/images/clipborder-light.png" width="160" alt="ClipBorder"> |
+| [CollapsibleStackPane](src/UrbanUI.WPF/Controls/CollapsibleStackPane/README.md) | Header that expands and collapses its content | <img src="docs/images/collapsiblestackpane-light.png" width="160" alt="CollapsibleStackPane"> |
+| [CommandPalette](src/UrbanUI.WPF/Controls/CommandPalette/README.md) | Keyboard-driven command search with fuzzy matching | Opens in a popup; see the showcase |
+| [ContentDialog](src/UrbanUI.WPF/Controls/ContentDialog/README.md) | In-window modal dialog with an awaitable result | <img src="docs/images/contentdialog-light.png" width="160" alt="ContentDialog"> |
+| [ContentPresenter](src/UrbanUI.WPF/Controls/ContentPresenter/README.md) | Content presenter that raises `ContentChanged` | <img src="docs/images/contentpresenter-light.png" width="160" alt="ContentPresenter"> |
+| [Hyperlink](src/UrbanUI.WPF/Controls/Hyperlink/README.md) | Link button for web and mail addresses | <img src="docs/images/hyperlink-light.png" width="160" alt="Hyperlink"> |
+| [InfoBar](src/UrbanUI.WPF/Controls/InfoBar/README.md) | Inline status message with severity, action and close button | <img src="docs/images/infobar-light.png" width="160" alt="InfoBar"> |
+| [Jumbotron](src/UrbanUI.WPF/Controls/Jumbotron/README.md) | Large banner with a call to action | <img src="docs/images/jumbotron-light.png" width="160" alt="Jumbotron"> |
+| [LiquidGlass](src/UrbanUI.WPF/Controls/LiquidGlass/README.md) | Glass panel that blurs and bends your own content behind it | <img src="docs/images/liquidglass-light.png" width="160" alt="LiquidGlass"> |
+| [Menu](src/UrbanUI.WPF/Controls/Menu/README.md) | Menu bar, menu items, radio groups and side bar items | <img src="docs/images/menu-light.png" width="160" alt="Menu"> |
+| [NavigationView](src/UrbanUI.WPF/Controls/NavigationView/README.md) | Side navigation that collapses to an icon rail | <img src="docs/images/navigationview-light.png" width="160" alt="NavigationView"> |
+| [NumberBox](src/UrbanUI.WPF/Controls/NumberBox/README.md) | Numeric input with spin buttons, limits and a format | <img src="docs/images/numberbox-light.png" width="160" alt="NumberBox"> |
+| [PathIconer](src/UrbanUI.WPF/Controls/PathIconer/README.md) | Filled vector icon from path data | <img src="docs/images/pathiconer-light.png" width="160" alt="PathIconer"> |
+| [ProgressRing](src/UrbanUI.WPF/Controls/ProgressRing/README.md) | Determinate or indeterminate circular progress | <img src="docs/images/progressring-light.png" width="160" alt="ProgressRing"> |
+| [RichTextBox](src/UrbanUI.WPF/Controls/RichTextBox/README.md) | Themed rich text box with a read-only selectable mode | <img src="docs/images/richtextbox-light.png" width="160" alt="RichTextBox"> |
+| [ScrollBar](src/UrbanUI.WPF/Controls/ScrollBar/README.md) | Thin overlay scroll bar that grows under the pointer | <img src="docs/images/scrollbar-light.png" width="160" alt="ScrollBar"> |
+| [ScrollViewer](src/UrbanUI.WPF/Controls/ScrollViewer/README.md) | Scroll viewer with the overlay scroll bars | <img src="docs/images/scrollviewer-light.png" width="160" alt="ScrollViewer"> |
+| [Separator](src/UrbanUI.WPF/Controls/Seperator/README.md) | Plain themed separator line | <img src="docs/images/seperator-light.png" width="160" alt="Separator"> |
+| [Settings](src/UrbanUI.WPF/Controls/Settings/README.md) | `ControlsDictionary`: the styles, tokens and palette | Resources only |
+| [SettingsCard](src/UrbanUI.WPF/Controls/SettingsCard/README.md) | Settings row with icon, header, description and a control | <img src="docs/images/settingscard-light.png" width="160" alt="SettingsCard"> |
+| [Skeleton](src/UrbanUI.WPF/Controls/Skeleton/README.md) | Loading placeholder with a shimmer | <img src="docs/images/skeleton-light.png" width="160" alt="Skeleton"> |
+| [SlideUpGrid](src/UrbanUI.WPF/Controls/SlidingGrid/README.md) | Content host that slides new content in | <img src="docs/images/slidinggrid-light.png" width="160" alt="SlideUpGrid"> |
+| [Snackbar](src/UrbanUI.WPF/Controls/Snackbar/README.md) | Short floating messages with queueing and an action | <img src="docs/images/snackbar-light.png" width="160" alt="Snackbar"> |
+| [TabView](src/UrbanUI.WPF/Controls/TabView/README.md) | Closable tabs with an add button and shortcuts | <img src="docs/images/tabview-light.png" width="160" alt="TabView"> |
+| [TextField](src/UrbanUI.WPF/Controls/TextField/README.md) | Text box with header, placeholder, helper and error text | <img src="docs/images/textfield-light.png" width="160" alt="TextField"> |
+| [ToggleSwitch](src/UrbanUI.WPF/Controls/ToggleSwitch/README.md) | On and off switch with a header | <img src="docs/images/toggleswitch-light.png" width="160" alt="ToggleSwitch"> |
+| [UrbanWindow](src/UrbanUI.WPF/Controls/Window/README.md) | Custom-chrome window with glass materials and title bar content | <img src="docs/images/window-light.png" width="160" alt="UrbanWindow"> |
+
+Stock controls (CheckBox, RadioButton, ComboBox, Slider, ProgressBar, ToolTip, ListBox, Expander, TextBox, PasswordBox, ScrollViewer and ScrollBar) get the UrbanUI look with `StyleNativeControls="True"`; see [docs/native-controls.md](docs/native-controls.md).
 
 ## ControlsDictionary
 
@@ -107,49 +155,22 @@ using UrbanUI.WPF.Themes;
 ThemeManager.ApplyTheme(UrbanThemeMode.Light);
 ThemeManager.ApplyTheme(UrbanThemeMode.Dark, Colors.DeepSkyBlue);
 ThemeManager.SetAccent(Colors.OrangeRed);
-ThemeManager.ApplyTheme(UrbanThemeMode.System);   // follows Windows and reacts to changes
-
-ThemeManager.ThemeChanged += (s, e) => Console.WriteLine($"{e.ActualMode} {e.Accent}");
+ThemeManager.ApplyTheme(UrbanThemeMode.System);
 ```
 
-- `Mode` is the last requested mode and `ActualMode` is what is in effect (`Dark`, `Light` or `HighContrast`, never `System`).
-- In `System` mode the theme follows the Windows app mode and high contrast setting.
-- Legacy bridge for the original controls: `ThemeManager.SetTheme(element, theme)` (inherited attached property), `ThemeManager.ApplyLegacyTheme(theme)` and `ThemeManager.CreateLegacyTheme()`.
-
-## Theme tokens
-
-Every color is a `UrbanUI.Color.*` key with a matching `UrbanUI.Brush.*` key, defined in the Dark, Light and High Contrast palettes and listed as constants on `UrbanUI.WPF.Themes.UrbanResourceKeys`. Use them with `DynamicResource` so your UI follows theme changes. These tokens are new in this release:
-
-| Tokens | Used for |
-|---|---|
-| `Control.Subtle.Hover`, `Control.Subtle.Pressed` | Hover and pressed fills of transparent buttons, menu items and other subtle controls |
-| `Status.{Success,Warning,Danger,Info}.Background.Hover` and `.Pressed` | Hover and pressed fills of the status button appearances |
-| `Appearance.{Light,Dark}.Background`, `.Background.Hover`, `.Background.Pressed`, `.Foreground` | The `Light` and `Dark` button appearances, which look the same in every theme |
-| `Avatar.Foreground` | Initials and the person icon on `Avatar` |
-| `Shadow` | Drop shadows of popups and dialogs |
-| `Glass.Tint`, `Glass.Stroke` | `LiquidGlass` tint and rim |
-| `UrbanUI.Size.Icon.Small`, `.Medium`, `.Large` (16, 20, 24) | Icon sizes |
-| `UrbanUI.CornerRadius.Glass` (16) | `LiquidGlass` corners |
-
-`ButtonAppearance` colors now come from these tokens: `Primary` uses the accent, `Secondary` and `Transparent` use the subtle fills, and `Success`, `Warning`, `Danger` and `Information` are tonal (a status background with status text).
+`Mode` is the last requested mode and `ActualMode` is what is in effect (`Dark`, `Light` or `HighContrast`, never `System`). `ThemeChanged` is raised after every change. Every color, size and duration is a token with a constant on `UrbanResourceKeys`; [docs/theming.md](docs/theming.md) lists them, shows custom themes and covers the bridge to the original JSON themes (`ThemesTool`, `ThemeManager.ApplyLegacyTheme`).
 
 ## Glass window
 
-`UrbanWindow` draws the window over a backdrop material when `Backdrop` is set. See [docs/glass.md](docs/glass.md) for the full guide.
+Set `Backdrop` on an `UrbanWindow` to show the desktop through it:
 
-| Property | Type | Default | Description |
-|---|---|---|---|
-| `Backdrop` | `WindowBackdropType` | `None` | Requested material |
-| `BackdropTint` | `Brush` | `null` | Tint drawn over an active material. `null` uses `Background`. Ignored while the window is solid |
-| `BackdropTintOpacity` | `double` | `NaN` | Opacity of the tint over the backdrop. `NaN` picks a value that suits the material |
-| `ActualBackdrop` | `WindowBackdropType` | `None` | Material in effect after fallback (read-only, known once the window handle exists) |
-| `ActualBackdropTint` | `Brush` | `Background` | Tint in effect: `BackdropTint` while a material is active, otherwise `Background` (read-only) |
-| `ActualBackdropTintOpacity` | `double` | `1.0` | Tint opacity in effect (read-only) |
-| `IsBackdropActive` | `bool` | `false` | Whether a material is showing (read-only) |
-| `CornerPreference` | `WindowCornerPreference` | `Default` | Window corners (Windows 11) |
-| `TitleBarContent` | `object` | `null` | Custom content in the title bar |
-
-`WindowBackdropType` values:
+```xml
+<urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   Title="Contoso" Width="1100" Height="700"
+                   Backdrop="AcrylicBlur" BackdropTint="#0B1A2E" BackdropTintOpacity="0.4"
+                   CornerPreference="Round"/>
+```
 
 | Value | Meaning |
 |---|---|
@@ -158,104 +179,27 @@ Every color is a `UrbanUI.Color.*` key with a matching `UrbanUI.Brush.*` key, de
 | `Mica` | Wallpaper-tinted material |
 | `Acrylic` | See-through blurred glass (the system material on Windows 11 22H2 and later) |
 | `Tabbed` | Mica Alt, for tabbed or title-bar-heavy layouts |
-| `AcrylicBlur` | See-through acrylic blur with the tint set by the app. It stays on when the window is inactive, and a lighter blur shows while the window is moved or resized |
-| `Blur` | A plain blur of what is behind the window, tinted by the app |
-| `Transparent` | A clear see-through background with no blur, tinted by the app. The window still receives clicks everywhere |
+| `AcrylicBlur` | See-through acrylic with your tint. It stays on when the window is inactive, with a lighter blur while the window moves |
+| `Blur` | A plain blur of what is behind the window |
+| `Transparent` | A clear see-through background with no blur; the window still gets every click |
 
-`Acrylic` and `AcrylicBlur` look alike but work differently. `Acrylic` asks Windows for its system material on Windows 11 22H2 and later, so it follows the system look and turns flat when the window is inactive. `AcrylicBlur` is drawn by the window itself through the accent policy. It keeps the glass when the window is inactive and uses your `BackdropTint`. Acrylic is costly to redraw, so while you drag or resize an `AcrylicBlur` window it switches to the plain blur and back when you let go. The automatic tint opacities are 0.5 for `AcrylicBlur`, 0.6 for `Blur` and 0.3 for `Transparent`.
-
-```xml
-<urban:UrbanWindow x:Class="Contoso.MainWindow"
-                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
-                   Title="Contoso" Width="1100" Height="700"
-                   Background="#202020"
-                   Backdrop="AcrylicBlur"
-                   BackdropTint="#0B1A2E"
-                   BackdropTintOpacity="0.4"
-                   CornerPreference="Round">
-    <Grid Margin="24">
-        <TextBlock Text="Glass" Style="{DynamicResource UrbanUI.Text.Title}"/>
-    </Grid>
-</urban:UrbanWindow>
-```
-
-### Fallback matrix
-
-The first matching row applies. "solid" means the window keeps its normal `Background`. "S n" is the Windows 11 system backdrop type n, "L" is the older Mica attribute, and "A n" is accent state n (2 transparent, 3 blur, 4 acrylic). "x > y" means x is tried first and y if x fails.
-
-| Condition | `None` | `Auto` | `Mica` | `Tabbed` | `Acrylic` | `AcrylicBlur` | `Blur` | `Transparent` |
-|---|---|---|---|---|---|---|---|---|
-| High contrast, transparency effects off, or `AllowsTransparency=true` | solid | solid | solid | solid | solid | solid | solid | solid |
-| Windows 11 22H2 or later (22621+) | solid | S2 > L | S2 > L | S4 > S2 > L | S3 > A3 | A4 (move: A3) > A3 | A3 | A2 |
-| Windows 11 21H2 (22000-22620) | solid | L | L | L | A3 | A4 (move: A3) > A3 | A3 | A2 |
-| Windows 10 2004-21H2 (19041-21999) | solid | solid | solid | solid | A3 | A4 (move: A3) > A3 | A3 | A2 |
-| Windows 10 1809-1909 (17763-19040) | solid | solid | solid | solid | A3 | A4 (move: A3) > A3 | A3 | A2 |
-| Windows 10 1803 (17134-17762) | solid | solid | solid | solid | A3 | A4 (move: A3) > A3 | A3 | A2 |
-| Windows 10 1507-1709 (10240-17133) | solid | solid | solid | solid | A3 | A3 (reported as `Blur`) | A3 | A2 |
-| Windows 7, 8, 8.1 (net462 only) | solid | solid | solid | solid | solid | solid | solid | solid |
-
-Corners are honored on Windows 11 and square on Windows 10 and older. The system materials (Mica, Tabbed, and Acrylic on 22H2 and later) turn flat when the window is inactive. `AcrylicBlur`, `Blur` and `Transparent` stay glass. When `AcrylicBlur` falls back to the plain blur, `ActualBackdrop` reports `Blur`.
+`ActualBackdrop` reports what Windows accepted and `IsBackdropActive` whether a material shows. Which material each Windows version can show is in the [fallback matrix](docs/urbanwindow.md#fallback-matrix); the [UrbanWindow guide](docs/urbanwindow.md) covers tint, corners, title bar content and the move and resize behavior.
 
 ## Liquid glass
 
-`LiquidGlass` is a content control that shows a blurred, edge-refracted view of another element of your app behind a rounded glass panel, with a light sheen on the bezel. It uses a `VisualBrush`, WPF's `BlurEffect` and a small precompiled `ps_2_0` pixel shader. It never reads the screen.
+`LiquidGlass` shows a blurred, edge-refracted view of another element of your app behind a rounded glass panel, with a light sheen on the bezel. It uses a `VisualBrush`, WPF's `BlurEffect` and a small precompiled `ps_2_0` pixel shader, and never reads the screen.
 
 ```xml
-<Grid>
-    <Grid x:Name="Scene">
-        <Image Source="city.jpg" Stretch="UniformToFill"/>
-    </Grid>
-    <urban:LiquidGlass BackdropSource="{Binding ElementName=Scene}"
-                       Width="320" Height="160" CornerRadius="32"
-                       BlurRadius="14" RefractionDepth="12">
-        <TextBlock Text="Liquid glass" Style="{DynamicResource UrbanUI.Text.Subtitle}"
+<Grid Width="360" Height="180">
+    <Border x:Name="HeroScene" Background="{DynamicResource UrbanUI.Brush.Accent}"/>
+    <urban:LiquidGlass BackdropSource="{Binding ElementName=HeroScene}" Width="220" Height="96" CornerRadius="48">
+        <TextBlock Text="Liquid glass" Style="{DynamicResource UrbanUI.Text.BodyStrong}"
                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </urban:LiquidGlass>
 </Grid>
 ```
 
-| Property | Type | Default | Description |
-|---|---|---|---|
-| `BackdropSource` | `UIElement` | `null` | The element shown behind the glass |
-| `BlurRadius` | `double` | `12` | Gaussian blur in DIPs, 0 to 64. 0 turns the blur off |
-| `RefractionDepth` | `double` | `10` | How far the backdrop bends at the outer edge, in DIPs, 0 to 64 |
-| `BezelWidth` | `double` | `16` | Width of the curved edge band, 0 to 128. 0 turns refraction off |
-| `RimIntensity` | `double` | `0.6` | Strength of the edge sheen, 0 to 1 |
-| `Tint` | `Brush` | `UrbanUI.Brush.Glass.Tint` | Color laid over the backdrop |
-| `TintOpacity` | `double` | `1.0` | Opacity of the tint layer, 0 to 1 |
-| `CornerRadius` | `CornerRadius` | `UrbanUI.CornerRadius.Glass` (16) | Shape of the glass, per corner |
-
-`RefreshBackdrop()` re-reads the glass position when the glass or its source moved only through a `RenderTransform`.
-
-The source must be a separate layer behind the glass, such as a sibling in the same `Grid` or the `ScrollViewer` under a glass header. It must not be the glass, an ancestor of it or a descendant of it, and it cannot be a native child window (`HwndHost`, WebView2). The glass steps back on its own: without the shader it is frosted (blur, tint and rim), with software rendering or without a valid source it is flat (tint and rim), and in high contrast or with transparency effects turned off it becomes an opaque theme surface. Put text on glass in `UrbanUI.Brush.Text.Primary`, the control's default foreground. See [docs/glass.md](docs/glass.md) for the details, the limits and the performance notes.
-
-## New controls
-
-| Control | Description |
-|---|---|
-| `ToggleSwitch` | On/off switch with header and custom on/off content |
-| `TextField` | Text box with header, placeholder, helper and error text, and a clear button |
-| `NumberBox` | Numeric input with spin buttons, min/max, wrap-around and number format |
-| `AutoSuggestBox` | Text box with a suggestion popup and query events |
-| `InfoBar` | Inline status message with severity, optional action and close button |
-| `ProgressRing` | Determinate or indeterminate circular progress |
-| `Badge` | Count or dot indicator with severity colors |
-| `Avatar` | Picture or initials in a circle, with a stable color per name |
-| `Skeleton` | Shimmering placeholder shown while content loads |
-| `Snackbar` / `SnackbarHost` | Transient notifications with queueing, placement and an action |
-| `ContentDialog` / `ContentDialogHost` | In-window modal dialog with primary, secondary and close buttons, shown with `ShowAsync()` |
-| `NavigationView` | Side navigation with a pane that can collapse to icons, plus footer items |
-| `TabView` | Closable tabs with an add button and keyboard shortcuts |
-| `BreadcrumbBar` | Path navigation with clickable items and chevrons |
-| `SettingsCard` | Settings row with icon, header, description and a trailing control |
-| `CommandPalette` | Keyboard-driven command search with fuzzy matching (`FuzzyMatcher`) |
-| `LiquidGlass` | Glass panel that blurs and bends your own content behind it (see [Liquid glass](#liquid-glass)) |
-
-## Stock control styles
-
-Set `StyleNativeControls="True"` on `ControlsDictionary` to restyle these stock controls: CheckBox, RadioButton, ComboBox, ComboBoxItem, Slider, ProgressBar, ToolTip, ListBox, ListBoxItem, Expander, TextBox and PasswordBox. The keyed styles (`UrbanUI.Style.CheckBox`, `UrbanUI.Style.ComboBox`, and so on) can also be used one by one with `Style="{StaticResource ...}"`. Without the flag, existing applications are not restyled.
+The source must be a separate layer behind the glass, such as a sibling in the same `Grid`. See the [LiquidGlass README](src/UrbanUI.WPF/Controls/LiquidGlass/README.md) and [docs/glass.md](docs/glass.md) for the properties, the fallback modes, the limits and the performance notes.
 
 ## Diagnostics
 
@@ -271,11 +215,24 @@ UrbanDiagnostics.Source.Listeners.Add(new ConsoleTraceListener());
 
 ## Showcase
 
-The `samples\UrbanUI.Showcase` project is a gallery of every control, the glass backdrops and the theme options.
+The `samples\UrbanUI.Showcase` project is a gallery of every control, the window materials, Liquid Glass and the theme options.
 
 ```bash
 dotnet run --project samples\UrbanUI.Showcase
 ```
+
+| Page | Dark | Light |
+|---|---|---|
+| Home | <img src="docs/images/readme-home-dark.png" width="420" alt="Home page, Dark"> | <img src="docs/images/readme-home-light.png" width="420" alt="Home page, Light"> |
+| Glass Studio | <img src="docs/images/readme-glass-studio-dark.png" width="420" alt="Glass Studio, Dark"> | <img src="docs/images/readme-glass-studio-light.png" width="420" alt="Glass Studio, Light"> |
+| Liquid Glass | <img src="docs/images/readme-liquid-glass-dark.png" width="420" alt="Liquid Glass page, Dark"> | <img src="docs/images/readme-liquid-glass-light.png" width="420" alt="Liquid Glass page, Light"> |
+| Inputs | <img src="docs/images/readme-inputs-dark.png" width="420" alt="Inputs page, Dark"> | <img src="docs/images/readme-inputs-light.png" width="420" alt="Inputs page, Light"> |
+| Navigation | <img src="docs/images/readme-navigation-dark.png" width="420" alt="Navigation page, Dark"> | <img src="docs/images/readme-navigation-light.png" width="420" alt="Navigation page, Light"> |
+| Feedback | <img src="docs/images/readme-feedback-dark.png" width="420" alt="Feedback page, Dark"> | <img src="docs/images/readme-feedback-light.png" width="420" alt="Feedback page, Light"> |
+| Overlays | <img src="docs/images/readme-overlays-dark.png" width="420" alt="Overlays page, Dark"> | <img src="docs/images/readme-overlays-light.png" width="420" alt="Overlays page, Light"> |
+| Settings | <img src="docs/images/readme-settings-dark.png" width="420" alt="Settings page, Dark"> | <img src="docs/images/readme-settings-light.png" width="420" alt="Settings page, Light"> |
+
+These are in-process renders of the showcase window, made by the `ReadmeImages` tests. Window glass is illustrative: it is drawn over a stand-in wallpaper.
 
 Press `Ctrl+Shift+F12` in the showcase (or pick "Export page renders" in the command palette) to save every page in Dark, Light and High Contrast as PNG files under `%LOCALAPPDATA%\UrbanUI.Showcase\renders\<date-time>`. The app renders its own pages; nothing else on the screen is read.
 
@@ -295,6 +252,7 @@ Manual checklist:
 - Resize an AcrylicBlur window quickly from an edge and judge it on its own. It gets the same plain blur, but resizing also pays for a frame redraw on every size step, so it can feel slower than a drag.
 - Turn transparency effects off and high contrast on, then back. The window and every LiquidGlass should go solid and recover without a restart.
 - On the Liquid Glass page, drag the lens over the skyline and the text. The edges should bend the content, and the glass should follow the lens without delay or stale content. Scroll the feed under the glass header.
+- Hover a scroll bar: the thumb should grow from a thin line, the track and arrows should fade in, and the bar should shrink back when the pointer leaves.
 - Leave the Liquid Glass page idle and watch the GPU use in Task Manager. It should stay near idle apart from the skyline twinkle.
 
 ## Building and testing
@@ -306,8 +264,9 @@ dotnet test tests\UrbanUI.WPF.Tests\UrbanUI.WPF.Tests.csproj
 
 The tests never send input or read the screen. Window, visual and snapshot tests show their windows briefly while they run (not topmost, without taking focus) and close them again. Set `URBANUI_TESTS_HEADLESS=1` to run them without windows, for example on a build agent without a desktop. Pixels come only from `RenderTargetBitmap` of the tests' own visuals and are written to PNG files in the test results folder.
 
-- **Visual audit.** `dotnet test tests\UrbanUI.WPF.Tests\UrbanUI.WPF.Tests.csproj --filter TestCategory=VisualAudit` renders every showcase page and the shell in Dark, Light and High Contrast and checks text and icon contrast (WCAG 4.5:1 for body text, 3:1 for large text and icons), icon sizes (at most 24 DIP) and clipped or truncated content. The renders go to the `renders` folder of the test results.
+- **Visual audit.** `--filter TestCategory=VisualAudit` renders every showcase page and the shell in Dark, Light and High Contrast and checks text and icon contrast (WCAG 4.5:1 for body text, 3:1 for large text and icons), icon sizes (at most 24 DIP) and clipped or truncated content. The renders go to the `renders` folder of the test results.
 - **Golden images.** `GoldenImageTests` (same category) compare a set of pages and a controls gallery with the PNGs in `tests\UrbanUI.WPF.Tests\Visual\Baselines`. A render fails when more than 0.5 % of its pixels differ by more than 24 in any channel, and a diff image is written to the test results. After an intended visual change, run them once with `URBANUI_UPDATE_BASELINES=1` to rewrite the baselines (those runs report Inconclusive), look at the new PNGs and commit them.
+- **Docs.** `--filter TestCategory=Docs` parses every XML snippet of the READMEs and guides, matches every C# snippet with `tests\UrbanUI.WPF.Tests\Docs\DocSnippets.cs` (which compiles), checks that each control README names every public member, resolves every link and image, and compares the doc images in `docs\images` with fresh renders. The minimal example of each control README is compiled in `Docs\DocSamples.xaml`. After an intended change, run `--filter TestCategory=Docs` once with `URBANUI_UPDATE_DOC_IMAGES=1` to rewrite the images, and `--filter TestCategory=ReadmeImages` with the same variable to rewrite only the README screenshots.
 - **Shader.** The LiquidGlass pixel shader is precompiled and committed (`src\UrbanUI.WPF\Controls\LiquidGlass\Shaders\LiquidGlass.ps`), so builds need no shader compiler. After editing `LiquidGlass.hlsl`, rebuild it with `dotnet run --project tools\ShaderBuild -- src\UrbanUI.WPF\Controls\LiquidGlass\Shaders\LiquidGlass.hlsl` (see [docs/glass.md](docs/glass.md)).
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.
@@ -325,16 +284,6 @@ UrbanUI does not copy code from other projects. These MIT-licensed projects were
 - [WinUI](https://github.com/microsoft/microsoft-ui-xaml): API naming conventions
 
 Visual references only, no code used: [FluentWpfChromes](https://github.com/vbobroff-app/FluentWpfChromes) (window acrylic and blur), [WPF-Liquid-Glass-Effect](https://github.com/dragosniamtu/WPF-Liquid-Glass-Effect) (refraction look).
-
----
-
-## Screenshots:
-
-1. **Sample UI Application:**
-   ![Sample UI](https://github.com/UrbanCastles/UrbanUI/blob/main/samples/test_app.png)
-
-2. **Snap Layout Support (Feature Highlight):**
-   ![Snap Layout](https://github.com/UrbanCastles/UrbanUI/blob/main/samples/snap_layout.png)
 
 ---
 
