@@ -50,7 +50,9 @@
                             </Grid>
                             <Grid x:Name="SubContainerGrid" Grid.Row="1"
                               FocusVisualStyle="{x:Null}">
-                                <ContentPresenter x:Name="PART_ContentPresenter" Margin="1" Content="{TemplateBinding Content}" />
+                                <controls:ContentDialogHost x:Name="PART_DialogHost" Focusable="False">
+                                    <ContentPresenter x:Name="PART_ContentPresenter" Margin="1" Content="{TemplateBinding Content}" />
+                                </controls:ContentDialogHost>
                                 <ResizeGrip HorizontalAlignment="Right" x:Name="PART_WindowResizeGrip" VerticalAlignment="Bottom" IsTabStop="False" Visibility="Collapsed" Grid.Row="1" Margin="4"/>
                             </Grid>
                         </Grid>

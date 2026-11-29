@@ -1,0 +1,75 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:UrbanUI.WPF.Controls"
+                    xmlns:themes="clr-namespace:UrbanUI.WPF.Themes">
+    <ControlTemplate x:Key="UrbanUI.WPF.BreadcrumbBarItemTemplate" TargetType="{x:Type local:BreadcrumbBarItem}">
+        <StackPanel Orientation="Horizontal" SnapsToDevicePixels="True">
+            <Border x:Name="Hit"
+                    Padding="8,4"
+                    Background="Transparent"
+                    CornerRadius="{DynamicResource UrbanUI.CornerRadius.Control}">
+                <ContentPresenter x:Name="ContentHost"
+                                  VerticalAlignment="Center"
+                                  TextElement.Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
+            </Border>
+            <Path x:Name="Chevron"
+                  Width="10" Height="10"
+                  Margin="2,0"
+                  VerticalAlignment="Center"
+                  Stretch="Uniform"
+                  Data="{x:Static themes:UrbanIcons.ChevronRight}"
+                  Stroke="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                  StrokeThickness="1.4"
+                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+        </StackPanel>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsLastItem" Value="True">
+                <Setter TargetName="Chevron" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="ContentHost" Property="TextElement.FontWeight" Value="SemiBold"/>
+                <Setter TargetName="ContentHost" Property="TextElement.Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsLastItem" Value="False"/>
+                    <Condition Property="IsMouseOver" Value="True"/>
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Hit" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Hover}"/>
+                <Setter TargetName="ContentHost" Property="TextElement.Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsLastItem" Value="False"/>
+                    <Condition Property="IsPressed" Value="True"/>
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Hit" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Pressed}"/>
+            </MultiTrigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="ContentHost" Property="TextElement.Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <Style x:Key="UrbanUI.WPF.BreadcrumbBarItemStyle" TargetType="{x:Type local:BreadcrumbBarItem}">
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Text}"/>
+        <Setter Property="FontSize" Value="{DynamicResource UrbanUI.FontSize.Body}"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource UrbanUI.Style.FocusVisual}"/>
+        <Setter Property="IsTabStop" Value="True"/>
+        <Setter Property="Template" Value="{StaticResource UrbanUI.WPF.BreadcrumbBarItemTemplate}"/>
+    </Style>
+    <Style TargetType="{x:Type local:BreadcrumbBarItem}" BasedOn="{StaticResource UrbanUI.WPF.BreadcrumbBarItemStyle}"/>
+    <ControlTemplate x:Key="UrbanUI.WPF.BreadcrumbBarTemplate" TargetType="{x:Type local:BreadcrumbBar}">
+        <ItemsPresenter SnapsToDevicePixels="True"/>
+    </ControlTemplate>
+    <Style x:Key="UrbanUI.WPF.BreadcrumbBarStyle" TargetType="{x:Type local:BreadcrumbBar}">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template" Value="{StaticResource UrbanUI.WPF.BreadcrumbBarTemplate}"/>
+    </Style>
+    <Style TargetType="{x:Type local:BreadcrumbBar}" BasedOn="{StaticResource UrbanUI.WPF.BreadcrumbBarStyle}"/>
+</ResourceDictionary>

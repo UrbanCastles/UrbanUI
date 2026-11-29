@@ -32,6 +32,7 @@ namespace UrbanUI.WPF.Controls
    [System.Windows.TemplatePart(Name = "PART_windowTitle", Type = typeof(TextBlock))]
    [System.Windows.TemplatePart(Name = "PART_ContentPresenter", Type = typeof(ContentPresenter))]
    [System.Windows.TemplatePart(Name = "PART_WindowResizeGrip", Type = typeof(ResizeGrip))]
+   [System.Windows.TemplatePart(Name = "PART_DialogHost", Type = typeof(ContentDialogHost))]
    public partial class UrbanWindow : System.Windows.Window, ITheme
    {
       #region Dependency Properties
@@ -248,6 +249,7 @@ namespace UrbanUI.WPF.Controls
 
       /// <summary>Gets the per-window chrome helper. Null before the handle exists and after the window closed.</summary>
       internal WindowChromeHelper ChromeHelper => _chrome;
+      internal ContentDialogHost DialogHost => GetTemplateChild("PART_DialogHost") as ContentDialogHost;
 
       #region Default Icon
       private void LoadDefaultIcon()
