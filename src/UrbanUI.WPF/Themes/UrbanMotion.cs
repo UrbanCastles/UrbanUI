@@ -47,5 +47,35 @@ namespace UrbanUI.WPF.Themes
          }
          target.BeginAnimation(property, animation);
       }
+      /// <summary>
+      /// Animates a double property of an animatable object such as a transform. With motion disabled the
+      /// value is set at once and <paramref name="completed"/> runs synchronously.
+      /// </summary>
+      internal static void Animate(Animatable target, DependencyProperty property, double to, Duration duration, IEasingFunction easing = null, Action completed = null)
+      {
+         if (target == null)
+         {
+            throw new ArgumentNullException(nameof(target));
+         }
+         if (!IsEnabled)
+         {
+            target.BeginAnimation(property, null);
+            target.SetValue(property, to);
+            completed?.Invoke();
+            return;
+         }
+         var animation = new DoubleAnimation
+         {
+            To = to,
+            Duration = duration,
+            FillBehavior = FillBehavior.HoldEnd,
+            EasingFunction = easing ?? new CubicEase { EasingMode = EasingMode.EaseOut }
+         };
+         if (completed != null)
+         {
+            animation.Completed += (s, e) => completed();
+         }
+         target.BeginAnimation(property, animation);
+      }
    }
 }
