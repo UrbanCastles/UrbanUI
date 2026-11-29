@@ -125,6 +125,7 @@ namespace UrbanUI.WPF.Controls.Window
    /// <summary>
    /// The material drawn behind an <see cref="UrbanUI.WPF.Controls.UrbanWindow"/>. When the system cannot provide the
    /// requested material the window falls back to a solid background.
+   /// <see cref="Acrylic"/> uses the system material on Windows 11 22H2 and later; <see cref="AcrylicBlur"/> is drawn by the window itself.
    /// </summary>
    public enum WindowBackdropType
    {
@@ -137,6 +138,15 @@ namespace UrbanUI.WPF.Controls.Window
       /// <summary>A see-through blurred glass material.</summary>
       Acrylic = 3,
       /// <summary>Mica Alt, for tabbed or title-bar-heavy layouts.</summary>
-      Tabbed = 4
+      Tabbed = 4,
+      /// <summary>
+      /// See-through acrylic blur with the tint set by the app. It stays on when the window is inactive.
+      /// While the window is moved or resized, a lighter blur is shown.
+      /// </summary>
+      AcrylicBlur = 5,
+      /// <summary>A plain blur of what is behind the window, tinted by the app.</summary>
+      Blur = 6,
+      /// <summary>A clear see-through background with no blur, tinted by the app. The window still receives clicks everywhere.</summary>
+      Transparent = 7
    }
 }

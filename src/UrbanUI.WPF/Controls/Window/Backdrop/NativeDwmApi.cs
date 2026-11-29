@@ -32,7 +32,7 @@ namespace UrbanUI.WPF.Controls.Window
          }
       }
 
-      public bool SetAccentPolicy(IntPtr hwnd, int accentState, uint gradientColorAbgr)
+      public bool SetAccentPolicy(IntPtr hwnd, int accentState, int accentFlags, uint gradientColorAbgr)
       {
          IntPtr policyPtr = IntPtr.Zero;
          try
@@ -40,7 +40,7 @@ namespace UrbanUI.WPF.Controls.Window
             var policy = new ACCENT_POLICY
             {
                AccentState = accentState,
-               AccentFlags = 0,
+               AccentFlags = accentFlags,
                GradientColor = gradientColorAbgr,
                AnimationId = 0
             };

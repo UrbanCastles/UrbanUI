@@ -9,6 +9,7 @@ namespace UrbanUI.WPF.Win32.Helper
    internal static class OSVersionHelper
    {
       internal static readonly Version Win10 = new Version(10, 0, 10240);
+      internal static readonly Version Win10_1803 = new Version(10, 0, 17134);
       internal static readonly Version Win10_1809 = new Version(10, 0, 17763);
       internal static readonly Version Win10_20H1 = new Version(10, 0, 19041);
       internal static readonly Version Win11 = new Version(10, 0, 22000);
@@ -17,6 +18,7 @@ namespace UrbanUI.WPF.Win32.Helper
       public static bool IsWindowsNT { get; } = Environment.OSVersion.Platform == PlatformID.Win32NT;
       public static bool IsWindows11_OrGreater { get; } = IsWindowsNT && IsWin11OrGreater(OSVersion);
       internal static bool IsWin10OrGreater(Version version) => version >= Win10;
+      internal static bool IsWin10_1803OrGreater(Version version) => version >= Win10_1803;
       internal static bool IsWin10_1809OrGreater(Version version) => version >= Win10_1809;
       internal static bool IsWin10_20H1OrGreater(Version version) => version >= Win10_20H1;
       internal static bool IsWin11OrGreater(Version version) => version >= Win11;

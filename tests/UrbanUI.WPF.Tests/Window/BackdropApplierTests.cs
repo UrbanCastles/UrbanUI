@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using UrbanUI.WPF.Controls.Window;
+using UrbanUI.WPF.Tests.Infrastructure;
 namespace UrbanUI.WPF.Tests.Windowing
 {
    [TestClass]
@@ -10,6 +13,7 @@ namespace UrbanUI.WPF.Tests.Windowing
       private sealed class FakeDwmApi : IDwmApi
       {
          internal readonly List<string> Calls = new List<string>();
+         internal readonly List<(int State, int Flags, uint Color)> AccentCalls = new List<(int State, int Flags, uint Color)>();
          internal Func<int, int, int> AttributeResult = (attribute, value) => 0;
          internal bool AccentResult = true;
 
@@ -19,9 +23,10 @@ namespace UrbanUI.WPF.Tests.Windowing
             return AttributeResult(attribute, value);
          }
 
-         public bool SetAccentPolicy(IntPtr hwnd, int accentState, uint gradientColorAbgr)
+         public bool SetAccentPolicy(IntPtr hwnd, int accentState, int accentFlags, uint gradientColorAbgr)
          {
             Calls.Add("accent:" + accentState);
+            AccentCalls.Add((accentState, accentFlags, gradientColorAbgr));
             return AccentResult;
          }
 
@@ -124,6 +129,73 @@ namespace UrbanUI.WPF.Tests.Windowing
          BackdropResult result = BackdropApplier.Apply(Hwnd, Plan(WindowBackdropType.Mica), BackdropMechanism.AccentBlur, api);
          CollectionAssert.AreEqual(new[] { "accent:0", "38=2" }, api.Calls);
          Assert.AreEqual(WindowBackdropType.Mica, result.Actual);
+      }
+
+      [TestMethod]
+      public void AcrylicBlurMakesOneAccentCallWithItsColor()
+      {
+         var api = new FakeDwmApi();
+         BackdropResult result = BackdropApplier.Apply(Hwnd, Plan(WindowBackdropType.AcrylicBlur), BackdropMechanism.None, api);
+         CollectionAssert.AreEqual(new[] { (4, 0, 0x01000000u) }, api.AccentCalls);
+         Assert.AreEqual(1, api.Calls.Count);
+         Assert.AreEqual(WindowBackdropType.AcrylicBlur, result.Actual);
+         Assert.AreEqual(BackdropMechanism.AccentBlur, result.Mechanism);
+         Assert.AreEqual(0.5, result.AutoTintOpacity);
+         Assert.AreEqual(3, result.Step.MotionValue);
+      }
+
+      [TestMethod]
+      public void BlurAndTransparentUseTheirAccentStates()
+      {
+         var blurApi = new FakeDwmApi();
+         BackdropResult blur = BackdropApplier.Apply(Hwnd, Plan(WindowBackdropType.Blur), BackdropMechanism.None, blurApi);
+         CollectionAssert.AreEqual(new[] { (3, 0, 0u) }, blurApi.AccentCalls);
+         Assert.AreEqual(WindowBackdropType.Blur, blur.Actual);
+         Assert.AreEqual(0.6, blur.AutoTintOpacity);
+         var transparentApi = new FakeDwmApi();
+         BackdropResult transparent = BackdropApplier.Apply(Hwnd, Plan(WindowBackdropType.Transparent), BackdropMechanism.None, transparentApi);
+         CollectionAssert.AreEqual(new[] { (2, 2, 0u) }, transparentApi.AccentCalls);
+         Assert.AreEqual(WindowBackdropType.Transparent, transparent.Actual);
+         Assert.AreEqual(0.3, transparent.AutoTintOpacity);
+      }
+
+      [TestMethod]
+      public void MotionStateNeedsAnAccentStepWithAMotionValue()
+      {
+         var api = new FakeDwmApi();
+         BackdropStep mica = Plan(WindowBackdropType.Mica).Steps[0];
+         BackdropStep blur = Plan(WindowBackdropType.Blur).Steps[0];
+         BackdropStep acrylic = Plan(WindowBackdropType.AcrylicBlur).Steps[0];
+         Assert.IsFalse(BackdropApplier.ApplyMotionState(Hwnd, mica, true, api));
+         Assert.IsFalse(BackdropApplier.ApplyMotionState(Hwnd, blur, true, api));
+         Assert.IsFalse(BackdropApplier.ApplyMotionState(IntPtr.Zero, acrylic, true, api));
+         Assert.IsFalse(BackdropApplier.ApplyMotionState(Hwnd, default(BackdropStep), true, api));
+         Assert.AreEqual(0, api.Calls.Count);
+      }
+
+      [TestMethod]
+      public void MotionStateSwapsBetweenLightAndFullAcrylic()
+      {
+         var api = new FakeDwmApi();
+         BackdropStep acrylic = Plan(WindowBackdropType.AcrylicBlur).Steps[0];
+         Assert.IsTrue(BackdropApplier.ApplyMotionState(Hwnd, acrylic, true, api));
+         Assert.IsTrue(BackdropApplier.ApplyMotionState(Hwnd, acrylic, false, api));
+         CollectionAssert.AreEqual(new[] { (3, 0, 0x01000000u), (4, 0, 0x01000000u) }, api.AccentCalls);
+      }
+
+      [TestMethod]
+      public void MotionStateFailureWarnsOnce()
+      {
+         var api = new FakeDwmApi { AccentResult = false };
+         BackdropStep acrylic = Plan(WindowBackdropType.AcrylicBlur).Steps[0];
+         var owner = new object();
+         using (var capture = new TraceCapture())
+         {
+            Assert.IsTrue(BackdropApplier.ApplyMotionState(Hwnd, acrylic, true, api, owner));
+            Assert.IsTrue(BackdropApplier.ApplyMotionState(Hwnd, acrylic, false, api, owner));
+            Assert.AreEqual(1, capture.Events.Count(e => e.Type == TraceEventType.Warning && e.Message.Contains("Backdrop.Motion")));
+         }
+         Assert.AreEqual(2, api.AccentCalls.Count);
       }
    }
 }

@@ -8,7 +8,7 @@
             <Grid RenderOptions.BitmapScalingMode="Linear" RenderOptions.EdgeMode="Unspecified">
                 <controls:ClipBorder x:Name="PART_MainGridContainer" Background="Transparent" BorderBrush="{TemplateBinding BorderBrush}">
                     <Grid>
-                        <Border x:Name="PART_BackdropTint" Background="{TemplateBinding Background}" Opacity="{TemplateBinding ActualBackdropTintOpacity}" IsHitTestVisible="False"/>
+                        <Border x:Name="PART_BackdropTint" Background="{TemplateBinding ActualBackdropTint}" Opacity="{TemplateBinding ActualBackdropTintOpacity}" IsHitTestVisible="False"/>
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="auto"/>

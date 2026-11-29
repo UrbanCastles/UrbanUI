@@ -24,6 +24,9 @@ namespace UrbanUI.WPF.Tests.Windowing
       [DataRow(WindowBackdropType.None)]
       [DataRow(WindowBackdropType.Mica)]
       [DataRow(WindowBackdropType.Acrylic)]
+      [DataRow(WindowBackdropType.AcrylicBlur)]
+      [DataRow(WindowBackdropType.Blur)]
+      [DataRow(WindowBackdropType.Transparent)]
       public void NativeCaptionButtonsAreSuppressed(WindowBackdropType backdrop)
       {
          WpfTestHost.Run(() =>

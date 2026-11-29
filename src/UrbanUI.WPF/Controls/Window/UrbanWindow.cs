@@ -89,6 +89,25 @@ namespace UrbanUI.WPF.Controls
       }
       #endregion DP: BackdropTintOpacity
 
+      #region DP: BackdropTint
+      /// <summary>Identifies the <see cref="BackdropTint"/> dependency property.</summary>
+      public static readonly DependencyProperty BackdropTintProperty = DependencyProperty.Register(
+                                                                                                 nameof(BackdropTint),
+                                                                                                 typeof(Brush),
+                                                                                                 typeof(UrbanWindow),
+                                                                                                 new PropertyMetadata(null, OnBackdropTintChanged));
+
+      /// <summary>
+      /// Gets or sets the tint drawn over an active backdrop. Null uses <see cref="Control.Background"/>.
+      /// It is ignored while the window is solid; see <see cref="ActualBackdropTint"/>.
+      /// </summary>
+      public Brush BackdropTint
+      {
+         get => (Brush)GetValue(BackdropTintProperty);
+         set => SetValue(BackdropTintProperty, value);
+      }
+      #endregion DP: BackdropTint
+
       #region DP: ActualBackdrop
       private static readonly DependencyPropertyKey ActualBackdropPropertyKey = DependencyProperty.RegisterReadOnly(
                                                                                                                   nameof(ActualBackdrop),
@@ -118,6 +137,23 @@ namespace UrbanUI.WPF.Controls
       /// <summary>Gets the tint opacity the template uses for the <see cref="Control.Background"/> layer.</summary>
       public double ActualBackdropTintOpacity => (double)GetValue(ActualBackdropTintOpacityProperty);
       #endregion DP: ActualBackdropTintOpacity
+
+      #region DP: ActualBackdropTint
+      private static readonly DependencyPropertyKey ActualBackdropTintPropertyKey = DependencyProperty.RegisterReadOnly(
+                                                                                                                      nameof(ActualBackdropTint),
+                                                                                                                      typeof(Brush),
+                                                                                                                      typeof(UrbanWindow),
+                                                                                                                      new PropertyMetadata(null));
+
+      /// <summary>Identifies the <see cref="ActualBackdropTint"/> dependency property.</summary>
+      public static readonly DependencyProperty ActualBackdropTintProperty = ActualBackdropTintPropertyKey.DependencyProperty;
+
+      /// <summary>
+      /// Gets the brush the template draws as the tint layer: <see cref="BackdropTint"/> while a backdrop is active and a tint is set,
+      /// otherwise <see cref="Control.Background"/>.
+      /// </summary>
+      public Brush ActualBackdropTint => (Brush)GetValue(ActualBackdropTintProperty);
+      #endregion DP: ActualBackdropTint
 
       #region DP: IsBackdropActive
       private static readonly DependencyPropertyKey IsBackdropActivePropertyKey = DependencyProperty.RegisterReadOnly(
@@ -191,9 +227,17 @@ namespace UrbanUI.WPF.Controls
 
       private static void OnBackdropTintOpacityChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
       {
-         if (d is UrbanWindow window && window._chrome != null)
+         if (d is UrbanWindow window)
          {
-            window.UpdateTintOpacity();
+            window.UpdateTint();
+         }
+      }
+
+      private static void OnBackdropTintChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+      {
+         if (d is UrbanWindow window)
+         {
+            window.UpdateTint();
          }
       }
       #endregion Dependency Callbacks
@@ -218,6 +262,8 @@ namespace UrbanUI.WPF.Controls
       private BackdropMechanism _backdropMechanism = BackdropMechanism.None;
       private double _autoTintOpacity = 1.0;
       private Color? _originalCompositionColor;
+      private BackdropStep _activeStep;
+      private bool _inSizeMove;
       #endregion Initializations
 
       static UrbanWindow()
@@ -244,11 +290,18 @@ namespace UrbanUI.WPF.Controls
                nativeWindowInterop = null;
             }
             _chrome = null;
+            _inSizeMove = false;
          };
       }
 
       /// <summary>Gets the per-window chrome helper. Null before the handle exists and after the window closed.</summary>
       internal WindowChromeHelper ChromeHelper => _chrome;
+      /// <summary>The native composition calls used by this window. Tests replace it before the handle exists.</summary>
+      internal IDwmApi DwmApi { get; set; } = NativeDwmApi.Instance;
+      /// <summary>Reads the backdrop environment for this window. Tests replace it before the handle exists.</summary>
+      internal Func<System.Windows.Window, BackdropEnvironment> EnvironmentReader { get; set; } = BackdropEnvironment.Capture;
+      /// <summary>Gets the message hook owner. Null before the handle exists and after the window closed.</summary>
+      internal NativeWindowInterop NativeInterop => nativeWindowInterop;
       internal ContentDialogHost DialogHost => GetTemplateChild("PART_DialogHost") as ContentDialogHost;
 
       #region Default Icon
@@ -296,8 +349,8 @@ namespace UrbanUI.WPF.Controls
          nativeWindowInterop = new NativeWindowInterop(this);
          IntPtr hwnd = nativeWindowInterop.Hwnd;
          WindowChromeHelper.InitializeWindowChrome(this);
-         _chrome = new WindowChromeHelper(hwnd, NativeDwmApi.Instance);
-         int hr = ScreenHelper.ExtendFrameIntoClientArea(hwnd, this);
+         _chrome = new WindowChromeHelper(hwnd, DwmApi);
+         int hr = ScreenHelper.ExtendFrameIntoClientArea(hwnd, this, DwmApi);
          if (hr != 0)
          {
             _frameExtensionFailed = true;
@@ -318,6 +371,7 @@ namespace UrbanUI.WPF.Controls
          base.OnPropertyChanged(e);
          if (e.Property == BackgroundProperty)
          {
+            UpdateTint();
             ApplyFrameColors();
          }
       }
@@ -445,15 +499,20 @@ namespace UrbanUI.WPF.Controls
          }
          else
          {
-            BackdropEnvironment env = BackdropEnvironment.Capture(this);
+            BackdropEnvironment env = EnvironmentReader(this);
             plan = BackdropResolver.Resolve(Backdrop, env);
          }
          if (plan.FallbackReason != null)
          {
             UrbanTrace.Info("Backdrop", "Requested " + Backdrop + " is not fully available: " + plan.FallbackReason + ".");
          }
-         BackdropResult result = BackdropApplier.Apply(hwnd, plan, _backdropMechanism, NativeDwmApi.Instance, this);
+         BackdropResult result = BackdropApplier.Apply(hwnd, plan, _backdropMechanism, DwmApi, this);
          _backdropMechanism = result.Mechanism;
+         _activeStep = result.Step;
+         if (_inSizeMove)
+         {
+            BackdropApplier.ApplyMotionState(hwnd, _activeStep, true, DwmApi, this);
+         }
          HwndSource source = HwndSource.FromHwnd(hwnd);
          if (source?.CompositionTarget != null)
          {
@@ -474,12 +533,29 @@ namespace UrbanUI.WPF.Controls
          _autoTintOpacity = result.AutoTintOpacity;
          SetValue(ActualBackdropPropertyKey, result.Actual);
          SetValue(IsBackdropActivePropertyKey, result.Actual != WindowBackdropType.None);
-         UpdateTintOpacity();
+         UpdateTint();
          ApplyFrameColors();
          _chrome.SetDarkMode(_theme?.IsDarkTheme ?? true);
       }
 
-      private void UpdateTintOpacity()
+      /// <summary>
+      /// Called when the Win32 move or size loop starts or ends. Swaps an acrylic blur for the lighter blur while the window moves.
+      /// </summary>
+      internal void OnSizeMoveChanged(bool moving)
+      {
+         if (_inSizeMove == moving)
+         {
+            return;
+         }
+         _inSizeMove = moving;
+         if (_chrome == null)
+         {
+            return;
+         }
+         BackdropApplier.ApplyMotionState(_chrome.Hwnd, _activeStep, moving, DwmApi, this);
+      }
+
+      private void UpdateTint()
       {
          double tint;
          if (ActualBackdrop == WindowBackdropType.None)
@@ -492,6 +568,8 @@ namespace UrbanUI.WPF.Controls
             tint = double.IsNaN(requested) ? _autoTintOpacity : requested;
          }
          SetValue(ActualBackdropTintOpacityPropertyKey, tint);
+         Brush backdropTint = BackdropTint;
+         SetValue(ActualBackdropTintPropertyKey, IsBackdropActive && backdropTint != null ? backdropTint : Background);
       }
 
       private void ApplyFrameColors()

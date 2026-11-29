@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Shell;
+using UrbanUI.WPF.Controls.Window;
 using UrbanUI.WPF.Win32.Helper;
 using UrbanUI.WPF.Win32.Interop.Methods;
 using UrbanUI.WPF.Win32.Interop.Values;
@@ -106,12 +107,10 @@ namespace UrbanUI.WPF.Win32
          Marshal.StructureToPtr(mmi, lParam, true);
       }
 
-      internal static int ExtendFrameIntoClientArea(IntPtr hWnd, Window window)
+      internal static int ExtendFrameIntoClientArea(IntPtr hWnd, Window window, IDwmApi api)
       {
          Thickness margins = WindowChrome.GetWindowChrome(window).GlassFrameThickness;
-         var nativeMargins = new MARGINS { cxLeftWidth = (int)margins.Left, cyTopHeight = (int)margins.Top, cxRightWidth = (int)margins.Right, cyBottomHeight = (int)margins.Bottom };
-         var result = InteropMethods.DwmExtendFrameIntoClientArea(hWnd, ref nativeMargins);
-         return result;
+         return api.ExtendFrameIntoClientArea(hWnd, (int)margins.Left, (int)margins.Right, (int)margins.Top, (int)margins.Bottom);
       }
 
 

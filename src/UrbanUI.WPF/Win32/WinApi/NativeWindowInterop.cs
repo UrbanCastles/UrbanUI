@@ -66,7 +66,7 @@ namespace UrbanUI.WPF.Win32.WinApi
             throw new Exception("Window Handle is not initialized yet.");
       }
 
-      private IntPtr HwndSourceHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+      internal IntPtr HwndSourceHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
       {
          switch (msg)
          {
@@ -201,6 +201,17 @@ namespace UrbanUI.WPF.Win32.WinApi
             case InteropValues.WM_THEMECHANGED:
             case InteropValues.WM_DWMCOMPOSITIONCHANGED:
                this._windowSource?.QueueBackdropRefresh();
+               handled = false;
+               break;
+
+            case InteropValues.WM_ENTERSIZEMOVE:
+               // DragMove and edge resizing both run the modal move loop; use a lighter material while it runs.
+               this._windowSource?.OnSizeMoveChanged(true);
+               handled = false;
+               break;
+
+            case InteropValues.WM_EXITSIZEMOVE:
+               this._windowSource?.OnSizeMoveChanged(false);
                handled = false;
                break;
 

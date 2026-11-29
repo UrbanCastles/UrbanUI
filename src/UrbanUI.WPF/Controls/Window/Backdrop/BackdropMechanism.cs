@@ -12,7 +12,7 @@ namespace UrbanUI.WPF.Controls.Window
       /// <summary>DWMWA_MICA_EFFECT (Windows 11 21H2).</summary>
       LegacyMica,
 
-      /// <summary>Accent-policy blur behind (Windows 10 and later).</summary>
+      /// <summary>Accent policy: transparent gradient, blur-behind or acrylic blur-behind (Windows 10 and later).</summary>
       AccentBlur
    }
 }

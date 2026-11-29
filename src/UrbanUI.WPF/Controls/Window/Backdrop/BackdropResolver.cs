@@ -12,8 +12,11 @@ namespace UrbanUI.WPF.Controls.Window
       internal const string AllowsTransparencyReason = "AllowsTransparency";
       internal const string MaterialRequiresWindows11Reason = "MaterialRequiresWindows11";
       internal const string BlurRequiresWindows10Reason = "BlurRequiresWindows10";
+      internal const string AcrylicBlurRequiresWindows10_1803Reason = "AcrylicBlurRequiresWindows10_1803";
 
       private const double BlurTintOpacity = 0.6;
+      private const double AcrylicBlurTintOpacity = 0.5;
+      private const double TransparentTintOpacity = 0.3;
 
       internal static BackdropPlan Resolve(WindowBackdropType requested, BackdropEnvironment env)
       {
@@ -33,11 +36,42 @@ namespace UrbanUI.WPF.Controls.Window
          {
             return new BackdropPlan(null, AllowsTransparencyReason);
          }
+         if (requested == WindowBackdropType.AcrylicBlur || requested == WindowBackdropType.Blur || requested == WindowBackdropType.Transparent)
+         {
+            return ResolveAccent(requested, env);
+         }
          if (requested == WindowBackdropType.Acrylic)
          {
             return ResolveAcrylic(env);
          }
          return ResolveMaterial(requested, env);
+      }
+
+      private static BackdropPlan ResolveAccent(WindowBackdropType requested, BackdropEnvironment env)
+      {
+         if (!OSVersionHelper.IsWin10OrGreater(env.OsVersion))
+         {
+            return new BackdropPlan(null, BlurRequiresWindows10Reason);
+         }
+         var blur = new BackdropStep(BackdropMechanism.AccentBlur, InteropValues.ACCENT_ENABLE_BLURBEHIND, WindowBackdropType.Blur, BlurTintOpacity);
+         switch (requested)
+         {
+            case WindowBackdropType.Blur:
+               return new BackdropPlan(new[] { blur }, null);
+            case WindowBackdropType.Transparent:
+               var transparent = new BackdropStep(BackdropMechanism.AccentBlur, InteropValues.ACCENT_ENABLE_TRANSPARENTGRADIENT, WindowBackdropType.Transparent, TransparentTintOpacity,
+                                                  InteropValues.ACCENT_FLAG_USE_GRADIENT_COLOR, 0u, null);
+               return new BackdropPlan(new[] { transparent }, null);
+            default:
+               if (!OSVersionHelper.IsWin10_1803OrGreater(env.OsVersion))
+               {
+                  return new BackdropPlan(new[] { blur }, AcrylicBlurRequiresWindows10_1803Reason);
+               }
+               // Alpha 1/255 rather than 0: some builds draw a fully transparent acrylic gradient inconsistently.
+               var acrylic = new BackdropStep(BackdropMechanism.AccentBlur, InteropValues.ACCENT_ENABLE_ACRYLICBLURBEHIND, WindowBackdropType.AcrylicBlur, AcrylicBlurTintOpacity,
+                                              0, 0x01000000u, InteropValues.ACCENT_ENABLE_BLURBEHIND);
+               return new BackdropPlan(new[] { acrylic, blur }, null);
+         }
       }
 
       private static BackdropPlan ResolveAcrylic(BackdropEnvironment env)

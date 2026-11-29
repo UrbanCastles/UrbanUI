@@ -26,12 +26,35 @@ namespace UrbanUI.WPF.Controls.Window
             {
                if (TryStep(hwnd, step, api))
                {
-                  return new BackdropResult(step.Result, step.Mechanism, step.AutoTintOpacity);
+                  return new BackdropResult(step.Result, step.Mechanism, step.AutoTintOpacity, step);
                }
                UrbanTrace.WarnOnce(logOwner, "Backdrop." + step.Mechanism + "." + step.Value, "Could not apply the " + step.Result + " backdrop using " + step.Mechanism + ".");
             }
          }
          return new BackdropResult(WindowBackdropType.None, BackdropMechanism.None, 1.0);
+      }
+
+      /// <summary>
+      /// Swaps the accent state of an active step for the lighter one while the window is moved or sized.
+      /// Returns true when a native call was made.
+      /// </summary>
+      /// <param name="hwnd">The window handle.</param>
+      /// <param name="step">The step currently applied.</param>
+      /// <param name="moving">True when a move or size loop starts, false when it ends.</param>
+      /// <param name="api">The native call surface.</param>
+      /// <param name="logOwner">Instance used to log a failure once; null logs every failure.</param>
+      internal static bool ApplyMotionState(IntPtr hwnd, BackdropStep step, bool moving, IDwmApi api, object logOwner = null)
+      {
+         if (step.Mechanism != BackdropMechanism.AccentBlur || step.MotionValue == null || hwnd == IntPtr.Zero)
+         {
+            return false;
+         }
+         int state = moving ? step.MotionValue.Value : step.Value;
+         if (!api.SetAccentPolicy(hwnd, state, step.AccentFlags, step.GradientColor))
+         {
+            UrbanTrace.WarnOnce(logOwner, "Backdrop.Motion", "Could not switch the " + step.Result + " backdrop to accent state " + state + " during a move or resize.");
+         }
+         return true;
       }
 
       private static void Reset(IntPtr hwnd, BackdropMechanism previous, IDwmApi api)
@@ -45,7 +68,7 @@ namespace UrbanUI.WPF.Controls.Window
                api.SetWindowAttribute(hwnd, InteropValues.DWMWA_MICA_EFFECT, 0);
                break;
             case BackdropMechanism.AccentBlur:
-               api.SetAccentPolicy(hwnd, InteropValues.ACCENT_DISABLED, 0);
+               api.SetAccentPolicy(hwnd, InteropValues.ACCENT_DISABLED, 0, 0);
                break;
          }
       }
@@ -59,7 +82,7 @@ namespace UrbanUI.WPF.Controls.Window
             case BackdropMechanism.LegacyMica:
                return api.SetWindowAttribute(hwnd, InteropValues.DWMWA_MICA_EFFECT, step.Value) == 0;
             case BackdropMechanism.AccentBlur:
-               return api.SetAccentPolicy(hwnd, step.Value, 0);
+               return api.SetAccentPolicy(hwnd, step.Value, step.AccentFlags, step.GradientColor);
             default:
                return false;
          }

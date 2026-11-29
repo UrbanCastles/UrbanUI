@@ -120,6 +120,9 @@
       internal const int WCA_ACCENT_POLICY = 19;
       internal const int ACCENT_DISABLED = 0;
       internal const int ACCENT_ENABLE_BLURBEHIND = 3;
+      internal const int ACCENT_ENABLE_TRANSPARENTGRADIENT = 2;
+      internal const int ACCENT_ENABLE_ACRYLICBLURBEHIND = 4;
+      internal const int ACCENT_FLAG_USE_GRADIENT_COLOR = 2;
       internal const int WM_SETTINGCHANGE = 0x001A;
       internal const int WM_THEMECHANGED = 0x031A;
       internal const int WM_DWMCOMPOSITIONCHANGED = 0x031E;
