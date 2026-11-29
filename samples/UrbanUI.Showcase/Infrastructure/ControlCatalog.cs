@@ -16,7 +16,7 @@ namespace UrbanUI.Showcase.Infrastructure
          {
             Id = "home", Title = "Home", Category = "Overview", Icon = UrbanIcons.Home, PageType = typeof(HomePage),
             Summary = "A glass city that follows the theme, and a map of every district.",
-            Covers = new[] { typeof(Card), typeof(Badge), typeof(Hyperlink) },
+            Covers = new[] { typeof(SettingsCard), typeof(Badge), typeof(Hyperlink) },
             Keywords = new[] { "start", "skyline", "overview" }
          },
          new CatalogEntry

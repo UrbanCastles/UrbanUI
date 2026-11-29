@@ -86,4 +86,44 @@
     <SolidColorBrush x:Key="UrbanUI.Brush.Avatar.6" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
     <x:Static x:Key="UrbanUI.Color.Avatar.7" Member="SystemColors.HighlightColor"/>
     <SolidColorBrush x:Key="UrbanUI.Brush.Avatar.7" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Control.Subtle.Hover" Member="SystemColors.ControlColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Control.Subtle.Hover" Color="{DynamicResource {x:Static SystemColors.ControlColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Control.Subtle.Pressed" Member="SystemColors.ControlColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Control.Subtle.Pressed" Color="{DynamicResource {x:Static SystemColors.ControlColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Status.Success.Background.Hover" Member="SystemColors.WindowColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Success.Background.Hover" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Status.Success.Background.Pressed" Member="SystemColors.WindowColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Success.Background.Pressed" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Status.Warning.Background.Hover" Member="SystemColors.WindowColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Warning.Background.Hover" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Status.Warning.Background.Pressed" Member="SystemColors.WindowColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Warning.Background.Pressed" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Status.Danger.Background.Hover" Member="SystemColors.WindowColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Danger.Background.Hover" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Status.Danger.Background.Pressed" Member="SystemColors.WindowColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Danger.Background.Pressed" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Status.Info.Background.Hover" Member="SystemColors.WindowColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Info.Background.Hover" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Status.Info.Background.Pressed" Member="SystemColors.WindowColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Info.Background.Pressed" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Appearance.Light.Background" Member="SystemColors.ControlColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Appearance.Light.Background" Color="{DynamicResource {x:Static SystemColors.ControlColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Appearance.Light.Background.Hover" Member="SystemColors.ControlColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Appearance.Light.Background.Hover" Color="{DynamicResource {x:Static SystemColors.ControlColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Appearance.Light.Background.Pressed" Member="SystemColors.ControlColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Appearance.Light.Background.Pressed" Color="{DynamicResource {x:Static SystemColors.ControlColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Appearance.Light.Foreground" Member="SystemColors.ControlTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Appearance.Light.Foreground" Color="{DynamicResource {x:Static SystemColors.ControlTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Appearance.Dark.Background" Member="SystemColors.ControlColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Appearance.Dark.Background" Color="{DynamicResource {x:Static SystemColors.ControlColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Appearance.Dark.Background.Hover" Member="SystemColors.ControlColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Appearance.Dark.Background.Hover" Color="{DynamicResource {x:Static SystemColors.ControlColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Appearance.Dark.Background.Pressed" Member="SystemColors.ControlColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Appearance.Dark.Background.Pressed" Color="{DynamicResource {x:Static SystemColors.ControlColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Appearance.Dark.Foreground" Member="SystemColors.ControlTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Appearance.Dark.Foreground" Color="{DynamicResource {x:Static SystemColors.ControlTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Avatar.Foreground" Member="SystemColors.HighlightTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Avatar.Foreground" Color="{DynamicResource {x:Static SystemColors.HighlightTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Shadow" Member="SystemColors.ControlDarkDarkColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Shadow" Color="{DynamicResource {x:Static SystemColors.ControlDarkDarkColorKey}}"/>
 </ResourceDictionary>

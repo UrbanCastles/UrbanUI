@@ -58,7 +58,7 @@
                 <sc:ExampleBlock.Xaml><![CDATA[
 <StackPanel Width="360">
     <urban:ClipBorder CornerRadius="16" Height="80" Background="{DynamicResource UrbanUI.Brush.Accent}">
-        <Rectangle Fill="#40FFFFFF" Width="120" HorizontalAlignment="Left"/>
+        <Rectangle Fill="{DynamicResource UrbanUI.Brush.Accent.Foreground}" Opacity="0.25" Width="120" HorizontalAlignment="Left"/>
     </urban:ClipBorder>
     <Separator Margin="0,12"/>
     <urban:ContentPresenter Content="Presented content"/>

@@ -8,8 +8,9 @@ using System.Windows.Shapes;
 using UrbanUI.WPF.Themes;
 namespace UrbanUI.Showcase.Controls
 {
-   /// <summary>A vector city skyline that is night in the dark theme and dawn in the light theme.</summary>
+   /// <summary>A vector city skyline that is night in the dark theme and dawn in the light theme. In high contrast it steps aside and shows a plain surface.</summary>
    [TemplatePart(Name = "PART_Host", Type = typeof(Border))]
+   [TemplatePart(Name = "PART_Frame", Type = typeof(Border))]
    public class SkylineView : Control
    {
       private const double CanvasWidth = 1200;
@@ -17,6 +18,7 @@ namespace UrbanUI.Showcase.Controls
       private const int BuildingCount = 14;
       private const int StarCount = 60;
       private const int TwinkleCount = 12;
+      private const string SkyBottomKey = "Showcase.Sky.Bottom";
       private static readonly Color WarmLight = Color.FromRgb(0xFF, 0xC6, 0x6B);
       private static readonly string[] BuildingKeys = { "Showcase.Building.Back", "Showcase.Building.Mid", "Showcase.Building.Front" };
       private readonly List<Rectangle> _litWindows = new List<Rectangle>();
@@ -25,6 +27,8 @@ namespace UrbanUI.Showcase.Controls
       private Canvas _day;
       private Canvas _nightWindows;
       private Canvas _dayWindows;
+      private Canvas _scene;
+      private Border _frame;
       private bool _subscribed;
       static SkylineView()
       {
@@ -40,6 +44,7 @@ namespace UrbanUI.Showcase.Controls
       public override void OnApplyTemplate()
       {
          base.OnApplyTemplate();
+         _frame = GetTemplateChild("PART_Frame") as Border;
          if (GetTemplateChild("PART_Host") is Border host)
          {
             host.Child = BuildScene();
@@ -77,12 +82,19 @@ namespace UrbanUI.Showcase.Controls
       {
          get { return ThemeManager.ActualMode != UrbanThemeMode.Light; }
       }
+      private static bool IsPlain
+      {
+         get { return ThemeManager.ActualMode == UrbanThemeMode.HighContrast; }
+      }
       private void ApplyMode(bool animate)
       {
          if (_night == null)
          {
             return;
          }
+         // The art keeps its own colors, so in high contrast it is hidden and the frame takes the system surface.
+         _scene.Visibility = IsPlain ? Visibility.Collapsed : Visibility.Visible;
+         _frame?.SetResourceReference(Border.BackgroundProperty, IsPlain ? UrbanResourceKeys.SurfaceLayerBrush : SkyBottomKey);
          double night = IsNight ? 1 : 0;
          FadeTo(_night, night, animate);
          FadeTo(_nightWindows, night, animate);
@@ -176,6 +188,7 @@ namespace UrbanUI.Showcase.Controls
             _twinklers.Add(_litWindows[random.Next(_litWindows.Count)]);
          }
          var root = new Canvas { Width = CanvasWidth, Height = CanvasHeight, ClipToBounds = true };
+         _scene = root;
          root.Children.Add(_night);
          root.Children.Add(_day);
          root.Children.Add(buildings);

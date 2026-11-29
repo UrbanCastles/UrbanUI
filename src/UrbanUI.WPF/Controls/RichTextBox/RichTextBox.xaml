@@ -24,10 +24,10 @@
                     <Condition Property="IsMouseOver" Value="True" />
                     <Condition Property="IsFocused" Value="False" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Background" Value="{DynamicResource TextControlBackgroundPointerOver}" />
+                <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Hover}" />
             </MultiTrigger>
             <Trigger Property="IsFocused" Value="True">
-                <Setter Property="Background" Value="{DynamicResource TextControlBackgroundFocused}" />
+                <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill}" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -37,15 +37,16 @@
         <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="{DynamicResource UrbanUI.FontFamily.Text}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="MinHeight" Value="40" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="OverridesDefaultStyle" Value="True" />
-        <Setter Property="CaretBrush" Value="{DynamicResource TextControlForeground}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource TextControlForeground}" />
-        <Setter Property="Background" Value="{DynamicResource TextControlBackground}" />
-        <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource UrbanUI.Brush.Control.StrokeStrong}" />
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
+        <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill}" />
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource UrbanUI.Style.FocusVisual}" />
         <Setter Property="Template" Value="{StaticResource RTBContentTemplateStyle}"/>
     </Style>
 

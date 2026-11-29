@@ -16,7 +16,7 @@
         <urban:NavigationView x:Name="Navigation" OpenPaneLength="240" CompactModeThresholdWidth="1000">
             <urban:NavigationView.PaneHeader>
                 <StackPanel Orientation="Horizontal" Margin="12,8,0,8">
-                    <Path Data="{x:Static urban:UrbanIcons.Glass}" Stroke="{DynamicResource UrbanUI.Brush.Accent}" StrokeThickness="1.5" Width="16" Height="16" Stretch="None" VerticalAlignment="Center"/>
+                    <Path Data="{x:Static urban:UrbanIcons.Glass}" Stroke="{DynamicResource UrbanUI.Brush.Accent.Text}" StrokeThickness="1.5" Width="16" Height="16" Stretch="None" VerticalAlignment="Center"/>
                     <TextBlock Text="UrbanUI" Style="{DynamicResource UrbanUI.Text.BodyStrong}" Margin="10,0,0,0" VerticalAlignment="Center"/>
                 </StackPanel>
             </urban:NavigationView.PaneHeader>

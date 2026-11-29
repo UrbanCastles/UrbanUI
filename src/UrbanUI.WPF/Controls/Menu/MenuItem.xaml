@@ -674,7 +674,7 @@
                         Margin="10,0,8,0"
                         VerticalAlignment="Center"
                         FontSize="11"
-                        Foreground="Gray"
+                        Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
                         Text="{TemplateBinding InputGestureText}" />
 
 
@@ -1045,15 +1045,15 @@
             </Trigger>
             <Trigger Property="Role" Value="SubmenuHeader">
                 <Setter Property="Template" Value="{StaticResource MenuItem.SubMenuHeaderControlTemplateStyle}" />
-                <Setter Property="Foreground" Value="#292929" />
-                <Setter Property="MouseEnterBackground" Value="#eff6fc" />
-                <Setter Property="MousePressedBackground" Value="#DCEEFD" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
+                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}" />
+                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
             </Trigger>
             <Trigger Property="Role" Value="SubmenuItem">
                 <Setter Property="Template" Value="{StaticResource MenuItem.SubMenuItemControlTemplateStyle}" />
-                <Setter Property="Foreground" Value="#292929" />
-                <Setter Property="MouseEnterBackground" Value="#eff6fc" />
-                <Setter Property="MousePressedBackground" Value="#DCEEFD" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
+                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}" />
+                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
             </Trigger>
         </Style.Triggers>
     </Style>

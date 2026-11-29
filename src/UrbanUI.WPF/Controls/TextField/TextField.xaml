@@ -12,7 +12,7 @@
                 <Border x:Name="Frame"
                         CornerRadius="{TemplateBinding CornerRadius}"
                         Background="{DynamicResource UrbanUI.Brush.Control.Fill}"
-                        BorderBrush="{DynamicResource UrbanUI.Brush.Control.Stroke}"
+                        BorderBrush="{DynamicResource UrbanUI.Brush.Control.StrokeStrong}"
                         BorderThickness="1"/>
                 <Border x:Name="Underline"
                         Height="2" VerticalAlignment="Bottom"

@@ -34,11 +34,23 @@
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                     <ContentPresenter x:Name="HeaderHost"
                                       Content="{TemplateBinding Header}"
-                                      TextElement.Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+                                      TextElement.Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}">
+                        <ContentPresenter.Resources>
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Setter Property="TextWrapping" Value="Wrap"/>
+                            </Style>
+                        </ContentPresenter.Resources>
+                    </ContentPresenter>
                     <ContentPresenter x:Name="DescriptionHost"
                                       Content="{TemplateBinding Description}"
                                       TextElement.FontSize="{DynamicResource UrbanUI.FontSize.Caption}"
-                                      TextElement.Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
+                                      TextElement.Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}">
+                        <ContentPresenter.Resources>
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Setter Property="TextWrapping" Value="Wrap"/>
+                            </Style>
+                        </ContentPresenter.Resources>
+                    </ContentPresenter>
                 </StackPanel>
                 <ContentPresenter x:Name="ContentHost"
                                   Grid.Column="2"

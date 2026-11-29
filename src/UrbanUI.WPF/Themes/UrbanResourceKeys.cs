@@ -177,6 +177,86 @@ namespace UrbanUI.WPF.Themes
       public const string Avatar7Brush = "UrbanUI.Brush.Avatar.7";
       /// <summary>Color key <c>UrbanUI.Color.Avatar.7</c>.</summary>
       public const string Avatar7Color = "UrbanUI.Color.Avatar.7";
+      /// <summary>Brush key <c>UrbanUI.Brush.Control.Subtle.Hover</c>.</summary>
+      public const string ControlSubtleHoverBrush = "UrbanUI.Brush.Control.Subtle.Hover";
+      /// <summary>Color key <c>UrbanUI.Color.Control.Subtle.Hover</c>.</summary>
+      public const string ControlSubtleHoverColor = "UrbanUI.Color.Control.Subtle.Hover";
+      /// <summary>Brush key <c>UrbanUI.Brush.Control.Subtle.Pressed</c>.</summary>
+      public const string ControlSubtlePressedBrush = "UrbanUI.Brush.Control.Subtle.Pressed";
+      /// <summary>Color key <c>UrbanUI.Color.Control.Subtle.Pressed</c>.</summary>
+      public const string ControlSubtlePressedColor = "UrbanUI.Color.Control.Subtle.Pressed";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Success.Background.Hover</c>.</summary>
+      public const string StatusSuccessBackgroundHoverBrush = "UrbanUI.Brush.Status.Success.Background.Hover";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Success.Background.Hover</c>.</summary>
+      public const string StatusSuccessBackgroundHoverColor = "UrbanUI.Color.Status.Success.Background.Hover";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Success.Background.Pressed</c>.</summary>
+      public const string StatusSuccessBackgroundPressedBrush = "UrbanUI.Brush.Status.Success.Background.Pressed";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Success.Background.Pressed</c>.</summary>
+      public const string StatusSuccessBackgroundPressedColor = "UrbanUI.Color.Status.Success.Background.Pressed";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Warning.Background.Hover</c>.</summary>
+      public const string StatusWarningBackgroundHoverBrush = "UrbanUI.Brush.Status.Warning.Background.Hover";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Warning.Background.Hover</c>.</summary>
+      public const string StatusWarningBackgroundHoverColor = "UrbanUI.Color.Status.Warning.Background.Hover";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Warning.Background.Pressed</c>.</summary>
+      public const string StatusWarningBackgroundPressedBrush = "UrbanUI.Brush.Status.Warning.Background.Pressed";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Warning.Background.Pressed</c>.</summary>
+      public const string StatusWarningBackgroundPressedColor = "UrbanUI.Color.Status.Warning.Background.Pressed";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Danger.Background.Hover</c>.</summary>
+      public const string StatusDangerBackgroundHoverBrush = "UrbanUI.Brush.Status.Danger.Background.Hover";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Danger.Background.Hover</c>.</summary>
+      public const string StatusDangerBackgroundHoverColor = "UrbanUI.Color.Status.Danger.Background.Hover";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Danger.Background.Pressed</c>.</summary>
+      public const string StatusDangerBackgroundPressedBrush = "UrbanUI.Brush.Status.Danger.Background.Pressed";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Danger.Background.Pressed</c>.</summary>
+      public const string StatusDangerBackgroundPressedColor = "UrbanUI.Color.Status.Danger.Background.Pressed";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Info.Background.Hover</c>.</summary>
+      public const string StatusInfoBackgroundHoverBrush = "UrbanUI.Brush.Status.Info.Background.Hover";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Info.Background.Hover</c>.</summary>
+      public const string StatusInfoBackgroundHoverColor = "UrbanUI.Color.Status.Info.Background.Hover";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Info.Background.Pressed</c>.</summary>
+      public const string StatusInfoBackgroundPressedBrush = "UrbanUI.Brush.Status.Info.Background.Pressed";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Info.Background.Pressed</c>.</summary>
+      public const string StatusInfoBackgroundPressedColor = "UrbanUI.Color.Status.Info.Background.Pressed";
+      /// <summary>Brush key <c>UrbanUI.Brush.Appearance.Light.Background</c>.</summary>
+      public const string AppearanceLightBackgroundBrush = "UrbanUI.Brush.Appearance.Light.Background";
+      /// <summary>Color key <c>UrbanUI.Color.Appearance.Light.Background</c>.</summary>
+      public const string AppearanceLightBackgroundColor = "UrbanUI.Color.Appearance.Light.Background";
+      /// <summary>Brush key <c>UrbanUI.Brush.Appearance.Light.Background.Hover</c>.</summary>
+      public const string AppearanceLightBackgroundHoverBrush = "UrbanUI.Brush.Appearance.Light.Background.Hover";
+      /// <summary>Color key <c>UrbanUI.Color.Appearance.Light.Background.Hover</c>.</summary>
+      public const string AppearanceLightBackgroundHoverColor = "UrbanUI.Color.Appearance.Light.Background.Hover";
+      /// <summary>Brush key <c>UrbanUI.Brush.Appearance.Light.Background.Pressed</c>.</summary>
+      public const string AppearanceLightBackgroundPressedBrush = "UrbanUI.Brush.Appearance.Light.Background.Pressed";
+      /// <summary>Color key <c>UrbanUI.Color.Appearance.Light.Background.Pressed</c>.</summary>
+      public const string AppearanceLightBackgroundPressedColor = "UrbanUI.Color.Appearance.Light.Background.Pressed";
+      /// <summary>Brush key <c>UrbanUI.Brush.Appearance.Light.Foreground</c>.</summary>
+      public const string AppearanceLightForegroundBrush = "UrbanUI.Brush.Appearance.Light.Foreground";
+      /// <summary>Color key <c>UrbanUI.Color.Appearance.Light.Foreground</c>.</summary>
+      public const string AppearanceLightForegroundColor = "UrbanUI.Color.Appearance.Light.Foreground";
+      /// <summary>Brush key <c>UrbanUI.Brush.Appearance.Dark.Background</c>.</summary>
+      public const string AppearanceDarkBackgroundBrush = "UrbanUI.Brush.Appearance.Dark.Background";
+      /// <summary>Color key <c>UrbanUI.Color.Appearance.Dark.Background</c>.</summary>
+      public const string AppearanceDarkBackgroundColor = "UrbanUI.Color.Appearance.Dark.Background";
+      /// <summary>Brush key <c>UrbanUI.Brush.Appearance.Dark.Background.Hover</c>.</summary>
+      public const string AppearanceDarkBackgroundHoverBrush = "UrbanUI.Brush.Appearance.Dark.Background.Hover";
+      /// <summary>Color key <c>UrbanUI.Color.Appearance.Dark.Background.Hover</c>.</summary>
+      public const string AppearanceDarkBackgroundHoverColor = "UrbanUI.Color.Appearance.Dark.Background.Hover";
+      /// <summary>Brush key <c>UrbanUI.Brush.Appearance.Dark.Background.Pressed</c>.</summary>
+      public const string AppearanceDarkBackgroundPressedBrush = "UrbanUI.Brush.Appearance.Dark.Background.Pressed";
+      /// <summary>Color key <c>UrbanUI.Color.Appearance.Dark.Background.Pressed</c>.</summary>
+      public const string AppearanceDarkBackgroundPressedColor = "UrbanUI.Color.Appearance.Dark.Background.Pressed";
+      /// <summary>Brush key <c>UrbanUI.Brush.Appearance.Dark.Foreground</c>.</summary>
+      public const string AppearanceDarkForegroundBrush = "UrbanUI.Brush.Appearance.Dark.Foreground";
+      /// <summary>Color key <c>UrbanUI.Color.Appearance.Dark.Foreground</c>.</summary>
+      public const string AppearanceDarkForegroundColor = "UrbanUI.Color.Appearance.Dark.Foreground";
+      /// <summary>Brush key <c>UrbanUI.Brush.Avatar.Foreground</c>.</summary>
+      public const string AvatarForegroundBrush = "UrbanUI.Brush.Avatar.Foreground";
+      /// <summary>Color key <c>UrbanUI.Color.Avatar.Foreground</c>.</summary>
+      public const string AvatarForegroundColor = "UrbanUI.Color.Avatar.Foreground";
+      /// <summary>Brush key <c>UrbanUI.Brush.Shadow</c>.</summary>
+      public const string ShadowBrush = "UrbanUI.Brush.Shadow";
+      /// <summary>Color key <c>UrbanUI.Color.Shadow</c>.</summary>
+      public const string ShadowColor = "UrbanUI.Color.Shadow";
       /// <summary>Resource key <c>UrbanUI.CornerRadius.Small</c>.</summary>
       public const string CornerRadiusSmall = "UrbanUI.CornerRadius.Small";
       /// <summary>Resource key <c>UrbanUI.CornerRadius.Control</c>.</summary>
@@ -185,6 +265,12 @@ namespace UrbanUI.WPF.Themes
       public const string CornerRadiusOverlay = "UrbanUI.CornerRadius.Overlay";
       /// <summary>Resource key <c>UrbanUI.Size.ControlHeight</c>.</summary>
       public const string SizeControlHeight = "UrbanUI.Size.ControlHeight";
+      /// <summary>Resource key <c>UrbanUI.Size.Icon.Small</c>: the 16 DIP icon size.</summary>
+      public const string SizeIconSmall = "UrbanUI.Size.Icon.Small";
+      /// <summary>Resource key <c>UrbanUI.Size.Icon.Medium</c>: the 20 DIP icon size.</summary>
+      public const string SizeIconMedium = "UrbanUI.Size.Icon.Medium";
+      /// <summary>Resource key <c>UrbanUI.Size.Icon.Large</c>: the 24 DIP icon size.</summary>
+      public const string SizeIconLarge = "UrbanUI.Size.Icon.Large";
       /// <summary>Resource key <c>UrbanUI.Thickness.Focus</c>.</summary>
       public const string ThicknessFocus = "UrbanUI.Thickness.Focus";
       /// <summary>Resource key <c>UrbanUI.FontFamily.Text</c>.</summary>

@@ -5,7 +5,7 @@ using UrbanUI.Showcase.Infrastructure;
 using UrbanUI.WPF.Controls;
 namespace UrbanUI.Showcase.Pages
 {
-   /// <summary>The home page with the skyline and a tile for every other page.</summary>
+   /// <summary>The home page with the skyline and a clickable row for every other page.</summary>
    public partial class HomePage : UserControl
    {
       /// <summary>Creates the page.</summary>
@@ -20,15 +20,14 @@ namespace UrbanUI.Showcase.Pages
                continue;
             }
             count++;
-            var card = new Card
+            var card = new SettingsCard
             {
-               TitleText = entry.Title,
-               SubText = entry.Category,
-               MessageText = entry.Summary,
-               IconPath = entry.Icon,
-               Width = 240,
-               Height = 150,
-               Margin = new Thickness(0, 0, 16, 16),
+               Header = entry.Title,
+               Description = entry.Summary,
+               HeaderIcon = entry.Icon,
+               IsClickEnabled = true,
+               Width = 468,
+               Margin = new Thickness(0, 0, 12, 12),
                Tag = entry.Id
             };
             card.Click += OnCardClick;

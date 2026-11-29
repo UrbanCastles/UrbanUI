@@ -13,7 +13,7 @@
                 BorderThickness="1"
                 SnapsToDevicePixels="True">
             <Border.Effect>
-                <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.28" Color="Black"/>
+                <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.28" Color="{DynamicResource UrbanUI.Color.Shadow}"/>
             </Border.Effect>
             <Grid>
                 <Grid.ColumnDefinitions>

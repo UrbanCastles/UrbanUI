@@ -7,16 +7,22 @@
         <StackPanel Margin="24,20,24,32" MaxWidth="1040" HorizontalAlignment="Stretch">
             <Grid Height="300" Margin="0,0,0,24">
                 <sc:SkylineView/>
-                <StackPanel VerticalAlignment="Top" Margin="32,28,32,0">
-                    <TextBlock Style="{DynamicResource UrbanUI.Text.Display}" Text="UrbanUI Skyline"/>
-                    <TextBlock Style="{DynamicResource UrbanUI.Text.Subtitle}" Text="A glass city for WPF. Change the theme and watch the sky follow."
-                               Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}" Margin="0,6,0,0" TextWrapping="Wrap"/>
-                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
-                        <urban:Badge Text="Glass" Margin="0,0,8,0"/>
-                        <urban:Badge x:Name="PageCount" Appearance="Neutral" Margin="0,0,16,0"/>
-                        <urban:Hyperlink Content="UrbanUI on GitHub" Link="https://github.com/UrbanCastles/UrbanUI"/>
+                <Border VerticalAlignment="Top" HorizontalAlignment="Left" Margin="24,24,24,0" Padding="24,16,28,20"
+                        CornerRadius="{DynamicResource UrbanUI.CornerRadius.Overlay}">
+                    <Border.Background>
+                        <SolidColorBrush Color="{DynamicResource UrbanUI.Color.Surface.Layer}" Opacity="0.82"/>
+                    </Border.Background>
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource UrbanUI.Text.Display}" Text="UrbanUI Skyline"/>
+                        <TextBlock Style="{DynamicResource UrbanUI.Text.Subtitle}" Text="A glass city for WPF. Change the theme and watch the sky follow."
+                                   Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                            <urban:Badge Text="Glass" Margin="0,0,8,0"/>
+                            <urban:Badge x:Name="PageCount" Appearance="Neutral" Margin="0,0,16,0"/>
+                            <urban:Hyperlink Content="UrbanUI on GitHub" Link="https://github.com/UrbanCastles/UrbanUI"/>
+                        </StackPanel>
                     </StackPanel>
-                </StackPanel>
+                </Border>
             </Grid>
             <TextBlock Style="{DynamicResource UrbanUI.Text.Title}" Text="Districts" Margin="0,0,0,12"/>
             <WrapPanel x:Name="Districts"/>

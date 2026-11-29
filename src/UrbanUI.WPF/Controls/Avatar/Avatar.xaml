@@ -9,13 +9,13 @@
                        HorizontalAlignment="Center" VerticalAlignment="Center"
                        FontWeight="SemiBold"
                        Text="{TemplateBinding DisplayInitials}"
-                       Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+                       Foreground="{DynamicResource UrbanUI.Brush.Avatar.Foreground}"/>
             <Path x:Name="PART_Person"
                   Width="16" Height="16"
                   Stretch="Uniform"
                   Visibility="Collapsed"
                   Data="{x:Static themes:UrbanIcons.Person}"
-                  Stroke="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                  Stroke="{DynamicResource UrbanUI.Brush.Avatar.Foreground}"
                   StrokeThickness="1.4"
                   StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
             <Ellipse x:Name="PART_Image" Visibility="Collapsed">

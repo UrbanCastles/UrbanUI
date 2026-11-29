@@ -38,7 +38,7 @@
                 <Border x:Name="Frame"
                         CornerRadius="{TemplateBinding CornerRadius}"
                         Background="{DynamicResource UrbanUI.Brush.Control.Fill}"
-                        BorderBrush="{DynamicResource UrbanUI.Brush.Control.Stroke}"
+                        BorderBrush="{DynamicResource UrbanUI.Brush.Control.StrokeStrong}"
                         BorderThickness="1"/>
                 <Border x:Name="Underline"
                         Height="2" VerticalAlignment="Bottom"
@@ -124,7 +124,7 @@
                             CornerRadius="{DynamicResource UrbanUI.CornerRadius.Overlay}"
                             Padding="0,4">
                         <Border.Effect>
-                            <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.28" Color="Black"/>
+                            <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.28" Color="{DynamicResource UrbanUI.Color.Shadow}"/>
                         </Border.Effect>
                         <ListBox x:Name="PART_SuggestionsList"
                                  Focusable="False"

@@ -28,7 +28,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type sc:SkylineView}">
-                    <Border ClipToBounds="True" CornerRadius="{DynamicResource UrbanUI.CornerRadius.Overlay}" Background="{DynamicResource Showcase.Sky.Bottom}">
+                    <Border x:Name="PART_Frame" ClipToBounds="True" CornerRadius="{DynamicResource UrbanUI.CornerRadius.Overlay}" Background="{DynamicResource Showcase.Sky.Bottom}">
                         <Viewbox Stretch="UniformToFill" VerticalAlignment="Bottom">
                             <Border x:Name="PART_Host" Width="1200" Height="360"/>
                         </Viewbox>
@@ -43,39 +43,40 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type sc:SwatchPicker}">
+                    <ControlTemplate.Resources>
+                        <Style x:Key="Showcase.SwatchStyle" TargetType="{x:Type RadioButton}">
+                            <Setter Property="Width" Value="28"/>
+                            <Setter Property="Height" Value="28"/>
+                            <Setter Property="OverridesDefaultStyle" Value="True"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type RadioButton}">
+                                        <Grid>
+                                            <Ellipse x:Name="Ring" Stroke="{DynamicResource UrbanUI.Brush.Text.Primary}" StrokeThickness="2" Opacity="0"/>
+                                            <Ellipse Margin="4" Fill="{TemplateBinding Background}"/>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Ring" Property="Opacity" Value="1"/>
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Ring" Property="Opacity" Value="0.5"/>
+                                            </Trigger>
+                                            <MultiTrigger>
+                                                <MultiTrigger.Conditions>
+                                                    <Condition Property="IsChecked" Value="True"/>
+                                                    <Condition Property="IsMouseOver" Value="True"/>
+                                                </MultiTrigger.Conditions>
+                                                <Setter TargetName="Ring" Property="Opacity" Value="1"/>
+                                            </MultiTrigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ControlTemplate.Resources>
                     <WrapPanel x:Name="PART_Panel" Orientation="Horizontal"/>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style x:Key="Showcase.SwatchStyle" TargetType="{x:Type RadioButton}">
-        <Setter Property="Width" Value="28"/>
-        <Setter Property="Height" Value="28"/>
-        <Setter Property="OverridesDefaultStyle" Value="True"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type RadioButton}">
-                    <Grid>
-                        <Ellipse x:Name="Ring" Stroke="{DynamicResource UrbanUI.Brush.Text.Primary}" StrokeThickness="2" Opacity="0"/>
-                        <Ellipse Margin="4" Fill="{TemplateBinding Background}"/>
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Ring" Property="Opacity" Value="1"/>
-                        </Trigger>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Ring" Property="Opacity" Value="0.5"/>
-                        </Trigger>
-                        <MultiTrigger>
-                            <MultiTrigger.Conditions>
-                                <Condition Property="IsChecked" Value="True"/>
-                                <Condition Property="IsMouseOver" Value="True"/>
-                            </MultiTrigger.Conditions>
-                            <Setter TargetName="Ring" Property="Opacity" Value="1"/>
-                        </MultiTrigger>
-                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

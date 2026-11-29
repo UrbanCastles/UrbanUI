@@ -104,7 +104,7 @@
                     TextElement.FontSize="{TemplateBinding FontSize}"
                     TextElement.Foreground="{TemplateBinding Foreground}">
                 <Border.Effect>
-                    <DropShadowEffect BlurRadius="32" ShadowDepth="8" Direction="270" Opacity="0.4" Color="Black"/>
+                    <DropShadowEffect BlurRadius="32" ShadowDepth="8" Direction="270" Opacity="0.4" Color="{DynamicResource UrbanUI.Color.Shadow}"/>
                 </Border.Effect>
                 <Grid>
                     <Grid.RowDefinitions>

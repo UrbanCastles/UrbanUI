@@ -59,7 +59,7 @@ namespace UrbanUI.Showcase.Pages
          content.Children.Add(chip);
          content.Children.Add(label);
          chip.HorizontalAlignment = HorizontalAlignment.Left;
-         var button = new Button { Content = content, Tag = key, Margin = new Thickness(0, 0, 8, 8), Padding = new Thickness(8), ToolTip = "Copy " + key };
+         var button = new UrbanUI.WPF.Controls.Button { Content = content, Tag = key, Margin = new Thickness(0, 0, 8, 8), Padding = new Thickness(8), ToolTip = "Copy " + key, ButtonAppearance = UrbanUI.WPF.Controls.ButtonAppearance.Transparent, CornerRadius = new CornerRadius(4) };
          button.Click += OnSwatchClick;
          return button;
       }
