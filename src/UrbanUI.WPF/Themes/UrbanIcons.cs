@@ -62,7 +62,7 @@ namespace UrbanUI.WPF.Themes
       public static Geometry Copy { get; } = Create("M5.5,5.5 L13.5,5.5 L13.5,13.5 L5.5,13.5 Z M2.5,10.5 L2.5,2.5 L10.5,2.5");
 
       /// <summary>Gets the Sun icon.</summary>
-      public static Geometry Sun { get; } = Create("M8,5 A3,3 0 1 1 8,11 A3,3 0 1 1 8,5 Z M8,1 L8,2.5 M8,13.5 L8,15 M1,8 L2.5,8 M13.5,8 L15,8 M3,3 L4,4 M12,12 L13,13 M3,13 L4,12 M12,4 L13,3");
+      public static Geometry Sun { get; } = Create("M8,5 A3,3 0 1 1 8,11 A3,3 0 1 1 8,5 Z M7.45,1 H8.55 V3.4 H7.45 Z M7.45,12.6 H8.55 V15 H7.45 Z M1,7.45 H3.4 V8.55 H1 Z M12.6,7.45 H15 V8.55 H12.6 Z M10.86,4.36 L11.64,5.14 L13.34,3.44 L12.56,2.66 Z M10.86,11.64 L11.64,10.86 L13.34,12.56 L12.56,13.34 Z M5.14,11.64 L4.36,10.86 L2.66,12.56 L3.44,13.34 Z M5.14,4.36 L4.36,5.14 L2.66,3.44 L3.44,2.66 Z");
 
       /// <summary>Gets the Moon icon.</summary>
       public static Geometry Moon { get; } = Create("M12.5,10.5 A5.5,5.5 0 1 1 6,3 A4.5,4.5 0 0 0 12.5,10.5 Z");
