@@ -185,7 +185,6 @@ namespace UrbanUI.WPF.Controls
       private PathIconer _iconControl;
       private ContentPresenter _contentHost;
 
-      private bool _templateApplied = false;
       private bool _manuallyTriggerUIEvents = false;
       static Button()
       {
@@ -206,7 +205,6 @@ namespace UrbanUI.WPF.Controls
 
          if (_mainBorder != null && _iconControl != null)
          {
-            _templateApplied = true;
 
             this.MouseEnter += delegate
             {

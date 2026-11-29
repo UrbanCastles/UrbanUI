@@ -1,0 +1,265 @@
+namespace UrbanUI.WPF.Themes
+{
+   /// <summary>
+   /// Resource keys of the UrbanUI theme. Brushes are <c>SolidColorBrush</c> resources and each has a matching <c>Color</c> resource.
+   /// </summary>
+   public static class UrbanResourceKeys
+   {
+      /// <summary>Brush key <c>UrbanUI.Brush.Accent</c>.</summary>
+      public const string AccentBrush = "UrbanUI.Brush.Accent";
+      /// <summary>Color key <c>UrbanUI.Color.Accent</c>.</summary>
+      public const string AccentColor = "UrbanUI.Color.Accent";
+      /// <summary>Brush key <c>UrbanUI.Brush.Accent.Hover</c>.</summary>
+      public const string AccentHoverBrush = "UrbanUI.Brush.Accent.Hover";
+      /// <summary>Color key <c>UrbanUI.Color.Accent.Hover</c>.</summary>
+      public const string AccentHoverColor = "UrbanUI.Color.Accent.Hover";
+      /// <summary>Brush key <c>UrbanUI.Brush.Accent.Pressed</c>.</summary>
+      public const string AccentPressedBrush = "UrbanUI.Brush.Accent.Pressed";
+      /// <summary>Color key <c>UrbanUI.Color.Accent.Pressed</c>.</summary>
+      public const string AccentPressedColor = "UrbanUI.Color.Accent.Pressed";
+      /// <summary>Brush key <c>UrbanUI.Brush.Accent.Foreground</c>.</summary>
+      public const string AccentForegroundBrush = "UrbanUI.Brush.Accent.Foreground";
+      /// <summary>Color key <c>UrbanUI.Color.Accent.Foreground</c>.</summary>
+      public const string AccentForegroundColor = "UrbanUI.Color.Accent.Foreground";
+      /// <summary>Brush key <c>UrbanUI.Brush.Accent.Text</c>.</summary>
+      public const string AccentTextBrush = "UrbanUI.Brush.Accent.Text";
+      /// <summary>Color key <c>UrbanUI.Color.Accent.Text</c>.</summary>
+      public const string AccentTextColor = "UrbanUI.Color.Accent.Text";
+      /// <summary>Brush key <c>UrbanUI.Brush.Accent.Subtle</c>.</summary>
+      public const string AccentSubtleBrush = "UrbanUI.Brush.Accent.Subtle";
+      /// <summary>Color key <c>UrbanUI.Color.Accent.Subtle</c>.</summary>
+      public const string AccentSubtleColor = "UrbanUI.Color.Accent.Subtle";
+      /// <summary>Brush key <c>UrbanUI.Brush.Surface.Window</c>.</summary>
+      public const string SurfaceWindowBrush = "UrbanUI.Brush.Surface.Window";
+      /// <summary>Color key <c>UrbanUI.Color.Surface.Window</c>.</summary>
+      public const string SurfaceWindowColor = "UrbanUI.Color.Surface.Window";
+      /// <summary>Brush key <c>UrbanUI.Brush.Surface.Pane</c>.</summary>
+      public const string SurfacePaneBrush = "UrbanUI.Brush.Surface.Pane";
+      /// <summary>Color key <c>UrbanUI.Color.Surface.Pane</c>.</summary>
+      public const string SurfacePaneColor = "UrbanUI.Color.Surface.Pane";
+      /// <summary>Brush key <c>UrbanUI.Brush.Surface.Layer</c>.</summary>
+      public const string SurfaceLayerBrush = "UrbanUI.Brush.Surface.Layer";
+      /// <summary>Color key <c>UrbanUI.Color.Surface.Layer</c>.</summary>
+      public const string SurfaceLayerColor = "UrbanUI.Color.Surface.Layer";
+      /// <summary>Brush key <c>UrbanUI.Brush.Surface.LayerAlt</c>.</summary>
+      public const string SurfaceLayerAltBrush = "UrbanUI.Brush.Surface.LayerAlt";
+      /// <summary>Color key <c>UrbanUI.Color.Surface.LayerAlt</c>.</summary>
+      public const string SurfaceLayerAltColor = "UrbanUI.Color.Surface.LayerAlt";
+      /// <summary>Brush key <c>UrbanUI.Brush.Surface.Overlay</c>.</summary>
+      public const string SurfaceOverlayBrush = "UrbanUI.Brush.Surface.Overlay";
+      /// <summary>Color key <c>UrbanUI.Color.Surface.Overlay</c>.</summary>
+      public const string SurfaceOverlayColor = "UrbanUI.Color.Surface.Overlay";
+      /// <summary>Brush key <c>UrbanUI.Brush.Surface.Smoke</c>.</summary>
+      public const string SurfaceSmokeBrush = "UrbanUI.Brush.Surface.Smoke";
+      /// <summary>Color key <c>UrbanUI.Color.Surface.Smoke</c>.</summary>
+      public const string SurfaceSmokeColor = "UrbanUI.Color.Surface.Smoke";
+      /// <summary>Brush key <c>UrbanUI.Brush.Text.Primary</c>.</summary>
+      public const string TextPrimaryBrush = "UrbanUI.Brush.Text.Primary";
+      /// <summary>Color key <c>UrbanUI.Color.Text.Primary</c>.</summary>
+      public const string TextPrimaryColor = "UrbanUI.Color.Text.Primary";
+      /// <summary>Brush key <c>UrbanUI.Brush.Text.Secondary</c>.</summary>
+      public const string TextSecondaryBrush = "UrbanUI.Brush.Text.Secondary";
+      /// <summary>Color key <c>UrbanUI.Color.Text.Secondary</c>.</summary>
+      public const string TextSecondaryColor = "UrbanUI.Color.Text.Secondary";
+      /// <summary>Brush key <c>UrbanUI.Brush.Text.Disabled</c>.</summary>
+      public const string TextDisabledBrush = "UrbanUI.Brush.Text.Disabled";
+      /// <summary>Color key <c>UrbanUI.Color.Text.Disabled</c>.</summary>
+      public const string TextDisabledColor = "UrbanUI.Color.Text.Disabled";
+      /// <summary>Brush key <c>UrbanUI.Brush.Control.Fill</c>.</summary>
+      public const string ControlFillBrush = "UrbanUI.Brush.Control.Fill";
+      /// <summary>Color key <c>UrbanUI.Color.Control.Fill</c>.</summary>
+      public const string ControlFillColor = "UrbanUI.Color.Control.Fill";
+      /// <summary>Brush key <c>UrbanUI.Brush.Control.Fill.Hover</c>.</summary>
+      public const string ControlFillHoverBrush = "UrbanUI.Brush.Control.Fill.Hover";
+      /// <summary>Color key <c>UrbanUI.Color.Control.Fill.Hover</c>.</summary>
+      public const string ControlFillHoverColor = "UrbanUI.Color.Control.Fill.Hover";
+      /// <summary>Brush key <c>UrbanUI.Brush.Control.Fill.Pressed</c>.</summary>
+      public const string ControlFillPressedBrush = "UrbanUI.Brush.Control.Fill.Pressed";
+      /// <summary>Color key <c>UrbanUI.Color.Control.Fill.Pressed</c>.</summary>
+      public const string ControlFillPressedColor = "UrbanUI.Color.Control.Fill.Pressed";
+      /// <summary>Brush key <c>UrbanUI.Brush.Control.Fill.Disabled</c>.</summary>
+      public const string ControlFillDisabledBrush = "UrbanUI.Brush.Control.Fill.Disabled";
+      /// <summary>Color key <c>UrbanUI.Color.Control.Fill.Disabled</c>.</summary>
+      public const string ControlFillDisabledColor = "UrbanUI.Color.Control.Fill.Disabled";
+      /// <summary>Brush key <c>UrbanUI.Brush.Control.Stroke</c>.</summary>
+      public const string ControlStrokeBrush = "UrbanUI.Brush.Control.Stroke";
+      /// <summary>Color key <c>UrbanUI.Color.Control.Stroke</c>.</summary>
+      public const string ControlStrokeColor = "UrbanUI.Color.Control.Stroke";
+      /// <summary>Brush key <c>UrbanUI.Brush.Control.StrokeStrong</c>.</summary>
+      public const string ControlStrokeStrongBrush = "UrbanUI.Brush.Control.StrokeStrong";
+      /// <summary>Color key <c>UrbanUI.Color.Control.StrokeStrong</c>.</summary>
+      public const string ControlStrokeStrongColor = "UrbanUI.Color.Control.StrokeStrong";
+      /// <summary>Brush key <c>UrbanUI.Brush.Focus.Stroke</c>.</summary>
+      public const string FocusStrokeBrush = "UrbanUI.Brush.Focus.Stroke";
+      /// <summary>Color key <c>UrbanUI.Color.Focus.Stroke</c>.</summary>
+      public const string FocusStrokeColor = "UrbanUI.Color.Focus.Stroke";
+      /// <summary>Brush key <c>UrbanUI.Brush.Divider</c>.</summary>
+      public const string DividerBrush = "UrbanUI.Brush.Divider";
+      /// <summary>Color key <c>UrbanUI.Color.Divider</c>.</summary>
+      public const string DividerColor = "UrbanUI.Color.Divider";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Success.Foreground</c>.</summary>
+      public const string StatusSuccessForegroundBrush = "UrbanUI.Brush.Status.Success.Foreground";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Success.Foreground</c>.</summary>
+      public const string StatusSuccessForegroundColor = "UrbanUI.Color.Status.Success.Foreground";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Success.Background</c>.</summary>
+      public const string StatusSuccessBackgroundBrush = "UrbanUI.Brush.Status.Success.Background";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Success.Background</c>.</summary>
+      public const string StatusSuccessBackgroundColor = "UrbanUI.Color.Status.Success.Background";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Warning.Foreground</c>.</summary>
+      public const string StatusWarningForegroundBrush = "UrbanUI.Brush.Status.Warning.Foreground";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Warning.Foreground</c>.</summary>
+      public const string StatusWarningForegroundColor = "UrbanUI.Color.Status.Warning.Foreground";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Warning.Background</c>.</summary>
+      public const string StatusWarningBackgroundBrush = "UrbanUI.Brush.Status.Warning.Background";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Warning.Background</c>.</summary>
+      public const string StatusWarningBackgroundColor = "UrbanUI.Color.Status.Warning.Background";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Danger.Foreground</c>.</summary>
+      public const string StatusDangerForegroundBrush = "UrbanUI.Brush.Status.Danger.Foreground";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Danger.Foreground</c>.</summary>
+      public const string StatusDangerForegroundColor = "UrbanUI.Color.Status.Danger.Foreground";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Danger.Background</c>.</summary>
+      public const string StatusDangerBackgroundBrush = "UrbanUI.Brush.Status.Danger.Background";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Danger.Background</c>.</summary>
+      public const string StatusDangerBackgroundColor = "UrbanUI.Color.Status.Danger.Background";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Info.Foreground</c>.</summary>
+      public const string StatusInfoForegroundBrush = "UrbanUI.Brush.Status.Info.Foreground";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Info.Foreground</c>.</summary>
+      public const string StatusInfoForegroundColor = "UrbanUI.Color.Status.Info.Foreground";
+      /// <summary>Brush key <c>UrbanUI.Brush.Status.Info.Background</c>.</summary>
+      public const string StatusInfoBackgroundBrush = "UrbanUI.Brush.Status.Info.Background";
+      /// <summary>Color key <c>UrbanUI.Color.Status.Info.Background</c>.</summary>
+      public const string StatusInfoBackgroundColor = "UrbanUI.Color.Status.Info.Background";
+      /// <summary>Brush key <c>UrbanUI.Brush.Caption.CloseHover</c>.</summary>
+      public const string CaptionCloseHoverBrush = "UrbanUI.Brush.Caption.CloseHover";
+      /// <summary>Color key <c>UrbanUI.Color.Caption.CloseHover</c>.</summary>
+      public const string CaptionCloseHoverColor = "UrbanUI.Color.Caption.CloseHover";
+      /// <summary>Brush key <c>UrbanUI.Brush.Caption.CloseForeground</c>.</summary>
+      public const string CaptionCloseForegroundBrush = "UrbanUI.Brush.Caption.CloseForeground";
+      /// <summary>Color key <c>UrbanUI.Color.Caption.CloseForeground</c>.</summary>
+      public const string CaptionCloseForegroundColor = "UrbanUI.Color.Caption.CloseForeground";
+      /// <summary>Brush key <c>UrbanUI.Brush.Skeleton.Base</c>.</summary>
+      public const string SkeletonBaseBrush = "UrbanUI.Brush.Skeleton.Base";
+      /// <summary>Color key <c>UrbanUI.Color.Skeleton.Base</c>.</summary>
+      public const string SkeletonBaseColor = "UrbanUI.Color.Skeleton.Base";
+      /// <summary>Brush key <c>UrbanUI.Brush.Skeleton.Highlight</c>.</summary>
+      public const string SkeletonHighlightBrush = "UrbanUI.Brush.Skeleton.Highlight";
+      /// <summary>Color key <c>UrbanUI.Color.Skeleton.Highlight</c>.</summary>
+      public const string SkeletonHighlightColor = "UrbanUI.Color.Skeleton.Highlight";
+      /// <summary>Brush key <c>UrbanUI.Brush.Avatar.0</c>.</summary>
+      public const string Avatar0Brush = "UrbanUI.Brush.Avatar.0";
+      /// <summary>Color key <c>UrbanUI.Color.Avatar.0</c>.</summary>
+      public const string Avatar0Color = "UrbanUI.Color.Avatar.0";
+      /// <summary>Brush key <c>UrbanUI.Brush.Avatar.1</c>.</summary>
+      public const string Avatar1Brush = "UrbanUI.Brush.Avatar.1";
+      /// <summary>Color key <c>UrbanUI.Color.Avatar.1</c>.</summary>
+      public const string Avatar1Color = "UrbanUI.Color.Avatar.1";
+      /// <summary>Brush key <c>UrbanUI.Brush.Avatar.2</c>.</summary>
+      public const string Avatar2Brush = "UrbanUI.Brush.Avatar.2";
+      /// <summary>Color key <c>UrbanUI.Color.Avatar.2</c>.</summary>
+      public const string Avatar2Color = "UrbanUI.Color.Avatar.2";
+      /// <summary>Brush key <c>UrbanUI.Brush.Avatar.3</c>.</summary>
+      public const string Avatar3Brush = "UrbanUI.Brush.Avatar.3";
+      /// <summary>Color key <c>UrbanUI.Color.Avatar.3</c>.</summary>
+      public const string Avatar3Color = "UrbanUI.Color.Avatar.3";
+      /// <summary>Brush key <c>UrbanUI.Brush.Avatar.4</c>.</summary>
+      public const string Avatar4Brush = "UrbanUI.Brush.Avatar.4";
+      /// <summary>Color key <c>UrbanUI.Color.Avatar.4</c>.</summary>
+      public const string Avatar4Color = "UrbanUI.Color.Avatar.4";
+      /// <summary>Brush key <c>UrbanUI.Brush.Avatar.5</c>.</summary>
+      public const string Avatar5Brush = "UrbanUI.Brush.Avatar.5";
+      /// <summary>Color key <c>UrbanUI.Color.Avatar.5</c>.</summary>
+      public const string Avatar5Color = "UrbanUI.Color.Avatar.5";
+      /// <summary>Brush key <c>UrbanUI.Brush.Avatar.6</c>.</summary>
+      public const string Avatar6Brush = "UrbanUI.Brush.Avatar.6";
+      /// <summary>Color key <c>UrbanUI.Color.Avatar.6</c>.</summary>
+      public const string Avatar6Color = "UrbanUI.Color.Avatar.6";
+      /// <summary>Brush key <c>UrbanUI.Brush.Avatar.7</c>.</summary>
+      public const string Avatar7Brush = "UrbanUI.Brush.Avatar.7";
+      /// <summary>Color key <c>UrbanUI.Color.Avatar.7</c>.</summary>
+      public const string Avatar7Color = "UrbanUI.Color.Avatar.7";
+      /// <summary>Resource key <c>UrbanUI.CornerRadius.Small</c>.</summary>
+      public const string CornerRadiusSmall = "UrbanUI.CornerRadius.Small";
+      /// <summary>Resource key <c>UrbanUI.CornerRadius.Control</c>.</summary>
+      public const string CornerRadiusControl = "UrbanUI.CornerRadius.Control";
+      /// <summary>Resource key <c>UrbanUI.CornerRadius.Overlay</c>.</summary>
+      public const string CornerRadiusOverlay = "UrbanUI.CornerRadius.Overlay";
+      /// <summary>Resource key <c>UrbanUI.Size.ControlHeight</c>.</summary>
+      public const string SizeControlHeight = "UrbanUI.Size.ControlHeight";
+      /// <summary>Resource key <c>UrbanUI.Thickness.Focus</c>.</summary>
+      public const string ThicknessFocus = "UrbanUI.Thickness.Focus";
+      /// <summary>Resource key <c>UrbanUI.FontFamily.Text</c>.</summary>
+      public const string FontFamilyText = "UrbanUI.FontFamily.Text";
+      /// <summary>Resource key <c>UrbanUI.FontFamily.Display</c>.</summary>
+      public const string FontFamilyDisplay = "UrbanUI.FontFamily.Display";
+      /// <summary>Resource key <c>UrbanUI.FontSize.Caption</c>.</summary>
+      public const string FontSizeCaption = "UrbanUI.FontSize.Caption";
+      /// <summary>Resource key <c>UrbanUI.FontSize.Body</c>.</summary>
+      public const string FontSizeBody = "UrbanUI.FontSize.Body";
+      /// <summary>Resource key <c>UrbanUI.FontSize.Subtitle</c>.</summary>
+      public const string FontSizeSubtitle = "UrbanUI.FontSize.Subtitle";
+      /// <summary>Resource key <c>UrbanUI.FontSize.Title</c>.</summary>
+      public const string FontSizeTitle = "UrbanUI.FontSize.Title";
+      /// <summary>Resource key <c>UrbanUI.FontSize.TitleLarge</c>.</summary>
+      public const string FontSizeTitleLarge = "UrbanUI.FontSize.TitleLarge";
+      /// <summary>Resource key <c>UrbanUI.FontSize.Display</c>.</summary>
+      public const string FontSizeDisplay = "UrbanUI.FontSize.Display";
+      /// <summary>Resource key <c>UrbanUI.Duration.Fast</c>.</summary>
+      public const string DurationFast = "UrbanUI.Duration.Fast";
+      /// <summary>Resource key <c>UrbanUI.Duration.Normal</c>.</summary>
+      public const string DurationNormal = "UrbanUI.Duration.Normal";
+      /// <summary>Resource key <c>UrbanUI.Duration.Slow</c>.</summary>
+      public const string DurationSlow = "UrbanUI.Duration.Slow";
+      /// <summary>Resource key <c>UrbanUI.String.On</c>.</summary>
+      public const string StringOn = "UrbanUI.String.On";
+      /// <summary>Resource key <c>UrbanUI.String.Off</c>.</summary>
+      public const string StringOff = "UrbanUI.String.Off";
+      /// <summary>Resource key <c>UrbanUI.String.Close</c>.</summary>
+      public const string StringClose = "UrbanUI.String.Close";
+      /// <summary>Resource key <c>UrbanUI.String.Cancel</c>.</summary>
+      public const string StringCancel = "UrbanUI.String.Cancel";
+      /// <summary>Resource key <c>UrbanUI.String.Minimize</c>.</summary>
+      public const string StringMinimize = "UrbanUI.String.Minimize";
+      /// <summary>Resource key <c>UrbanUI.String.Maximize</c>.</summary>
+      public const string StringMaximize = "UrbanUI.String.Maximize";
+      /// <summary>Resource key <c>UrbanUI.String.Restore</c>.</summary>
+      public const string StringRestore = "UrbanUI.String.Restore";
+      /// <summary>Resource key <c>UrbanUI.String.OpenNavigation</c>.</summary>
+      public const string StringOpenNavigation = "UrbanUI.String.OpenNavigation";
+      /// <summary>Resource key <c>UrbanUI.String.CloseNavigation</c>.</summary>
+      public const string StringCloseNavigation = "UrbanUI.String.CloseNavigation";
+      /// <summary>Resource key <c>UrbanUI.String.Search</c>.</summary>
+      public const string StringSearch = "UrbanUI.String.Search";
+      /// <summary>Resource key <c>UrbanUI.String.ClearText</c>.</summary>
+      public const string StringClearText = "UrbanUI.String.ClearText";
+      /// <summary>Resource key <c>UrbanUI.String.Increase</c>.</summary>
+      public const string StringIncrease = "UrbanUI.String.Increase";
+      /// <summary>Resource key <c>UrbanUI.String.Decrease</c>.</summary>
+      public const string StringDecrease = "UrbanUI.String.Decrease";
+      /// <summary>Resource key <c>UrbanUI.String.AddTab</c>.</summary>
+      public const string StringAddTab = "UrbanUI.String.AddTab";
+      /// <summary>Resource key <c>UrbanUI.String.CloseTab</c>.</summary>
+      public const string StringCloseTab = "UrbanUI.String.CloseTab";
+      /// <summary>Resource key <c>UrbanUI.String.Loading</c>.</summary>
+      public const string StringLoading = "UrbanUI.String.Loading";
+      /// <summary>Resource key <c>UrbanUI.String.NoResults</c>.</summary>
+      public const string StringNoResults = "UrbanUI.String.NoResults";
+      /// <summary>Resource key <c>UrbanUI.String.Dismiss</c>.</summary>
+      public const string StringDismiss = "UrbanUI.String.Dismiss";
+      /// <summary>Resource key <c>UrbanUI.Style.FocusVisual</c>.</summary>
+      public const string StyleFocusVisual = "UrbanUI.Style.FocusVisual";
+      /// <summary>Resource key <c>UrbanUI.Text.Caption</c>.</summary>
+      public const string TextCaption = "UrbanUI.Text.Caption";
+      /// <summary>Resource key <c>UrbanUI.Text.Body</c>.</summary>
+      public const string TextBody = "UrbanUI.Text.Body";
+      /// <summary>Resource key <c>UrbanUI.Text.BodyStrong</c>.</summary>
+      public const string TextBodyStrong = "UrbanUI.Text.BodyStrong";
+      /// <summary>Resource key <c>UrbanUI.Text.Subtitle</c>.</summary>
+      public const string TextSubtitle = "UrbanUI.Text.Subtitle";
+      /// <summary>Resource key <c>UrbanUI.Text.Title</c>.</summary>
+      public const string TextTitle = "UrbanUI.Text.Title";
+      /// <summary>Resource key <c>UrbanUI.Text.TitleLarge</c>.</summary>
+      public const string TextTitleLarge = "UrbanUI.Text.TitleLarge";
+      /// <summary>Resource key <c>UrbanUI.Text.Display</c>.</summary>
+      public const string TextDisplay = "UrbanUI.Text.Display";
+   }
+}

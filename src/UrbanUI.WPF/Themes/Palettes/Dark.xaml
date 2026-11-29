@@ -1,0 +1,89 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="UrbanUI.Color.Accent">#FF1AA84E</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Accent" Color="{StaticResource UrbanUI.Color.Accent}"/>
+    <Color x:Key="UrbanUI.Color.Accent.Hover">#FF1FCB5E</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Accent.Hover" Color="{StaticResource UrbanUI.Color.Accent.Hover}"/>
+    <Color x:Key="UrbanUI.Color.Accent.Pressed">#FF15853E</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Accent.Pressed" Color="{StaticResource UrbanUI.Color.Accent.Pressed}"/>
+    <Color x:Key="UrbanUI.Color.Accent.Foreground">#FF000000</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Accent.Foreground" Color="{StaticResource UrbanUI.Color.Accent.Foreground}"/>
+    <Color x:Key="UrbanUI.Color.Accent.Text">#FF1AA84E</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Accent.Text" Color="{StaticResource UrbanUI.Color.Accent.Text}"/>
+    <Color x:Key="UrbanUI.Color.Accent.Subtle">#261AA84E</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Accent.Subtle" Color="{StaticResource UrbanUI.Color.Accent.Subtle}"/>
+    <Color x:Key="UrbanUI.Color.Surface.Window">#FF202020</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Surface.Window" Color="{StaticResource UrbanUI.Color.Surface.Window}"/>
+    <Color x:Key="UrbanUI.Color.Surface.Pane">#FF1C1C1C</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Surface.Pane" Color="{StaticResource UrbanUI.Color.Surface.Pane}"/>
+    <Color x:Key="UrbanUI.Color.Surface.Layer">#FF2B2B2B</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Surface.Layer" Color="{StaticResource UrbanUI.Color.Surface.Layer}"/>
+    <Color x:Key="UrbanUI.Color.Surface.LayerAlt">#FF323232</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Surface.LayerAlt" Color="{StaticResource UrbanUI.Color.Surface.LayerAlt}"/>
+    <Color x:Key="UrbanUI.Color.Surface.Overlay">#FF2C2C2C</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Surface.Overlay" Color="{StaticResource UrbanUI.Color.Surface.Overlay}"/>
+    <Color x:Key="UrbanUI.Color.Surface.Smoke">#99000000</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Surface.Smoke" Color="{StaticResource UrbanUI.Color.Surface.Smoke}"/>
+    <Color x:Key="UrbanUI.Color.Text.Primary">#FFFFFFFF</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Text.Primary" Color="{StaticResource UrbanUI.Color.Text.Primary}"/>
+    <Color x:Key="UrbanUI.Color.Text.Secondary">#FFC8C8C8</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Text.Secondary" Color="{StaticResource UrbanUI.Color.Text.Secondary}"/>
+    <Color x:Key="UrbanUI.Color.Text.Disabled">#FF7A7A7A</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Text.Disabled" Color="{StaticResource UrbanUI.Color.Text.Disabled}"/>
+    <Color x:Key="UrbanUI.Color.Control.Fill">#FF2D2D2D</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Control.Fill" Color="{StaticResource UrbanUI.Color.Control.Fill}"/>
+    <Color x:Key="UrbanUI.Color.Control.Fill.Hover">#FF363636</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Control.Fill.Hover" Color="{StaticResource UrbanUI.Color.Control.Fill.Hover}"/>
+    <Color x:Key="UrbanUI.Color.Control.Fill.Pressed">#FF272727</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Control.Fill.Pressed" Color="{StaticResource UrbanUI.Color.Control.Fill.Pressed}"/>
+    <Color x:Key="UrbanUI.Color.Control.Fill.Disabled">#FF262626</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Control.Fill.Disabled" Color="{StaticResource UrbanUI.Color.Control.Fill.Disabled}"/>
+    <Color x:Key="UrbanUI.Color.Control.Stroke">#FF3B3B3B</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Control.Stroke" Color="{StaticResource UrbanUI.Color.Control.Stroke}"/>
+    <Color x:Key="UrbanUI.Color.Control.StrokeStrong">#FF8A8A8A</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Control.StrokeStrong" Color="{StaticResource UrbanUI.Color.Control.StrokeStrong}"/>
+    <Color x:Key="UrbanUI.Color.Focus.Stroke">#FFFFFFFF</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Focus.Stroke" Color="{StaticResource UrbanUI.Color.Focus.Stroke}"/>
+    <Color x:Key="UrbanUI.Color.Divider">#FF383838</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Divider" Color="{StaticResource UrbanUI.Color.Divider}"/>
+    <Color x:Key="UrbanUI.Color.Status.Success.Foreground">#FF6CCB5F</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Success.Foreground" Color="{StaticResource UrbanUI.Color.Status.Success.Foreground}"/>
+    <Color x:Key="UrbanUI.Color.Status.Success.Background">#FF1F3A1D</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Success.Background" Color="{StaticResource UrbanUI.Color.Status.Success.Background}"/>
+    <Color x:Key="UrbanUI.Color.Status.Warning.Foreground">#FFFCE100</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Warning.Foreground" Color="{StaticResource UrbanUI.Color.Status.Warning.Foreground}"/>
+    <Color x:Key="UrbanUI.Color.Status.Warning.Background">#FF433519</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Warning.Background" Color="{StaticResource UrbanUI.Color.Status.Warning.Background}"/>
+    <Color x:Key="UrbanUI.Color.Status.Danger.Foreground">#FFFF99A4</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Danger.Foreground" Color="{StaticResource UrbanUI.Color.Status.Danger.Foreground}"/>
+    <Color x:Key="UrbanUI.Color.Status.Danger.Background">#FF442726</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Danger.Background" Color="{StaticResource UrbanUI.Color.Status.Danger.Background}"/>
+    <Color x:Key="UrbanUI.Color.Status.Info.Foreground">#FF60CDFF</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Info.Foreground" Color="{StaticResource UrbanUI.Color.Status.Info.Foreground}"/>
+    <Color x:Key="UrbanUI.Color.Status.Info.Background">#FF1B2E3D</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Status.Info.Background" Color="{StaticResource UrbanUI.Color.Status.Info.Background}"/>
+    <Color x:Key="UrbanUI.Color.Caption.CloseHover">#FFC42B1C</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Caption.CloseHover" Color="{StaticResource UrbanUI.Color.Caption.CloseHover}"/>
+    <Color x:Key="UrbanUI.Color.Caption.CloseForeground">#FFFFFFFF</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Caption.CloseForeground" Color="{StaticResource UrbanUI.Color.Caption.CloseForeground}"/>
+    <Color x:Key="UrbanUI.Color.Skeleton.Base">#FF2E2E2E</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Skeleton.Base" Color="{StaticResource UrbanUI.Color.Skeleton.Base}"/>
+    <Color x:Key="UrbanUI.Color.Skeleton.Highlight">#FF3A3A3A</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Skeleton.Highlight" Color="{StaticResource UrbanUI.Color.Skeleton.Highlight}"/>
+    <Color x:Key="UrbanUI.Color.Avatar.0">#FF0F6CBD</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Avatar.0" Color="{StaticResource UrbanUI.Color.Avatar.0}"/>
+    <Color x:Key="UrbanUI.Color.Avatar.1">#FF8764B8</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Avatar.1" Color="{StaticResource UrbanUI.Color.Avatar.1}"/>
+    <Color x:Key="UrbanUI.Color.Avatar.2">#FFC239B3</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Avatar.2" Color="{StaticResource UrbanUI.Color.Avatar.2}"/>
+    <Color x:Key="UrbanUI.Color.Avatar.3">#FFC30052</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Avatar.3" Color="{StaticResource UrbanUI.Color.Avatar.3}"/>
+    <Color x:Key="UrbanUI.Color.Avatar.4">#FFB4440E</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Avatar.4" Color="{StaticResource UrbanUI.Color.Avatar.4}"/>
+    <Color x:Key="UrbanUI.Color.Avatar.5">#FF498205</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Avatar.5" Color="{StaticResource UrbanUI.Color.Avatar.5}"/>
+    <Color x:Key="UrbanUI.Color.Avatar.6">#FF03787C</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Avatar.6" Color="{StaticResource UrbanUI.Color.Avatar.6}"/>
+    <Color x:Key="UrbanUI.Color.Avatar.7">#FF3F51D6</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Avatar.7" Color="{StaticResource UrbanUI.Color.Avatar.7}"/>
+</ResourceDictionary>

@@ -104,7 +104,7 @@ namespace UrbanUI.WPF.Win32
          Marshal.StructureToPtr(mmi, lParam, true);
       }
 
-      internal static unsafe int ExtendFrameIntoClientArea(IntPtr hWnd, Window window)
+      internal static int ExtendFrameIntoClientArea(IntPtr hWnd, Window window)
       {
          Thickness margins = WindowChrome.GetWindowChrome(window).GlassFrameThickness;
          var nativeMargins = new MARGINS { cxLeftWidth = (int)margins.Left, cyTopHeight = (int)margins.Top, cxRightWidth = (int)margins.Right, cyBottomHeight = (int)margins.Bottom };
