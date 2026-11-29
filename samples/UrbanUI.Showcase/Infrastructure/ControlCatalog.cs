@@ -35,6 +35,13 @@ namespace UrbanUI.Showcase.Infrastructure
          },
          new CatalogEntry
          {
+            Id = "code-block", Title = "Code Block", Category = "Controls", Icon = UrbanIcons.Document, PageType = typeof(CodeBlockPage),
+            Summary = "Highlighted XAML, XML, JSON and YAML with line numbers and a copy button.",
+            Covers = new[] { typeof(CodeBlock) },
+            Keywords = new[] { "code", "syntax", "highlight", "json", "yaml", "xaml", "copy" }
+         },
+         new CatalogEntry
+         {
             Id = "foundations", Title = "Foundations", Category = "Design", Icon = UrbanIcons.Palette, PageType = typeof(FoundationsPage),
             Summary = "Palette, typography, radii, durations and icons.",
             Covers = new[] { typeof(PathIconer) },

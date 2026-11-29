@@ -50,6 +50,10 @@
                 <urban:Badge Appearance="Warning" VerticalAlignment="Center"/>
             </StackPanel>
         </StackPanel>
+        <StackPanel x:Name="Sample_CodeBlock" HorizontalAlignment="Left">
+            <urban:CodeBlock Header="Window.xaml" Language="Xaml" ShowLineNumbers="True" Width="420"
+                             Code="&lt;Button Content=&quot;{Binding Title}&quot; IsDefault=&quot;True&quot;/&gt;"/>
+        </StackPanel>
         <StackPanel x:Name="Sample_BreadcrumbBar" HorizontalAlignment="Left">
             <urban:BreadcrumbBar>
                 <sys:String>Home</sys:String>

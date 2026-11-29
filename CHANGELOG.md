@@ -29,6 +29,9 @@
 - Stock `ScrollViewer` and `ScrollBar` are styled too when `StyleNativeControls` is on, and inside every `UrbanWindow` through the new `UrbanWindow.UseModernScrollBars` (default `true`).
 - Scroll bar tokens `UrbanUI.Color/Brush.ScrollBar.Thumb`, `.Thumb.Hover`, `.Thumb.Pressed` and `.Track`, the sizes `UrbanUI.Size.ScrollBar` (12), `.ScrollBar.Thumb` (3), `.ScrollBar.Thumb.Expanded` (6) and `.ScrollBar.Arrow` (8), `UrbanUI.CornerRadius.ScrollBar` (3), and the durations `UrbanUI.Duration.ScrollBar.Expand` and `.Collapse`, all with `UrbanResourceKeys` constants.
 
+- `CodeBlock`, a read-only code view with built-in highlighting for XAML, XML, JSON and YAML, line numbers, line wrapping and a copy button (`CopyCommand`). Lexers are pluggable through `CodeLexers.Register` and `ICodeLexer` (namespace `UrbanUI.WPF.Controls.Code`), and `Language` accepts `Auto`. Only the visible rows are drawn, code above 50,000 characters is highlighted on a worker thread, and `MaxHighlightLength` caps the highlighted part. Theme changes only swap brushes; `ColorScheme` overrides colors for one block.
+- Code tokens `UrbanUI.Color/Brush.Code.*` (background, foreground, line number, selection and the token colors), `UrbanUI.FontFamily.Mono` and the strings `UrbanUI.String.Copy` and `UrbanUI.String.Copied`, all with `UrbanResourceKeys` constants.
+- Showcase: a Code Block page with a live editor and a language picker, and every XAML preview uses `CodeBlock`.
 ### Fixed
 
 - `UrbanWindow` resizing and hit testing on setups with several monitors and mixed DPI (GitHub #22, item 3), including 64-bit overflow in the hit-test coordinates.

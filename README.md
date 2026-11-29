@@ -104,6 +104,7 @@ Each control has a README with a minimal example, scenarios with binding and com
 | [Avatar](src/UrbanUI.WPF/Controls/Avatar/README.md) | Picture or initials in a circle, with a stable color per name | <img src="docs/images/avatar-light.png" width="160" alt="Avatar"> |
 | [Badge](src/UrbanUI.WPF/Controls/Badge/README.md) | Count, text or dot marker with status colors | <img src="docs/images/badge-light.png" width="160" alt="Badge"> |
 | [BreadcrumbBar](src/UrbanUI.WPF/Controls/BreadcrumbBar/README.md) | Clickable path to the current location | <img src="docs/images/breadcrumbbar-light.png" width="160" alt="BreadcrumbBar"> |
+| [CodeBlock](src/UrbanUI.WPF/Controls/CodeBlock/README.md) | Highlighted XAML, XML, JSON and YAML with line numbers and a copy button | <img src="docs/images/codeblock-light.png" width="160" alt="CodeBlock"> |
 | [Button](src/UrbanUI.WPF/Controls/Button/README.md) | Flat button with theme-aware appearances and an optional icon | <img src="docs/images/button-light.png" width="160" alt="Button"> |
 | [Card](src/UrbanUI.WPF/Controls/Card/README.md) | Clickable content card with image, title and texts | <img src="docs/images/card-light.png" width="160" alt="Card"> |
 | [ClipBorder](src/UrbanUI.WPF/Controls/ClipBorder/README.md) | Border that clips its child to its rounded corners | <img src="docs/images/clipborder-light.png" width="160" alt="ClipBorder"> |

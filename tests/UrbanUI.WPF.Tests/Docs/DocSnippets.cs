@@ -12,6 +12,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using UrbanUI.WPF.Controls;
+using UrbanUI.WPF.Controls.Code;
 using UrbanUI.WPF.Controls.Window;
 using UrbanUI.WPF.Diagnostics;
 using UrbanUI.WPF.Themes;
@@ -691,5 +692,42 @@ namespace UrbanUI.WPF.Tests.Docs.Snippets.WindowDocs
           BackdropTintOpacity = double.NaN;
       }
       #endregion
+   }
+}
+namespace UrbanUI.WPF.Tests.Docs.Snippets.CodeBlockReadme
+{
+   #region doc: src/UrbanUI.WPF/Controls/CodeBlock/README.md #1
+   public sealed class IniLexer : ICodeLexer
+   {
+       public void Tokenize(string text, CodeSpanWriter output)
+       {
+           int position = 0;
+           foreach (string line in text.Split('\n'))
+           {
+               CodeTokenKind kind = line.StartsWith(";") ? CodeTokenKind.Comment : line.StartsWith("[") ? CodeTokenKind.Keyword : CodeTokenKind.Plain;
+               output.Add(kind, position, line.Length);
+               position += line.Length + 1;
+           }
+       }
+   }
+   #endregion
+   internal static class CodeBlockSnippets
+   {
+      private static void Register()
+      {
+         #region doc: src/UrbanUI.WPF/Controls/CodeBlock/README.md #2
+         CodeLexers.Register("Ini", new IniLexer(), "cfg");
+         #endregion
+      }
+      private static void Recolor(CodeBlock codeBlock)
+      {
+         #region doc: src/UrbanUI.WPF/Controls/CodeBlock/README.md #3
+         codeBlock.ColorScheme = new CodeColorScheme
+         {
+             Element = new SolidColorBrush(Colors.Orange),
+             Comment = Brushes.Gray
+         };
+         #endregion
+      }
    }
 }

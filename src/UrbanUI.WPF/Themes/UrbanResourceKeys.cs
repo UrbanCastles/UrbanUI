@@ -281,6 +281,70 @@ namespace UrbanUI.WPF.Themes
       public const string ScrollBarTrackBrush = "UrbanUI.Brush.ScrollBar.Track";
       /// <summary>Color key <c>UrbanUI.Color.ScrollBar.Track</c>.</summary>
       public const string ScrollBarTrackColor = "UrbanUI.Color.ScrollBar.Track";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.Background</c>: the background of a code block.</summary>
+      public const string CodeBackgroundBrush = "UrbanUI.Brush.Code.Background";
+      /// <summary>Color key <c>UrbanUI.Color.Code.Background</c>.</summary>
+      public const string CodeBackgroundColor = "UrbanUI.Color.Code.Background";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.Foreground</c>: plain text in a code block.</summary>
+      public const string CodeForegroundBrush = "UrbanUI.Brush.Code.Foreground";
+      /// <summary>Color key <c>UrbanUI.Color.Code.Foreground</c>.</summary>
+      public const string CodeForegroundColor = "UrbanUI.Color.Code.Foreground";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.LineNumber</c>: the line numbers of a code block.</summary>
+      public const string CodeLineNumberBrush = "UrbanUI.Brush.Code.LineNumber";
+      /// <summary>Color key <c>UrbanUI.Color.Code.LineNumber</c>.</summary>
+      public const string CodeLineNumberColor = "UrbanUI.Color.Code.LineNumber";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.Selection</c>: the selection of a code block, drawn with part transparency over the text.</summary>
+      public const string CodeSelectionBrush = "UrbanUI.Brush.Code.Selection";
+      /// <summary>Color key <c>UrbanUI.Color.Code.Selection</c>.</summary>
+      public const string CodeSelectionColor = "UrbanUI.Color.Code.Selection";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.Element</c>: element names.</summary>
+      public const string CodeElementBrush = "UrbanUI.Brush.Code.Element";
+      /// <summary>Color key <c>UrbanUI.Color.Code.Element</c>.</summary>
+      public const string CodeElementColor = "UrbanUI.Color.Code.Element";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.Attribute</c>: attribute names.</summary>
+      public const string CodeAttributeBrush = "UrbanUI.Brush.Code.Attribute";
+      /// <summary>Color key <c>UrbanUI.Color.Code.Attribute</c>.</summary>
+      public const string CodeAttributeColor = "UrbanUI.Color.Code.Attribute";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.String</c>: strings and attribute values.</summary>
+      public const string CodeStringBrush = "UrbanUI.Brush.Code.String";
+      /// <summary>Color key <c>UrbanUI.Color.Code.String</c>.</summary>
+      public const string CodeStringColor = "UrbanUI.Color.Code.String";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.MarkupExtension</c>: markup extension names.</summary>
+      public const string CodeMarkupExtensionBrush = "UrbanUI.Brush.Code.MarkupExtension";
+      /// <summary>Color key <c>UrbanUI.Color.Code.MarkupExtension</c>.</summary>
+      public const string CodeMarkupExtensionColor = "UrbanUI.Color.Code.MarkupExtension";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.Comment</c>: comments.</summary>
+      public const string CodeCommentBrush = "UrbanUI.Brush.Code.Comment";
+      /// <summary>Color key <c>UrbanUI.Color.Code.Comment</c>.</summary>
+      public const string CodeCommentColor = "UrbanUI.Color.Code.Comment";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.Punctuation</c>: punctuation.</summary>
+      public const string CodePunctuationBrush = "UrbanUI.Brush.Code.Punctuation";
+      /// <summary>Color key <c>UrbanUI.Color.Code.Punctuation</c>.</summary>
+      public const string CodePunctuationColor = "UrbanUI.Color.Code.Punctuation";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.Keyword</c>: keywords, literals and processing instruction names.</summary>
+      public const string CodeKeywordBrush = "UrbanUI.Brush.Code.Keyword";
+      /// <summary>Color key <c>UrbanUI.Color.Code.Keyword</c>.</summary>
+      public const string CodeKeywordColor = "UrbanUI.Color.Code.Keyword";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.Number</c>: numbers.</summary>
+      public const string CodeNumberBrush = "UrbanUI.Brush.Code.Number";
+      /// <summary>Color key <c>UrbanUI.Color.Code.Number</c>.</summary>
+      public const string CodeNumberColor = "UrbanUI.Color.Code.Number";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.Property</c>: keys and property names.</summary>
+      public const string CodePropertyBrush = "UrbanUI.Brush.Code.Property";
+      /// <summary>Color key <c>UrbanUI.Color.Code.Property</c>.</summary>
+      public const string CodePropertyColor = "UrbanUI.Color.Code.Property";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.Operator</c>: operators.</summary>
+      public const string CodeOperatorBrush = "UrbanUI.Brush.Code.Operator";
+      /// <summary>Color key <c>UrbanUI.Color.Code.Operator</c>.</summary>
+      public const string CodeOperatorColor = "UrbanUI.Color.Code.Operator";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.Type</c>: namespace prefixes, anchors, aliases and tags.</summary>
+      public const string CodeTypeBrush = "UrbanUI.Brush.Code.Type";
+      /// <summary>Color key <c>UrbanUI.Color.Code.Type</c>.</summary>
+      public const string CodeTypeColor = "UrbanUI.Color.Code.Type";
+      /// <summary>Brush key <c>UrbanUI.Brush.Code.Entity</c>: character entities.</summary>
+      public const string CodeEntityBrush = "UrbanUI.Brush.Code.Entity";
+      /// <summary>Color key <c>UrbanUI.Color.Code.Entity</c>.</summary>
+      public const string CodeEntityColor = "UrbanUI.Color.Code.Entity";
       /// <summary>Resource key <c>UrbanUI.CornerRadius.Small</c>.</summary>
       public const string CornerRadiusSmall = "UrbanUI.CornerRadius.Small";
       /// <summary>Resource key <c>UrbanUI.CornerRadius.Control</c>.</summary>
@@ -311,6 +375,8 @@ namespace UrbanUI.WPF.Themes
       public const string ThicknessFocus = "UrbanUI.Thickness.Focus";
       /// <summary>Resource key <c>UrbanUI.FontFamily.Text</c>.</summary>
       public const string FontFamilyText = "UrbanUI.FontFamily.Text";
+      /// <summary>Resource key <c>UrbanUI.FontFamily.Mono</c>: the monospaced font of <c>CodeBlock</c>.</summary>
+      public const string FontFamilyMono = "UrbanUI.FontFamily.Mono";
       /// <summary>Resource key <c>UrbanUI.FontFamily.Display</c>.</summary>
       public const string FontFamilyDisplay = "UrbanUI.FontFamily.Display";
       /// <summary>Resource key <c>UrbanUI.FontSize.Caption</c>.</summary>
@@ -371,6 +437,10 @@ namespace UrbanUI.WPF.Themes
       public const string StringNoResults = "UrbanUI.String.NoResults";
       /// <summary>Resource key <c>UrbanUI.String.Dismiss</c>.</summary>
       public const string StringDismiss = "UrbanUI.String.Dismiss";
+      /// <summary>Resource key <c>UrbanUI.String.Copy</c>: the label of the <c>CodeBlock</c> copy button.</summary>
+      public const string StringCopy = "UrbanUI.String.Copy";
+      /// <summary>Resource key <c>UrbanUI.String.Copied</c>: the label of the copy button right after a copy.</summary>
+      public const string StringCopied = "UrbanUI.String.Copied";
       /// <summary>Resource key <c>UrbanUI.Style.FocusVisual</c>.</summary>
       public const string StyleFocusVisual = "UrbanUI.Style.FocusVisual";
       /// <summary>Resource key <c>UrbanUI.Text.Caption</c>.</summary>

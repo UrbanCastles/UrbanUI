@@ -55,6 +55,7 @@ Every key starts with `UrbanUI.` and is listed as a constant on `UrbanResourceKe
 | `Status.*` | `Status.Success`, `.Warning`, `.Danger`, `.Info`, each with `.Background`, `.Background.Hover`, `.Background.Pressed` and `.Foreground` | InfoBar, Badge, status buttons |
 | `Appearance.*` | `Appearance.Light.*`, `Appearance.Dark.*` | The `Light` and `Dark` button appearances |
 | `Glass.*` | `Glass.Tint`, `Glass.Stroke` | `LiquidGlass` |
+| `Code.*` | `Code.Background`, `.Foreground`, `.LineNumber`, `.Selection`, `.Element`, `.Attribute`, `.String`, `.MarkupExtension`, `.Property`, `.Keyword`, `.Number`, `.Operator`, `.Type`, `.Entity`, `.Comment`, `.Punctuation` | `CodeBlock` syntax colors |
 | `ScrollBar.*` | `ScrollBar.Thumb`, `.Thumb.Hover`, `.Thumb.Pressed`, `.Track` | Scroll bars |
 | Others | `Divider`, `Focus.Stroke`, `Shadow`, `Caption.CloseHover`, `Caption.CloseForeground`, `Avatar.0` to `Avatar.7`, `Avatar.Foreground`, `Skeleton.Base`, `Skeleton.Highlight` | Lines, focus ring, shadows, caption buttons, avatars, placeholders |
 | Sizes | `UrbanUI.Size.ControlHeight` (32), `UrbanUI.Size.Icon.Small`, `.Medium`, `.Large` (16, 20, 24), `UrbanUI.Size.ScrollBar.*` | Control and icon sizes |

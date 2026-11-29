@@ -90,11 +90,7 @@
                             </Border>
                             <Border BorderBrush="{DynamicResource UrbanUI.Brush.Divider}" BorderThickness="0,1,0,0" Padding="20,12"
                                     Visibility="{Binding IsCodeVisible, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Showcase.BoolToVisibility}}">
-                                <Grid>
-                                    <TextBlock x:Name="PART_CodeText" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}" Margin="0,0,64,0"/>
-                                    <Button x:Name="PART_CopyButton" Content="Copy" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="10,3" Style="{StaticResource Showcase.SubtleButtonStyle}"/>
-                                </Grid>
+                                <urban:CodeBlock x:Name="PART_Code" Language="Xaml" MaxHeight="360"/>
                             </Border>
                         </StackPanel>
                     </Border>

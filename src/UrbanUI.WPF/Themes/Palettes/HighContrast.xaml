@@ -138,4 +138,36 @@
     <SolidColorBrush x:Key="UrbanUI.Brush.ScrollBar.Thumb.Pressed" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
     <x:Static x:Key="UrbanUI.Color.ScrollBar.Track" Member="SystemColors.WindowColor"/>
     <SolidColorBrush x:Key="UrbanUI.Brush.ScrollBar.Track" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.Background" Member="SystemColors.WindowColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.Background" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.Foreground" Member="SystemColors.WindowTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.Foreground" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.LineNumber" Member="SystemColors.GrayTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.LineNumber" Color="{DynamicResource {x:Static SystemColors.GrayTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.Selection" Member="SystemColors.HighlightColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.Selection" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.Element" Member="SystemColors.HotTrackColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.Element" Color="{DynamicResource {x:Static SystemColors.HotTrackColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.Attribute" Member="SystemColors.WindowTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.Attribute" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.String" Member="SystemColors.WindowTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.String" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.MarkupExtension" Member="SystemColors.HotTrackColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.MarkupExtension" Color="{DynamicResource {x:Static SystemColors.HotTrackColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.Comment" Member="SystemColors.GrayTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.Comment" Color="{DynamicResource {x:Static SystemColors.GrayTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.Punctuation" Member="SystemColors.WindowTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.Punctuation" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.Keyword" Member="SystemColors.HotTrackColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.Keyword" Color="{DynamicResource {x:Static SystemColors.HotTrackColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.Number" Member="SystemColors.WindowTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.Number" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.Property" Member="SystemColors.WindowTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.Property" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.Operator" Member="SystemColors.WindowTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.Operator" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.Type" Member="SystemColors.HotTrackColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.Type" Color="{DynamicResource {x:Static SystemColors.HotTrackColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.Code.Entity" Member="SystemColors.WindowTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.Code.Entity" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
 </ResourceDictionary>

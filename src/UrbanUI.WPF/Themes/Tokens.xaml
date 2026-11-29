@@ -17,6 +17,7 @@
     <Thickness x:Key="UrbanUI.Thickness.Focus">2</Thickness>
     <FontFamily x:Key="UrbanUI.FontFamily.Text">Segoe UI Variable Text, Segoe UI</FontFamily>
     <FontFamily x:Key="UrbanUI.FontFamily.Display">Segoe UI Variable Display, Segoe UI</FontFamily>
+    <FontFamily x:Key="UrbanUI.FontFamily.Mono">Consolas, Courier New</FontFamily>
     <sys:Double x:Key="UrbanUI.FontSize.Caption">12</sys:Double>
     <sys:Double x:Key="UrbanUI.FontSize.Body">14</sys:Double>
     <sys:Double x:Key="UrbanUI.FontSize.Subtitle">20</sys:Double>
@@ -46,6 +47,8 @@
     <sys:String x:Key="UrbanUI.String.Loading">Loading</sys:String>
     <sys:String x:Key="UrbanUI.String.NoResults">No results</sys:String>
     <sys:String x:Key="UrbanUI.String.Dismiss">Dismiss</sys:String>
+    <sys:String x:Key="UrbanUI.String.Copy">Copy</sys:String>
+    <sys:String x:Key="UrbanUI.String.Copied">Copied</sys:String>
     <Style x:Key="UrbanUI.Style.FocusVisual" TargetType="{x:Type Control}">
         <Setter Property="Template">
             <Setter.Value>

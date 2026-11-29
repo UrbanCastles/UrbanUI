@@ -5,18 +5,16 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Markup;
+using UrbanUI.WPF.Controls;
 namespace UrbanUI.Showcase.Controls
 {
    /// <summary>A titled sample with a live preview, optional option controls and a copyable XAML snippet.</summary>
-   [TemplatePart(Name = "PART_CopyButton", Type = typeof(ButtonBase))]
-   [TemplatePart(Name = "PART_CodeText", Type = typeof(TextBlock))]
+   [TemplatePart(Name = "PART_Code", Type = typeof(CodeBlock))]
    public class ExampleBlock : ContentControl
    {
       private const string WrapperStart = "<Grid xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\" xmlns:urban=\"https://github.com/UrbanCastles/UrbanUI\">";
       private const string WrapperEnd = "</Grid>";
-      private ButtonBase _copyButton;
       static ExampleBlock()
       {
          DefaultStyleKeyProperty.OverrideMetadata(typeof(ExampleBlock), new FrameworkPropertyMetadata(typeof(ExampleBlock)));
@@ -170,39 +168,14 @@ namespace UrbanUI.Showcase.Controls
       /// <inheritdoc />
       public override void OnApplyTemplate()
       {
-         if (_copyButton != null)
-         {
-            _copyButton.Click -= OnCopyClick;
-         }
          base.OnApplyTemplate();
-         _copyButton = GetTemplateChild("PART_CopyButton") as ButtonBase;
-         if (_copyButton != null)
-         {
-            _copyButton.Click += OnCopyClick;
-         }
          UpdateCodeText();
       }
       private void UpdateCodeText()
       {
-         if (GetTemplateChild("PART_CodeText") is TextBlock text)
+         if (GetTemplateChild("PART_Code") is CodeBlock code)
          {
-            text.Text = Format(Xaml);
-         }
-      }
-      private void OnCopyClick(object sender, RoutedEventArgs e)
-      {
-         string code = Format(Xaml);
-         if (code.Length == 0)
-         {
-            return;
-         }
-         try
-         {
-            Clipboard.SetText(code);
-         }
-         catch (System.Runtime.InteropServices.ExternalException ex)
-         {
-            Trace.TraceWarning("UrbanUI.Showcase: the clipboard is busy: " + ex.Message);
+            code.Code = Format(Xaml);
          }
       }
    }
