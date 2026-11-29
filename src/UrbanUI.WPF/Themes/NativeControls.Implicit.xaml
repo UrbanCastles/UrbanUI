@@ -2,8 +2,9 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Themes/NativeControls.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/ScrollViewer/ScrollViewer.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/ScrollBar/ScrollBar.xaml" />
     </ResourceDictionary.MergedDictionaries>
-
     <!-- Merged only when ControlsDictionary.StyleNativeControls is true. -->
     <Style TargetType="{x:Type CheckBox}" BasedOn="{StaticResource UrbanUI.Style.CheckBox}"/>
     <Style TargetType="{x:Type RadioButton}" BasedOn="{StaticResource UrbanUI.Style.RadioButton}"/>
@@ -17,4 +18,6 @@
     <Style TargetType="{x:Type Expander}" BasedOn="{StaticResource UrbanUI.Style.Expander}"/>
     <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource UrbanUI.Style.TextBox}"/>
     <Style TargetType="{x:Type PasswordBox}" BasedOn="{StaticResource UrbanUI.Style.PasswordBox}"/>
+    <Style TargetType="{x:Type ScrollViewer}" BasedOn="{StaticResource UrbanUI.Style.ScrollViewer}"/>
+    <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource UrbanUI.Style.ScrollBar}"/>
 </ResourceDictionary>

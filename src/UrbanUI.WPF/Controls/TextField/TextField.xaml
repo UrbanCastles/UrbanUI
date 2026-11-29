@@ -41,7 +41,7 @@
                                Visibility="Collapsed"
                                Text="{TemplateBinding PlaceholderText}"
                                Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
-                    <ScrollViewer x:Name="PART_ContentHost"
+                    <ScrollViewer x:Name="PART_ContentHost" Style="{DynamicResource UrbanUI.Style.ScrollViewer}"
                                   Grid.Column="1"
                                   VerticalAlignment="Center"
                                   Focusable="False"

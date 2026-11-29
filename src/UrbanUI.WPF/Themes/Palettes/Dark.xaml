@@ -130,4 +130,12 @@
     <SolidColorBrush x:Key="UrbanUI.Brush.Glass.Tint" Color="{StaticResource UrbanUI.Color.Glass.Tint}"/>
     <Color x:Key="UrbanUI.Color.Glass.Stroke">#33FFFFFF</Color>
     <SolidColorBrush x:Key="UrbanUI.Brush.Glass.Stroke" Color="{StaticResource UrbanUI.Color.Glass.Stroke}"/>
+    <Color x:Key="UrbanUI.Color.ScrollBar.Thumb">#FF9A9A9A</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.ScrollBar.Thumb" Color="{StaticResource UrbanUI.Color.ScrollBar.Thumb}"/>
+    <Color x:Key="UrbanUI.Color.ScrollBar.Thumb.Hover">#FFC2C2C2</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.ScrollBar.Thumb.Hover" Color="{StaticResource UrbanUI.Color.ScrollBar.Thumb.Hover}"/>
+    <Color x:Key="UrbanUI.Color.ScrollBar.Thumb.Pressed">#FFADADAD</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.ScrollBar.Thumb.Pressed" Color="{StaticResource UrbanUI.Color.ScrollBar.Thumb.Pressed}"/>
+    <Color x:Key="UrbanUI.Color.ScrollBar.Track">#D9202020</Color>
+    <SolidColorBrush x:Key="UrbanUI.Brush.ScrollBar.Track" Color="{StaticResource UrbanUI.Color.ScrollBar.Track}"/>
 </ResourceDictionary>

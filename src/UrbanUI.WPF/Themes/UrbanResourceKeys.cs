@@ -265,6 +265,22 @@ namespace UrbanUI.WPF.Themes
       public const string GlassStrokeBrush = "UrbanUI.Brush.Glass.Stroke";
       /// <summary>Color key <c>UrbanUI.Color.Glass.Stroke</c>.</summary>
       public const string GlassStrokeColor = "UrbanUI.Color.Glass.Stroke";
+      /// <summary>Brush key <c>UrbanUI.Brush.ScrollBar.Thumb</c>: the scroll bar thumb and line arrows at rest.</summary>
+      public const string ScrollBarThumbBrush = "UrbanUI.Brush.ScrollBar.Thumb";
+      /// <summary>Color key <c>UrbanUI.Color.ScrollBar.Thumb</c>.</summary>
+      public const string ScrollBarThumbColor = "UrbanUI.Color.ScrollBar.Thumb";
+      /// <summary>Brush key <c>UrbanUI.Brush.ScrollBar.Thumb.Hover</c>: the thumb and arrows under the pointer.</summary>
+      public const string ScrollBarThumbHoverBrush = "UrbanUI.Brush.ScrollBar.Thumb.Hover";
+      /// <summary>Color key <c>UrbanUI.Color.ScrollBar.Thumb.Hover</c>.</summary>
+      public const string ScrollBarThumbHoverColor = "UrbanUI.Color.ScrollBar.Thumb.Hover";
+      /// <summary>Brush key <c>UrbanUI.Brush.ScrollBar.Thumb.Pressed</c>: the thumb while it is dragged and a pressed arrow.</summary>
+      public const string ScrollBarThumbPressedBrush = "UrbanUI.Brush.ScrollBar.Thumb.Pressed";
+      /// <summary>Color key <c>UrbanUI.Color.ScrollBar.Thumb.Pressed</c>.</summary>
+      public const string ScrollBarThumbPressedColor = "UrbanUI.Color.ScrollBar.Thumb.Pressed";
+      /// <summary>Brush key <c>UrbanUI.Brush.ScrollBar.Track</c>: the track that fades in while the scroll bar is expanded.</summary>
+      public const string ScrollBarTrackBrush = "UrbanUI.Brush.ScrollBar.Track";
+      /// <summary>Color key <c>UrbanUI.Color.ScrollBar.Track</c>.</summary>
+      public const string ScrollBarTrackColor = "UrbanUI.Color.ScrollBar.Track";
       /// <summary>Resource key <c>UrbanUI.CornerRadius.Small</c>.</summary>
       public const string CornerRadiusSmall = "UrbanUI.CornerRadius.Small";
       /// <summary>Resource key <c>UrbanUI.CornerRadius.Control</c>.</summary>
@@ -273,6 +289,8 @@ namespace UrbanUI.WPF.Themes
       public const string CornerRadiusOverlay = "UrbanUI.CornerRadius.Overlay";
       /// <summary>Resource key <c>UrbanUI.CornerRadius.Glass</c>: the default corner radius of a <c>LiquidGlass</c>.</summary>
       public const string CornerRadiusGlass = "UrbanUI.CornerRadius.Glass";
+      /// <summary>Resource key <c>UrbanUI.CornerRadius.ScrollBar</c>: the corners of the scroll bar thumb and track.</summary>
+      public const string CornerRadiusScrollBar = "UrbanUI.CornerRadius.ScrollBar";
       /// <summary>Resource key <c>UrbanUI.Size.ControlHeight</c>.</summary>
       public const string SizeControlHeight = "UrbanUI.Size.ControlHeight";
       /// <summary>Resource key <c>UrbanUI.Size.Icon.Small</c>: the 16 DIP icon size.</summary>
@@ -281,6 +299,14 @@ namespace UrbanUI.WPF.Themes
       public const string SizeIconMedium = "UrbanUI.Size.Icon.Medium";
       /// <summary>Resource key <c>UrbanUI.Size.Icon.Large</c>: the 24 DIP icon size.</summary>
       public const string SizeIconLarge = "UrbanUI.Size.Icon.Large";
+      /// <summary>Resource key <c>UrbanUI.Size.ScrollBar</c>: the width of a vertical scroll bar and the height of a horizontal one (12 DIP).</summary>
+      public const string SizeScrollBar = "UrbanUI.Size.ScrollBar";
+      /// <summary>Resource key <c>UrbanUI.Size.ScrollBar.Thumb</c>: the thickness of the thumb at rest (3 DIP).</summary>
+      public const string SizeScrollBarThumb = "UrbanUI.Size.ScrollBar.Thumb";
+      /// <summary>Resource key <c>UrbanUI.Size.ScrollBar.Thumb.Expanded</c>: the thickness of the thumb under the pointer or while dragged (6 DIP).</summary>
+      public const string SizeScrollBarThumbExpanded = "UrbanUI.Size.ScrollBar.Thumb.Expanded";
+      /// <summary>Resource key <c>UrbanUI.Size.ScrollBar.Arrow</c>: the size of the line arrows (8 DIP).</summary>
+      public const string SizeScrollBarArrow = "UrbanUI.Size.ScrollBar.Arrow";
       /// <summary>Resource key <c>UrbanUI.Thickness.Focus</c>.</summary>
       public const string ThicknessFocus = "UrbanUI.Thickness.Focus";
       /// <summary>Resource key <c>UrbanUI.FontFamily.Text</c>.</summary>
@@ -305,6 +331,10 @@ namespace UrbanUI.WPF.Themes
       public const string DurationNormal = "UrbanUI.Duration.Normal";
       /// <summary>Resource key <c>UrbanUI.Duration.Slow</c>.</summary>
       public const string DurationSlow = "UrbanUI.Duration.Slow";
+      /// <summary>Resource key <c>UrbanUI.Duration.ScrollBar.Expand</c>: how long the scroll bar takes to expand.</summary>
+      public const string DurationScrollBarExpand = "UrbanUI.Duration.ScrollBar.Expand";
+      /// <summary>Resource key <c>UrbanUI.Duration.ScrollBar.Collapse</c>: how long the scroll bar takes to collapse back to its thin state.</summary>
+      public const string DurationScrollBarCollapse = "UrbanUI.Duration.ScrollBar.Collapse";
       /// <summary>Resource key <c>UrbanUI.String.On</c>.</summary>
       public const string StringOn = "UrbanUI.String.On";
       /// <summary>Resource key <c>UrbanUI.String.Off</c>.</summary>

@@ -262,7 +262,7 @@
                                 CornerRadius="0,0,2,2"
                                 Background="{DynamicResource UrbanUI.Brush.Accent}"
                                 Visibility="Collapsed"/>
-                        <ScrollViewer x:Name="PART_ContentHost"
+                        <ScrollViewer x:Name="PART_ContentHost" Style="{DynamicResource UrbanUI.Style.ScrollViewer}"
                                       Margin="{TemplateBinding Padding}"
                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                       Focusable="False"
@@ -313,7 +313,7 @@
                                 CornerRadius="0,0,2,2"
                                 Background="{DynamicResource UrbanUI.Brush.Accent}"
                                 Visibility="Collapsed"/>
-                        <ScrollViewer x:Name="PART_ContentHost"
+                        <ScrollViewer x:Name="PART_ContentHost" Style="{DynamicResource UrbanUI.Style.ScrollViewer}"
                                       Margin="{TemplateBinding Padding}"
                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                       Focusable="False"
@@ -470,7 +470,7 @@
                             BorderThickness="{TemplateBinding BorderThickness}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
-                        <ScrollViewer Focusable="False">
+                        <ScrollViewer Focusable="False" Style="{DynamicResource UrbanUI.Style.ScrollViewer}">
                             <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
                         </ScrollViewer>
                     </Border>
@@ -593,7 +593,7 @@
                                  BorderThickness="0">
                             <TextBox.Template>
                                 <ControlTemplate TargetType="{x:Type TextBox}">
-                                    <ScrollViewer x:Name="PART_ContentHost" Focusable="False"
+                                    <ScrollViewer x:Name="PART_ContentHost" Style="{DynamicResource UrbanUI.Style.ScrollViewer}" Focusable="False"
                                                   Padding="{TemplateBinding Padding}"
                                                   HorizontalScrollBarVisibility="Hidden"
                                                   VerticalScrollBarVisibility="Hidden"/>
@@ -614,7 +614,7 @@
                                     BorderBrush="{DynamicResource UrbanUI.Brush.Control.Stroke}"
                                     BorderThickness="1"
                                     Padding="2">
-                                <ScrollViewer SnapsToDevicePixels="True">
+                                <ScrollViewer SnapsToDevicePixels="True" Style="{DynamicResource UrbanUI.Style.ScrollViewer}">
                                     <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
                                 </ScrollViewer>
                             </Border>

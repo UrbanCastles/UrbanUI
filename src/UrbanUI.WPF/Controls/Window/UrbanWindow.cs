@@ -186,6 +186,26 @@ namespace UrbanUI.WPF.Controls
          set => SetValue(TitleBarContentProperty, value);
       }
       #endregion DP: TitleBarContent
+
+      #region DP: UseModernScrollBars
+      /// <summary>Identifies the <see cref="UseModernScrollBars"/> dependency property.</summary>
+      public static readonly DependencyProperty UseModernScrollBarsProperty = DependencyProperty.Register(
+                                                                                                    nameof(UseModernScrollBars),
+                                                                                                    typeof(bool),
+                                                                                                    typeof(UrbanWindow),
+                                                                                                    new PropertyMetadata(true, OnUseModernScrollBarsChanged));
+
+      /// <summary>
+      /// Gets or sets whether stock <c>ScrollViewer</c> and <c>ScrollBar</c> controls in this window use the thin UrbanUI scroll bars
+      /// (<c>UrbanUI.Style.ScrollViewer</c> and <c>UrbanUI.Style.ScrollBar</c>). The default is true. Controls with a style of their
+      /// own keep it. Needs a <c>ControlsDictionary</c> in the application resources.
+      /// </summary>
+      public bool UseModernScrollBars
+      {
+         get => (bool)GetValue(UseModernScrollBarsProperty);
+         set => SetValue(UseModernScrollBarsProperty, value);
+      }
+      #endregion DP: UseModernScrollBars
       #endregion Dependency Properties
 
       #region Dependency Callbacks
@@ -238,6 +258,14 @@ namespace UrbanUI.WPF.Controls
          if (d is UrbanWindow window)
          {
             window.UpdateTint();
+         }
+      }
+
+      private static void OnUseModernScrollBarsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+      {
+         if (d is UrbanWindow window && window.IsInitialized)
+         {
+            window.UpdateScrollBarStyles();
          }
       }
       #endregion Dependency Callbacks
@@ -358,6 +386,7 @@ namespace UrbanUI.WPF.Controls
          }
          _chrome.SetCornerPreference(CornerPreference);
          ApplyBackdrop();
+         UpdateScrollBarStyles();
          nativeWindowInterop.AddContextMenuHook(minimizeButton, maximizeButton, restoreButton, closeButton);
          if (ThemeManager.SyncLegacyControls && ReadLocalValue(ThemeManager.ThemeProperty) == DependencyProperty.UnsetValue)
          {
@@ -459,8 +488,46 @@ namespace UrbanUI.WPF.Controls
       protected override void OnInitialized(EventArgs e)
       {
          base.OnInitialized(e);
+         UpdateScrollBarStyles();
       }
       #endregion On Initialized
+
+      #region Scroll Bar Styles
+      private const string ScrollViewerStyleKey = "UrbanUI.Style.ScrollViewer";
+      private const string ScrollBarStyleKey = "UrbanUI.Style.ScrollBar";
+      private ResourceDictionary _scrollBarStyles;
+
+      /// <summary>Gets the dictionary with the implicit scroll bar styles while it is merged into the window resources.</summary>
+      internal ResourceDictionary ScrollBarStyles => _scrollBarStyles != null && Resources.MergedDictionaries.Contains(_scrollBarStyles) ? _scrollBarStyles : null;
+
+      // Runs after XAML has set the window's own Resources, so the styles are merged into the dictionary the window ends up with.
+      private void UpdateScrollBarStyles()
+      {
+         if (!UseModernScrollBars)
+         {
+            if (_scrollBarStyles != null)
+            {
+               Resources.MergedDictionaries.Remove(_scrollBarStyles);
+            }
+            return;
+         }
+         if (_scrollBarStyles == null)
+         {
+            if (!(TryFindResource(ScrollViewerStyleKey) is Style viewer) || !(TryFindResource(ScrollBarStyleKey) is Style bar))
+            {
+               UrbanTrace.Verbose("Window", "The UrbanUI scroll bar styles were not found; merge a ControlsDictionary into the application resources.");
+               return;
+            }
+            _scrollBarStyles = new ResourceDictionary();
+            _scrollBarStyles[typeof(System.Windows.Controls.ScrollViewer)] = new Style(typeof(System.Windows.Controls.ScrollViewer), viewer);
+            _scrollBarStyles[typeof(ScrollBar)] = new Style(typeof(ScrollBar), bar);
+         }
+         if (!Resources.MergedDictionaries.Contains(_scrollBarStyles))
+         {
+            Resources.MergedDictionaries.Add(_scrollBarStyles);
+         }
+      }
+      #endregion Scroll Bar Styles
 
       #region Window Attribute Forcing
       private void EnforceWindowAttributes()

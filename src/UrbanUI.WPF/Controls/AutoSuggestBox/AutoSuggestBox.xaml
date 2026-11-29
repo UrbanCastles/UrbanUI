@@ -70,7 +70,7 @@
                              FontSize="{TemplateBinding FontSize}">
                         <TextBox.Template>
                             <ControlTemplate TargetType="{x:Type TextBox}">
-                                <ScrollViewer x:Name="PART_ContentHost"
+                                <ScrollViewer x:Name="PART_ContentHost" Style="{DynamicResource UrbanUI.Style.ScrollViewer}"
                                               Padding="{TemplateBinding Padding}"
                                               Focusable="False"
                                               HorizontalScrollBarVisibility="Hidden"
@@ -136,7 +136,14 @@
                                  ItemTemplate="{TemplateBinding ItemTemplate}"
                                  ItemContainerStyle="{StaticResource UrbanUI.WPF.AutoSuggestBoxItemStyle}"
                                  Foreground="{TemplateBinding Foreground}"
-                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.Resources>
+                                <Style TargetType="{x:Type ScrollViewer}">
+                                    <Setter Property="OverridesDefaultStyle" Value="True"/>
+                                    <Setter Property="Template" Value="{DynamicResource UrbanUI.WPF.ScrollViewerTemplate}"/>
+                                </Style>
+                            </ListBox.Resources>
+                        </ListBox>
                     </Border>
                 </Popup>
             </Grid>

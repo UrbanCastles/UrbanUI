@@ -25,6 +25,9 @@
 - `tools\ShaderBuild`, a small console tool that rebuilds the precompiled LiquidGlass shader. It is not part of the solution or the package.
 - Showcase: a Liquid Glass page, a Glass Studio with all eight materials, a tint color picker and the fallback matrix, glass on the Home hero, AcrylicBlur as the default backdrop, and `Ctrl+Shift+F12` ("Export page renders" in the command palette) to save PNG renders of every page in each theme.
 - Tests: an in-process visual audit (contrast, icon size, overflow) over every showcase page in Dark, Light and High Contrast, and golden images with a tolerance under `tests\UrbanUI.WPF.Tests\Visual\Baselines`, refreshed with `URBANUI_UPDATE_BASELINES=1`. Window, visual and snapshot tests show their windows while they run; `URBANUI_TESTS_HEADLESS=1` runs them without windows.
+- Thin overlay scroll bars: a 3 DIP thumb that grows to 6 DIP under the pointer or while dragged, with the track and small line arrows fading in. They lie over the content instead of taking a column, and follow the theme in Dark, Light and High Contrast. Keyed styles `UrbanUI.Style.ScrollBar` and `UrbanUI.Style.ScrollViewer` (the original `UrbanUI.WPF.ScrollBar.ScrollBarStyle` key still works), used by every UrbanUI template that scrolls (ListBox, ComboBox drop-down, NavigationView, AutoSuggestBox, CommandPalette, TextField, NumberBox, RichTextBox, menus).
+- Stock `ScrollViewer` and `ScrollBar` are styled too when `StyleNativeControls` is on, and inside every `UrbanWindow` through the new `UrbanWindow.UseModernScrollBars` (default `true`).
+- Scroll bar tokens `UrbanUI.Color/Brush.ScrollBar.Thumb`, `.Thumb.Hover`, `.Thumb.Pressed` and `.Track`, the sizes `UrbanUI.Size.ScrollBar` (12), `.ScrollBar.Thumb` (3), `.ScrollBar.Thumb.Expanded` (6) and `.ScrollBar.Arrow` (8), `UrbanUI.CornerRadius.ScrollBar` (3), and the durations `UrbanUI.Duration.ScrollBar.Expand` and `.Collapse`, all with `UrbanResourceKeys` constants.
 
 ### Fixed
 
@@ -86,6 +89,8 @@
 | The accent palette keeps hover and pressed readable with `Accent.Foreground` and computes `Accent.Text` against the window surface with some margin | Slightly different accent shades, for example `Accent.Text` `#FF1EC25A` in Dark and `#FF106A31` in Light for the default accent |
 | `Avatar` initials use `Avatar.Foreground` (white) instead of `Text.Primary` | Initials stay white in Light |
 | The showcase starts with the `AcrylicBlur` backdrop instead of `Mica` | Glass on every Windows 10 and 11 machine |
+| `UrbanWindow` merges implicit `ScrollViewer` and `ScrollBar` styles into its resources (`UseModernScrollBars`, default `true`) | Stock scroll bars in an `UrbanWindow` become the thin overlay bars, and content can run under the vertical bar. Set `UseModernScrollBars="False"` to keep the stock bars |
+| The UrbanUI `ScrollViewer` takes its scroll bar colors from the `ScrollBar.*` tokens. `ScrollBrush` and `ScrollTrackBrush` default to `null` and override the tokens only when set, and the legacy theme no longer writes them | The thumb stays visible in every theme. It used to follow the legacy `ItemHighlightBackground`, which was close to the surface color |
 
 ### Deprecated
 

@@ -130,4 +130,12 @@
     <SolidColorBrush x:Key="UrbanUI.Brush.Glass.Tint" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
     <x:Static x:Key="UrbanUI.Color.Glass.Stroke" Member="SystemColors.WindowTextColor"/>
     <SolidColorBrush x:Key="UrbanUI.Brush.Glass.Stroke" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.ScrollBar.Thumb" Member="SystemColors.WindowTextColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.ScrollBar.Thumb" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.ScrollBar.Thumb.Hover" Member="SystemColors.HighlightColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.ScrollBar.Thumb.Hover" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.ScrollBar.Thumb.Pressed" Member="SystemColors.HighlightColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.ScrollBar.Thumb.Pressed" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+    <x:Static x:Key="UrbanUI.Color.ScrollBar.Track" Member="SystemColors.WindowColor"/>
+    <SolidColorBrush x:Key="UrbanUI.Brush.ScrollBar.Track" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
 </ResourceDictionary>

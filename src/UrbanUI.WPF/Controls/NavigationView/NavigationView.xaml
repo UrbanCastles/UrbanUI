@@ -86,7 +86,7 @@
     </Style>
     <Style TargetType="{x:Type local:NavigationViewItem}" BasedOn="{StaticResource UrbanUI.WPF.NavigationViewItemStyle}"/>
     <ControlTemplate x:Key="UrbanUI.WPF.NavigationViewListTemplate" TargetType="{x:Type local:NavigationViewList}">
-        <ScrollViewer Focusable="False"
+        <ScrollViewer Focusable="False" Style="{DynamicResource UrbanUI.Style.ScrollViewer}"
                       HorizontalScrollBarVisibility="Disabled"
                       VerticalScrollBarVisibility="Auto"
                       Padding="{TemplateBinding Padding}">
