@@ -1,0 +1,80 @@
+<UserControl x:Class="UrbanUI.Showcase.Pages.NavigationPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+             xmlns:sc="clr-namespace:UrbanUI.Showcase.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20,24,32" MaxWidth="1040" HorizontalAlignment="Stretch">
+            <sc:PageHeader Category="Controls" Title="Navigation" Description="Navigation view, tabs, breadcrumbs and menus."/>
+            <sc:ExampleBlock Title="NavigationView" Description="An open pane next to a compact pane. The pane collapses by itself below CompactModeThresholdWidth.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<UniformGrid Columns="2" Height="240" Width="640">
+    <urban:NavigationView Header="Open" OpenPaneLength="150" CompactModeThresholdWidth="0" Margin="0,0,12,0">
+        <urban:NavigationView.MenuItems>
+            <urban:NavigationViewItem Content="Home" Icon="{x:Static urban:UrbanIcons.Home}"/>
+            <urban:NavigationViewItem Content="Documents" Icon="{x:Static urban:UrbanIcons.Document}"/>
+            <urban:NavigationViewItem Content="Gallery" Icon="{x:Static urban:UrbanIcons.Grid}"/>
+        </urban:NavigationView.MenuItems>
+        <urban:NavigationView.FooterMenuItems>
+            <urban:NavigationViewItem Content="Settings" Icon="{x:Static urban:UrbanIcons.Settings}"/>
+        </urban:NavigationView.FooterMenuItems>
+        <TextBlock Text="Page content" Margin="32,8,0,0"/>
+    </urban:NavigationView>
+    <urban:NavigationView Header="Compact" PaneDisplayMode="LeftCompact">
+        <urban:NavigationView.MenuItems>
+            <urban:NavigationViewItem Content="Home" Icon="{x:Static urban:UrbanIcons.Home}"/>
+            <urban:NavigationViewItem Content="Documents" Icon="{x:Static urban:UrbanIcons.Document}"/>
+        </urban:NavigationView.MenuItems>
+        <TextBlock Text="Page content" Margin="32,8,0,0"/>
+    </urban:NavigationView>
+</UniformGrid>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="TabView" Description="Closable tabs with icons and an add button. Ctrl+W closes the selected tab.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:TabView Height="150" Width="520" IsAddTabButtonVisible="True" SelectedIndex="0">
+    <urban:TabViewItem Header="Overview" Icon="{x:Static urban:UrbanIcons.Home}">
+        <TextBlock Text="Overview page" Margin="16"/>
+    </urban:TabViewItem>
+    <urban:TabViewItem Header="Notes" Icon="{x:Static urban:UrbanIcons.Document}">
+        <TextBlock Text="Notes page" Margin="16"/>
+    </urban:TabViewItem>
+    <urban:TabViewItem Header="Pinned" IsClosable="False">
+        <TextBlock Text="Pinned page" Margin="16"/>
+    </urban:TabViewItem>
+</urban:TabView>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="BreadcrumbBar" Description="Shows where you are. Each earlier item is a link.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:BreadcrumbBar>
+    <TextBlock Text="Home"/>
+    <TextBlock Text="Library"/>
+    <TextBlock Text="Settings"/>
+</urban:BreadcrumbBar>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="Menu" Description="The legacy menu with icons, checked items and grouped radio behavior.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:Menu Width="320" HorizontalAlignment="Left">
+    <urban:MenuItem Header="File">
+        <urban:MenuItem Header="New"/>
+        <urban:MenuItem Header="Open"/>
+    </urban:MenuItem>
+    <urban:MenuItem Header="View">
+        <urban:MenuItem Header="Compact" IsCheckable="True" IsChecked="True"/>
+        <urban:MenuItem Header="Grid" IsCheckable="True"/>
+    </urban:MenuItem>
+</urban:Menu>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="SideBarMenuItem" Description="The legacy side bar entry, with a marker for the active item.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<StackPanel Width="220">
+    <urban:SideBarMenuItem Text="Dashboard" IconPath="M2,2 L7,2 L7,7 L2,7 Z M9,2 L14,2 L14,7 L9,7 Z M2,9 L7,9 L7,14 L2,14 Z M9,9 L14,9 L14,14 L9,14 Z" IsActiveSelected="True" Height="40"/>
+    <urban:SideBarMenuItem Text="Reports" IconPath="M3,2 L13,2 L13,14 L3,14 Z" Height="40"/>
+</StackPanel>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+
+
+
+

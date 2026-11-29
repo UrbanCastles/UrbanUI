@@ -15,5 +15,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\UrbanUI.WPF\UrbanUI.WPF.csproj" />
+    <ProjectReference Include="..\..\samples\UrbanUI.Showcase\UrbanUI.Showcase.csproj" />
   </ItemGroup>
 </Project>

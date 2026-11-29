@@ -1,0 +1,45 @@
+<UserControl x:Class="UrbanUI.Showcase.Pages.OverlaysPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+             xmlns:sc="clr-namespace:UrbanUI.Showcase.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20,24,32" MaxWidth="1040" HorizontalAlignment="Stretch">
+            <sc:PageHeader Category="Controls" Title="Overlays" Description="Dialogs and the command palette."/>
+            <sc:ExampleBlock Title="ContentDialog" Description="Modal dialogs with up to three buttons. They open over the window, or inside any ContentDialogHost.">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <urban:Button Content="Confirm" ButtonAppearance="Primary" Margin="0,0,8,0" Click="OnConfirm"/>
+                        <urban:Button Content="Form with validation" ButtonAppearance="Secondary" Margin="0,0,8,0" Click="OnForm"/>
+                        <urban:Button Content="Open in the frame below" ButtonAppearance="Secondary" Click="OnEmbedded"/>
+                    </StackPanel>
+                    <TextBlock x:Name="DialogResult" Style="{DynamicResource UrbanUI.Text.Caption}" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}" Margin="0,10,0,10"/>
+                    <Border BorderBrush="{DynamicResource UrbanUI.Brush.Divider}" BorderThickness="1" CornerRadius="{DynamicResource UrbanUI.CornerRadius.Control}" Width="560" Height="240" HorizontalAlignment="Left" ClipToBounds="True">
+                        <urban:ContentDialogHost x:Name="EmbeddedHost">
+                            <TextBlock Text="This area is a ContentDialogHost." Margin="16" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
+                        </urban:ContentDialogHost>
+                    </Border>
+                </StackPanel>
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:ContentDialog Title="Delete this file?" Content="This action cannot be undone."
+                     PrimaryButtonText="Delete" CloseButtonText="Cancel"
+                     DefaultButton="Primary" HorizontalAlignment="Left"/>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="CommandPalette" Description="Fuzzy search over commands. Type to filter, arrow keys to move, Enter to run, Esc to close.">
+                <StackPanel>
+                    <urban:Button Content="Open the palette" ButtonAppearance="Primary" HorizontalAlignment="Left" Click="OnOpenPalette"/>
+                    <TextBlock x:Name="PaletteResult" Style="{DynamicResource UrbanUI.Text.Caption}" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}" Margin="0,10,0,0"/>
+                    <urban:CommandPalette x:Name="Palette" PlaceholderText="Type a command" Width="40" Height="1" HorizontalAlignment="Left"/>
+                </StackPanel>
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:CommandPalette PlaceholderText="Type a command" MaxResults="8"/>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="ToolTip" Description="The stock tooltip follows the theme.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:Button Content="Hover me" ButtonAppearance="Secondary" ToolTip="A tooltip in the current theme"/>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+
+

@@ -1,0 +1,66 @@
+<UserControl x:Class="UrbanUI.Showcase.Pages.InputsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+             xmlns:sc="clr-namespace:UrbanUI.Showcase.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20,24,32" MaxWidth="1040" HorizontalAlignment="Stretch">
+            <sc:PageHeader Category="Controls" Title="Inputs" Description="Text, numbers, suggestions and the styled stock inputs."/>
+            <sc:ExampleBlock Title="TextField" Description="A text box with header, placeholder, helper text, icon, clear button and error state.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<StackPanel Width="320">
+    <urban:TextField Header="Name" PlaceholderText="Type a name" HelperText="Shown on your profile" IsClearButtonEnabled="True" Margin="0,0,0,12"/>
+    <urban:TextField Header="Search" PlaceholderText="Find something" Icon="{x:Static urban:UrbanIcons.Search}" Margin="0,0,0,12"/>
+    <urban:TextField Header="Email" Text="not-an-email" ErrorText="Enter a valid address"/>
+</StackPanel>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="NumberBox" Description="Typed numbers with spin buttons, arrow keys and wheel support.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<StackPanel Orientation="Horizontal">
+    <urban:NumberBox Header="Quantity" Value="12" Minimum="0" Maximum="99" Width="160" Margin="0,0,16,0"/>
+    <urban:NumberBox Header="Price" Value="19.5" SmallChange="0.5" NumberFormat="0.00" Width="160" Margin="0,0,16,0"/>
+    <urban:NumberBox Header="Wraps" Value="9" Minimum="0" Maximum="9" IsWrapEnabled="True" Width="160"/>
+</StackPanel>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock x:Name="SuggestBlock" Title="AutoSuggestBox" Description="Type to filter the list. Arrow keys move, Enter chooses.">
+                <StackPanel Width="320">
+                    <urban:AutoSuggestBox x:Name="FruitBox" Header="Fruit" PlaceholderText="Search fruit"/>
+                    <TextBlock x:Name="FruitResult" Style="{DynamicResource UrbanUI.Text.Caption}" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}" Margin="0,8,0,0"/>
+                </StackPanel>
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:AutoSuggestBox Header="Fruit" PlaceholderText="Search fruit" Width="320"/>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="RichTextBox" Description="The legacy rich text box, restyled with the current theme.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<urban:RichTextBox Height="90" Width="420">
+    <FlowDocument>
+        <Paragraph>UrbanUI themes the rich text box like every other input.</Paragraph>
+    </FlowDocument>
+</urban:RichTextBox>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="Styled stock controls" Description="With StyleNativeControls the plain WPF controls follow the same design.">
+                <sc:ExampleBlock.Xaml><![CDATA[
+<WrapPanel>
+    <StackPanel Margin="0,0,32,0">
+        <CheckBox Content="Remember me" IsChecked="True" Margin="0,0,0,8"/>
+        <CheckBox Content="Send updates" Margin="0,0,0,8"/>
+        <RadioButton Content="Option A" IsChecked="True" GroupName="g" Margin="0,0,0,8"/>
+        <RadioButton Content="Option B" GroupName="g"/>
+    </StackPanel>
+    <StackPanel Width="220" Margin="0,0,32,0">
+        <ComboBox SelectedIndex="0" Margin="0,0,0,12">
+            <ComboBoxItem Content="Dark"/>
+            <ComboBoxItem Content="Light"/>
+            <ComboBoxItem Content="System"/>
+        </ComboBox>
+        <Slider Minimum="0" Maximum="100" Value="40" Margin="0,0,0,12"/>
+        <TextBox Text="Plain TextBox" Margin="0,0,0,12"/>
+        <PasswordBox Password="secret"/>
+    </StackPanel>
+</WrapPanel>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+
+

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UrbanUI.WPF.Tests.Showcase;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -30,7 +31,21 @@ namespace UrbanUI.WPF.Tests.Snapshots
       {
          Render(UrbanThemeMode.Light, "controls-gallery-light");
       }
-      private void Render(UrbanThemeMode mode, string name)
+      [DataTestMethod]
+      [DynamicData(nameof(CatalogRows))]
+      public void CatalogPage(string id, UrbanThemeMode mode)
+      {
+         ShowcaseTestSupport.WithShowcaseResources(mode, () =>
+         {
+            var host = new Border { Child = ShowcaseTestSupport.CreatePage(id) };
+            host.SetResourceReference(Border.BackgroundProperty, UrbanResourceKeys.SurfaceWindowBrush);
+            host.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, UrbanResourceKeys.TextPrimaryBrush);
+            host.SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, UrbanResourceKeys.FontFamilyText);
+            host.SetResourceReference(System.Windows.Documents.TextElement.FontSizeProperty, UrbanResourceKeys.FontSizeBody);
+            SnapshotWriter.Save(host, id + "-" + (mode == UrbanThemeMode.Dark ? "dark" : "light"), TestContext);
+         });
+      }
+      private static IEnumerable<object[]> CatalogRows => ShowcaseTestSupport.EntriesAndModes;      private void Render(UrbanThemeMode mode, string name)
       {
          WpfTestHost.Run(() =>
          {
@@ -111,3 +126,4 @@ namespace UrbanUI.WPF.Tests.Snapshots
       }
    }
 }
+
