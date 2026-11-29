@@ -104,6 +104,20 @@ namespace UrbanUI.WPF.Tests.Infrastructure
          element.UpdateLayout();
       }
 
+      /// <summary>Closes a window that was never shown and clears the application's main window when it points at it.</summary>
+      internal static void CloseWindow(Window window)
+      {
+         if (window == null)
+         {
+            return;
+         }
+         window.Close();
+         Application app = Application.Current;
+         if (app != null && ReferenceEquals(app.MainWindow, window))
+         {
+            app.MainWindow = null;
+         }
+      }
       internal static void Shutdown()
       {
          Dispatcher dispatcher;
