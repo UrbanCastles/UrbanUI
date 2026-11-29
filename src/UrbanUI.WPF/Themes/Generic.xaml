@@ -32,7 +32,10 @@
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/Skeleton/Skeleton.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/Snackbar/Snackbar.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/ContentDialog/ContentDialog.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/NavigationView/NavigationView.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/TabView/TabView.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/BreadcrumbBar/BreadcrumbBar.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/SettingsCard/SettingsCard.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/CommandPalette/CommandPalette.xaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>
