@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using UrbanUI.WPF.Diagnostics;
 
 namespace UrbanUI.WPF.Tools
 {
@@ -31,6 +32,29 @@ namespace UrbanUI.WPF.Tools
 
 
 
+
+      /// <summary>
+      /// Parses path mini-language data into a geometry. Returns null for empty or malformed data.
+      /// </summary>
+      /// <param name="path">The path data to parse.</param>
+      /// <returns>The parsed geometry, or null when <paramref name="path"/> is empty or invalid.</returns>
+      internal static Geometry TryParse(string path)
+      {
+         if (string.IsNullOrWhiteSpace(path))
+         {
+            return null;
+         }
+
+         try
+         {
+            return Geometry.Parse(path);
+         }
+         catch (FormatException ex)
+         {
+            UrbanTrace.Verbose("PathGeometryTool", "Invalid path data ignored: " + ex.Message);
+            return null;
+         }
+      }
 
       public static void SetIconDetails(Path iconControl, string path, Brush color, bool flipHorizontally = false, bool flipVertically = false)
       {

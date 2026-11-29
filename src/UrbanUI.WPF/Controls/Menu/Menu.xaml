@@ -17,21 +17,6 @@
 
 
     <Style TargetType="{x:Type local:Menu}" x:Key="UrbanUI.WPF.MenuUIStyle">
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type Menu}">
-                    <Border
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}">
-                        <StackPanel
-                            ClipToBounds="True"
-                            IsItemsHost="True"
-                            Orientation="Horizontal" />
-                    </Border>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
 
         <Setter Property="Template" Value="{StaticResource MenuDefaultControlTemplateStyle}"/>
         <Setter Property="ItemsPanel">

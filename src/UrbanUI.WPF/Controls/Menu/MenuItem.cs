@@ -1,6 +1,9 @@
 ﻿
+using System;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Media;
+using UrbanUI.WPF.Themes;
 
 namespace UrbanUI.WPF.Controls
 {
@@ -17,7 +20,7 @@ namespace UrbanUI.WPF.Controls
       public static new readonly DependencyProperty BackgroundProperty = DependencyProperty.Register("Background", typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.Transparent));
 
 
-      #endregion DP:Background
+      #endregion DP: Background
 
       #region DP: MouseEnterBackground
       public Brush MouseEnterBackground
@@ -25,7 +28,7 @@ namespace UrbanUI.WPF.Controls
          get { return (Brush)GetValue(MouseEnterBackgroundProperty); }
          set { SetValue(MouseEnterBackgroundProperty, value); }
       }
-      public static readonly DependencyProperty MouseEnterBackgroundProperty = DependencyProperty.Register(nameof(MouseEnterBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata((Brush)new BrushConverter().ConvertFromString("#106ebe")));
+      public static readonly DependencyProperty MouseEnterBackgroundProperty = DependencyProperty.Register(nameof(MouseEnterBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(BrushCache.Frozen("#106ebe")));
       #endregion DP: MouseEnterBackground
 
       #region DP: MousePressedBackground
@@ -34,7 +37,7 @@ namespace UrbanUI.WPF.Controls
          get { return (Brush)GetValue(MousePressedBackgroundProperty); }
          set { SetValue(MousePressedBackgroundProperty, value); }
       }
-      public static readonly DependencyProperty MousePressedBackgroundProperty = DependencyProperty.Register(nameof(MousePressedBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata((Brush)new BrushConverter().ConvertFromString("#005a9e")));
+      public static readonly DependencyProperty MousePressedBackgroundProperty = DependencyProperty.Register(nameof(MousePressedBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(BrushCache.Frozen("#005a9e")));
       #endregion DP: MousePressedBackground
 
       #region DP: CheckedBackground
@@ -43,7 +46,7 @@ namespace UrbanUI.WPF.Controls
          get { return (Brush)GetValue(CheckedBackgroundProperty); }
          set { SetValue(CheckedBackgroundProperty, value); }
       }
-      public static readonly DependencyProperty CheckedBackgroundProperty = DependencyProperty.Register(nameof(CheckedBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata((Brush)new BrushConverter().ConvertFromString("#005a9e")));
+      public static readonly DependencyProperty CheckedBackgroundProperty = DependencyProperty.Register(nameof(CheckedBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(BrushCache.Frozen("#005a9e")));
       #endregion DP: CheckedBackground
 
       #region DP: DisabledBackground
@@ -53,7 +56,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(DisabledBackgroundProperty, value); }
       }
       public static readonly DependencyProperty DisabledBackgroundProperty = DependencyProperty.Register(nameof(DisabledBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.Transparent));
-      #endregion DP: MousePressedBackground
+      #endregion DP: DisabledBackground
 
       #region DP: Foreground
       public new Brush Foreground
@@ -62,7 +65,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(ForegroundProperty, value); }
       }
       public static new readonly DependencyProperty ForegroundProperty = DependencyProperty.Register("Foreground", typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.White));
-      #endregion DP:Foreground
+      #endregion DP: Foreground
 
       #region DP: MouseEnterForeground
       public Brush MouseEnterForeground
@@ -98,7 +101,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(DisabledForegroundProperty, value); }
       }
       public static readonly DependencyProperty DisabledForegroundProperty = DependencyProperty.Register(nameof(DisabledForeground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.LightGray));
-      #endregion DP: MousePressedBackground
+      #endregion DP: DisabledForeground
 
       #region DP: IconColor
       public Brush IconColor
@@ -107,7 +110,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(IconColorProperty, value); }
       }
       public static readonly DependencyProperty IconColorProperty = DependencyProperty.Register(nameof(IconColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.White));
-      #endregion DP:IconColor
+      #endregion DP: IconColor
 
       #region DP: MouseEnterIconColor
       public Brush MouseEnterIconColor
@@ -127,7 +130,7 @@ namespace UrbanUI.WPF.Controls
       }
 
       public static readonly DependencyProperty PressedIconColorProperty = DependencyProperty.Register(nameof(PressedIconColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.Gray));
-      #endregion DP:PressedIconColor
+      #endregion DP: PressedIconColor
 
       #region DP: CheckedIconColor
       public Brush CheckedIconColor
@@ -137,7 +140,7 @@ namespace UrbanUI.WPF.Controls
       }
 
       public static readonly DependencyProperty CheckedIconColorProperty = DependencyProperty.Register(nameof(CheckedIconColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.White));
-      #endregion DP:CheckedIconColor
+      #endregion DP: CheckedIconColor
 
       #region DP: DisabledIconColor
       public Brush DisabledIconColor
@@ -146,7 +149,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(DisabledIconColorProperty, value); }
       }
       public static readonly DependencyProperty DisabledIconColorProperty = DependencyProperty.Register(nameof(DisabledIconColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.LightGray));
-      #endregion DP: MousePressedBackground
+      #endregion DP: DisabledIconColor
 
       #region DP: FocusMarkerColor
       public Brush FocusMarkerColor
@@ -154,7 +157,7 @@ namespace UrbanUI.WPF.Controls
          get { return (Brush)GetValue(FocusMarkerColorProperty); }
          set { SetValue(FocusMarkerColorProperty, value); }
       }
-      public static readonly DependencyProperty FocusMarkerColorProperty = DependencyProperty.Register(nameof(FocusMarkerColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata((Brush)new BrushConverter().ConvertFromString("#3bd4f8")));
+      public static readonly DependencyProperty FocusMarkerColorProperty = DependencyProperty.Register(nameof(FocusMarkerColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata(BrushCache.Frozen("#3bd4f8")));
       #endregion DP: FocusMarkerColor
 
       #region DP: IconPath
@@ -183,7 +186,7 @@ namespace UrbanUI.WPF.Controls
       }
 
       public static readonly DependencyProperty CheckedIconPathProperty = DependencyProperty.Register(nameof(CheckedIconPath), typeof(Geometry), typeof(MenuItem), new PropertyMetadata(null));
-      #endregion DP:CheckedIconPath
+      #endregion DP: CheckedIconPath
 
       #region DP: CornerRadius
       public CornerRadius CornerRadius
@@ -240,14 +243,25 @@ namespace UrbanUI.WPF.Controls
       public static readonly DependencyProperty PathIconHeightProperty = DependencyProperty.Register(nameof(PathIconHeight), typeof(double), typeof(MenuItem), new PropertyMetadata(12.0));
       #endregion DP: PathIconHeight
 
-      #region DP: FocusMarkerCorderRadius
+      #region DP: FocusMarkerCornerRadius
+      public CornerRadius FocusMarkerCornerRadius
+      {
+         get { return (CornerRadius)GetValue(FocusMarkerCornerRadiusProperty); }
+         set { SetValue(FocusMarkerCornerRadiusProperty, value); }
+      }
+      public static readonly DependencyProperty FocusMarkerCornerRadiusProperty = DependencyProperty.Register(nameof(FocusMarkerCornerRadius), typeof(CornerRadius), typeof(MenuItem), new PropertyMetadata(new CornerRadius(4)));
+
+      [Obsolete("Use FocusMarkerCornerRadiusProperty.")]
+      public static readonly DependencyProperty FocusMarkerCorderRadiusProperty = FocusMarkerCornerRadiusProperty;
+
+      [Obsolete("Use FocusMarkerCornerRadius.")]
+      [EditorBrowsable(EditorBrowsableState.Never)]
       public CornerRadius FocusMarkerCorderRadius
       {
-         get { return (CornerRadius)GetValue(FocusMarkerCorderRadiusProperty); }
-         set { SetValue(FocusMarkerCorderRadiusProperty, value); }
+         get { return FocusMarkerCornerRadius; }
+         set { FocusMarkerCornerRadius = value; }
       }
-      public static readonly DependencyProperty FocusMarkerCorderRadiusProperty = DependencyProperty.Register(nameof(FocusMarkerCorderRadius), typeof(CornerRadius), typeof(MenuItem), new PropertyMetadata(new CornerRadius(4)));
-      #endregion DP: FocusMarkerCorderRadius
+      #endregion DP: FocusMarkerCornerRadius
 
       #region DP: ShowTopLevelHeaderArrow
       public bool ShowTopLevelHeaderArrow
@@ -265,7 +279,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(PopupBackgroundProperty, value); }
       }
       public static readonly DependencyProperty PopupBackgroundProperty = DependencyProperty.Register(nameof(PopupBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.White));
-      #endregion DP:
+      #endregion DP: PopupBackground
 
       #region DP: PopupBorderBrush
       public Brush PopupBorderBrush
@@ -273,8 +287,8 @@ namespace UrbanUI.WPF.Controls
          get { return (Brush)GetValue(PopupBorderBrushProperty); }
          set { SetValue(PopupBorderBrushProperty, value); }
       }
-      public static readonly DependencyProperty PopupBorderBrushProperty = DependencyProperty.Register(nameof(PopupBorderBrush), typeof(Brush), typeof(MenuItem), new PropertyMetadata((Brush)new BrushConverter().ConvertFromString("#ECECEC")));
-      #endregion DP:PopupBorderBrush
+      public static readonly DependencyProperty PopupBorderBrushProperty = DependencyProperty.Register(nameof(PopupBorderBrush), typeof(Brush), typeof(MenuItem), new PropertyMetadata(BrushCache.Frozen("#ECECEC")));
+      #endregion DP: PopupBorderBrush
 
       #region DP: PopupBorderThickness
       public Thickness PopupBorderThickness
@@ -283,7 +297,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(PopupBorderThicknessProperty, value); }
       }
       public static readonly DependencyProperty PopupBorderThicknessProperty = DependencyProperty.Register(nameof(PopupBorderThickness), typeof(Thickness), typeof(MenuItem), new PropertyMetadata(new Thickness(1)));
-      #endregion DP:PopupBorderBrush
+      #endregion DP: PopupBorderThickness
 
       #region DP: PopupCornerRadius
       public CornerRadius PopupCornerRadius
@@ -292,7 +306,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(PopupCornerRadiusProperty, value); }
       }
       public static readonly DependencyProperty PopupCornerRadiusProperty = DependencyProperty.Register(nameof(PopupCornerRadius), typeof(CornerRadius), typeof(MenuItem), new PropertyMetadata(new CornerRadius(2)));
-      #endregion DP:PopupCornerRadius
+      #endregion DP: PopupCornerRadius
 
       #region DP: CheckedType
       public MenuItemCheckedType CheckedType
@@ -301,7 +315,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(CheckedTypeProperty, value); }
       }
       public static readonly DependencyProperty CheckedTypeProperty = DependencyProperty.Register(nameof(CheckedType), typeof(MenuItemCheckedType), typeof(MenuItem), new PropertyMetadata(MenuItemCheckedType.Check));
-      #endregion DP:CheckedType
+      #endregion DP: CheckedType
 
       #region DP: HoldUncheckingWhenGrouped
       public bool HoldUncheckingWhenGrouped

@@ -55,7 +55,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(DisabledBackgroundProperty, value); }
       }
       public static readonly DependencyProperty DisabledBackgroundProperty = DependencyProperty.Register(nameof(DisabledBackground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.DarkGray));
-      #endregion DP: MousePressedBackground
+      #endregion DP: DisabledBackground
 
       #region DP: DisabledForeground
       public Brush DisabledForeground
@@ -64,7 +64,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(DisabledForegroundProperty, value); }
       }
       public static readonly DependencyProperty DisabledForegroundProperty = DependencyProperty.Register(nameof(DisabledForeground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.Gray));
-      #endregion DP: MousePressedBackground
+      #endregion DP: DisabledForeground
 
       #region DP: CornerRadius
       public CornerRadius CornerRadius
@@ -128,7 +128,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(IconColorProperty, value); }
       }
       public static readonly DependencyProperty IconColorProperty = DependencyProperty.Register(nameof(IconColor), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.Green));
-      #endregion DP:IconColor
+      #endregion DP: IconColor
 
       #region DP: PressedIconColor
       public Brush PressedIconColor
@@ -138,7 +138,7 @@ namespace UrbanUI.WPF.Controls
       }
 
       public static readonly DependencyProperty PressedIconColorProperty = DependencyProperty.Register(nameof(PressedIconColor), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.Gray));
-      #endregion DP:PressedIconColor
+      #endregion DP: PressedIconColor
 
       #region DP: MouseEnterIconColor
       public Brush MouseEnterIconColor
@@ -157,7 +157,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(DisabledIconColorProperty, value); }
       }
       public static readonly DependencyProperty DisabledIconColorProperty = DependencyProperty.Register(nameof(DisabledIconColor), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.LightGray));
-      #endregion DP: MousePressedBackground
+      #endregion DP: DisabledIconColor
 
       #region DP: PathIconWidth
       public double PathIconWidth

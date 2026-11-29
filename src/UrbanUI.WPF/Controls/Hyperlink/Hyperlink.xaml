@@ -191,6 +191,7 @@
 
 
     <Style TargetType="{x:Type local:Hyperlink}" x:Key="UrbanUI.WPF.HyperlinkUIStyle">
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource UrbanUI.Style.FocusVisual}"/>
         <Setter Property="PathIconWidth" Value="14"/>
         <Setter Property="PathIconHeight" Value="14"/>
         <Setter Property="ButtonAppearance" Value="Secondary"/>

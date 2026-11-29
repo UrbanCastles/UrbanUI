@@ -16,6 +16,7 @@
                 </Grid.RowDefinitions>
 
                 <local:Button x:Name="PART_mainBorderButton" 
+                          FocusVisualStyle="{DynamicResource UrbanUI.Style.FocusVisual}"
                           CornerRadius="{TemplateBinding CornerRadius}"
                           Background="{TemplateBinding Background}"
                           Foreground="{TemplateBinding Foreground}"

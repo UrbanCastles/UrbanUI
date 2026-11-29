@@ -161,7 +161,7 @@
                         HorizontalAlignment="Left"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Vertical"
                         Toggle="{TemplateBinding IsSubmenuOpen}"
                         Visibility="Collapsed" />
@@ -171,7 +171,7 @@
                         VerticalAlignment="Bottom"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Horizontal"
                         Toggle="{TemplateBinding IsSubmenuOpen}"
                         Visibility="Collapsed" />
@@ -449,7 +449,7 @@
                         HorizontalAlignment="Left"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Vertical"
                         Toggle="{TemplateBinding IsChecked}"
                         Visibility="Collapsed" />
@@ -460,7 +460,7 @@
                         VerticalAlignment="Bottom"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Horizontal"
                         Toggle="{TemplateBinding IsChecked}"
                         Visibility="Collapsed" />
@@ -683,7 +683,7 @@
                         HorizontalAlignment="Left"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Vertical"
                         Toggle="{TemplateBinding IsChecked}"
                         Visibility="Collapsed" />
@@ -694,7 +694,7 @@
                         VerticalAlignment="Bottom"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Horizontal"
                         Toggle="{TemplateBinding IsChecked}"
                         Visibility="Collapsed" />
@@ -898,7 +898,7 @@
                         HorizontalAlignment="Left"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Vertical"
                         Toggle="{TemplateBinding IsSubmenuOpen}"
                         Visibility="Collapsed" />
@@ -908,7 +908,7 @@
                         VerticalAlignment="Bottom"
                         Panel.ZIndex="2"
                         Background="{TemplateBinding FocusMarkerColor}"
-                        CornerRadius="{TemplateBinding FocusMarkerCorderRadius}"
+                        CornerRadius="{TemplateBinding FocusMarkerCornerRadius}"
                         Orientation="Horizontal"
                         Toggle="{TemplateBinding IsSubmenuOpen}"
                         Visibility="Collapsed" />
@@ -1033,7 +1033,7 @@
     <!--  MenuItem Style  -->
     <Style x:Key="WpfUiMenuItem" TargetType="{x:Type local:MenuItem}">
         <Setter Property="OverridesDefaultStyle" Value="True" />
-        <!--<Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />-->
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource UrbanUI.Style.FocusVisual}" />
         <Setter Property="KeyboardNavigation.IsTabStop" Value="True" />
         <Setter Property="Focusable" Value="True" />
         <Style.Triggers>
