@@ -7,14 +7,29 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using UrbanUI.WPF.Tests.Infrastructure;
 namespace UrbanUI.WPF.Tests.Snapshots
 {
-   /// <summary>Renders an element offscreen to a PNG under the test results folder.</summary>
+   /// <summary>Renders an element with <see cref="RenderTargetBitmap"/> to a PNG under the test results folder.</summary>
    internal static class SnapshotWriter
    {
-      /// <summary>Lays the element out at the given size, renders it at 96 DPI, saves it and asserts that the image is not a single color.</summary>
+      /// <summary>
+      /// Shows the element in a test window at the given size (headed, the default; an element already in a window is
+      /// laid out where it is), renders it at 96 DPI, saves it and asserts that the image is not a single color.
+      /// With <c>URBANUI_TESTS_HEADLESS=1</c> the element is only laid out.
+      /// </summary>
       /// <returns>The path of the written PNG.</returns>
       internal static string Save(FrameworkElement element, string name, TestContext context, double width = 1280, double height = 800)
       {
-         WpfTestHost.Layout(element, width, height);
+         if (TestWindow.IsHeadless || PresentationSource.FromVisual(element) != null)
+         {
+            WpfTestHost.Layout(element, width, height);
+            return Write(element, name, context, width, height);
+         }
+         using (TestWindow.Show(element, width, height))
+         {
+            return Write(element, name, context, width, height);
+         }
+      }
+      private static string Write(FrameworkElement element, string name, TestContext context, double width, double height)
+      {
          var bitmap = new RenderTargetBitmap((int)width, (int)height, 96, 96, PixelFormats.Pbgra32);
          bitmap.Render(element);
          bitmap.Freeze();

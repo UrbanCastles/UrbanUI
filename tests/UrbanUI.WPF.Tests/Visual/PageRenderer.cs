@@ -4,9 +4,10 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using UrbanUI.WPF.Tests.Infrastructure;
 namespace UrbanUI.WPF.Tests.Visual
 {
-   /// <summary>Lays out and renders elements in-process with <see cref="RenderTargetBitmap"/>. Nothing is shown on screen.</summary>
+   /// <summary>Lays out and renders elements in-process with <see cref="RenderTargetBitmap"/>, the app drawing its own visuals (never a screen capture).</summary>
    internal static class PageRenderer
    {
       /// <summary>The tallest render, in DIP. Longer pages are cut here.</summary>
@@ -19,6 +20,20 @@ namespace UrbanUI.WPF.Tests.Visual
          double arranged = fixedHeight ? height : Math.Min(root.DesiredSize.Height, MaxHeight);
          root.Arrange(new Rect(0, 0, width, Math.Max(1, arranged)));
          root.UpdateLayout();
+      }
+      /// <summary>
+      /// Lays the root out like <see cref="LayOut"/> and shows it in a test window at that size (headed, the default), so the
+      /// render, Loaded and visibility paths run. With <c>URBANUI_TESTS_HEADLESS=1</c> it is only laid out. Dispose closes the
+      /// window; use it in a <c>using</c> block.
+      /// </summary>
+      internal static IDisposable Host(FrameworkElement root, double width, double height = double.NaN)
+      {
+         LayOut(root, width, height);
+         if (TestWindow.IsHeadless)
+         {
+            return NoWindow.Instance;
+         }
+         return TestWindow.Show(root, width, root.RenderSize.Height);
       }
       /// <summary>Lays the root out at the width (unlimited height) and renders it at the DPI.</summary>
       internal static RenderTargetBitmap Render(FrameworkElement root, double width, double dpi)
@@ -70,6 +85,13 @@ namespace UrbanUI.WPF.Tests.Visual
          var pixels = new byte[stride * bitmap.PixelHeight];
          bitmap.CopyPixels(pixels, stride, 0);
          return pixels;
+      }
+      private sealed class NoWindow : IDisposable
+      {
+         internal static readonly NoWindow Instance = new NoWindow();
+         public void Dispose()
+         {
+         }
       }
    }
 }

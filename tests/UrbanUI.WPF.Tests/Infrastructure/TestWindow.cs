@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Interop;
 using System.Windows.Threading;
 
 namespace UrbanUI.WPF.Tests.Infrastructure
@@ -85,6 +86,52 @@ namespace UrbanUI.WPF.Tests.Infrastructure
          return host;
       }
 
+      /// <summary>
+      /// Shows a real window (an <c>UrbanWindow</c> under test) so its HWND, chrome, backdrop and DPI paths run, and waits for
+      /// the first render. Headless, it only creates the handle. The window opens at 40,40 without taking focus, is not
+      /// topmost and stays out of the taskbar; a window without a size gets 480x320. The caller closes it in a finally block.
+      /// </summary>
+      /// <returns>The window handle.</returns>
+      internal static IntPtr ShowWindow(Window window)
+      {
+         if (IsHeadless)
+         {
+            return new WindowInteropHelper(window).EnsureHandle();
+         }
+         window.ShowActivated = false;
+         window.ShowInTaskbar = false;
+         window.Topmost = false;
+         window.WindowStartupLocation = WindowStartupLocation.Manual;
+         window.Left = 40;
+         window.Top = 40;
+         if (double.IsNaN(window.Width))
+         {
+            window.Width = 480;
+         }
+         if (double.IsNaN(window.Height))
+         {
+            window.Height = 320;
+         }
+         bool rendered = false;
+         EventHandler onRendered = (sender, e) => rendered = true;
+         window.ContentRendered += onRendered;
+         try
+         {
+            window.Show();
+            WaitFor(() => rendered);
+         }
+         catch
+         {
+            WpfTestHost.CloseWindow(window);
+            throw;
+         }
+         finally
+         {
+            window.ContentRendered -= onRendered;
+         }
+         return new WindowInteropHelper(window).Handle;
+      }
+
       /// <summary>Runs the queued dispatcher work down to ApplicationIdle priority: layout, render, Loaded and Unloaded.</summary>
       internal static void Pump()
       {
@@ -120,9 +167,14 @@ namespace UrbanUI.WPF.Tests.Infrastructure
 
       private void WaitForRender()
       {
+         WaitFor(() => _rendered);
+      }
+
+      private static void WaitFor(Func<bool> done)
+      {
          Stopwatch watch = Stopwatch.StartNew();
          Pump();
-         while (!_rendered && watch.Elapsed < RenderTimeout)
+         while (!done() && watch.Elapsed < RenderTimeout)
          {
             Thread.Sleep(10);
             Pump();

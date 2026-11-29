@@ -17,7 +17,7 @@ namespace UrbanUI.WPF.Tests.Windowing
       {
          var window = new UrbanWindow { Backdrop = backdrop };
          window.ApplyTemplate();
-         new WindowInteropHelper(window).EnsureHandle();
+         TestWindow.ShowWindow(window);
          return window;
       }
 

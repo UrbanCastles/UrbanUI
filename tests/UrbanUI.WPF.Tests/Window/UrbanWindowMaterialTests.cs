@@ -26,7 +26,7 @@ namespace UrbanUI.WPF.Tests.Windowing
          window.DwmApi = api;
          window.EnvironmentReader = w => new BackdropEnvironment(Version.Parse(os), true, false, false);
          window.ApplyTemplate();
-         new WindowInteropHelper(window).EnsureHandle();
+         TestWindow.ShowWindow(window);
          return window;
       }
 
@@ -220,7 +220,7 @@ namespace UrbanUI.WPF.Tests.Windowing
             try
             {
                window.ApplyTemplate();
-               new WindowInteropHelper(window).EnsureHandle();
+               TestWindow.ShowWindow(window);
                Assert.AreEqual(WindowBackdropType.AcrylicBlur, window.ActualBackdrop);
                Assert.IsTrue(window.IsBackdropActive);
             }

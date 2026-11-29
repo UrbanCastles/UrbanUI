@@ -15,8 +15,8 @@ using UrbanUI.WPF.Themes;
 namespace UrbanUI.WPF.Tests.Visual
 {
    /// <summary>
-   /// Renders every showcase page and the shell in-process and checks contrast, icon size and overflow. Every render is
-   /// written to <c>TestResults\...\renders</c> for review.
+   /// Renders every showcase page and the shell in-process, each in a shown test window (see <see cref="PageRenderer.Host"/>),
+   /// and checks contrast, icon size and overflow. Every render is written to <c>TestResults\...\renders</c> for review.
    /// </summary>
    [TestClass]
    [TestCategory("VisualAudit")]
@@ -144,16 +144,18 @@ namespace UrbanUI.WPF.Tests.Visual
             ThemeScope.Apply(mode, ParseColor(accent), () =>
             {
                Border host = ThemeScope.CreateHost(ShowcaseTestSupport.CreatePage(id));
-               PageRenderer.LayOut(host, context.Width);
-               Save(PageRenderer.Snapshot(host, null, context.Dpi), context);
-               if (contrast)
+               using (PageRenderer.Host(host, context.Width))
                {
-                  found.AddRange(ContrastAudit.Run(host, null, context.Dpi, context));
-               }
-               if (layout)
-               {
-                  found.AddRange(IconSizeAudit.Run(host, context));
-                  found.AddRange(OverflowAudit.Run(host, context));
+                  Save(PageRenderer.Snapshot(host, null, context.Dpi), context);
+                  if (contrast)
+                  {
+                     found.AddRange(ContrastAudit.Run(host, null, context.Dpi, context));
+                  }
+                  if (layout)
+                  {
+                     found.AddRange(IconSizeAudit.Run(host, context));
+                     found.AddRange(OverflowAudit.Run(host, context));
+                  }
                }
             });
             return found;
@@ -174,11 +176,13 @@ namespace UrbanUI.WPF.Tests.Visual
                   window.Content = null;
                   host = ThemeScope.CreateHost(content, tint);
                   Brush underlay = underlayName == "white" ? Brushes.White : Brushes.Black;
-                  PageRenderer.LayOut(host, WideWidth, ShellHeight);
-                  Save(PageRenderer.Snapshot(host, underlay, context.Dpi), context);
-                  found.AddRange(ContrastAudit.Run(host, underlay, context.Dpi, context));
-                  found.AddRange(IconSizeAudit.Run(host, context));
-                  found.AddRange(OverflowAudit.Run(host, context));
+                  using (PageRenderer.Host(host, WideWidth, ShellHeight))
+                  {
+                     Save(PageRenderer.Snapshot(host, underlay, context.Dpi), context);
+                     found.AddRange(ContrastAudit.Run(host, underlay, context.Dpi, context));
+                     found.AddRange(IconSizeAudit.Run(host, context));
+                     found.AddRange(OverflowAudit.Run(host, context));
+                  }
                }
                finally
                {

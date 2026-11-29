@@ -133,7 +133,7 @@ namespace UrbanUI.WPF.Tests.Windowing
             WithWindow(new UrbanWindow { Template = (ControlTemplate)XamlReader.Parse(xaml) }, window =>
             {
                window.ApplyTemplate();
-               new WindowInteropHelper(window).EnsureHandle();
+               TestWindow.ShowWindow(window);
                Assert.IsNotNull(window.ChromeHelper);
             });
          });

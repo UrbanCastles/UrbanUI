@@ -35,7 +35,7 @@ namespace UrbanUI.WPF.Tests.Windowing
             try
             {
                window.ApplyTemplate();
-               IntPtr hwnd = new WindowInteropHelper(window).EnsureHandle();
+               IntPtr hwnd = TestWindow.ShowWindow(window);
                Assert.IsFalse(HasSystemMenuStyle(hwnd));
             }
             finally
@@ -54,7 +54,7 @@ namespace UrbanUI.WPF.Tests.Windowing
             try
             {
                window.ApplyTemplate();
-               IntPtr hwnd = new WindowInteropHelper(window).EnsureHandle();
+               IntPtr hwnd = TestWindow.ShowWindow(window);
                window.ResizeMode = ResizeMode.CanMinimize;
                window.ResizeMode = ResizeMode.CanResize;
                window.WindowStyle = WindowStyle.ToolWindow;
