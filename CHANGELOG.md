@@ -16,6 +16,15 @@
 - `UrbanDiagnostics.Source`, a `TraceSource` for library warnings. No listeners are added by default.
 - Showcase app (`samples\UrbanUI.Showcase`) and an MSTest project (`tests\UrbanUI.WPF.Tests`).
 - The package now ships an XML documentation file. Compiler warning CS1591 (missing XML comments) stays suppressed, so some members of the original controls are still undocumented.
+- See-through window materials `AcrylicBlur`, `Blur` and `Transparent` on `WindowBackdropType`. They stay on when the window is inactive and fall back to a plain blur or a solid background where Windows cannot show them.
+- `UrbanWindow.BackdropTint` and the read-only `ActualBackdropTint`, so the tint color under a material can differ from the solid `Background`.
+- A lighter blur while an `AcrylicBlur` window is moved or resized, so the window keeps up with the mouse. The acrylic comes back when the move ends.
+- `LiquidGlass`, a glass panel that blurs and bends the edge of your own content behind it, with a light sheen on the bezel. It steps back to frosted, flat or solid on its own (no shader, software rendering, high contrast, transparency effects off). See `docs\glass.md`.
+- Glass tokens `UrbanUI.Color/Brush.Glass.Tint`, `UrbanUI.Color/Brush.Glass.Stroke` and `UrbanUI.CornerRadius.Glass`, and the icon `UrbanIcons.Drop`.
+- Theme tokens `Control.Subtle.Hover` and `.Pressed`, `Status.{Success,Warning,Danger,Info}.Background.Hover` and `.Pressed`, `Appearance.{Light,Dark}.*`, `Avatar.Foreground`, `Shadow`, and the icon sizes `UrbanUI.Size.Icon.Small`, `.Medium` and `.Large` (16, 20 and 24), all with `UrbanResourceKeys` constants.
+- `tools\ShaderBuild`, a small console tool that rebuilds the precompiled LiquidGlass shader. It is not part of the solution or the package.
+- Showcase: a Liquid Glass page, a Glass Studio with all eight materials, a tint color picker and the fallback matrix, glass on the Home hero, AcrylicBlur as the default backdrop, and `Ctrl+Shift+F12` ("Export page renders" in the command palette) to save PNG renders of every page in each theme.
+- Tests: an in-process visual audit (contrast, icon size, overflow) over every showcase page in Dark, Light and High Contrast, and golden images with a tolerance under `tests\UrbanUI.WPF.Tests\Visual\Baselines`, refreshed with `URBANUI_UPDATE_BASELINES=1`. Window, visual and snapshot tests show their windows while they run; `URBANUI_TESTS_HEADLESS=1` runs them without windows.
 
 ### Fixed
 
@@ -40,6 +49,22 @@
 - Keyboard focus was not visible on `Button`, `Hyperlink`, `MenuItem` and the `Card` button.
 - Caption buttons had no accessible names and could be reached with Tab.
 - Custom content in the title bar (GitHub #22, item 2) is now supported through `TitleBarContent`.
+- The native caption buttons could show through behind a translucent backdrop, next to the UrbanUI ones.
+- Success, Information, Warning and Danger buttons had white text on light Bootstrap colors (as low as 1.95:1).
+- Transparent buttons had white text and icons, which disappeared in the Light theme.
+- Secondary buttons and hyperlinks used a fixed blue (#3C96DB) that was hard to read in Light and on dark layers.
+- Hovering a Secondary, Transparent or Light button turned its text white.
+- Disabled buttons were a bright gray block in the Dark theme.
+- Menu items were dark on dark in the Dark theme.
+- `PathIconer` icons were white by default and disappeared on light surfaces.
+- The outline of TextField, NumberBox, AutoSuggestBox, TextBox, PasswordBox and ComboBox almost disappeared in Dark (about 1.5:1).
+- The styled TextBox and PasswordBox reported a white `Background` in Dark while drawing a dark fill.
+- `RichTextBox` had no fill and no border, because its template used resource keys that UrbanUI does not define.
+- Avatar initials were dark text on the avatar colors in Light.
+- Accent-colored text missed 4.5:1 on hover fills and layers, for example the active legacy `SideBarMenuItem`.
+- `SettingsCard` cut its header and description off instead of wrapping them.
+- Drop shadows, the legacy side bar text and the menu shortcut text used fixed colors instead of theme tokens.
+- Showcase: unreadable hero text over the skyline in Light and High Contrast, white and stretched icons on the Home tiles, gray stock buttons on the Foundations swatches and the XAML and Copy buttons, sample buttons without padding, oversized PathIconer samples, and accent-colored icons on light surfaces.
 
 ### Changed
 
@@ -53,6 +78,14 @@
 | Caption glyphs are 11 px instead of 10 px | Slightly larger glyphs |
 | `MenuItemGrouper` groups are scoped per window | Items in different windows no longer affect each other |
 | `ThemeChanger.ChangeThemeOfPages(theme)` applies the theme to all open windows | It used to do nothing |
+| `PART_BackdropTint` in the `UrbanWindow` template binds `ActualBackdropTint` instead of `Background` | Custom templates that bind `Background` keep working but ignore `BackdropTint` |
+| `ButtonAppearance` colors on `Button` and `Hyperlink` follow the theme tokens: `Primary` uses the accent, `Secondary` and `Transparent` use the subtle hover and pressed fills, the status appearances are tonal (status background with status text), and `Light` and `Dark` keep their colors through the `Appearance.*` tokens. Hover also sets the foreground, and disabled colors come from the tokens | Buttons change color with the theme and accent. Apps that relied on the old Bootstrap colors look different |
+| `PathIconer.Fill` defaults to `null`, and the style sets it to `UrbanUI.Brush.Text.Primary` | Icons follow the text color instead of always being white. Set `Fill` to keep white |
+| `MenuItem` sub-items use `Text.Primary` and the subtle hover and pressed fills | Readable menus in Dark |
+| Input outlines use `Control.StrokeStrong` instead of `Control.Stroke` | Field edges are easier to see |
+| The accent palette keeps hover and pressed readable with `Accent.Foreground` and computes `Accent.Text` against the window surface with some margin | Slightly different accent shades, for example `Accent.Text` `#FF1EC25A` in Dark and `#FF106A31` in Light for the default accent |
+| `Avatar` initials use `Avatar.Foreground` (white) instead of `Text.Primary` | Initials stay white in Light |
+| The showcase starts with the `AcrylicBlur` backdrop instead of `Mica` | Glass on every Windows 10 and 11 machine |
 
 ### Deprecated
 

@@ -1,3 +1,4 @@
 *.ps binary
 *.hlsl text eol=lf
 *.sha256 text eol=lf
+*.png binary
