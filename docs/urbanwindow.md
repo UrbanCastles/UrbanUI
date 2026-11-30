@@ -67,6 +67,8 @@ Set `Backdrop` to let the desktop and the windows behind your app show through.
 
 `Acrylic` and `AcrylicBlur` look alike but come from different places. `Acrylic` asks Windows for its system material, so it follows the system look and goes flat when the window loses focus. `AcrylicBlur` uses the window's own accent policy: it keeps the glass when the window is inactive and lets you pick the tint color. Pick `Acrylic` to match other Windows 11 apps, and `AcrylicBlur` for glass all the time.
 
+The system materials (`Mica`, `Tabbed`, and `Acrylic` on Windows 11 22H2 and later) are drawn by Windows as the window frame, so `UrbanWindow` extends the frame over the whole window. The accent materials (`AcrylicBlur`, `Blur`, `Transparent`, and `Acrylic` before 22H2) are drawn behind the window. The frame is opaque on Windows 10 and 11, so for these materials `UrbanWindow` keeps the frame to a one-pixel strip at the bottom edge and asks Windows to use the alpha of the window's own pixels. The window keeps its normal style: the title bar, caption buttons, Snap Layouts, resizing and the system menu work as before, and you need neither `AllowsTransparency` nor `WindowStyle="None"`. Content that paints an opaque background still covers the glass, for example the navigation pane in the Dark and Light themes.
+
 `Transparent` only changes how the window looks. The window still gets every click, including over the see-through areas.
 
 Read `ActualBackdrop` to see what is in effect after a fallback, and `IsBackdropActive` to know whether any material is showing. Both are known once the window handle exists, so read them in `SourceInitialized` or later.
