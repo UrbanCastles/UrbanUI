@@ -310,6 +310,7 @@ namespace UrbanUI.WPF.Controls
       private Color? _originalCompositionColor;
       private BackdropStep _activeStep;
       private bool _inSizeMove;
+      private bool _clientAlphaEnabled;
       #endregion Initializations
 
       static UrbanWindow()
@@ -337,6 +338,7 @@ namespace UrbanUI.WPF.Controls
             }
             _chrome = null;
             _inSizeMove = false;
+            _clientAlphaEnabled = false;
          };
       }
 
@@ -598,6 +600,7 @@ namespace UrbanUI.WPF.Controls
          {
             BackdropApplier.ApplyMotionState(hwnd, _activeStep, true, DwmApi, this);
          }
+         UpdateClientTransparency(hwnd, result.Mechanism);
          HwndSource source = HwndSource.FromHwnd(hwnd);
          if (source?.CompositionTarget != null)
          {
@@ -621,6 +624,29 @@ namespace UrbanUI.WPF.Controls
          UpdateTint();
          ApplyFrameColors();
          _chrome.SetDarkMode(_theme?.IsDarkTheme ?? true);
+      }
+
+      /// <summary>
+      /// Lets the accent materials show through the window. Windows draws them behind the window, but the window frame is
+      /// opaque on Windows 10 and 11, so for them the frame shrinks to a 1 px strip at the bottom edge and DWM is asked to
+      /// use the alpha of the window's own pixels. The system materials are drawn as the frame, so they keep it over the
+      /// whole window. The opt-in is sent again on every accent update, so it comes back after DWM restarts.
+      /// </summary>
+      private void UpdateClientTransparency(IntPtr hwnd, BackdropMechanism mechanism)
+      {
+         bool accent = mechanism == BackdropMechanism.AccentBlur;
+         WindowChromeHelper.SetGlassFrameThickness(this, accent ? WindowChromeHelper.AccentGlassFrame : WindowChromeHelper.SheetGlassFrame);
+         if (!accent && !_clientAlphaEnabled)
+         {
+            return;
+         }
+         int hr = DwmApi.EnableBlurBehind(hwnd, accent);
+         if (hr != 0)
+         {
+            UrbanTrace.WarnOnce(this, "Backdrop.ClientAlpha." + accent, "DwmEnableBlurBehindWindow failed with HRESULT 0x" + hr.ToString("X8") + "; the material may not show through the window.");
+            return;
+         }
+         _clientAlphaEnabled = accent;
       }
 
       /// <summary>
