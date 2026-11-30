@@ -113,6 +113,18 @@ Hook it with `Tabs.TabCloseRequested += OnTabCloseRequested;` or `AddHandler(Tab
 </urban:TabView>
 ```
 
+### Tabs in the window title bar
+
+Give the window `UrbanUI.Style.TabbedWindow` and the view `UrbanUI.Style.TitleBarTabView`, and the tabs sit in the title bar next to the caption buttons. Empty strip space moves the window, tabs shrink evenly down to 72 px and then scroll, and the selected tab merges into the content below. The [Window README](../Window/README.md) has the details.
+
+```xml
+<urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   Style="{DynamicResource UrbanUI.Style.TabbedWindow}">
+    <urban:TabView Style="{DynamicResource UrbanUI.Style.TitleBarTabView}" ItemsSource="{Binding Tabs}"/>
+</urban:UrbanWindow>
+```
+
 ## TabView
 
 ### Properties
@@ -130,6 +142,15 @@ Hook it with `Tabs.TabCloseRequested += OnTabCloseRequested;` or `AddHandler(Tab
 |---|---|---|
 | `AddTabButtonClick` | `RoutedEventArgs` | Bubbling routed event raised by the add button and Ctrl+T, before `AddTabButtonCommand` runs |
 | `TabCloseRequested` | `TabViewTabCloseRequestedEventArgs` | Bubbling routed event raised when the user asks to close a tab. Set `Cancel` to keep it |
+
+### Commands
+
+| Command | Description |
+|---|---|
+| `AddTabCommand` | Does what the add button does: raises `AddTabButtonClick`, then runs `AddTabButtonCommand`. Can run while the add button is visible |
+| `CloseTabCommand` | Closes the tab given as the parameter (a `TabViewItem` or an item), or the selected tab when the parameter is null, through `TabCloseRequested` |
+| `SelectNextTabCommand` | Selects the next enabled tab, wrapping around |
+| `SelectPreviousTabCommand` | Selects the previous enabled tab, wrapping around |
 
 ## TabViewItem
 
@@ -160,12 +181,13 @@ One tab, based on `TabItem`. `Header` is the label.
 | `UrbanUI.Brush.Text.Primary`, `.Text.Secondary`, `.Text.Disabled` | Headers and icons |
 | `UrbanUI.String.AddTab`, `UrbanUI.String.CloseTab` | Accessible names of the add and close buttons |
 
-Styles: `UrbanUI.WPF.TabViewStyle`, `UrbanUI.WPF.TabViewItemStyle`, `UrbanUI.WPF.TabViewAddButtonStyle` and `UrbanUI.WPF.TabViewCloseButtonStyle`. Template parts: `PART_TabStrip` and `PART_AddButton` on the view, `PART_CloseButton` on each tab.
+Styles: `UrbanUI.WPF.TabViewStyle`, `UrbanUI.WPF.TabViewItemStyle`, `UrbanUI.WPF.TabViewAddButtonStyle` and `UrbanUI.WPF.TabViewCloseButtonStyle`, plus `UrbanUI.Style.TitleBarTabView` and `UrbanUI.WPF.TitleBarTabViewItemStyle` for tabs in the window title bar. Template parts: `PART_TabStrip` and `PART_AddButton` on the view, `PART_CloseButton` on each tab.
 
 ## Keyboard and accessibility
 
 - The tabs keep the `TabControl` keys: Ctrl+Tab and Ctrl+Shift+Tab switch tabs, and the arrow keys move along the strip.
 - Ctrl+W and Ctrl+F4 close the selected tab when it is closable. Ctrl+T adds a tab when the add button is visible.
+- To make the keys work wherever focus is in the window, bind them to the commands on the window: `<KeyBinding Gesture="Ctrl+T" Command="{x:Static urban:TabView.AddTabCommand}" CommandTarget="{Binding ElementName=Tabs}"/>`, and the same for `CloseTabCommand`, `SelectNextTabCommand` and `SelectPreviousTabCommand`.
 - The automation peer is the `TabControl` peer with the class name `TabView`; the add and close buttons have accessible names from the string tokens.
 
 ## Obsolete aliases

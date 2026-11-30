@@ -33,9 +33,22 @@ namespace UrbanUI.WPF.Controls
       private const string PartAddButton = "PART_AddButton";
       private const string PartTabStrip = "PART_TabStrip";
       private ButtonBase _addButton;
+      private TabStripPanel _strip;
+      /// <summary>Does what the add button does: raises <see cref="AddTabButtonClick"/> and runs <see cref="AddTabButtonCommand"/>.</summary>
+      public static readonly RoutedCommand AddTabCommand = new RoutedCommand("AddTab", typeof(TabView));
+      /// <summary>Closes the tab given as the parameter (a <see cref="TabViewItem"/> or an item), or the selected tab when it is null.</summary>
+      public static readonly RoutedCommand CloseTabCommand = new RoutedCommand("CloseTab", typeof(TabView));
+      /// <summary>Selects the next enabled tab, wrapping around to the first.</summary>
+      public static readonly RoutedCommand SelectNextTabCommand = new RoutedCommand("SelectNextTab", typeof(TabView));
+      /// <summary>Selects the previous enabled tab, wrapping around to the last.</summary>
+      public static readonly RoutedCommand SelectPreviousTabCommand = new RoutedCommand("SelectPreviousTab", typeof(TabView));
       static TabView()
       {
          DefaultStyleKeyProperty.OverrideMetadata(typeof(TabView), new FrameworkPropertyMetadata(typeof(TabView)));
+         CommandManager.RegisterClassCommandBinding(typeof(TabView), new CommandBinding(AddTabCommand, OnAddTabExecuted, OnAddTabCanExecute));
+         CommandManager.RegisterClassCommandBinding(typeof(TabView), new CommandBinding(CloseTabCommand, OnCloseTabExecuted, OnCloseTabCanExecute));
+         CommandManager.RegisterClassCommandBinding(typeof(TabView), new CommandBinding(SelectNextTabCommand, OnSelectNextExecuted, OnSelectStepCanExecute));
+         CommandManager.RegisterClassCommandBinding(typeof(TabView), new CommandBinding(SelectPreviousTabCommand, OnSelectPreviousExecuted, OnSelectStepCanExecute));
       }
       #region DP: IsAddTabButtonVisible
       /// <summary>Identifies the <see cref="IsAddTabButtonVisible"/> dependency property.</summary>
@@ -126,7 +139,116 @@ namespace UrbanUI.WPF.Controls
          {
             UrbanTrace.Verbose("TabView", "Template is missing PART_AddButton.");
          }
+         _strip = GetTemplateChild(PartTabStrip) as TabStripPanel;
       }
+      /// <inheritdoc />
+      protected override void OnSelectionChanged(SelectionChangedEventArgs e)
+      {
+         base.OnSelectionChanged(e);
+         if (_strip == null)
+         {
+            return;
+         }
+         TabViewItem tab = SelectedTab;
+         if (tab != null)
+         {
+            _strip.ScrollIntoView(tab);
+         }
+         else
+         {
+            // A tab that was just added has no container until the next layout pass.
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(() => _strip?.ScrollIntoView(SelectedTab)));
+         }
+      }
+      #region Commands
+      private static void OnAddTabCanExecute(object sender, CanExecuteRoutedEventArgs e)
+      {
+         e.CanExecute = sender is TabView view && view.IsEnabled && view.IsAddTabButtonVisible;
+         e.Handled = true;
+      }
+      private static void OnAddTabExecuted(object sender, ExecutedRoutedEventArgs e)
+      {
+         if (sender is TabView view && view.IsEnabled && view.IsAddTabButtonVisible)
+         {
+            view.RequestAddTab();
+            e.Handled = true;
+         }
+      }
+      private static void OnCloseTabCanExecute(object sender, CanExecuteRoutedEventArgs e)
+      {
+         TabViewItem tab = (sender as TabView)?.ResolveTab(e.Parameter);
+         e.CanExecute = tab != null && tab.IsClosable;
+         e.Handled = true;
+      }
+      private static void OnCloseTabExecuted(object sender, ExecutedRoutedEventArgs e)
+      {
+         if (sender is TabView view)
+         {
+            TabViewItem tab = view.ResolveTab(e.Parameter);
+            if (tab != null && tab.IsClosable)
+            {
+               view.RequestClose(tab);
+               e.Handled = true;
+            }
+         }
+      }
+      private static void OnSelectStepCanExecute(object sender, CanExecuteRoutedEventArgs e)
+      {
+         e.CanExecute = sender is TabView view && view.SelectableIndexes().Count > 1;
+         e.Handled = true;
+      }
+      private static void OnSelectNextExecuted(object sender, ExecutedRoutedEventArgs e)
+      {
+         if (sender is TabView view && view.SelectStep(1))
+         {
+            e.Handled = true;
+         }
+      }
+      private static void OnSelectPreviousExecuted(object sender, ExecutedRoutedEventArgs e)
+      {
+         if (sender is TabView view && view.SelectStep(-1))
+         {
+            e.Handled = true;
+         }
+      }
+      /// <summary>Finds the tab for a command parameter: null is the selected tab, otherwise a tab or an item of this view.</summary>
+      private TabViewItem ResolveTab(object parameter)
+      {
+         if (parameter == null)
+         {
+            return SelectedTab;
+         }
+         if (parameter is TabViewItem tab)
+         {
+            return ReferenceEquals(ItemsControlFromItemContainer(tab), this) ? tab : null;
+         }
+         return Items.Contains(parameter) ? ItemContainerGenerator.ContainerFromItem(parameter) as TabViewItem : null;
+      }
+      private System.Collections.Generic.List<int> SelectableIndexes()
+      {
+         var indexes = new System.Collections.Generic.List<int>();
+         for (int i = 0; i < Items.Count; i++)
+         {
+            if (ItemContainerGenerator.ContainerFromIndex(i) is UIElement container && container.IsEnabled && container.Visibility == Visibility.Visible)
+            {
+               indexes.Add(i);
+            }
+         }
+         return indexes;
+      }
+      private bool SelectStep(int step)
+      {
+         System.Collections.Generic.List<int> indexes = SelectableIndexes();
+         if (indexes.Count < 2)
+         {
+            return false;
+         }
+         int position = indexes.IndexOf(SelectedIndex);
+         int next = position < 0 ? 0 : (position + step + indexes.Count) % indexes.Count;
+         SelectedIndex = indexes[next];
+         return true;
+      }
+      #endregion Commands
       /// <inheritdoc />
       protected override AutomationPeer OnCreateAutomationPeer()
       {
