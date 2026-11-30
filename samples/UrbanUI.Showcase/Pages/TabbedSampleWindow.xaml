@@ -1,0 +1,46 @@
+<urban:UrbanWindow x:Class="UrbanUI.Showcase.Pages.TabbedSampleWindow"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   Title="Tabs" Width="1100" Height="700" MinWidth="640" MinHeight="420"
+                   Style="{DynamicResource UrbanUI.Style.TabbedWindow}"
+                   Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}">
+    <urban:UrbanWindow.InputBindings>
+        <KeyBinding Gesture="Ctrl+T" Command="{x:Static urban:TabView.AddTabCommand}" CommandTarget="{Binding ElementName=Tabs}"/>
+        <KeyBinding Gesture="Ctrl+W" Command="{x:Static urban:TabView.CloseTabCommand}" CommandTarget="{Binding ElementName=Tabs}"/>
+        <KeyBinding Gesture="Ctrl+Tab" Command="{x:Static urban:TabView.SelectNextTabCommand}" CommandTarget="{Binding ElementName=Tabs}"/>
+        <KeyBinding Gesture="Ctrl+Shift+Tab" Command="{x:Static urban:TabView.SelectPreviousTabCommand}" CommandTarget="{Binding ElementName=Tabs}"/>
+    </urban:UrbanWindow.InputBindings>
+    <urban:TabView x:Name="Tabs"
+                   Style="{DynamicResource UrbanUI.Style.TitleBarTabView}"
+                   ItemsSource="{Binding Tabs}"
+                   SelectedItem="{Binding Selected, Mode=TwoWay}">
+        <urban:TabView.ItemContainerStyle>
+            <Style TargetType="urban:TabViewItem" BasedOn="{StaticResource UrbanUI.WPF.TitleBarTabViewItemStyle}">
+                <Setter Property="Header" Value="{Binding Title}"/>
+                <Setter Property="Icon" Value="{Binding Icon}"/>
+            </Style>
+        </urban:TabView.ItemContainerStyle>
+        <urban:TabView.ContentTemplate>
+            <DataTemplate>
+                <StackPanel Margin="32,24" MaxWidth="900" HorizontalAlignment="Left">
+                    <urban:TextField Text="{Binding Address, Mode=OneWay}" Width="520" HorizontalAlignment="Left" Margin="0,0,0,20"/>
+                    <TextBlock Text="{Binding Title}" Style="{DynamicResource UrbanUI.Text.Title}" Margin="0,0,0,16"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="260" Margin="0,0,16,0" Padding="16" CornerRadius="8" Background="{DynamicResource UrbanUI.Brush.Surface.Pane}">
+                            <TextBlock Text="The tabs live in the title bar. Drag the empty strip to move the window." TextWrapping="Wrap"/>
+                        </Border>
+                        <Border Width="260" Padding="16" CornerRadius="8" Background="{DynamicResource UrbanUI.Brush.Surface.Pane}">
+                            <TextBlock Text="Ctrl+T adds a tab, Ctrl+W closes it, Ctrl+Tab moves to the next one." TextWrapping="Wrap"/>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </DataTemplate>
+        </urban:TabView.ContentTemplate>
+        <urban:TabView.TabStripFooter>
+            <urban:Button x:Name="MoreButton" Width="36" Height="28" Margin="4,4,4,0" IconPath="{x:Static urban:UrbanIcons.More}"
+                          PathIconWidth="14" PathIconHeight="14" Background="Transparent"
+                          AutomationProperties.Name="More" ToolTip="More"/>
+        </urban:TabView.TabStripFooter>
+    </urban:TabView>
+</urban:UrbanWindow>

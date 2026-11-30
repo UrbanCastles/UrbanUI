@@ -28,6 +28,13 @@ namespace UrbanUI.Showcase.Infrastructure
          },
          new CatalogEntry
          {
+            Id = "window-styles", Title = "Window Styles", Category = "Window", Icon = UrbanIcons.Window, PageType = typeof(WindowStylesPage),
+            Summary = "Tabs in the title bar, content under the title bar, and the window border and shadow.",
+            Covers = new[] { typeof(UrbanWindow), typeof(TabView) },
+            Keywords = new[] { "tabs", "title bar", "immersive", "border", "shadow", "chrome", "window" }
+         },
+         new CatalogEntry
+         {
             Id = "liquid-glass", Title = "Liquid Glass", Category = "Controls", Icon = UrbanIcons.Drop, PageType = typeof(LiquidGlassPage),
             Summary = "Refract and blur your own content behind a glass panel.",
             Covers = new[] { typeof(LiquidGlass) },

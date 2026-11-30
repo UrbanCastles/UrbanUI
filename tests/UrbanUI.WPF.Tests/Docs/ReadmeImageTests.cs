@@ -27,7 +27,7 @@ namespace UrbanUI.WPF.Tests.Docs
       private const double HeroDpi = 144;
       private const double PageDpi = 96;
       private const string HeroPage = "home";
-      private static readonly string[] Pages = { HeroPage, "glass-studio", "liquid-glass", "inputs", "navigation", "feedback", "overlays", "settings" };
+      private static readonly string[] Pages = { HeroPage, "glass-studio", "liquid-glass", "inputs", "navigation", "feedback", "overlays", "settings", "window-styles" };
       private GlassReaders _readers;
       public TestContext TestContext { get; set; }
       private static IEnumerable<object[]> PageRows
@@ -111,7 +111,50 @@ namespace UrbanUI.WPF.Tests.Docs
             });
             return bitmap;
          });
-      }      /// <summary>A soft stand-in for a desktop wallpaper, so the see-through window material reads as glass in a render.</summary>
+      }
+      [TestMethod]
+      public void TabbedSampleMatchesItsImage()
+      {
+         CompareSampleWindow("readme-tabbed-sample", () => new TabbedSampleWindow { Width = Width, Height = Height });
+      }
+      [TestMethod]
+      public void ImmersiveSampleMatchesItsImage()
+      {
+         CompareSampleWindow("readme-immersive-sample", () => new ImmersiveSampleWindow { Width = Width, Height = Height });
+      }
+      /// <summary>Renders a sample window in the Dark theme with the showcase tokens over the stand-in wallpaper.</summary>
+      private void CompareSampleWindow(string name, System.Func<UrbanUI.WPF.Controls.UrbanWindow> create)
+      {
+         if (TestWindow.IsHeadless)
+         {
+            Assert.Inconclusive("README images need a shown window; they are skipped with " + TestWindow.HeadlessVariable + "=1.");
+         }
+         DocImageSupport.Compare(TestContext, name, () =>
+         {
+            BitmapSource bitmap = null;
+            ThemeScope.Apply(UrbanThemeMode.Dark, ThemeTestSupport.DefaultAccent, () =>
+            {
+               var tokens = new ResourceDictionary { Source = new System.Uri("pack://application:,,,/UrbanUI.Showcase;component/Themes/ShowcaseDark.xaml", System.UriKind.Absolute) };
+               Application.Current.Resources.MergedDictionaries.Add(tokens);
+               UrbanUI.WPF.Controls.UrbanWindow window = null;
+               try
+               {
+                  window = create();
+                  DocImageSupport.UseFixedBackdropEnvironment(window);
+                  TestWindow.ShowWindow(window);
+                  TestWindow.Pump();
+                  bitmap = PageRenderer.Snapshot(window, Wallpaper(UrbanThemeMode.Dark), PageDpi);
+               }
+               finally
+               {
+                  WpfTestHost.CloseWindow(window);
+                  Application.Current.Resources.MergedDictionaries.Remove(tokens);
+               }
+            });
+            return bitmap;
+         });
+      }
+      /// <summary>A soft stand-in for a desktop wallpaper, so the see-through window material reads as glass in a render.</summary>
       private static Brush Wallpaper(UrbanThemeMode mode)
       {
          bool dark = mode == UrbanThemeMode.Dark;
