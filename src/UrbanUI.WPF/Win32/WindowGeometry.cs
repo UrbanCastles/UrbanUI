@@ -9,6 +9,12 @@ namespace UrbanUI.WPF.Win32
    /// </summary>
    internal static class WindowGeometry
    {
+      /// <summary>Whether a point in window coordinates lies on the top, left or right resize border that Windows keeps for sizing.</summary>
+      internal static bool IsInResizeBorder(Point point, Size windowSize, Thickness border, bool canResize)
+      {
+         return canResize && (point.Y < border.Top || point.X < border.Left || point.X >= windowSize.Width - border.Right);
+      }
+
       /// <summary>
       /// Decodes the signed 16-bit screen coordinates packed into the lParam of WM_NCHITTEST and WM_NCLBUTTONDOWN.
       /// Works for 32-bit and 64-bit pointers.

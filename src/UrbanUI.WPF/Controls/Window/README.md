@@ -104,6 +104,14 @@ A `System.Windows.Window` that implements the legacy `ITheme` interface (`SetThe
 | `CornerPreference` | `WindowCornerPreference` | `Default` | Window corners on Windows 11 |
 | `TitleBarContent` | `object` | `null` | Content in the title bar, between the title and the caption buttons |
 | `UseModernScrollBars` | `bool` | `true` | Whether stock `ScrollViewer` and `ScrollBar` controls in the window use the thin UrbanUI scroll bars. Controls with a style of their own keep it |
+| `TitleBarStyle` | `WindowTitleBarStyle` | `Standard` | Layout and input model of the title bar (see `WindowTitleBarStyle` below) |
+| `TitleBarBackground` | `Brush` | `null` | Brush painted behind the title row. Null paints nothing. Hidden in high contrast |
+| `TitleBarForeground` | `Brush` | `null` | Title and caption glyph brush. Null picks white or near-black text for contrast with `TitleBarBackground` or, in the immersive styles, `Background` |
+| `TitleBarHeight` | `double` | `35` | Minimum height of the title row |
+| `TitleBarInset` | `Thickness` | `0` | Margin content needs to stay clear of the title row: 0 in `Standard`, the title row height at the top otherwise (read-only) |
+| `CaptionButtonsWidth` | `double` | `0` | Width of the visible caption buttons, 0 when they are hidden (read-only) |
+| `WindowBorderBrush` | `Brush` | `null` | Window border color. Windows 11 draws it (a transparent brush hides the border); Windows 10, a window without its shadow, or a brush without a single color get a 1 px border drawn by the window. Null keeps the Windows border |
+| `ShadowMode` | `WindowShadowMode` | `System` | Whether Windows draws its shadow (see `WindowShadowMode` below) |
 
 The usual `Window` members (`Title`, `Icon`, `WindowState`, `ResizeMode`, `WindowStyle`) work as before; `WindowStyle="None"` hides the title bar, and `ResizeMode="CanResizeWithGrip"` shows the UrbanUI grip.
 
@@ -120,7 +128,7 @@ None of its own.
 
 ### Template parts
 
-`PART_MainGridContainer`, `PART_BackdropTint`, `PART_TopBarGrid`, `PART_dragGrid`, `PART_windowIcon`, `PART_windowTitle`, `PART_TitleBarContent`, `PART_minimizeButton`, `PART_maximizeButton`, `PART_restoreButton`, `PART_closeButton`, `PART_ContentPresenter`, `PART_WindowResizeGrip` and `PART_DialogHost` (a `ContentDialogHost`).
+`PART_MainGridContainer`, `PART_BackdropTint`, `PART_TopBarGrid`, `PART_dragGrid`, `PART_windowIcon`, `PART_windowTitle`, `PART_TitleBarContent`, `PART_minimizeButton`, `PART_maximizeButton`, `PART_restoreButton`, `PART_closeButton`, `PART_ContentPresenter`, `PART_WindowResizeGrip`, `PART_DialogHost` (a `ContentDialogHost`), `PART_TitleBarBackground` (a `Border` behind the title row), `PART_CaptionButtons` (the `Panel` that holds the caption buttons) and `PART_WindowBorder` (the `Border` drawn when Windows cannot draw `WindowBorderBrush`). The title bar styles, colors and border need only the parts they use.
 
 ## WindowBackdropType
 
@@ -145,6 +153,21 @@ None of its own.
 | `RoundSmall` | Slightly rounded corners |
 
 Corners apply on Windows 11; Windows 10 windows stay square.
+
+## WindowTitleBarStyle
+
+| Value | Description |
+|---|---|
+| `Standard` | The title bar is a row of its own above the content (the default) |
+| `Immersive` | Content and `Background` start at the top edge under a transparent title row. Only the icon, title, `TitleBarContent` and caption buttons are drawn over it. Empty title bar space moves the window; mark clickable content there with `WindowChrome.IsHitTestVisibleInChrome` |
+| `Tabs` | Like `Immersive` with the icon, title and `TitleBarContent` hidden, for a `TabView` with `UrbanUI.Style.TitleBarTabView`. `UrbanUI.Style.TabbedWindow` sets it with a 40 px title row and Mica Alt |
+
+## WindowShadowMode
+
+| Value | Description |
+|---|---|
+| `System` | Windows draws its shadow (the default) |
+| `None` | No shadow. Windows also stops drawing its border and, on Windows 11, its rounded corners, so `WindowBorderBrush` is drawn by the window. Ignored while Mica, Mica Alt or the system Acrylic shows |
 
 ## Theme tokens and restyling
 

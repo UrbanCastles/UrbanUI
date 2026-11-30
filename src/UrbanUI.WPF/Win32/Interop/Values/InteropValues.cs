@@ -19,12 +19,14 @@
       internal const int HTMINBUTTON = 8;
       internal const int HTCLOSE = 20;
       internal const int HTCLIENT = 1;
+      internal const int HTCAPTION = 2;
       #endregion HT Buttons
 
       #region Window Menus
       internal const int WM_NCHITTEST = 0x0084;
       internal const int WM_NCLBUTTONDOWN = 0x00A1;
       internal const int WM_NCLBUTTONUP = 0x00A2;
+      internal const int WM_NCRBUTTONUP = 0x00A5;
 
       internal const int SC_RESTORE = 0xF120;
       internal const int SC_MOVE = 0xF010;
@@ -113,6 +115,10 @@
       internal const int DWMWA_BORDER_COLOR = 34;
       internal const int DWMWA_USE_IMMERSIVE_DARK_MODE_BEFORE_20H1 = 19;
       internal const int DWMWA_COLOR_DEFAULT = unchecked((int)0xFFFFFFFF);
+      internal const int DWMWA_COLOR_NONE = unchecked((int)0xFFFFFFFE);
+      internal const int DWMWA_NCRENDERING_POLICY = 2;
+      internal const int DWMNCRP_USEWINDOWSTYLE = 0;
+      internal const int DWMNCRP_DISABLED = 1;
       internal const int DWMSBT_NONE = 1;
       internal const int DWMSBT_MAINWINDOW = 2;
       internal const int DWMSBT_TRANSIENTWINDOW = 3;

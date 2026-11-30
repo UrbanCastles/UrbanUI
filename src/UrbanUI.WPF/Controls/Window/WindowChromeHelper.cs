@@ -44,6 +44,30 @@ namespace UrbanUI.WPF.Controls.Window
          return SetAttribute(InteropValues.DWMWA_CAPTION_COLOR, value);
       }
 
+      /// <summary>
+      /// Sets the window border color (a COLORREF, <c>DWMWA_COLOR_NONE</c> or <c>DWMWA_COLOR_DEFAULT</c>). The caller decides
+      /// from its environment whether Windows supports it. Returns false when the call fails.
+      /// </summary>
+      internal bool SetBorderColor(int value)
+      {
+         return Hwnd != IntPtr.Zero && SetAttribute(InteropValues.DWMWA_BORDER_COLOR, value);
+      }
+
+      /// <summary>Sets the native caption text color (a COLORREF or <c>DWMWA_COLOR_DEFAULT</c>). Returns false when the call fails.</summary>
+      internal bool SetTextColor(int value)
+      {
+         return Hwnd != IntPtr.Zero && SetAttribute(InteropValues.DWMWA_TEXT_COLOR, value);
+      }
+
+      /// <summary>
+      /// Sets the non-client rendering policy. <c>DWMNCRP_DISABLED</c> removes the frame Windows draws around the window,
+      /// shadow included, and <c>DWMNCRP_USEWINDOWSTYLE</c> restores it. Returns false when the call fails.
+      /// </summary>
+      internal bool SetNcRenderingPolicy(int policy)
+      {
+         return Hwnd != IntPtr.Zero && SetAttribute(InteropValues.DWMWA_NCRENDERING_POLICY, policy);
+      }
+
       /// <summary>Switches the frame between light and dark rendering where the system supports it.</summary>
       internal bool SetDarkMode(bool isDark)
       {
@@ -171,5 +195,37 @@ namespace UrbanUI.WPF.Controls.Window
       Blur = 6,
       /// <summary>A clear see-through background with no blur, tinted by the app. The window still receives clicks everywhere.</summary>
       Transparent = 7
+   }
+
+   /// <summary>
+   /// The layout and input model of the title bar of an <see cref="UrbanUI.WPF.Controls.UrbanWindow"/>.
+   /// </summary>
+   public enum WindowTitleBarStyle
+   {
+      /// <summary>The title bar is a row of its own above the content. This is the default.</summary>
+      Standard = 0,
+      /// <summary>
+      /// The content and the background start at the top edge, under a transparent title row. Only the icon, the title,
+      /// the title bar content and the caption buttons are drawn over it, and empty title bar space moves the window.
+      /// </summary>
+      Immersive = 1,
+      /// <summary>
+      /// Like <see cref="Immersive"/> with the icon, title and title bar content hidden, so a tab strip can sit next to the caption buttons.
+      /// </summary>
+      Tabs = 2
+   }
+
+   /// <summary>
+   /// Whether Windows draws its shadow around an <see cref="UrbanUI.WPF.Controls.UrbanWindow"/>.
+   /// </summary>
+   public enum WindowShadowMode
+   {
+      /// <summary>The native shadow, drawn by Windows. This is the default.</summary>
+      System = 0,
+      /// <summary>
+      /// No shadow. Windows also stops drawing its border and, on Windows 11, its rounded corners. Ignored while Mica,
+      /// Mica Alt or the system Acrylic shows, because Windows draws those materials and the shadow as one frame.
+      /// </summary>
+      None = 1
    }
 }

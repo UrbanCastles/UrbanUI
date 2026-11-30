@@ -33,6 +33,10 @@ namespace UrbanUI.WPF.Controls
    [System.Windows.TemplatePart(Name = "PART_ContentPresenter", Type = typeof(ContentPresenter))]
    [System.Windows.TemplatePart(Name = "PART_WindowResizeGrip", Type = typeof(ResizeGrip))]
    [System.Windows.TemplatePart(Name = "PART_DialogHost", Type = typeof(ContentDialogHost))]
+   [System.Windows.TemplatePart(Name = "PART_TopBarGrid", Type = typeof(Grid))]
+   [System.Windows.TemplatePart(Name = "PART_TitleBarBackground", Type = typeof(Border))]
+   [System.Windows.TemplatePart(Name = "PART_CaptionButtons", Type = typeof(Panel))]
+   [System.Windows.TemplatePart(Name = "PART_WindowBorder", Type = typeof(Border))]
    public partial class UrbanWindow : System.Windows.Window, ITheme
    {
       #region Dependency Properties
@@ -232,6 +236,7 @@ namespace UrbanUI.WPF.Controls
          if (d is UrbanWindow window && e.NewValue is WindowCornerPreference newPref)
          {
             window._chrome?.SetCornerPreference(newPref);
+            window.UpdateWindowBorderVisual();
          }
       }
 
@@ -339,6 +344,7 @@ namespace UrbanUI.WPF.Controls
             _chrome = null;
             _inSizeMove = false;
             _clientAlphaEnabled = false;
+            ResetWindowFrame();
          };
       }
 
@@ -422,6 +428,7 @@ namespace UrbanUI.WPF.Controls
          {
             UpdateTint();
             ApplyFrameColors();
+            UpdateTitleBarColors();
          }
       }
 
@@ -430,6 +437,7 @@ namespace UrbanUI.WPF.Controls
          base.OnStateChanged(e);
          SetWindowButtonsStateVisibility();
          UpdateMaximizedPadding();
+         UpdateWindowBorderVisual();
       }
 
       protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
@@ -443,6 +451,7 @@ namespace UrbanUI.WPF.Controls
       public override void OnApplyTemplate()
       {
          DetachTemplateParts();
+         DetachTitleBarParts();
          base.OnApplyTemplate();
          if (DependencyPropertyHelper.GetValueSource(this, BorderBrushProperty).BaseValueSource == BaseValueSource.Default)
          {
@@ -474,6 +483,9 @@ namespace UrbanUI.WPF.Controls
          MainGridContainer = GetTemplateChild("PART_MainGridContainer") as ClipBorder;
          windowIcon = GetTemplateChild("PART_windowIcon") as System.Windows.Controls.Image;
          windowTitle = GetTemplateChild("PART_windowTitle") as TextBlock;
+         AttachTitleBarParts();
+         UpdateTitleBarMetrics();
+         UpdateWindowBorderVisual();
          _templateApplied = true;
          SetWindowButtonsStateVisibility();
          AddPressedAndHoveredFunctions();
@@ -623,6 +635,8 @@ namespace UrbanUI.WPF.Controls
          SetValue(IsBackdropActivePropertyKey, result.Actual != WindowBackdropType.None);
          UpdateTint();
          ApplyFrameColors();
+         ApplyWindowFrame(true);
+         UpdateTitleBarColors();
          _chrome.SetDarkMode(_theme?.IsDarkTheme ?? true);
       }
 
@@ -745,6 +759,19 @@ namespace UrbanUI.WPF.Controls
          {
             return;
          }
+         ApplyThemeCaptionColors(theme);
+         if (ReadLocalValue(BackgroundProperty) == DependencyProperty.UnsetValue || ReferenceEquals(Background, _lastThemeBackground))
+         {
+            _lastThemeBackground = theme.ThemeBackground;
+            Background = theme.ThemeBackground;
+         }
+         _chrome?.SetDarkMode(theme.IsDarkTheme);
+         UpdateTitleBarColors();
+      }
+
+      /// <summary>Colors the caption buttons and the title from the theme.</summary>
+      private void ApplyThemeCaptionColors(Theme theme)
+      {
          ChangeWindowButtonColor(minimizeButton, theme, null);
          ChangeWindowButtonColor(maximizeButton, theme, null);
          ChangeWindowButtonColor(restoreButton, theme, null);
@@ -758,12 +785,6 @@ namespace UrbanUI.WPF.Controls
          {
             windowTitle.Foreground = theme.ThemeForeground;
          }
-         if (ReadLocalValue(BackgroundProperty) == DependencyProperty.UnsetValue || ReferenceEquals(Background, _lastThemeBackground))
-         {
-            _lastThemeBackground = theme.ThemeBackground;
-            Background = theme.ThemeBackground;
-         }
-         _chrome?.SetDarkMode(theme.IsDarkTheme);
       }
 
       private void ChangeWindowButtonColor(Button winButton, Theme theme, Icon icon)
