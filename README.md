@@ -272,6 +272,20 @@ Window, visual and snapshot tests show their windows briefly while they run and 
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
+## Releasing
+
+The package is published by [.github/workflows/nuget-publish.yml](.github/workflows/nuget-publish.yml).
+
+1. Set `<Version>` in `src/UrbanUI.WPF/UrbanUI.WPF.csproj`, add the notes to `CHANGELOG.md` and merge to `main`.
+2. On GitHub, create a release with a new tag made of `v` and that version (for example `v0.9.1`) and publish it.
+3. The workflow starts by itself. It stops if the tag does not match `<Version>`, runs the tests (headless, without the pixel comparisons and timing tests, which depend on the machine), packs, attaches the `.nupkg` to the release and pushes it to NuGet.org and GitHub Packages.
+
+Notes:
+
+- GitHub runs the workflow from the tagged commit, so this applies to releases tagged after this change.
+- When a push fails with 401 or 403, the `NUGET_API_KEY` (or `NUPKG_GITHUB_PAT`) secret has expired. Create a new key on nuget.org, update the secret under Settings > Secrets and variables > Actions, open the failed run and choose Re-run jobs.
+- Actions > Publish NuGet package > Run workflow builds, tests and publishes the chosen branch without a release. Pushes to `release/*` branches that change `src` still publish as before.
+
 ## Acknowledgements
 
 UrbanUI does not copy code from other projects. These MIT-licensed projects were used as behavior references only:

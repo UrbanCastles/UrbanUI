@@ -14,6 +14,10 @@ namespace UrbanUI.WPF.Tests.Windowing
       [DataRow(WindowState.Maximized)]
       public void TitleBarInputIsNotClipped(WindowState state)
       {
+         if (TestWindow.IsHeadless)
+         {
+            Assert.Inconclusive("The title bar layout needs a shown window; it is skipped with " + TestWindow.HeadlessVariable + "=1.");
+         }
          WpfTestHost.Run(() =>
          {
             var search = new AutoSuggestBox { Width = 360, Height = 30, PlaceholderText = "Search" };

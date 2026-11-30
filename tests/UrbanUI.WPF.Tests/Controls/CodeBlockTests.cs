@@ -114,6 +114,10 @@ namespace UrbanUI.WPF.Tests.ControlTests
       [TestMethod]
       public void ThemeSwitchRecolorsWithoutLexingAgain()
       {
+         if (TestWindow.IsHeadless)
+         {
+            Assert.Inconclusive("The theme refresh of a loaded CodeBlock needs a shown window; it is skipped with " + TestWindow.HeadlessVariable + "=1.");
+         }
          WpfTestHost.Run(() =>
          {
             var lexer = new CountingLexer();
@@ -180,6 +184,10 @@ namespace UrbanUI.WPF.Tests.ControlTests
       [TestMethod]
       public void AColorSchemeWinsOverTheTokensAndSurvivesThemeSwitches()
       {
+         if (TestWindow.IsHeadless)
+         {
+            Assert.Inconclusive("The theme refresh of a loaded CodeBlock needs a shown window; it is skipped with " + TestWindow.HeadlessVariable + "=1.");
+         }
          WpfTestHost.Run(() =>
          {
             var block = new CodeBlock { Code = Sample, Language = CodeLexers.Xaml, ColorScheme = new CodeColorScheme { Element = new SolidColorBrush(Colors.Orange) } };

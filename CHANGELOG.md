@@ -6,6 +6,10 @@
 
 - `AcrylicBlur`, `Blur` and `Transparent` windows, the Glass preset and the glass app sample show the desktop through the window again. The window frame was extended over the whole client area, and that frame is opaque on Windows 10 and 11, so the glass looked solid. The title bar, caption buttons, Snap Layouts and resizing are unchanged.
 
+### Changed
+
+- The NuGet package is now published when a GitHub release is published. The workflow checks the tag against `<Version>`, runs the tests first and attaches the `.nupkg` to the release.
+
 ## 0.9.0
 
 ### Added
