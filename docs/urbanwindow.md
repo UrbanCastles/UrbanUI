@@ -74,7 +74,7 @@ Bind `TitleBarInset` as a margin for content that should start below the title r
                    xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
                    x:Name="Root" Title="Field Map" TitleBarStyle="Immersive">
     <urban:UrbanWindow.Background>
-        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+        <LinearGradientBrush>
             <GradientStop Color="#0E3B43" Offset="0"/>
             <GradientStop Color="#05080A" Offset="1"/>
         </LinearGradientBrush>

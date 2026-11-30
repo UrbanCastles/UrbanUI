@@ -176,6 +176,7 @@ namespace UrbanUI.WPF.Tests.Windowing
       [TestMethod]
       public void TabsAddCloseAndSelectThroughTheApi()
       {
+         RequireShownWindow();
          WpfTestHost.Run(() =>
          {
             Tabbed tabbed = Show();

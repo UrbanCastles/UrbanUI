@@ -178,6 +178,8 @@ namespace UrbanUI.WPF.Tests.Windowing
       [TestMethod]
       public void TitleBarShowsTheDefaultIconUnlessTheAppSetsOne()
       {
+         if (TestWindow.IsHeadless)
+            Assert.Inconclusive("The default icon is loaded when the window is shown; it is skipped with " + TestWindow.HeadlessVariable + "=1.");
          WpfTestHost.Run(() =>
          {
             var plain = new UrbanWindow { Content = new System.Windows.Controls.Grid() };

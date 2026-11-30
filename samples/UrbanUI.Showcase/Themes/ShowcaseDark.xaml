@@ -5,7 +5,7 @@
     <SolidColorBrush x:Key="Showcase.Building.Back" Color="#1B2147"/>
     <SolidColorBrush x:Key="Showcase.Building.Mid" Color="#141A3A"/>
     <SolidColorBrush x:Key="Showcase.Building.Front" Color="#0D1229"/>
-    <LinearGradientBrush x:Key="Showcase.Immersive.Gradient" StartPoint="0,0" EndPoint="1,1">
+    <LinearGradientBrush x:Key="Showcase.Immersive.Gradient">
         <GradientStop Color="#FF0E3B43" Offset="0"/>
         <GradientStop Color="#FF05080A" Offset="1"/>
     </LinearGradientBrush>
