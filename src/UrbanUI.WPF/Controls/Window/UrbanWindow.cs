@@ -3,8 +3,6 @@ using System.Windows.Input;
 using UrbanUI.WPF.Themes;
 using UrbanUI.WPF.Win32.Interop.Methods;
 using Icon = UrbanUI.WPF.Themes.Icon;
-using System.Windows.Media.Imaging;
-using System.IO;
 using System.Windows.Media;
 using static UrbanUI.WPF.Win32.Interop.Structs.InteropStructs;
 using System.Windows.Controls.Primitives;
@@ -370,28 +368,8 @@ namespace UrbanUI.WPF.Controls
          {
             return;
          }
-         try
-         {
-            var resource = System.Windows.Application.GetResourceStream(new Uri("/UrbanUI.WPF;component/Themes/default_icon.ico", UriKind.Relative));
-            if (resource == null)
-            {
-               return;
-            }
-            using (Stream iconStream = resource.Stream)
-            {
-               BitmapImage iconBitmap = new BitmapImage();
-               iconBitmap.BeginInit();
-               iconBitmap.CacheOption = BitmapCacheOption.OnLoad;
-               iconBitmap.StreamSource = iconStream;
-               iconBitmap.EndInit();
-               iconBitmap.Freeze();
-               this.Icon = iconBitmap;
-            }
-         }
-         catch (Exception ex) when (ex is IOException || ex is NotSupportedException || ex is UriFormatException)
-         {
-            UrbanTrace.Verbose("Window", "The default window icon could not be loaded: " + ex.Message);
-         }
+         // The vector mark is drawn at the monitor's DPI in the title bar, so it stays sharp at every scale.
+         this.Icon = DefaultWindowIcon.Image;
       }
       #endregion Default Icon
 

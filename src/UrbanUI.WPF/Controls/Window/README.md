@@ -113,7 +113,7 @@ A `System.Windows.Window` that implements the legacy `ITheme` interface (`SetThe
 | `WindowBorderBrush` | `Brush` | `null` | Window border color. Windows 11 draws it (a transparent brush hides the border); Windows 10, a window without its shadow, or a brush without a single color get a 1 px border drawn by the window. Null keeps the Windows border |
 | `ShadowMode` | `WindowShadowMode` | `System` | Whether Windows draws its shadow (see `WindowShadowMode` below) |
 
-The usual `Window` members (`Title`, `Icon`, `WindowState`, `ResizeMode`, `WindowStyle`) work as before; `WindowStyle="None"` hides the title bar, and `ResizeMode="CanResizeWithGrip"` shows the UrbanUI grip.
+The usual `Window` members (`Title`, `Icon`, `WindowState`, `ResizeMode`, `WindowStyle`) work as before; `WindowStyle="None"` hides the title bar, and `ResizeMode="CanResizeWithGrip"` shows the UrbanUI grip. Without an `Icon` of your own the window shows the UrbanUI mark, drawn from vector art, so it stays sharp at 125%, 150% and every other display scale.
 
 ### Methods
 

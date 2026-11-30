@@ -24,17 +24,16 @@ namespace UrbanUI.WPF.Tests.Windowing
       private const string IconUri = "/UrbanUI.WPF;component/Themes/default_icon.ico";
       private static readonly int[] FrameSizes = { 16, 20, 24, 32, 40, 48, 64, 256 };
 
-      /// <summary>Builds the mark on a 256 x 256 canvas.</summary>
+      private const int WM_GETICON = 0x007F;
+      private const int ICON_SMALL = 0;
+      private const int ICON_BIG = 1;
+      [System.Runtime.InteropServices.DllImport("user32.dll")]
+      private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+      /// <summary>Builds the mark on a 256 x 256 canvas. The vector source lives in the library, which draws it in the title bar.</summary>
       internal static Drawing BuildMark()
       {
-         var tile = new LinearGradientBrush(Color.FromRgb(0x2B, 0xC4, 0x66), Color.FromRgb(0x10, 0x7C, 0x3E), new Point(0, 0), new Point(1, 1));
-         var letter = new Pen(Brushes.White, 36) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round };
-         var group = new DrawingGroup();
-         group.Children.Add(new GeometryDrawing(Brushes.Transparent, null, new RectangleGeometry(new Rect(0, 0, 256, 256))));
-         group.Children.Add(new GeometryDrawing(tile, null, new RectangleGeometry(new Rect(12, 12, 232, 232), 56, 56)));
-         group.Children.Add(new GeometryDrawing(null, letter, Geometry.Parse("M80,70 L80,134 A48,48 0 0 0 176,134 L176,70")));
-         group.Freeze();
-         return group;
+         return DefaultWindowIcon.BuildMark();
       }
 
       private static BitmapSource Render(int size)
@@ -208,6 +207,133 @@ namespace UrbanUI.WPF.Tests.Windowing
                WpfTestHost.CloseWindow(custom);
             }
          });
+      }
+
+      private static UrbanWindow ShowPlainWindow(out IntPtr hwnd)
+      {
+         var window = new UrbanWindow { Content = new System.Windows.Controls.Grid() };
+         window.DwmApi = new RecordingDwmApi();
+         var environment = new BackdropEnvironment(Version.Parse("10.0.22621"), true, false, false);
+         window.EnvironmentReader = w => environment;
+         try
+         {
+            hwnd = TestWindow.ShowWindow(window);
+            TestWindow.Pump();
+         }
+         catch
+         {
+            WpfTestHost.CloseWindow(window);
+            throw;
+         }
+         return window;
+      }
+
+      [TestMethod]
+      public void DefaultIconIsTheVectorMark()
+      {
+         if (TestWindow.IsHeadless)
+            Assert.Inconclusive("The default icon is loaded when the window is shown; it is skipped with " + TestWindow.HeadlessVariable + "=1.");
+         WpfTestHost.Run(() =>
+         {
+            UrbanWindow window = ShowPlainWindow(out IntPtr hwnd);
+            try
+            {
+               Assert.IsInstanceOfType(window.Icon, typeof(DrawingImage), "the default icon is vector art");
+               Assert.AreSame(DefaultWindowIcon.Image, window.Icon, "every window shares one frozen image");
+               Assert.IsTrue(window.Icon.IsFrozen);
+               Assert.AreEqual(256.0, window.Icon.Width, 0.01);
+               Assert.AreEqual(256.0, window.Icon.Height, 0.01);
+               var image = (System.Windows.Controls.Image)window.Template.FindName("PART_windowIcon", window);
+               Assert.AreSame(window.Icon, image.Source);
+               Assert.AreNotEqual(IntPtr.Zero, SendMessage(hwnd, WM_GETICON, new IntPtr(ICON_SMALL), IntPtr.Zero), "Windows has a small icon");
+               Assert.AreNotEqual(IntPtr.Zero, SendMessage(hwnd, WM_GETICON, new IntPtr(ICON_BIG), IntPtr.Zero), "Windows has a large icon");
+            }
+            finally
+            {
+               WpfTestHost.CloseWindow(window);
+            }
+         });
+      }
+
+      [DataTestMethod]
+      [DataRow(120)]
+      [DataRow(144)]
+      [DataRow(192)]
+      public void TitleBarIconIsDrawnAtTheMonitorScale(int dpi)
+      {
+         if (TestWindow.IsHeadless)
+            Assert.Inconclusive("The default icon is loaded when the window is shown; it is skipped with " + TestWindow.HeadlessVariable + "=1.");
+         WpfTestHost.Run(() =>
+         {
+            UrbanWindow window = ShowPlainWindow(out _);
+            try
+            {
+               var image = (System.Windows.Controls.Image)window.Template.FindName("PART_windowIcon", window);
+               Assert.AreEqual(16.0, image.ActualWidth, 0.01);
+               int size = 16 * dpi / 96;
+               BitmapSource titleBar = RenderElement(image, size, dpi);
+               double toVector = MeanDifference(titleBar, Render(size));
+               double toUpscaled = MeanDifference(titleBar, UpscaleSmallestFrame(size));
+               Assert.IsTrue(toVector < 1.0, "the title bar icon is the vector drawn at " + size + " px (mean difference " + toVector + ")");
+               Assert.IsTrue(toVector * 4 < toUpscaled, "it is sharper than the 16 px frame scaled up (" + toVector + " against " + toUpscaled + ")");
+            }
+            finally
+            {
+               WpfTestHost.CloseWindow(window);
+            }
+         });
+      }
+
+      /// <summary>Renders an element of the window as it is drawn on a monitor at the given DPI.</summary>
+      private static BitmapSource RenderElement(FrameworkElement element, int size, int dpi)
+      {
+         var visual = new DrawingVisual();
+         using (DrawingContext context = visual.RenderOpen())
+         {
+            context.DrawRectangle(new VisualBrush(element), null, new Rect(0, 0, element.ActualWidth, element.ActualHeight));
+         }
+         var bitmap = new RenderTargetBitmap(size, size, dpi, dpi, PixelFormats.Pbgra32);
+         bitmap.Render(visual);
+         bitmap.Freeze();
+         return bitmap;
+      }
+
+      /// <summary>The 16 px frame of the .ico scaled up, which is how a bitmap icon looks in a 16 DIP title bar slot at this scale.</summary>
+      private static BitmapSource UpscaleSmallestFrame(int size)
+      {
+         BitmapSource small;
+         using (var stream = new MemoryStream(ReadIconResource()))
+         {
+            var decoder = new IconBitmapDecoder(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+            small = decoder.Frames.First(f => f.PixelWidth == 16);
+         }
+         var visual = new DrawingVisual();
+         RenderOptions.SetBitmapScalingMode(visual, BitmapScalingMode.Linear);
+         using (DrawingContext context = visual.RenderOpen())
+         {
+            context.DrawImage(small, new Rect(0, 0, size, size));
+         }
+         var bitmap = new RenderTargetBitmap(size, size, 96, 96, PixelFormats.Pbgra32);
+         bitmap.Render(visual);
+         bitmap.Freeze();
+         return bitmap;
+      }
+
+      private static double MeanDifference(BitmapSource first, BitmapSource second)
+      {
+         Assert.AreEqual(first.PixelWidth, second.PixelWidth);
+         Assert.AreEqual(first.PixelHeight, second.PixelHeight);
+         int stride = first.PixelWidth * 4;
+         var a = new byte[stride * first.PixelHeight];
+         var b = new byte[a.Length];
+         new FormatConvertedBitmap(first, PixelFormats.Pbgra32, null, 0).CopyPixels(a, stride, 0);
+         new FormatConvertedBitmap(second, PixelFormats.Pbgra32, null, 0).CopyPixels(b, stride, 0);
+         long total = 0;
+         for (int i = 0; i < a.Length; i++)
+         {
+            total += Math.Abs(a[i] - b[i]);
+         }
+         return (double)total / a.Length;
       }
    }
 }
