@@ -70,7 +70,7 @@ namespace UrbanUI.WPF.Controls.Window
          _opacity = opacity;
          _scale = scale;
          _traceOwner = traceOwner;
-         // HwndSource holds its hooks weakly, so the shadow keeps the delegate alive.
+         // One delegate instance, so Dispose removes exactly the hook that was added.
          _hook = OwnerHook;
       }
 
