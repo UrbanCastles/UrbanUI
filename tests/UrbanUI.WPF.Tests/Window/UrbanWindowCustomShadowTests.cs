@@ -395,6 +395,41 @@ namespace UrbanUI.WPF.Tests.Windowing
             }
          });
       }
+      [DataTestMethod]
+      [DataRow(WindowBackdropType.AcrylicBlur, Win11_22H2)]
+      [DataRow(WindowBackdropType.Transparent, Win11_22H2)]
+      [DataRow(WindowBackdropType.Blur, Win10_22H2)]
+      public void CustomShadowKeepsTheGlassSeeThrough(WindowBackdropType backdrop, string os)
+      {
+         WpfTestHost.Run(() =>
+         {
+            var api = new RecordingDwmApi();
+            UrbanWindow window = Create();
+            window.Backdrop = backdrop;
+            try
+            {
+               Show(window, api, os);
+               Assert.IsTrue(window.IsBackdropActive);
+               Assert.IsNotNull(window.CustomShadow, "an accent material lets the window draw its shadow");
+               Assert.AreEqual(1, PolicyCalls(api).Last(), "the Windows frame is off");
+               Assert.AreEqual(WindowChromeHelper.AccentGlassFrame, System.Windows.Shell.WindowChrome.GetWindowChrome(window).GlassFrameThickness, "the frame stays out of the client area");
+               CollectionAssert.AreEqual(new[] { true }, api.BlurBehindCalls, "the window's own alpha is used");
+               window.Backdrop = WindowBackdropType.None;
+               Assert.IsNotNull(window.CustomShadow, "a solid window keeps its custom shadow");
+               Assert.AreEqual(WindowChromeHelper.SheetGlassFrame, System.Windows.Shell.WindowChrome.GetWindowChrome(window).GlassFrameThickness);
+               CollectionAssert.AreEqual(new[] { true, false }, api.BlurBehindCalls);
+               window.Backdrop = backdrop;
+               Assert.IsNotNull(window.CustomShadow);
+               Assert.AreEqual(1, PolicyCalls(api).Last());
+               Assert.AreEqual(WindowChromeHelper.AccentGlassFrame, System.Windows.Shell.WindowChrome.GetWindowChrome(window).GlassFrameThickness);
+               CollectionAssert.AreEqual(new[] { true, false, true }, api.BlurBehindCalls);
+            }
+            finally
+            {
+               WpfTestHost.CloseWindow(window);
+            }
+         });
+      }
       [TestMethod]
       public void HighContrastKeepsTheWindowsShadow()
       {
@@ -598,6 +633,39 @@ namespace UrbanUI.WPF.Tests.Windowing
                {
                   TestContext.WriteLine(line);
                }
+            }
+            finally
+            {
+               WpfTestHost.CloseWindow(window);
+            }
+         });
+      }
+      [TestMethod]
+      public void CustomShadowAndGlassApplyTogetherOnThisMachine()
+      {
+         RequireShownWindow();
+         if (OSVersionHelper.OSVersion < OSVersionHelper.Win10_1803)
+            Assert.Inconclusive("Acrylic blur needs Windows 10 1803 or later.");
+         if (!PersonalizationSettings.TransparencyEnabled || SystemParameters.HighContrast)
+            Assert.Inconclusive("Transparency effects are off or high contrast is on.");
+         WpfTestHost.Run(() =>
+         {
+            var api = new ForwardingDwmApi();
+            UrbanWindow window = Create();
+            window.Backdrop = WindowBackdropType.AcrylicBlur;
+            try
+            {
+               Show(window, api, OSVersionHelper.OSVersion.ToString());
+               foreach (string line in api.Calls)
+               {
+                  TestContext.WriteLine(line);
+               }
+               Assert.AreEqual(WindowBackdropType.AcrylicBlur, window.ActualBackdrop);
+               Assert.IsTrue(api.Calls.Any(call => call.StartsWith("accent 4 ", StringComparison.Ordinal) && call.EndsWith("-> True", StringComparison.Ordinal)), "the acrylic accent call succeeds");
+               CollectionAssert.Contains(api.Calls, "blurbehind True -> 0x00000000", "the client area opts in to per-pixel alpha");
+               CollectionAssert.Contains(api.Calls, "attribute 2=1 -> 0x00000000", "the Windows frame is off");
+               Assert.AreEqual(WindowChromeHelper.AccentGlassFrame, System.Windows.Shell.WindowChrome.GetWindowChrome(window).GlassFrameThickness);
+               Assert.IsTrue(window.CustomShadow.IsShown, "the window draws its own shadow around the glass");
             }
             finally
             {
