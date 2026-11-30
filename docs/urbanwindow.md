@@ -22,6 +22,8 @@ The code-behind class derives from `UrbanWindow` instead of `Window`. `ControlsD
 
 The title bar shows the icon, the title and the minimize, maximize or restore, and close buttons. Dragging it moves the window, double-clicking maximizes, dragging a maximized window restores it under the pointer, and right-clicking opens the system menu at the pointer. Hovering the maximize button shows Snap Layouts on Windows 11.
 
+Without an `Icon` of your own the window shows the UrbanUI mark, a green tile with a bold "U". It is vector art, so the title bar draws it at the monitor's DPI and it stays sharp at 125% and 150%, and the taskbar and Alt+Tab get icons rendered from it at the sizes Windows asks for. `Themes/default_icon.ico` in the library holds the same mark at 16 to 256 px.
+
 `TitleBarContent` places your own content between the title and the caption buttons, for example a search box. Empty parts still drag the window, and the content gets the mouse as usual.
 
 ```xml
@@ -89,7 +91,7 @@ Bind `TitleBarInset` as a margin for content that should start below the title r
 
 ### Tabs in the title bar
 
-Give the window `UrbanUI.Style.TabbedWindow` (`TitleBarStyle="Tabs"`, a 40 px title row and the Mica Alt backdrop, `Tabbed`) and the `TabView` `UrbanUI.Style.TitleBarTabView`. The tabs, their close buttons, the add button and the strip header and footer are clickable; empty strip space and the gap above the tabs move the window. Tabs share the strip between 240 and 72 px; when even 72 px tabs don't fit, the strip scrolls with the mouse wheel and keeps the selected tab in view. Bind the `TabView` commands to keys on the window so they work wherever focus is.
+Give the window `UrbanUI.Style.TabbedWindow` (`TitleBarStyle="Tabs"`, a 40 px title row and the Mica Alt backdrop, `Tabbed`) and the `TabView` `UrbanUI.Style.TitleBarTabView`. The tabs, their close buttons, the add button and the strip header and footer are clickable; empty strip space and the gap above the tabs move the window. Tabs share the strip between 240 and 72 px; when even 72 px tabs don't fit, the strip scrolls with the mouse wheel and keeps the selected tab in view. Bind the `TabView` commands to keys on the window so they work wherever focus is. With `CanReorderTabs="True"` on the `TabView` the user can drag a tab to a new place in the strip; tabs never leave the window. The [TabView README](../src/UrbanUI.WPF/Controls/TabView/README.md#reordering-tabs) shows how to move bound items.
 
 ```xml
 <urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -182,7 +184,28 @@ If you replace the template, bind `PART_BackdropTint` to `ActualBackdropTint` an
 
 `WindowBorderBrush="{DynamicResource UrbanUI.Brush.Accent}"` follows the UrbanUI accent and updates when the theme or the accent changes. A brush changed in place is not tracked; set a new brush instead.
 
-`ShadowMode="None"` turns off the shadow Windows draws around the window. Windows then also stops drawing its border and, on Windows 11, its rounded corners, so the corners turn square and `WindowBorderBrush` is drawn by the window. Mica, Mica Alt and the system Acrylic are drawn by Windows together with the shadow, so the shadow stays while one of them shows. Windows has no setting for the color, size or offset of its shadow, so there is no custom shadow option.
+`ShadowMode="None"` turns off the shadow Windows draws around the window. Windows then also stops drawing its border and, on Windows 11, its rounded corners, so the corners turn square and `WindowBorderBrush` is drawn by the window. Mica, Mica Alt and the system Acrylic are drawn by Windows together with the shadow, so the shadow stays while one of them shows.
+
+### Custom shadow
+
+Windows has no setting for the color, size or offset of its shadow. `ShadowMode="Custom"` turns the Windows shadow off and has the window draw its own: a soft shadow on all four sides in `ShadowColor`, fading out over `ShadowBlurRadius` DIPs (16 by default), with `ShadowOpacity` (0.3 by default) right at the window edge. The color's own alpha scales the opacity, so `ShadowColor="{DynamicResource UrbanUI.Color.Accent}"` gives a glow that follows the accent.
+
+```xml
+<urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   Title="Contoso" ShadowMode="Custom" ShadowBlurRadius="24" ShadowOpacity="0.45"
+                   ShadowColor="{DynamicResource UrbanUI.Color.Accent}"/>
+```
+
+Owned windows always sit above their owner, so the shadow cannot be one window behind yours. The window puts four thin windows around its edges instead. They are layered and click-through, never take focus, have no taskbar button or Alt+Tab entry, and are destroyed with the window. They follow it from inside its own move and size messages, so they are in place before Windows shows the new position; a move only repositions them and a resize redraws them. They hide while the window is minimized, maximized or hidden, and they are redrawn for the DPI of the monitor the window is on.
+
+`Custom` is opt-in, and `System` stays the default, for these reasons:
+
+- It turns the Windows frame off as `None` does, so on Windows 11 the corners are square and `WindowBorderBrush` is drawn by the window.
+- Like `None`, it is ignored while Mica, Mica Alt or the system Acrylic shows. `AcrylicBlur`, `Blur` and `Transparent` work with it.
+- In high contrast the Windows shadow and border come back.
+- Windows animates minimize and restore, while the shadow appears at once when the window is restored.
+- The tests prove that the edges are in place when each move returns, but how smooth a fast drag looks can only be judged by eye.
 
 ## Fallback matrix
 This is the only copy of the matrix; other docs link here. The first matching row applies. "solid" means the window keeps its normal `Background`. "S n" is the Windows 11 system backdrop type n, "L" is the older Mica attribute, and "A n" is accent state n (2 transparent, 3 blur, 4 acrylic). "x > y" means x is tried first and y if x fails.
@@ -208,11 +231,13 @@ Dragging by the title bar, drag-to-restore and resizing from the edges all use t
 
 In the `Immersive` and `Tabs` title bar styles Windows moves the window itself, so dragging, snapping and drag-to-restore also work with touch and pen.
 
+A `Custom` shadow is moved from the window's own move messages, so it keeps up with drags, snaps and keyboard moves without a timer.
+
 Resizing pays one more cost that this does not remove: WPF redraws the window frame on every `WM_SIZE`, so a large window with heavy content can still feel slower to resize than to move.
 
 ## Monitors and DPI
 
-Each window reads its own DPI and follows it when it moves between monitors. A maximized window fills the work area of its monitor without covering the taskbar, and hit testing of the edges works on mixed-DPI setups.
+Each window reads its own DPI and follows it when it moves between monitors. A maximized window fills the work area of its monitor without covering the taskbar, and hit testing of the edges works on mixed-DPI setups. The default icon and a `Custom` shadow are drawn again for the new DPI.
 
 ## Dialogs, snackbars and scroll bars
 
