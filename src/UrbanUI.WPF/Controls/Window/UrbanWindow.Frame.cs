@@ -42,8 +42,10 @@ namespace UrbanUI.WPF.Controls
                                                                                              IsValidShadowMode);
 
       /// <summary>
-      /// Gets or sets whether Windows draws its shadow around the window. <see cref="WindowShadowMode.None"/> also removes the
-      /// border and the rounded corners Windows draws, and is ignored while a system material (Mica, Mica Alt, Acrylic) shows.
+      /// Gets or sets which shadow the window gets: the one Windows draws, none, or one the window draws itself in
+      /// <see cref="ShadowColor"/>, <see cref="ShadowBlurRadius"/> and <see cref="ShadowOpacity"/>. <see cref="WindowShadowMode.None"/>
+      /// and <see cref="WindowShadowMode.Custom"/> also remove the border and the rounded corners Windows draws, and are ignored while
+      /// a system material (Mica, Mica Alt, Acrylic) shows.
       /// </summary>
       public WindowShadowMode ShadowMode
       {
@@ -52,19 +54,105 @@ namespace UrbanUI.WPF.Controls
       }
       #endregion DP: ShadowMode
 
+      #region DP: ShadowColor
+      /// <summary>Identifies the <see cref="ShadowColor"/> dependency property.</summary>
+      public static readonly DependencyProperty ShadowColorProperty = DependencyProperty.Register(
+                                                                                              nameof(ShadowColor),
+                                                                                              typeof(Color),
+                                                                                              typeof(UrbanWindow),
+                                                                                              new PropertyMetadata(Colors.Black, OnShadowAppearanceChanged));
+
+      /// <summary>
+      /// Gets or sets the color of the shadow the window draws when <see cref="ShadowMode"/> is <see cref="WindowShadowMode.Custom"/>.
+      /// Its alpha scales <see cref="ShadowOpacity"/>. The default is black.
+      /// </summary>
+      public Color ShadowColor
+      {
+         get => (Color)GetValue(ShadowColorProperty);
+         set => SetValue(ShadowColorProperty, value);
+      }
+      #endregion DP: ShadowColor
+
+      #region DP: ShadowBlurRadius
+      /// <summary>Identifies the <see cref="ShadowBlurRadius"/> dependency property.</summary>
+      public static readonly DependencyProperty ShadowBlurRadiusProperty = DependencyProperty.Register(
+                                                                                                   nameof(ShadowBlurRadius),
+                                                                                                   typeof(double),
+                                                                                                   typeof(UrbanWindow),
+                                                                                                   new PropertyMetadata(16.0, OnShadowAppearanceChanged),
+                                                                                                   IsValidShadowBlurRadius);
+
+      /// <summary>
+      /// Gets or sets how far, in DIPs, the shadow the window draws fades out past its edges when <see cref="ShadowMode"/> is
+      /// <see cref="WindowShadowMode.Custom"/>. From 0 (no shadow) to 100; the default is 16.
+      /// </summary>
+      public double ShadowBlurRadius
+      {
+         get => (double)GetValue(ShadowBlurRadiusProperty);
+         set => SetValue(ShadowBlurRadiusProperty, value);
+      }
+      #endregion DP: ShadowBlurRadius
+
+      #region DP: ShadowOpacity
+      /// <summary>Identifies the <see cref="ShadowOpacity"/> dependency property.</summary>
+      public static readonly DependencyProperty ShadowOpacityProperty = DependencyProperty.Register(
+                                                                                                nameof(ShadowOpacity),
+                                                                                                typeof(double),
+                                                                                                typeof(UrbanWindow),
+                                                                                                new PropertyMetadata(0.3, OnShadowAppearanceChanged, CoerceShadowOpacity),
+                                                                                                IsValidShadowOpacity);
+
+      /// <summary>
+      /// Gets or sets the opacity of the shadow the window draws, right at the window edge, when <see cref="ShadowMode"/> is
+      /// <see cref="WindowShadowMode.Custom"/>. Values are kept between 0 and 1; the default is 0.3.
+      /// </summary>
+      public double ShadowOpacity
+      {
+         get => (double)GetValue(ShadowOpacityProperty);
+         set => SetValue(ShadowOpacityProperty, value);
+      }
+      #endregion DP: ShadowOpacity
+
       #region Frame
       private Border _windowBorder;
       private bool _shadowDisabled;
       private int? _sentBorderColor;
       private bool _drawsWindowBorder;
       private BackdropEnvironment? _frameEnvironment;
+      private WindowShadow _customShadow;
 
       /// <summary>Whether the template border (<c>PART_WindowBorder</c>) draws <see cref="WindowBorderBrush"/>.</summary>
       internal bool DrawsWindowBorder => _drawsWindowBorder;
 
+      /// <summary>Gets the shadow the window draws itself, or null when <see cref="ShadowMode"/> is not in effect as Custom.</summary>
+      internal WindowShadow CustomShadow => _customShadow;
+
       private static bool IsValidShadowMode(object value)
       {
          return value is WindowShadowMode mode && Enum.IsDefined(typeof(WindowShadowMode), mode);
+      }
+
+      private static bool IsValidShadowBlurRadius(object value)
+      {
+         return value is double radius && !double.IsNaN(radius) && radius >= 0 && radius <= 100;
+      }
+
+      private static bool IsValidShadowOpacity(object value)
+      {
+         return value is double opacity && !double.IsNaN(opacity) && !double.IsInfinity(opacity);
+      }
+
+      private static object CoerceShadowOpacity(DependencyObject d, object baseValue)
+      {
+         return Math.Min(1.0, Math.Max(0.0, (double)baseValue));
+      }
+
+      private static void OnShadowAppearanceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+      {
+         if (d is UrbanWindow window)
+         {
+            window._customShadow?.SetAppearance(window.ShadowColor, window.ShadowBlurRadius, window.ShadowOpacity);
+         }
       }
 
       private static void OnWindowFrameChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -77,6 +165,7 @@ namespace UrbanUI.WPF.Controls
 
       private void ResetWindowFrame()
       {
+         DisposeCustomShadow();
          _shadowDisabled = false;
          _sentBorderColor = null;
          _sentTextColor = null;
@@ -102,22 +191,50 @@ namespace UrbanUI.WPF.Controls
 
       private void ApplyShadowMode(bool resend)
       {
-         bool requested = ShadowMode == WindowShadowMode.None;
+         WindowShadowMode mode = ShadowMode;
+         bool highContrast = _frameEnvironment?.HighContrast ?? false;
+         // In high contrast a custom shadow gives way to the one Windows draws, as a custom border color does.
+         bool requested = mode == WindowShadowMode.None || (mode == WindowShadowMode.Custom && !highContrast);
          bool systemMaterial = _backdropMechanism == BackdropMechanism.SystemBackdrop || _backdropMechanism == BackdropMechanism.LegacyMica;
          if (requested && systemMaterial)
          {
-            UrbanTrace.WarnOnce(this, "Window.Shadow.Material", "ShadowMode None is ignored while " + ActualBackdrop
-               + " is showing, because Windows draws that material and the shadow as one window frame.");
+            UrbanTrace.WarnOnce(this, mode == WindowShadowMode.Custom ? "Window.Shadow.Material.Custom" : "Window.Shadow.Material", "ShadowMode " + mode
+               + " is ignored while " + ActualBackdrop + " is showing, because Windows draws that material and the shadow as one window frame.");
          }
          bool off = requested && !systemMaterial;
-         if (off == _shadowDisabled && !(off && resend))
+         if (off != _shadowDisabled || (off && resend))
          {
+            if (_chrome.SetNcRenderingPolicy(off ? InteropValues.DWMNCRP_DISABLED : InteropValues.DWMNCRP_USEWINDOWSTYLE))
+            {
+               _shadowDisabled = off;
+            }
+         }
+         // The window draws its own shadow only once the Windows one is really off.
+         UpdateCustomShadow(mode == WindowShadowMode.Custom && _shadowDisabled);
+      }
+
+      private void UpdateCustomShadow(bool wanted)
+      {
+         if (!wanted || _chrome == null)
+         {
+            DisposeCustomShadow();
             return;
          }
-         if (_chrome.SetNcRenderingPolicy(off ? InteropValues.DWMNCRP_DISABLED : InteropValues.DWMNCRP_USEWINDOWSTYLE))
+         if (_customShadow == null || _customShadow.IsDisposed)
          {
-            _shadowDisabled = off;
+            _customShadow = WindowShadow.TryCreate(_chrome.Hwnd, ShadowColor, ShadowBlurRadius, ShadowOpacity, VisualTreeHelper.GetDpi(this).DpiScaleX, this);
          }
+         else
+         {
+            _customShadow.SetAppearance(ShadowColor, ShadowBlurRadius, ShadowOpacity);
+         }
+      }
+
+      private void DisposeCustomShadow()
+      {
+         WindowShadow shadow = _customShadow;
+         _customShadow = null;
+         shadow?.Dispose();
       }
 
       private void ApplyWindowBorder(BackdropEnvironment env, bool resend)

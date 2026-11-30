@@ -84,6 +84,61 @@ namespace UrbanUI.WPF.Win32.Interop.Methods
       [return: MarshalAs(UnmanagedType.Bool)]
       internal static extern bool EndPaint(IntPtr hWnd, [In] ref PAINTSTRUCT lpPaint);
 
+      [DllImport(InteropValues.ExternDll.User32, CharSet = CharSet.Unicode, SetLastError = true)]
+      internal static extern ushort RegisterClassEx([In] ref WNDCLASSEX lpwcx);
+
+      [DllImport(InteropValues.ExternDll.User32, CharSet = CharSet.Unicode, SetLastError = true)]
+      internal static extern IntPtr CreateWindowEx(int dwExStyle, string lpClassName, string lpWindowName, int dwStyle, int x, int y, int nWidth, int nHeight, IntPtr hWndParent, IntPtr hMenu, IntPtr hInstance, IntPtr lpParam);
+
+      [DllImport(InteropValues.ExternDll.User32, SetLastError = true)]
+      [return: MarshalAs(UnmanagedType.Bool)]
+      internal static extern bool DestroyWindow(IntPtr hWnd);
+
+      [DllImport(InteropValues.ExternDll.User32, SetLastError = true)]
+      [return: MarshalAs(UnmanagedType.Bool)]
+      internal static extern bool UpdateLayeredWindow(IntPtr hwnd, IntPtr hdcDst, [In] ref POINT pptDst, [In] ref SIZE psize, IntPtr hdcSrc, [In] ref POINT pptSrc, int crKey, [In] ref BLENDFUNCTION pblend, int dwFlags);
+
+      [DllImport(InteropValues.ExternDll.User32, SetLastError = true)]
+      internal static extern IntPtr BeginDeferWindowPos(int nNumWindows);
+
+      [DllImport(InteropValues.ExternDll.User32, SetLastError = true)]
+      internal static extern IntPtr DeferWindowPos(IntPtr hWinPosInfo, IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y, int cx, int cy, uint uFlags);
+
+      [DllImport(InteropValues.ExternDll.User32, SetLastError = true)]
+      [return: MarshalAs(UnmanagedType.Bool)]
+      internal static extern bool EndDeferWindowPos(IntPtr hWinPosInfo);
+
+      [DllImport(InteropValues.ExternDll.User32)]
+      [return: MarshalAs(UnmanagedType.Bool)]
+      internal static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+      [DllImport(InteropValues.ExternDll.User32)]
+      [return: MarshalAs(UnmanagedType.Bool)]
+      internal static extern bool IsWindow(IntPtr hWnd);
+
+      [DllImport(InteropValues.ExternDll.User32)]
+      [return: MarshalAs(UnmanagedType.Bool)]
+      internal static extern bool IsWindowVisible(IntPtr hWnd);
+
+      [DllImport(InteropValues.ExternDll.User32)]
+      [return: MarshalAs(UnmanagedType.Bool)]
+      internal static extern bool IsIconic(IntPtr hWnd);
+
+      [DllImport(InteropValues.ExternDll.User32)]
+      [return: MarshalAs(UnmanagedType.Bool)]
+      internal static extern bool IsZoomed(IntPtr hWnd);
+
+      /// <summary>Windows 10 1607 and later; older systems throw <see cref="EntryPointNotFoundException"/>.</summary>
+      [DllImport(InteropValues.ExternDll.User32)]
+      internal static extern uint GetDpiForWindow(IntPtr hwnd);
+
+      #endregion
+
+      #region Kernel32 APIs
+
+      [DllImport(InteropValues.ExternDll.Kernel32, CharSet = CharSet.Unicode)]
+      internal static extern IntPtr GetModuleHandle(string lpModuleName);
+
       #endregion
 
       #region Ntdll APIs
@@ -126,6 +181,19 @@ namespace UrbanUI.WPF.Win32.Interop.Methods
       [DllImport(InteropValues.ExternDll.Gdi32, SetLastError = true)]
       [return: MarshalAs(UnmanagedType.Bool)]
       internal static extern bool DeleteObject(IntPtr hObject);
+
+      [DllImport(InteropValues.ExternDll.Gdi32, SetLastError = true)]
+      internal static extern IntPtr CreateCompatibleDC(IntPtr hdc);
+
+      [DllImport(InteropValues.ExternDll.Gdi32, SetLastError = true)]
+      [return: MarshalAs(UnmanagedType.Bool)]
+      internal static extern bool DeleteDC(IntPtr hdc);
+
+      [DllImport(InteropValues.ExternDll.Gdi32, SetLastError = true)]
+      internal static extern IntPtr SelectObject(IntPtr hdc, IntPtr hgdiobj);
+
+      [DllImport(InteropValues.ExternDll.Gdi32, SetLastError = true)]
+      internal static extern IntPtr CreateDIBSection(IntPtr hdc, [In] ref BITMAPINFOHEADER pbmi, uint usage, out IntPtr ppvBits, IntPtr hSection, uint offset);
 
       #endregion
 

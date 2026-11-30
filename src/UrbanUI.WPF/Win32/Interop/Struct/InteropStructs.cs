@@ -34,6 +34,55 @@ namespace UrbanUI.WPF.Win32.Interop.Structs
       }
 
       [StructLayout(LayoutKind.Sequential)]
+      internal struct SIZE
+      {
+         public int cx;
+         public int cy;
+      }
+
+      [StructLayout(LayoutKind.Sequential, Pack = 1)]
+      internal struct BLENDFUNCTION
+      {
+         public byte BlendOp;
+         public byte BlendFlags;
+         public byte SourceConstantAlpha;
+         public byte AlphaFormat;
+      }
+
+      [StructLayout(LayoutKind.Sequential)]
+      internal struct BITMAPINFOHEADER
+      {
+         public int biSize;
+         public int biWidth;
+         public int biHeight;
+         public short biPlanes;
+         public short biBitCount;
+         public int biCompression;
+         public int biSizeImage;
+         public int biXPelsPerMeter;
+         public int biYPelsPerMeter;
+         public int biClrUsed;
+         public int biClrImportant;
+      }
+
+      [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+      internal struct WNDCLASSEX
+      {
+         public int cbSize;
+         public int style;
+         public IntPtr lpfnWndProc;
+         public int cbClsExtra;
+         public int cbWndExtra;
+         public IntPtr hInstance;
+         public IntPtr hIcon;
+         public IntPtr hCursor;
+         public IntPtr hbrBackground;
+         public string lpszMenuName;
+         public string lpszClassName;
+         public IntPtr hIconSm;
+      }
+
+      [StructLayout(LayoutKind.Sequential)]
       public struct MINMAXINFO
       {
          public POINT ptReserved;

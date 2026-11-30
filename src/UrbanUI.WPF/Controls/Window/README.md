@@ -64,6 +64,18 @@ Read `ActualBackdrop` to see what Windows accepted, and `IsBackdropActive` to kn
 </urban:UrbanWindow>
 ```
 
+### A shadow in your own color
+
+Windows draws the same gray shadow for every window. `ShadowMode="Custom"` replaces it with one the window draws, for example a glow in the accent color. It costs the Windows 11 rounded corners and system border, so keep it for windows where the look matters.
+
+```xml
+<urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   Title="Contoso" ShadowMode="Custom" ShadowBlurRadius="24" ShadowOpacity="0.45"
+                   ShadowColor="{DynamicResource UrbanUI.Color.Accent}"
+                   WindowBorderBrush="{DynamicResource UrbanUI.Brush.Accent}"/>
+```
+
 ### Binding the material to settings
 
 ```xml
@@ -111,7 +123,10 @@ A `System.Windows.Window` that implements the legacy `ITheme` interface (`SetThe
 | `TitleBarInset` | `Thickness` | `0` | Margin content needs to stay clear of the title row: 0 in `Standard`, the title row height at the top otherwise (read-only) |
 | `CaptionButtonsWidth` | `double` | `0` | Width of the visible caption buttons, 0 when they are hidden (read-only) |
 | `WindowBorderBrush` | `Brush` | `null` | Window border color. Windows 11 draws it (a transparent brush hides the border); Windows 10, a window without its shadow, or a brush without a single color get a 1 px border drawn by the window. Null keeps the Windows border |
-| `ShadowMode` | `WindowShadowMode` | `System` | Whether Windows draws its shadow (see `WindowShadowMode` below) |
+| `ShadowMode` | `WindowShadowMode` | `System` | Which shadow the window gets: the Windows one, none, or one it draws itself (see `WindowShadowMode` below) |
+| `ShadowColor` | `Color` | `Black` | Color of the shadow the window draws in `Custom` mode. Its alpha scales `ShadowOpacity` |
+| `ShadowBlurRadius` | `double` | `16` | How far, in DIPs, the `Custom` shadow fades out past the window edges, from 0 (no shadow) to 100 |
+| `ShadowOpacity` | `double` | `0.3` | Opacity of the `Custom` shadow right at the window edge, kept between 0 and 1 |
 
 The usual `Window` members (`Title`, `Icon`, `WindowState`, `ResizeMode`, `WindowStyle`) work as before; `WindowStyle="None"` hides the title bar, and `ResizeMode="CanResizeWithGrip"` shows the UrbanUI grip. Without an `Icon` of your own the window shows the UrbanUI mark, drawn from vector art, so it stays sharp at 125%, 150% and every other display scale.
 
@@ -168,6 +183,7 @@ Corners apply on Windows 11; Windows 10 windows stay square.
 |---|---|
 | `System` | Windows draws its shadow (the default) |
 | `None` | No shadow. Windows also stops drawing its border and, on Windows 11, its rounded corners, so `WindowBorderBrush` is drawn by the window. Ignored while Mica, Mica Alt or the system Acrylic shows |
+| `Custom` | A soft shadow the window draws itself in `ShadowColor`, `ShadowBlurRadius` and `ShadowOpacity`, on Windows 10 and 11. It turns the Windows frame off as `None` does, so the corners are square, and it is ignored the same way while a system material shows. In high contrast the Windows shadow stays. Opt in only where the look is worth it; see [Border and shadow](../../../../docs/urbanwindow.md#border-and-shadow) |
 
 ## Theme tokens and restyling
 
@@ -177,7 +193,8 @@ The title bar and the frame follow the token theme: `UrbanUI.Brush.Surface.Windo
 
 - Right-clicking the title bar opens the system menu at the pointer, and the Windows snap shortcuts (Win+Up, Win+Down, Win+Left, Win+Right) work as with a normal window.
 - The caption buttons have accessible names from the string tokens and are not tab stops, so Tab goes straight into your content.
-- In high contrast, or with transparency effects turned off, the window drops to a solid `Background`.
+- In high contrast, or with transparency effects turned off, the window drops to a solid `Background`. In high contrast a `Custom` shadow also gives way to the Windows shadow and border.
+- The windows that draw a `Custom` shadow never take focus or clicks and have no taskbar button or Alt+Tab entry.
 
 ## Obsolete aliases
 

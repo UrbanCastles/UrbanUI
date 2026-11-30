@@ -226,6 +226,12 @@ namespace UrbanUI.WPF.Controls.Window
       /// No shadow. Windows also stops drawing its border and, on Windows 11, its rounded corners. Ignored while Mica,
       /// Mica Alt or the system Acrylic shows, because Windows draws those materials and the shadow as one frame.
       /// </summary>
-      None = 1
+      None = 1,
+      /// <summary>
+      /// A shadow drawn by the window in <c>ShadowColor</c>, <c>ShadowBlurRadius</c> and <c>ShadowOpacity</c>, in place of the one
+      /// Windows draws. Like <see cref="None"/> it turns the Windows frame off, so the corners are square and the border is drawn by
+      /// the window, and it is ignored while a system material shows. In high contrast the Windows shadow stays.
+      /// </summary>
+      Custom = 2
    }
 }
