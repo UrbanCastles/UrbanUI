@@ -89,6 +89,74 @@ namespace UrbanUI.WPF.Tests.Showcase
          });
       }
       [TestMethod]
+      public void TabbedSampleReordersItsTabs()
+      {
+         RequireShownWindow();
+         WpfTestHost.Run(() =>
+         {
+            var window = new TabbedSampleWindow();
+            try
+            {
+               Show(window, new RecordingDwmApi());
+               var view = (TabView)window.FindName("Tabs");
+               Assert.IsTrue(view.CanReorderTabs);
+               var strip = (TabStripPanel)view.Template.FindName("PART_TabStrip", view);
+               DemoTab start = window.Model.Tabs[0];
+               var tab = (TabViewItem)view.ItemContainerGenerator.ContainerFromItem(start);
+               double width = strip.TabWidth;
+               // The same steps the strip's mouse handlers take for a drag of the first tab past the other two.
+               Assert.IsTrue(strip.BeginReorder(tab, width / 2));
+               strip.UpdateReorder(width / 2 + 2 * width);
+               Assert.IsTrue(strip.EndReorder(true));
+               TestWindow.Pump();
+               CollectionAssert.AreEqual(new[] { "Docs", "Downloads", "Start" }, window.Model.Tabs.Select(t => t.Title).ToArray());
+               Assert.AreSame(start, window.Model.Selected, "the dragged tab stays selected");
+               Assert.AreEqual("Start", window.Title);
+               Assert.AreEqual(2 * width, tab.TranslatePoint(new Point(0, 0), strip).X, 0.5);
+            }
+            finally
+            {
+               WpfTestHost.CloseWindow(window);
+            }
+         });
+      }
+      [TestMethod]
+      public void PlaygroundAppliesTheCustomShadowLive()
+      {
+         RequireShownWindow();
+         WpfTestHost.Run(() =>
+         {
+            var page = new WindowStylesPage();
+            UrbanWindow window = page.CreatePlaygroundWindow();
+            var api = new RecordingDwmApi();
+            try
+            {
+               Show(window, api);
+               Assert.IsNull(window.CustomShadow, "the playground starts with the Windows shadow");
+               ((UrbanUI.WPF.Controls.ToggleSwitch)page.FindName("CustomShadowSwitch")).IsChecked = true;
+               ((Slider)page.FindName("ShadowBlurSlider")).Value = 30;
+               page.ApplyPlaygroundSettings(window);
+               var picker = (UrbanUI.Showcase.Controls.SwatchPicker)page.FindName("ShadowPicker");
+               Assert.AreEqual(WindowShadowMode.Custom, window.ShadowMode);
+               Assert.AreEqual(picker.SelectedColor, window.ShadowColor);
+               Assert.AreEqual(30.0, window.ShadowBlurRadius);
+               Assert.IsNotNull(window.CustomShadow);
+               Assert.IsTrue(window.CustomShadow.IsShown, "the window draws its shadow");
+               Assert.AreEqual(1, api.AttributeCalls.Last(c => c.Attribute == 2).Value, "the Windows shadow is off");
+               ((Slider)page.FindName("ShadowOpacitySlider")).Value = 0.6;
+               Assert.AreEqual(0.6, window.ShadowOpacity, 1e-9, "the sliders apply live");
+               ((UrbanUI.WPF.Controls.ToggleSwitch)page.FindName("CustomShadowSwitch")).IsChecked = false;
+               page.ApplyPlaygroundSettings(window);
+               Assert.AreEqual(WindowShadowMode.System, window.ShadowMode);
+               Assert.IsNull(window.CustomShadow, "turning it off removes the shadow windows");
+            }
+            finally
+            {
+               WpfTestHost.CloseWindow(window);
+            }
+         });
+      }
+      [TestMethod]
       public void ImmersiveSampleRunsTheArtUnderTheCaption()
       {
          RequireShownWindow();

@@ -44,6 +44,15 @@ namespace UrbanUI.Showcase.Pages
          BorderBox.SelectionChanged += (s, e) => ApplyToPlaygrounds();
          BorderPicker.SelectedColorChanged += (s, e) => ApplyToPlaygrounds();
          ShadowSwitch.Click += (s, e) => ApplyToPlaygrounds();
+         CustomShadowSwitch.Click += (s, e) =>
+         {
+            // The custom shadow replaces the Windows shadow, so that switch has no effect while it is on.
+            ShadowSwitch.IsEnabled = CustomShadowSwitch.IsChecked != true;
+            ApplyToPlaygrounds();
+         };
+         ShadowPicker.SelectedColorChanged += (s, e) => ApplyToPlaygrounds();
+         ShadowBlurSlider.ValueChanged += (s, e) => ApplyToPlaygrounds();
+         ShadowOpacitySlider.ValueChanged += (s, e) => ApplyToPlaygrounds();
          TitleBarNone.Click += (s, e) => ApplyToPlaygrounds();
          TitleBarPicker.SelectedColorChanged += (s, e) => ApplyToPlaygrounds();
          OpenTabbed.Click += (s, e) => new TabbedSampleWindow().Show();
@@ -51,7 +60,7 @@ namespace UrbanUI.Showcase.Pages
          OpenPlayground.Click += (s, e) => CreatePlaygroundWindow().Show();
          bool windowsDraws = Environment.OSVersion.Version >= new Version(10, 0, 22000);
          BorderInfo.Message = windowsDraws
-            ? "Windows draws the border on this system. With the shadow off, the window draws it instead."
+            ? "Windows draws the border on this system. With the shadow off or custom, the window draws it instead."
             : "The window draws the border on this system.";
       }
 
@@ -123,7 +132,17 @@ namespace UrbanUI.Showcase.Pages
                window.ClearValue(UrbanWindow.WindowBorderBrushProperty);
                break;
          }
-         window.ShadowMode = ShadowSwitch.IsChecked == false ? WindowShadowMode.None : WindowShadowMode.System;
+         window.ShadowColor = ShadowPicker.SelectedColor;
+         window.ShadowBlurRadius = ShadowBlurSlider.Value;
+         window.ShadowOpacity = ShadowOpacitySlider.Value;
+         if (CustomShadowSwitch.IsChecked == true)
+         {
+            window.ShadowMode = WindowShadowMode.Custom;
+         }
+         else
+         {
+            window.ShadowMode = ShadowSwitch.IsChecked == false ? WindowShadowMode.None : WindowShadowMode.System;
+         }
          if (TitleBarNone.IsChecked == false)
          {
             window.TitleBarBackground = Frozen(TitleBarPicker.SelectedColor);

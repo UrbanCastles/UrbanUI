@@ -25,6 +25,7 @@ namespace UrbanUI.Showcase.Pages
          DataContext = Model;
          Tabs.AddTabButtonClick += OnAddTab;
          Tabs.TabCloseRequested += OnCloseTab;
+         Tabs.TabReorderRequested += OnReorderTab;
       }
 
       /// <summary>Gets the tabs and the selection.</summary>
@@ -64,6 +65,12 @@ namespace UrbanUI.Showcase.Pages
          {
             Model.Selected = Model.Tabs[System.Math.Min(index, Model.Tabs.Count - 1)];
          }
+      }
+
+      private void OnReorderTab(object sender, TabViewTabReorderRequestedEventArgs e)
+      {
+         // The tabs are bound, so the model moves the dragged tab; the selection stays on the same tab.
+         Model.Tabs.Move(e.OldIndex, e.NewIndex);
       }
    }
 

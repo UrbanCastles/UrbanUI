@@ -13,6 +13,7 @@
     </urban:UrbanWindow.InputBindings>
     <urban:TabView x:Name="Tabs"
                    Style="{DynamicResource UrbanUI.Style.TitleBarTabView}"
+                   CanReorderTabs="True"
                    ItemsSource="{Binding Tabs}"
                    SelectedItem="{Binding Selected, Mode=TwoWay}">
         <urban:TabView.ItemContainerStyle>
