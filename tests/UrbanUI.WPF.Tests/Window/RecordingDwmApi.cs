@@ -11,9 +11,11 @@ namespace UrbanUI.WPF.Tests.Windowing
    {
       internal readonly List<(int State, int Flags, uint Color)> AccentCalls = new List<(int State, int Flags, uint Color)>();
       internal readonly List<(int Attribute, int Value)> AttributeCalls = new List<(int Attribute, int Value)>();
+      internal readonly List<bool> BlurBehindCalls = new List<bool>();
       internal int FrameExtensions;
       internal int AttributeResult = 0;
       internal bool AccentResult = true;
+      internal int BlurBehindResult = 0;
 
       public int SetWindowAttribute(IntPtr hwnd, int attribute, int value)
       {
@@ -31,6 +33,12 @@ namespace UrbanUI.WPF.Tests.Windowing
       {
          FrameExtensions++;
          return 0;
+      }
+
+      public int EnableBlurBehind(IntPtr hwnd, bool enable)
+      {
+         BlurBehindCalls.Add(enable);
+         return BlurBehindResult;
       }
    }
 }

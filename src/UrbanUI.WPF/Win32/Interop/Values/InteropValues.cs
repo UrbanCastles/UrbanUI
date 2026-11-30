@@ -117,6 +117,8 @@
       internal const int DWMSBT_MAINWINDOW = 2;
       internal const int DWMSBT_TRANSIENTWINDOW = 3;
       internal const int DWMSBT_TABBEDWINDOW = 4;
+      internal const int DWM_BB_ENABLE = 0x00000001;
+      internal const int DWM_BB_BLURREGION = 0x00000002;
       internal const int WCA_ACCENT_POLICY = 19;
       internal const int ACCENT_DISABLED = 0;
       internal const int ACCENT_ENABLE_BLURBEHIND = 3;

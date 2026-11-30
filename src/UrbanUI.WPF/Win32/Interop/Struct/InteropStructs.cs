@@ -69,6 +69,14 @@ namespace UrbanUI.WPF.Win32.Interop.Structs
          public int AnimationId;
       }
       [StructLayout(LayoutKind.Sequential)]
+      internal struct DWM_BLURBEHIND
+      {
+         public int dwFlags;
+         public int fEnable;
+         public IntPtr hRgnBlur;
+         public int fTransitionOnMaximized;
+      }
+      [StructLayout(LayoutKind.Sequential)]
       public struct APPBARDATA
       {
          public int cbSize;

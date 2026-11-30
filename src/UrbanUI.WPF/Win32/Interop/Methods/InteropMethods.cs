@@ -109,6 +109,9 @@ namespace UrbanUI.WPF.Win32.Interop.Methods
       [DllImport(InteropValues.ExternDll.Dwmapi, PreserveSig = true)]
       internal static extern int DwmGetWindowAttribute(IntPtr hwnd, int dwAttribute, out DwmWindowCornerPreference pvAttribute, int cbAttribute);
 
+      [DllImport(InteropValues.ExternDll.Dwmapi, PreserveSig = true)]
+      internal static extern int DwmEnableBlurBehindWindow(IntPtr hwnd, ref DWM_BLURBEHIND blurBehind);
+
 
       #endregion
 
@@ -116,6 +119,9 @@ namespace UrbanUI.WPF.Win32.Interop.Methods
 
       [DllImport(InteropValues.ExternDll.Gdi32, SetLastError = true)]
       internal static extern IntPtr CreateSolidBrush(uint crColor);
+
+      [DllImport(InteropValues.ExternDll.Gdi32, SetLastError = true)]
+      internal static extern IntPtr CreateRectRgn(int left, int top, int right, int bottom);
 
       [DllImport(InteropValues.ExternDll.Gdi32, SetLastError = true)]
       [return: MarshalAs(UnmanagedType.Bool)]

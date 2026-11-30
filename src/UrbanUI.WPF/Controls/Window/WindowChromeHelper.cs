@@ -79,6 +79,29 @@ namespace UrbanUI.WPF.Controls.Window
          return true;
       }
 
+      /// <summary>
+      /// The glass frame over the whole window. Used by the system materials, which Windows draws as the frame, and by solid windows.
+      /// </summary>
+      internal static readonly System.Windows.Thickness SheetGlassFrame = new System.Windows.Thickness(-1);
+
+      /// <summary>
+      /// The glass frame for the accent materials. The opaque frame stays out of the client area, and the 1 px strip at the
+      /// bottom edge keeps WPF's glass frame handling on, so WPF sets no window region.
+      /// </summary>
+      internal static readonly System.Windows.Thickness AccentGlassFrame = new System.Windows.Thickness(0, 0, 0, 1);
+
+      /// <summary>
+      /// Sets the glass frame thickness of the window's chrome when the chrome exists and the value differs.
+      /// WPF then extends the frame into the client area itself.
+      /// </summary>
+      internal static void SetGlassFrameThickness(System.Windows.Window window, System.Windows.Thickness thickness)
+      {
+         var windowChrome = window == null ? null : WindowChrome.GetWindowChrome(window);
+         if (windowChrome == null || windowChrome.GlassFrameThickness == thickness)
+            return;
+         windowChrome.GlassFrameThickness = thickness;
+      }
+
       internal static void InitializeWindowChrome(System.Windows.Window window)
       {
          if (window == null)
@@ -86,7 +109,7 @@ namespace UrbanUI.WPF.Controls.Window
          var windowChrome = WindowChrome.GetWindowChrome(window);
          if (windowChrome != null)
          {
-            windowChrome.GlassFrameThickness = new System.Windows.Thickness(-1);
+            windowChrome.GlassFrameThickness = SheetGlassFrame;
             windowChrome.ResizeBorderThickness = window.ResizeMode == System.Windows.ResizeMode.NoResize ? default : new System.Windows.Thickness(8);
             windowChrome.CaptionHeight = 0;
             windowChrome.UseAeroCaptionButtons = false;
@@ -96,7 +119,7 @@ namespace UrbanUI.WPF.Controls.Window
          {
             windowChrome = new WindowChrome()
             {
-               GlassFrameThickness = new System.Windows.Thickness(-1),
+               GlassFrameThickness = SheetGlassFrame,
                ResizeBorderThickness = window.ResizeMode == System.Windows.ResizeMode.NoResize ? default : new System.Windows.Thickness(8),
                CaptionHeight = 0,
                UseAeroCaptionButtons = false,
