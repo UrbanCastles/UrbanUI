@@ -25,6 +25,28 @@ namespace UrbanUI.WPF.Controls
       /// <summary>Gets or sets whether the close request is cancelled.</summary>
       public bool Cancel { get; set; }
    }
+   /// <summary>Data for <see cref="TabView.TabReorderRequested"/>.</summary>
+   public sealed class TabViewTabReorderRequestedEventArgs : RoutedEventArgs
+   {
+      internal TabViewTabReorderRequestedEventArgs(RoutedEvent routedEvent, object source, object item, TabViewItem tab, int oldIndex, int newIndex)
+         : base(routedEvent, source)
+      {
+         Item = item;
+         Tab = tab;
+         OldIndex = oldIndex;
+         NewIndex = newIndex;
+      }
+      /// <summary>Gets the item of the tab that was dragged.</summary>
+      public object Item { get; }
+      /// <summary>Gets the tab that was dragged.</summary>
+      public TabViewItem Tab { get; }
+      /// <summary>Gets the index of the item before the move.</summary>
+      public int OldIndex { get; }
+      /// <summary>Gets the index the item moves to. It has the meaning of <c>ObservableCollection&lt;T&gt;.Move</c>.</summary>
+      public int NewIndex { get; }
+      /// <summary>Gets or sets whether the move is cancelled, so the tab goes back to its place.</summary>
+      public bool Cancel { get; set; }
+   }
    /// <summary>A tab control with closable tabs and an add button. Closing removes the tab unless <see cref="ItemsControl.ItemsSource"/> is bound.</summary>
    [TemplatePart(Name = PartAddButton, Type = typeof(ButtonBase))]
    [TemplatePart(Name = PartTabStrip, Type = typeof(Panel))]
@@ -34,6 +56,7 @@ namespace UrbanUI.WPF.Controls
       private const string PartTabStrip = "PART_TabStrip";
       private ButtonBase _addButton;
       private TabStripPanel _strip;
+      private bool _templateApplied;
       /// <summary>Does what the add button does: raises <see cref="AddTabButtonClick"/> and runs <see cref="AddTabButtonCommand"/>.</summary>
       public static readonly RoutedCommand AddTabCommand = new RoutedCommand("AddTab", typeof(TabView));
       /// <summary>Closes the tab given as the parameter (a <see cref="TabViewItem"/> or an item), or the selected tab when it is null.</summary>
@@ -94,6 +117,24 @@ namespace UrbanUI.WPF.Controls
          set => SetValue(TabStripFooterProperty, value);
       }
       #endregion DP: TabStripFooter
+      #region DP: CanReorderTabs
+      /// <summary>Identifies the <see cref="CanReorderTabs"/> dependency property.</summary>
+      public static readonly DependencyProperty CanReorderTabsProperty =
+         DependencyProperty.Register(nameof(CanReorderTabs), typeof(bool), typeof(TabView), new PropertyMetadata(false, OnCanReorderTabsChanged));
+      /// <summary>
+      /// Gets or sets whether the user can drag a tab to another place in the strip. The default is false. Works with the title bar
+      /// strip of <c>UrbanUI.Style.TitleBarTabView</c>; see <see cref="TabReorderRequested"/>.
+      /// </summary>
+      public bool CanReorderTabs
+      {
+         get => (bool)GetValue(CanReorderTabsProperty);
+         set => SetValue(CanReorderTabsProperty, value);
+      }
+      private static void OnCanReorderTabsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+      {
+         ((TabView)d).WarnIfReorderHasNoStrip();
+      }
+      #endregion DP: CanReorderTabs
       /// <summary>Identifies the <see cref="AddTabButtonClick"/> routed event.</summary>
       public static readonly RoutedEvent AddTabButtonClickEvent =
          EventManager.RegisterRoutedEvent(nameof(AddTabButtonClick), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(TabView));
@@ -111,6 +152,18 @@ namespace UrbanUI.WPF.Controls
       {
          add => AddHandler(TabCloseRequestedEvent, value);
          remove => RemoveHandler(TabCloseRequestedEvent, value);
+      }
+      /// <summary>Identifies the <see cref="TabReorderRequested"/> routed event.</summary>
+      public static readonly RoutedEvent TabReorderRequestedEvent =
+         EventManager.RegisterRoutedEvent(nameof(TabReorderRequested), RoutingStrategy.Bubble, typeof(EventHandler<TabViewTabReorderRequestedEventArgs>), typeof(TabView));
+      /// <summary>
+      /// Occurs when the user drops a dragged tab at a new place. Without <see cref="ItemsControl.ItemsSource"/> the view moves the tab;
+      /// with it, move the item in your collection. Set <see cref="TabViewTabReorderRequestedEventArgs.Cancel"/> to keep the order.
+      /// </summary>
+      public event EventHandler<TabViewTabReorderRequestedEventArgs> TabReorderRequested
+      {
+         add => AddHandler(TabReorderRequestedEvent, value);
+         remove => RemoveHandler(TabReorderRequestedEvent, value);
       }
       /// <inheritdoc />
       protected override DependencyObject GetContainerForItemOverride()
@@ -140,6 +193,15 @@ namespace UrbanUI.WPF.Controls
             UrbanTrace.Verbose("TabView", "Template is missing PART_AddButton.");
          }
          _strip = GetTemplateChild(PartTabStrip) as TabStripPanel;
+         _templateApplied = true;
+         WarnIfReorderHasNoStrip();
+      }
+      private void WarnIfReorderHasNoStrip()
+      {
+         if (CanReorderTabs && _templateApplied && _strip == null)
+         {
+            UrbanTrace.VerboseOnce(this, "TabView.Reorder", "CanReorderTabs needs the title bar tab strip of UrbanUI.Style.TitleBarTabView; this template has none, so tabs can't be dragged.");
+         }
       }
       /// <inheritdoc />
       protected override void OnSelectionChanged(SelectionChangedEventArgs e)
@@ -278,6 +340,50 @@ namespace UrbanUI.WPF.Controls
          if (ItemsSource == null)
          {
             Items.Remove(item);
+         }
+         return true;
+      }
+      /// <summary>
+      /// Raises <see cref="TabReorderRequested"/> for a tab dropped at <paramref name="newIndex"/>. When it is not cancelled and
+      /// <see cref="ItemsControl.ItemsSource"/> is null, the item is moved in <see cref="ItemsControl.Items"/> and keeps its selection
+      /// and focus. Returns false when nothing was requested or the request was cancelled.
+      /// </summary>
+      internal bool RequestReorder(TabViewItem tab, int newIndex)
+      {
+         if (tab == null || !CanReorderTabs)
+         {
+            return false;
+         }
+         int oldIndex = ItemContainerGenerator.IndexFromContainer(tab);
+         if (oldIndex < 0 || newIndex < 0 || newIndex >= Items.Count || newIndex == oldIndex)
+         {
+            return false;
+         }
+         object item = ItemContainerGenerator.ItemFromContainer(tab);
+         if (item == DependencyProperty.UnsetValue)
+         {
+            item = tab;
+         }
+         var args = new TabViewTabReorderRequestedEventArgs(TabReorderRequestedEvent, this, item, tab, oldIndex, newIndex);
+         RaiseEvent(args);
+         if (args.Cancel)
+         {
+            return false;
+         }
+         if (ItemsSource == null)
+         {
+            bool selected = tab.IsSelected;
+            bool focused = tab.IsKeyboardFocusWithin;
+            Items.RemoveAt(oldIndex);
+            Items.Insert(newIndex, item);
+            if (selected)
+            {
+               SelectedItem = item;
+            }
+            if (focused)
+            {
+               (ItemContainerGenerator.ContainerFromItem(item) as UIElement)?.Focus();
+            }
          }
          return true;
       }

@@ -125,6 +125,23 @@ Give the window `UrbanUI.Style.TabbedWindow` and the view `UrbanUI.Style.TitleBa
 </urban:UrbanWindow>
 ```
 
+### Reordering tabs
+
+Set `CanReorderTabs="True"` on a view with `UrbanUI.Style.TitleBarTabView`, and the user can drag a tab along the strip. The tab follows the pointer, the tabs it passes move over, and an overflowing strip scrolls with it. Dropping raises `TabReorderRequested`; Escape, or another window taking the mouse, puts the tab back. Tabs never leave the window.
+
+```xml
+<urban:TabView Style="{DynamicResource UrbanUI.Style.TitleBarTabView}" CanReorderTabs="True" ItemsSource="{Binding Tabs}"/>
+```
+
+With items declared in XAML the view moves the tab itself. With `ItemsSource` bound, move the item in your collection; `NewIndex` has the meaning of `ObservableCollection<T>.Move`:
+
+```csharp
+private void OnTabReorderRequested(object sender, TabViewTabReorderRequestedEventArgs e)
+{
+    Editor.Documents.Move(e.OldIndex, e.NewIndex);
+}
+```
+
 ## TabView
 
 ### Properties
@@ -135,6 +152,7 @@ Give the window `UrbanUI.Style.TabbedWindow` and the view `UrbanUI.Style.TitleBa
 | `AddTabButtonCommand` | `ICommand` | `null` | Runs when the add button or Ctrl+T is used |
 | `TabStripHeader` | `object` | `null` | Content before the first tab |
 | `TabStripFooter` | `object` | `null` | Content after the add button |
+| `CanReorderTabs` | `bool` | `false` | Whether the user can drag tabs to a new place in the strip. Works with `UrbanUI.Style.TitleBarTabView`; the default wrapping strip ignores it |
 
 ### Events
 
@@ -142,6 +160,7 @@ Give the window `UrbanUI.Style.TabbedWindow` and the view `UrbanUI.Style.TitleBa
 |---|---|---|
 | `AddTabButtonClick` | `RoutedEventArgs` | Bubbling routed event raised by the add button and Ctrl+T, before `AddTabButtonCommand` runs |
 | `TabCloseRequested` | `TabViewTabCloseRequestedEventArgs` | Bubbling routed event raised when the user asks to close a tab. Set `Cancel` to keep it |
+| `TabReorderRequested` | `TabViewTabReorderRequestedEventArgs` | Bubbling routed event raised when the user drops a dragged tab at a new place. Without `ItemsSource` the view moves the tab; with it, move the item yourself. Set `Cancel` to keep the order |
 
 ### Commands
 
@@ -169,6 +188,16 @@ One tab, based on `TabItem`. `Header` is the label.
 | `Tab` | `TabViewItem` | The tab that should close |
 | `Cancel` | `bool` | Set to true to keep the tab |
 
+## TabViewTabReorderRequestedEventArgs
+
+| Property | Type | Description |
+|---|---|---|
+| `Item` | `object` | The item of the dragged tab (the tab itself when there is no `ItemsSource`) |
+| `Tab` | `TabViewItem` | The dragged tab |
+| `OldIndex` | `int` | The index of the item before the move |
+| `NewIndex` | `int` | The index the item moves to, as in `ObservableCollection<T>.Move` |
+| `Cancel` | `bool` | Set to true to keep the order |
+
 ## Theme tokens and restyling
 
 | Key | Used for |
@@ -188,6 +217,7 @@ Styles: `UrbanUI.WPF.TabViewStyle`, `UrbanUI.WPF.TabViewItemStyle`, `UrbanUI.WPF
 - The tabs keep the `TabControl` keys: Ctrl+Tab and Ctrl+Shift+Tab switch tabs, and the arrow keys move along the strip.
 - Ctrl+W and Ctrl+F4 close the selected tab when it is closable. Ctrl+T adds a tab when the add button is visible.
 - To make the keys work wherever focus is in the window, bind them to the commands on the window: `<KeyBinding Gesture="Ctrl+T" Command="{x:Static urban:TabView.AddTabCommand}" CommandTarget="{Binding ElementName=Tabs}"/>`, and the same for `CloseTabCommand`, `SelectNextTabCommand` and `SelectPreviousTabCommand`.
+- Escape while dragging a tab puts it back. Reordering is a mouse gesture; the keyboard order of the tabs follows the new order once the tab is dropped.
 - The automation peer is the `TabControl` peer with the class name `TabView`; the add and close buttons have accessible names from the string tokens.
 
 ## Obsolete aliases

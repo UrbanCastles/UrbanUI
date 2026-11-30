@@ -64,12 +64,138 @@ namespace UrbanUI.WPF.Controls
       #endregion DP: TrailingReserve
 
       private UIElement _pendingScrollTarget;
+      private UIElement _pressChild;
+      private Point _pressPoint;
+      private UIElement _dragChild;
+      private double _dragLeft;
+      private double _grabOffset;
+      private object _dragChildZIndex;
 
       /// <summary>Creates the panel.</summary>
       public TabStripPanel()
       {
          ClipToBounds = true;
          AddHandler(FrameworkElement.RequestBringIntoViewEvent, new RequestBringIntoViewEventHandler(OnRequestBringIntoView));
+      }
+
+      /// <summary>Gets whether a tab is being dragged to a new place.</summary>
+      internal bool IsReordering => _dragChild != null;
+
+      /// <summary>Gets the left edge of the dragged tab in strip coordinates, before scrolling.</summary>
+      internal double ReorderLeft => _dragLeft;
+
+      /// <summary>Gets the place, counted in visible tabs, the dragged tab would drop into.</summary>
+      internal int ReorderTargetSlot
+      {
+         get
+         {
+            int count = VisibleCount();
+            if (_dragChild == null || count == 0 || TabWidth <= 0)
+            {
+               return -1;
+            }
+            return Math.Min(count - 1, Math.Max(0, (int)Math.Round(_dragLeft / TabWidth)));
+         }
+      }
+
+      private TabView Owner => ItemsControl.GetItemsOwner(this) as TabView;
+
+      private bool CanReorder
+      {
+         get
+         {
+            TabView owner = Owner;
+            return owner != null && owner.CanReorderTabs && owner.IsEnabled && IsEnabled && VisibleCount() > 1;
+         }
+      }
+
+      /// <summary>
+      /// Starts dragging <paramref name="child"/>, grabbed at <paramref name="pointerX"/> in panel coordinates. Returns false when the
+      /// owning <see cref="TabView"/> does not allow reordering or the child is not a visible tab of this panel.
+      /// </summary>
+      internal bool BeginReorder(UIElement child, double pointerX)
+      {
+         if (_dragChild != null || child == null || !CanReorder)
+         {
+            return false;
+         }
+         int slot = VisibleIndexOf(child);
+         if (slot < 0)
+         {
+            return false;
+         }
+         _dragChild = child;
+         _dragLeft = slot * TabWidth;
+         _grabOffset = pointerX + HorizontalOffset - _dragLeft;
+         // The dragged tab is drawn above its neighbors while it moves.
+         _dragChildZIndex = child.ReadLocalValue(ZIndexProperty);
+         SetZIndex(child, int.MaxValue);
+         InvalidateArrange();
+         return true;
+      }
+
+      /// <summary>
+      /// Moves the dragged tab with the pointer, kept within the strip. An overflowing strip scrolls so the dragged tab stays in view.
+      /// </summary>
+      internal void UpdateReorder(double pointerX)
+      {
+         if (_dragChild == null)
+         {
+            return;
+         }
+         double farthest = Math.Max(0, ExtentWidth - TabWidth);
+         _dragLeft = Math.Min(farthest, Math.Max(0, pointerX + HorizontalOffset - _grabOffset));
+         if (_dragLeft < HorizontalOffset)
+         {
+            HorizontalOffset = _dragLeft;
+         }
+         else if (_dragLeft + TabWidth > HorizontalOffset + ViewportWidth)
+         {
+            HorizontalOffset = _dragLeft + TabWidth - ViewportWidth;
+         }
+         HorizontalOffset = ClampOffset(HorizontalOffset);
+         InvalidateArrange();
+      }
+
+      /// <summary>
+      /// Ends the drag. With <paramref name="commit"/> the owning <see cref="TabView"/> is asked to move the tab to the place it was
+      /// dropped on; otherwise every tab goes back. Returns whether a move was requested and not cancelled.
+      /// </summary>
+      internal bool EndReorder(bool commit)
+      {
+         UIElement child = _dragChild;
+         if (child == null)
+         {
+            return false;
+         }
+         int from = VisibleIndexOf(child);
+         int target = ReorderTargetSlot;
+         _dragChild = null;
+         if (_dragChildZIndex == DependencyProperty.UnsetValue)
+         {
+            child.ClearValue(ZIndexProperty);
+         }
+         else
+         {
+            child.SetValue(ZIndexProperty, _dragChildZIndex);
+         }
+         _dragChildZIndex = null;
+         InvalidateArrange();
+         if (IsMouseCaptured)
+         {
+            ReleaseMouseCapture();
+         }
+         if (!commit || from < 0 || target < 0 || target == from)
+         {
+            return false;
+         }
+         TabView owner = Owner;
+         UIElement drop = VisibleChildAt(target);
+         if (owner == null || drop == null)
+         {
+            return false;
+         }
+         return owner.RequestReorder(child as TabViewItem, owner.ItemContainerGenerator.IndexFromContainer(drop));
       }
 
       /// <summary>Gets how far the tabs are scrolled to the left.</summary>
@@ -125,9 +251,111 @@ namespace UrbanUI.WPF.Controls
       protected override void OnMouseWheel(MouseWheelEventArgs e)
       {
          base.OnMouseWheel(e);
-         if (!e.Handled)
+         if (!e.Handled && !IsReordering)
          {
             e.Handled = ScrollByWheel(e.Delta);
+         }
+      }
+
+      /// <inheritdoc />
+      protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)
+      {
+         base.OnPreviewMouseLeftButtonDown(e);
+         _pressChild = null;
+         if (IsReordering || e.ClickCount != 1 || !CanReorder)
+         {
+            return;
+         }
+         // A press on the close button never starts a drag.
+         UIElement child = TabFromSource(e.OriginalSource as DependencyObject, out bool onButton);
+         if (child != null && !onButton)
+         {
+            _pressChild = child;
+            _pressPoint = e.GetPosition(this);
+         }
+      }
+
+      /// <inheritdoc />
+      protected override void OnPreviewMouseMove(MouseEventArgs e)
+      {
+         base.OnPreviewMouseMove(e);
+         if (IsReordering)
+         {
+            UpdateReorder(e.GetPosition(this).X);
+            e.Handled = true;
+            return;
+         }
+         UIElement child = _pressChild;
+         if (child == null)
+         {
+            return;
+         }
+         if (e.LeftButton != MouseButtonState.Pressed)
+         {
+            _pressChild = null;
+            return;
+         }
+         Point point = e.GetPosition(this);
+         if (Math.Abs(point.X - _pressPoint.X) < SystemParameters.MinimumHorizontalDragDistance)
+         {
+            return;
+         }
+         _pressChild = null;
+         if (BeginReorder(child, _pressPoint.X))
+         {
+            if (CaptureMouse())
+            {
+               UpdateReorder(point.X);
+               e.Handled = true;
+            }
+            else
+            {
+               EndReorder(false);
+            }
+         }
+      }
+
+      /// <inheritdoc />
+      protected override void OnPreviewMouseLeftButtonUp(MouseButtonEventArgs e)
+      {
+         base.OnPreviewMouseLeftButtonUp(e);
+         _pressChild = null;
+         if (IsReordering)
+         {
+            e.Handled = true;
+            EndReorder(true);
+         }
+      }
+
+      /// <inheritdoc />
+      protected override void OnLostMouseCapture(MouseEventArgs e)
+      {
+         base.OnLostMouseCapture(e);
+         if (IsReordering && !IsMouseCaptured)
+         {
+            // Another window took the mouse (Alt+Tab, a popup): the tabs go back.
+            EndReorder(false);
+         }
+      }
+
+      /// <inheritdoc />
+      protected override void OnPreviewKeyDown(KeyEventArgs e)
+      {
+         base.OnPreviewKeyDown(e);
+         if (IsReordering && e.Key == Key.Escape)
+         {
+            EndReorder(false);
+            e.Handled = true;
+         }
+      }
+
+      /// <inheritdoc />
+      protected override void OnVisualChildrenChanged(DependencyObject visualAdded, DependencyObject visualRemoved)
+      {
+         base.OnVisualChildrenChanged(visualAdded, visualRemoved);
+         if (visualRemoved != null && ReferenceEquals(visualRemoved, _dragChild))
+         {
+            EndReorder(false);
          }
       }
 
@@ -191,6 +419,13 @@ namespace UrbanUI.WPF.Controls
                HorizontalOffset = ClampOffset(HorizontalOffset);
             }
          }
+         // While a tab is dragged it follows the pointer, and the tabs between its place and the drop place move over by one.
+         int from = _dragChild == null ? -1 : VisibleIndexOf(_dragChild);
+         int target = from < 0 ? -1 : ReorderTargetSlot;
+         if (from >= 0)
+         {
+            _dragLeft = Math.Min(_dragLeft, Math.Max(0, ExtentWidth - TabWidth));
+         }
          int i = 0;
          foreach (UIElement child in InternalChildren)
          {
@@ -198,7 +433,20 @@ namespace UrbanUI.WPF.Controls
             {
                continue;
             }
-            child.Arrange(new Rect(i * TabWidth - HorizontalOffset, 0, TabWidth, finalSize.Height));
+            double left = i * TabWidth;
+            if (i == from)
+            {
+               left = _dragLeft;
+            }
+            else if (from >= 0 && from < target && i > from && i <= target)
+            {
+               left = (i - 1) * TabWidth;
+            }
+            else if (from >= 0 && target < from && i >= target && i < from)
+            {
+               left = (i + 1) * TabWidth;
+            }
+            child.Arrange(new Rect(left - HorizontalOffset, 0, TabWidth, finalSize.Height));
             i++;
          }
          return finalSize;
@@ -239,6 +487,44 @@ namespace UrbanUI.WPF.Controls
             i++;
          }
          return -1;
+      }
+
+      private UIElement VisibleChildAt(int slot)
+      {
+         int i = 0;
+         foreach (UIElement child in InternalChildren)
+         {
+            if (child == null || child.Visibility == Visibility.Collapsed)
+            {
+               continue;
+            }
+            if (i == slot)
+            {
+               return child;
+            }
+            i++;
+         }
+         return null;
+      }
+
+      /// <summary>Finds the tab of this panel that holds <paramref name="source"/>, and whether a button inside the tab was hit.</summary>
+      private UIElement TabFromSource(DependencyObject source, out bool onButton)
+      {
+         onButton = false;
+         DependencyObject node = source;
+         while (node != null)
+         {
+            if (node is UIElement element && ReferenceEquals(VisualTreeHelper.GetParent(element), this))
+            {
+               return element.Visibility == Visibility.Collapsed ? null : element;
+            }
+            if (node is System.Windows.Controls.Primitives.ButtonBase)
+            {
+               onButton = true;
+            }
+            node = node is Visual ? VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node);
+         }
+         return null;
       }
 
       private void OnRequestBringIntoView(object sender, RequestBringIntoViewEventArgs e)

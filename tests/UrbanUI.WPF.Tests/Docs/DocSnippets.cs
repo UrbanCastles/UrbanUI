@@ -639,6 +639,12 @@ namespace UrbanUI.WPF.Tests.Docs.Snippets.TabViewDocs
           Editor.Documents.Remove(document);
       }
       #endregion
+      #region doc: src/UrbanUI.WPF/Controls/TabView/README.md #3
+      private void OnTabReorderRequested(object sender, TabViewTabReorderRequestedEventArgs e)
+      {
+          Editor.Documents.Move(e.OldIndex, e.NewIndex);
+      }
+      #endregion
    }
 }
 namespace UrbanUI.WPF.Tests.Docs.Snippets.TextFieldDocs
