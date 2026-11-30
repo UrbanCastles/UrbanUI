@@ -292,10 +292,20 @@ The package is published by [.github/workflows/nuget-publish.yml](.github/workfl
 2. On GitHub, create a release with a new tag made of `v` and that version (for example `v0.9.1`) and publish it.
 3. The workflow starts by itself. It stops if the tag does not match `<Version>`, runs the tests (headless, without the pixel comparisons and timing tests, which depend on the machine), packs, attaches the `.nupkg` to the release and pushes it to NuGet.org and GitHub Packages.
 
+NuGet.org gets the package through Trusted Publishing: right before the push, the workflow trades a short-lived GitHub OIDC token for a nuget.org API key that lasts one hour, so no long-lived key is stored on GitHub. GitHub Packages gets the package with the workflow's own token.
+
+One-time setup:
+
+1. On nuget.org, open your username > Trusted Publishing and add a policy with Repository Owner `UrbanCastles`, Repository `UrbanUI`, Workflow File `nuget-publish.yml` and an empty Environment. Set its owner to the account or organization that owns `UrbanUI.WPF`.
+2. On GitHub, add the repository secret `NUGET_USER` under Settings > Secrets and variables > Actions. It holds the nuget.org username (the profile name, not the email address).
+3. For a private repository the policy starts out active for 7 days only. The first publish through it makes it permanent; if the 7 days run out first, restart them on nuget.org.
+
+The policy matches on the workflow file name, so keep the file named `nuget-publish.yml`. The old `NUGET_API_KEY` and `NUPKG_GITHUB_PAT` secrets are no longer used and can be deleted.
+
 Notes:
 
 - GitHub runs the workflow from the tagged commit, so this applies to releases tagged after this change.
-- When a push fails with 401 or 403, the `NUGET_API_KEY` (or `NUPKG_GITHUB_PAT`) secret has expired. Create a new key on nuget.org, update the secret under Settings > Secrets and variables > Actions, open the failed run and choose Re-run jobs.
+- When the NuGet login or the NuGet.org push fails with 401 or 403, check the Trusted Publishing policy and the `NUGET_USER` secret, then open the failed run and choose Re-run jobs. When the GitHub Packages push fails with 403, give this repository write access in the package settings under Manage Actions access.
 - Actions > Publish NuGet package > Run workflow builds, tests and publishes the chosen branch without a release. Pushes to `release/*` branches that change `src` still publish as before.
 
 ## Acknowledgements

@@ -20,7 +20,7 @@
 ### Changed
 
 - A new default window icon: a green rounded tile with a bold "U", with frames from 16 to 256 px, used by every title bar style. The title bar draws it from its vector source at the monitor's DPI, so it is sharp at 125% and 150%, and a window without its own `Icon` now reports this vector image as `Icon`. An `Icon` set by the app still wins.
-- The NuGet package is now published when a GitHub release is published. The workflow checks the tag against `<Version>`, runs the tests first and attaches the `.nupkg` to the release.
+- The NuGet package is now published when a GitHub release is published. The workflow checks the tag against `<Version>`, runs the tests first and attaches the `.nupkg` to the release. It publishes to NuGet.org through Trusted Publishing instead of a stored API key, pushes to GitHub Packages with the workflow's own token, and uses the Node 24 versions of its actions. See the release steps in the README for the one-time nuget.org setup.
 
 ## 0.9.0
 
