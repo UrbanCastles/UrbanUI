@@ -186,8 +186,13 @@ Set `Backdrop` on an `UrbanWindow` to show the desktop through it:
 
 `ActualBackdrop` reports what Windows accepted and `IsBackdropActive` whether a material shows. Which material each Windows version can show is in the [fallback matrix](docs/urbanwindow.md#fallback-matrix); the [UrbanWindow guide](docs/urbanwindow.md) covers tint, corners, title bar content and the move and resize behavior.
 
-## Liquid glass
+## Window styles
 
+`TitleBarStyle="Immersive"` runs your content and background under the title bar, with only the title and the caption buttons drawn over them. `UrbanUI.Style.TabbedWindow` with a `TabView` in `UrbanUI.Style.TitleBarTabView` puts the tabs in the title bar, like a browser. `WindowBorderBrush` and `ShadowMode` set the border color and turn the shadow off. See [title bar styles](docs/urbanwindow.md#title-bar-styles).
+
+<img src="docs/images/readme-tabbed-sample.png" width="420" alt="Tabbed sample window"> <img src="docs/images/readme-immersive-sample.png" width="420" alt="Immersive sample window">
+
+## Liquid glass
 `LiquidGlass` shows a blurred, edge-refracted view of another element of your app behind a rounded glass panel, with a light sheen on the bezel. It uses a `VisualBrush`, WPF's `BlurEffect` and a small precompiled `ps_2_0` pixel shader.
 
 ```xml
@@ -226,6 +231,7 @@ dotnet run --project samples\UrbanUI.Showcase
 |---|---|---|
 | Home | <img src="docs/images/readme-home-dark.png" width="420" alt="Home page, Dark"> | <img src="docs/images/readme-home-light.png" width="420" alt="Home page, Light"> |
 | Glass Studio | <img src="docs/images/readme-glass-studio-dark.png" width="420" alt="Glass Studio, Dark"> | <img src="docs/images/readme-glass-studio-light.png" width="420" alt="Glass Studio, Light"> |
+| Window Styles | <img src="docs/images/readme-window-styles-dark.png" width="420" alt="Window Styles page, Dark"> | <img src="docs/images/readme-window-styles-light.png" width="420" alt="Window Styles page, Light"> |
 | Liquid Glass | <img src="docs/images/readme-liquid-glass-dark.png" width="420" alt="Liquid Glass page, Dark"> | <img src="docs/images/readme-liquid-glass-light.png" width="420" alt="Liquid Glass page, Light"> |
 | Inputs | <img src="docs/images/readme-inputs-dark.png" width="420" alt="Inputs page, Dark"> | <img src="docs/images/readme-inputs-light.png" width="420" alt="Inputs page, Light"> |
 | Navigation | <img src="docs/images/readme-navigation-dark.png" width="420" alt="Navigation page, Dark"> | <img src="docs/images/readme-navigation-light.png" width="420" alt="Navigation page, Light"> |
@@ -254,6 +260,9 @@ Manual checklist:
 - Turn transparency effects off and high contrast on, then back. The window and every LiquidGlass should go solid and recover without a restart.
 - On the Liquid Glass page, drag the lens over the skyline and the text. The edges should bend the content, and the glass should follow the lens without delay or stale content. Scroll the feed under the glass header.
 - Hover a scroll bar: the thumb should grow from a thin line, the track and arrows should fade in, and the bar should shrink back when the pointer leaves.
+- On Window Styles, open the tabbed window. Drag it by the empty strip and by the gap above the tabs, double-click the strip to maximize and restore, right-click it for the system menu, hover maximize for Snap Layouts, drag to the top of the screen for the Snap bar, and drag a maximized window down to restore it. Add 30 tabs and scroll with the wheel. Try Ctrl+T, Ctrl+W, Ctrl+Tab and Ctrl+Shift+Tab with focus in the address box.
+- Open the immersive window with each backdrop and both backgrounds, in Dark and Light. The gradient and the map should run under the caption with no seam, the title and caption buttons should read on it, and Share should click while the band around it drags.
+- Open a playground window. Try the system, accent, hidden and custom borders on Windows 11, and the drawn border on Windows 10. Turn the shadow off and on and check that the corners turn square while it is off. Set a title bar color and check the caption colors, then turn high contrast on and off.
 - Leave the Liquid Glass page idle and watch the GPU use in Task Manager. It should stay near idle apart from the skyline twinkle.
 
 ## Building and testing
