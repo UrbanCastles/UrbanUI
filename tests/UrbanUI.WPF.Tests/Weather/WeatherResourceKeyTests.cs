@@ -22,7 +22,8 @@ namespace UrbanUI.WPF.Tests.Weather
             // Brushes
             "UrbanUI.Brush.Text.Primary", "UrbanUI.Brush.Text.Secondary", "UrbanUI.Brush.Text.Disabled",
             "UrbanUI.Brush.Accent", "UrbanUI.Brush.Accent.Text", "UrbanUI.Brush.Accent.Subtle",
-            "UrbanUI.Brush.Surface.Layer", "UrbanUI.Brush.Surface.Pane", "UrbanUI.Brush.Surface.Window",
+            "UrbanUI.Brush.Surface.Layer", "UrbanUI.Brush.Surface.LayerAlt", "UrbanUI.Brush.Surface.Pane", "UrbanUI.Brush.Surface.Window",
+            "UrbanUI.Color.Surface.Layer", "UrbanUI.Color.Surface.Pane",
             "UrbanUI.Brush.Control.Stroke", "UrbanUI.Brush.Control.Subtle.Rest", "UrbanUI.Brush.Control.Subtle.Hover",
             "UrbanUI.Brush.Control.Subtle.Pressed", "UrbanUI.Brush.Control.Fill", "UrbanUI.Brush.Control.Fill.Hover",
             "UrbanUI.Brush.Divider",

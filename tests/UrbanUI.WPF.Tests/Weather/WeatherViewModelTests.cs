@@ -220,5 +220,93 @@ namespace UrbanUI.WPF.Tests.Weather
             var format12hLateNight = UnitConverter.FormatTime(lateNight, "12h");
             Assert.AreEqual("11:00 PM", format12hLateNight);
         }
+
+        [TestMethod]
+        public void ParsesAirQualityFromFixture()
+        {
+            // Sample response from the air quality API
+            var airQualityJson = @"{
+                ""current"": {
+                    ""time"": ""2024-01-01T12:00"",
+                    ""european_aqi"": 42,
+                    ""us_aqi"": 65,
+                    ""pm10"": 15.2,
+                    ""pm2_5"": 8.3
+                }
+            }";
+
+            var options = new System.Text.Json.JsonSerializerOptions();
+            var airQuality = System.Text.Json.JsonSerializer.Deserialize<AirQualityData>(airQualityJson, options);
+
+            Assert.IsNotNull(airQuality);
+            Assert.IsNotNull(airQuality.Current);
+            Assert.AreEqual(42, airQuality.Current.EuropeanAqi);
+            Assert.AreEqual(65, airQuality.Current.UsAqi);
+            Assert.AreEqual(15.2, airQuality.Current.Pm10.GetValueOrDefault(), 0.01);
+            Assert.AreEqual(8.3, airQuality.Current.Pm25.GetValueOrDefault(), 0.01);
+        }
+
+        [TestMethod]
+        public void AirQualityTileShowsValue()
+        {
+            WpfTestHost.Run(async () =>
+            {
+                var settings = new MockSettingsService();
+                var mockHandler = new MockHttpMessageHandler(req =>
+                {
+                    var responseJson = req.RequestUri.Host.Contains("air-quality")
+                        ? @"{
+                            ""current"": {
+                                ""time"": ""2024-01-01T12:00"",
+                                ""european_aqi"": 42,
+                                ""us_aqi"": 55
+                            }
+                        }"
+                        : @"{
+                            ""current"": {
+                                ""temperature_2m"": 25.0,
+                                ""apparent_temperature"": 26.0,
+                                ""weather_code"": 0,
+                                ""wind_speed_10m"": 10.0,
+                                ""wind_direction_10m"": 180,
+                                ""relative_humidity_2m"": 50,
+                                ""pressure_msl"": 1013.25
+                            },
+                            ""hourly"": {
+                                ""time"": [""2024-01-01T00:00""],
+                                ""temperature_2m"": [24.0],
+                                ""weather_code"": [0]
+                            },
+                            ""daily"": {
+                                ""time"": [""2024-01-01""],
+                                ""temperature_2m_max"": [28.0],
+                                ""temperature_2m_min"": [22.0],
+                                ""weather_code"": [0],
+                                ""uv_index_max"": [6.5],
+                                ""sunrise"": [""2024-01-01T06:00""],
+                                ""sunset"": [""2024-01-01T18:00""]
+                            }
+                        }";
+                    return Task.FromResult(new HttpResponseMessage
+                    {
+                        StatusCode = HttpStatusCode.OK,
+                        Content = new StringContent(responseJson)
+                    });
+                });
+
+                var httpClient = new HttpClient(mockHandler) { BaseAddress = new Uri("https://api.open-meteo.com/") };
+                httpClient.DefaultRequestHeaders.Add("User-Agent", "UrbanUI.Weather/1.0 (Educational sample app)");
+                var client = new OpenMeteoClient(new TestCacheService(), httpClient);
+
+                var viewModel = new WeatherViewModel(client, settings);
+                await viewModel.LoadWeatherAsync(new CityInfo { Name = "Test", Latitude = 0, Longitude = 0 });
+
+                // Find the Air Quality tile (index 6)
+                Assert.IsTrue(viewModel.DetailTiles.Count >= 7, "Should have at least 7 detail tiles");
+                var airQualityTile = viewModel.DetailTiles[6];
+                Assert.AreEqual("Air Quality", airQualityTile.Title);
+                Assert.AreEqual("55", airQualityTile.Value, "Air Quality should show the US AQI value");
+            });
+        }
     }
 }
