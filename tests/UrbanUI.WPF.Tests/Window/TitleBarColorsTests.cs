@@ -61,8 +61,8 @@ namespace UrbanUI.WPF.Tests.Windowing
       [TestMethod]
       public void OverlayKeepsTheColorAndSetsTheAlpha()
       {
-         Assert.AreEqual(Hex(0x1AFFFFFF), TitleBarColors.Overlay(Colors.White, TitleBarColors.HoverAlpha));
-         Assert.AreEqual(Hex(0x121B1B1B), TitleBarColors.Overlay(TitleBarColors.DarkText, TitleBarColors.PressedAlpha));
+         Assert.AreEqual(Hex(0x33FFFFFF), TitleBarColors.Overlay(Colors.White, TitleBarColors.HoverAlpha));
+         Assert.AreEqual(Hex(0x261B1B1B), TitleBarColors.Overlay(TitleBarColors.DarkText, TitleBarColors.PressedAlpha));
       }
 
       [TestMethod]

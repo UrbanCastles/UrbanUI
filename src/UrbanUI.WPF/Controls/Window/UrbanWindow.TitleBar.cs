@@ -273,7 +273,9 @@ namespace UrbanUI.WPF.Controls
          {
             return null;
          }
-         Color? picked = TitleBarColors.PickForeground(TitleBarBackground ?? (IsBackdropActive ? null : Background));
+         // For Immersive style with a backdrop, use the backdrop tint or window Background to pick contrast colors
+         Brush backgroundForPick = TitleBarBackground ?? (IsBackdropActive ? (BackdropTint ?? Background) : Background);
+         Color? picked = TitleBarColors.PickForeground(backgroundForPick);
          if (picked == null)
          {
             return null;

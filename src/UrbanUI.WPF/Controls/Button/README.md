@@ -97,7 +97,7 @@ Each appearance maps to theme tokens, so it changes with the theme and the accen
 | Value | Background | Hover | Pressed | Foreground and icon |
 |---|---|---|---|---|
 | `Primary` | `Accent` | `Accent.Hover` | `Accent.Pressed` | `Accent.Foreground` |
-| `Secondary` | transparent | `Control.Subtle.Hover` | `Control.Subtle.Pressed` | `Accent.Text` |
+| `Secondary` | `Control.Fill` | `Control.Fill.Hover` | `Control.Fill.Pressed` | `Text.Primary` |
 | `Transparent` | transparent | `Control.Subtle.Hover` | `Control.Subtle.Pressed` | `Text.Primary` |
 | `Success` | `Status.Success.Background` | `.Background.Hover` | `.Background.Pressed` | `Status.Success.Foreground` |
 | `Warning` | `Status.Warning.Background` | `.Background.Hover` | `.Background.Pressed` | `Status.Warning.Foreground` |
@@ -105,6 +105,8 @@ Each appearance maps to theme tokens, so it changes with the theme and the accen
 | `Information` | `Status.Info.Background` | `.Background.Hover` | `.Background.Pressed` | `Status.Info.Foreground` |
 | `Light` | `Appearance.Light.Background` | `.Background.Hover` | `.Background.Pressed` | `Appearance.Light.Foreground` |
 | `Dark` | `Appearance.Dark.Background` | `.Background.Hover` | `.Background.Pressed` | `Appearance.Dark.Foreground` |
+
+`Secondary` now uses `Control.Fill` background with a `Control.Stroke` border, giving it a proper button appearance. Before this change it was transparent with accent text, looking more like a link.
 
 All keys start with `UrbanUI.Brush.`. `Light` and `Dark` look the same in every theme on purpose. Before 0.9.0 these were fixed Bootstrap colors; see [docs/migration-0.8.md](../../../../docs/migration-0.8.md).
 

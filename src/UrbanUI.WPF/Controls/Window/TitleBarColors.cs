@@ -15,10 +15,10 @@ namespace UrbanUI.WPF.Controls.Window
       internal static readonly Color DarkText = Color.FromArgb(0xFF, 0x1B, 0x1B, 0x1B);
 
       /// <summary>Alpha of the caption button hover overlay.</summary>
-      internal const byte HoverAlpha = 0x1A;
+      internal const byte HoverAlpha = 0x33;
 
       /// <summary>Alpha of the caption button pressed overlay.</summary>
-      internal const byte PressedAlpha = 0x12;
+      internal const byte PressedAlpha = 0x26;
 
       /// <summary>
       /// Returns <see cref="LightText"/> or <see cref="DarkText"/>, whichever has the better worst-case contrast against every

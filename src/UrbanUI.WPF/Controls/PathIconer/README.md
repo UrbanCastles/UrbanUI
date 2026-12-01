@@ -1,12 +1,12 @@
 # PathIconer
 
-A small control that draws a geometry as a filled, uniformly stretched icon.
+A small control that draws a geometry as an icon, using either stroke or fill rendering.
 
 ## Purpose and when to use it
 
-Use `PathIconer` for filled vector icons from path data (SVG `d` strings, icon fonts exported to paths). It centers the geometry and keeps its aspect ratio inside the control's size. `Fill` follows `UrbanUI.Brush.Text.Primary` unless you set it.
+Use `PathIconer` for vector icons from path data (SVG `d` strings, icon fonts exported to paths). It centers the geometry and keeps its aspect ratio inside the control's size.
 
-The `UrbanIcons` geometries are stroked outline icons; draw those with a `Path` and a `Stroke`, as the controls do, or pass them to a control's `Icon` property.
+By default, `PathIconer` uses stroke-based rendering (`UseStroke="True"`), which works with line-based icons like `UrbanIcons`. Set `UseStroke="False"` for filled icons. The `Fill` property follows `UrbanUI.Brush.Text.Primary` unless you set it.
 
 ## Namespace and minimal example
 
@@ -14,9 +14,13 @@ The `UrbanIcons` geometries are stroked outline icons; draw those with a `Path` 
 
 ```xml
 <StackPanel Orientation="Horizontal">
-    <urban:PathIconer DataPath="M12,2 L15,9 L22,9.5 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9.5 L9,9 Z"
-                      Width="{DynamicResource UrbanUI.Size.Icon.Large}" Height="{DynamicResource UrbanUI.Size.Icon.Large}" Margin="0,0,16,0"/>
+    <!-- Stroke-based icon (default for line geometries like UrbanIcons) -->
+    <urban:PathIconer DataPath="{x:Static urban:UrbanIcons.Settings}"
+                      Width="24" Height="24" Margin="0,0,16,0"/>
+    
+    <!-- Filled icon -->
     <urban:PathIconer DataPath="M12,21 C12,21 3,14 3,8.5 A4.5,4.5 0 0 1 12,6.5 A4.5,4.5 0 0 1 21,8.5 C21,14 12,21 12,21 Z"
+                      UseStroke="False"
                       Fill="{DynamicResource UrbanUI.Brush.Status.Danger.Foreground}"
                       Width="{DynamicResource UrbanUI.Size.Icon.Large}" Height="{DynamicResource UrbanUI.Size.Icon.Large}"/>
 </StackPanel>
@@ -32,6 +36,23 @@ The `UrbanIcons` geometries are stroked outline icons; draw those with a `Path` 
 
 ```xml
 <urban:PathIconer DataPath="{Binding StatusIcon}" Fill="{Binding StatusBrush}" Width="16" Height="16"/>
+```
+
+### UrbanIcons
+
+The `UrbanIcons` geometries are line-based icons. `PathIconer` renders them correctly by default using stroke.
+
+```xml
+<urban:PathIconer DataPath="{x:Static urban:UrbanIcons.Home}" Width="20" Height="20"/>
+```
+
+### Filled icons
+
+For solid fill icons, set `UseStroke="False"`.
+
+```xml
+<urban:PathIconer DataPath="M12,2 L15,9 L22,9.5 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9.5 L9,9 Z"
+                  UseStroke="False" Width="24" Height="24"/>
 ```
 
 ### Sizes and restyling
@@ -59,7 +80,10 @@ A `Control`.
 | Property | Type | Default | Description |
 |---|---|---|---|
 | `DataPath` | `Geometry` | `null` | The geometry to draw |
-| `Fill` | `Brush` | `UrbanUI.Brush.Text.Primary` (from the style) | Icon color. The property default is null; the style sets the token |
+| `Fill` | `Brush` | `UrbanUI.Brush.Text.Primary` (from the style) | Icon color. Used as stroke color when `UseStroke` is true |
+| `UseStroke` | `bool` | `true` | When true, draws with stroke for line-based icons; when false, draws with fill |
+| `Stroke` | `Brush` | `null` | Explicit stroke brush (falls back to `Fill` when null) |
+| `StrokeThickness` | `double` | `1.4` | Stroke width when `UseStroke` is true |
 
 ### Events
 

@@ -1,7 +1,8 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="clr-namespace:UrbanUI.WPF.Controls"
-                    xmlns:converter="clr-namespace:UrbanUI.WPF.Converters">
+                    xmlns:converter="clr-namespace:UrbanUI.WPF.Converters"
+                    xmlns:themes="clr-namespace:UrbanUI.WPF.Themes">
 
     <converter:GeometryToVisibilityConverter x:Key="GeometryToVisibilityConverter"/>
 
@@ -114,23 +115,35 @@
 
             <!--  SECONDARY  -->
             <Trigger Property="ButtonAppearance" Value="Secondary">
-                <Setter Property="Background" Value="Transparent" />
-                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
-                <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
+                <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource UrbanUI.Brush.Control.Stroke}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
+                <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="ButtonAppearance" Value="Secondary" />
                     <Condition Property="IsMouseOver" Value="True" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}" />
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Hover}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="ButtonAppearance" Value="Secondary" />
                     <Condition Property="IsPressed" Value="True" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Pressed}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Secondary" />
+                    <Condition Property="IsEnabled" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Disabled}" />
+                <Setter TargetName="PART_mainBorder" Property="BorderBrush" Value="{DynamicResource UrbanUI.Brush.Control.Stroke}" />
+                <Setter TargetName="PART_contentHost" Property="TextElement.Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
+                <Setter TargetName="PART_iconControl" Property="Fill" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
             </MultiTrigger>
 
             <!--  SUCCESS  -->
@@ -281,9 +294,62 @@
     <Style BasedOn="{StaticResource UrbanUI.WPF.FlatButtonUIStyle}" TargetType="{x:Type local:Button}"/>
 
     <!-- Caption button style for window minimize/maximize/restore -->
-    <Style x:Key="UrbanUI.Style.CaptionButton" TargetType="{x:Type local:Button}" BasedOn="{StaticResource UrbanUI.WPF.FlatButtonUIStyle}">
+    <Style x:Key="UrbanUI.Style.CaptionButton" TargetType="{x:Type local:Button}">
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource UrbanUI.Style.FocusVisual}"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
         <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:Button}">
+                    <local:ClipBorder x:Name="PART_mainBorder"
+                                        BorderBrush="{TemplateBinding BorderBrush}" 
+                                        BorderThickness="{TemplateBinding BorderThickness}" 
+                                        CornerRadius="{TemplateBinding CornerRadius}"
+                                        Background="{TemplateBinding Background}">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}">
+                            <local:PathIconer x:Name="PART_iconControl" 
+                                              Width="{TemplateBinding PathIconWidth}" 
+                                              Height="{TemplateBinding PathIconHeight}" 
+                                              VerticalAlignment="Center" HorizontalAlignment="Center" 
+                                              IsEnabled="{TemplateBinding IsEnabled}"  
+                                              DataPath="{TemplateBinding IconPath}"
+                                              Margin="{TemplateBinding IconMargin}"
+                                              Fill="{TemplateBinding IconColor}"
+                                              Visibility="{TemplateBinding IconPath, Converter={StaticResource GeometryToVisibilityConverter}}"/>
+                            <ContentPresenter x:Name="PART_contentHost" 
+                                              Focusable="False"
+                                              Margin="{TemplateBinding Padding}" 
+                                              RecognizesAccessKey="True" 
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"
+                                              Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}" 
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </StackPanel>
+                    </local:ClipBorder>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="PART_contentHost" Property="TextElement.Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
+                            <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Disabled}" />
+                            <Setter TargetName="PART_iconControl" Property="Fill" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource {x:Static themes:UrbanResourceKeys.ControlSubtleHoverBrush}}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource {x:Static themes:UrbanResourceKeys.ControlSubtlePressedBrush}}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <!-- Close caption button style with red hover -->

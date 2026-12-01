@@ -8,19 +8,45 @@
         <Grid x:Name="PART_mainGrid" Background="{TemplateBinding Background}">
             <Path x:Name="iconPath" 
                   Stretch="Uniform" 
-                  StrokeThickness="1" 
                   RenderOptions.BitmapScalingMode="{TemplateBinding RenderOptions.BitmapScalingMode}" 
                   RenderOptions.EdgeMode="{TemplateBinding RenderOptions.EdgeMode}" 
                   VerticalAlignment="Center" 
                   HorizontalAlignment="Center"
                   Data="{TemplateBinding DataPath}"
-                  Fill="{TemplateBinding Fill}"/>
+                  Fill="{TemplateBinding Fill}"
+                  Stroke="{TemplateBinding Stroke}"
+                  StrokeThickness="{TemplateBinding StrokeThickness}"
+                  StrokeStartLineCap="Round"
+                  StrokeEndLineCap="Round"
+                  StrokeLineJoin="Round"/>
         </Grid>
+        <ControlTemplate.Triggers>
+            <!-- When UseStroke is true, use Stroke (or Fill as fallback) for stroking and clear Fill -->
+            <Trigger Property="UseStroke" Value="True">
+                <Setter TargetName="iconPath" Property="Fill" Value="{x:Null}"/>
+                <Setter TargetName="iconPath" Property="Stroke" Value="{Binding Fill, RelativeSource={RelativeSource TemplatedParent}}"/>
+            </Trigger>
+            <!-- When Stroke is explicitly set and UseStroke is true, use the explicit Stroke -->
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="UseStroke" Value="True"/>
+                    <Condition Property="Stroke" Value="{x:Null}"/>
+                </MultiTrigger.Conditions>
+                <Setter TargetName="iconPath" Property="Stroke" Value="{Binding Fill, RelativeSource={RelativeSource TemplatedParent}}"/>
+            </MultiTrigger>
+            <!-- When UseStroke is false, use Fill only (original behavior) -->
+            <Trigger Property="UseStroke" Value="False">
+                <Setter TargetName="iconPath" Property="Stroke" Value="{x:Null}"/>
+                <Setter TargetName="iconPath" Property="StrokeThickness" Value="0"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
     </ControlTemplate>
 
     <Style TargetType="{x:Type local:PathIconer}" x:Key="UrbanUI.WPF.PathIconerStyle">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Fill" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+        <Setter Property="UseStroke" Value="True"/>
+        <Setter Property="StrokeThickness" Value="1.4"/>
         <Setter Property="Template" Value="{StaticResource UrbanUI.WPF.PathIconControlTemplateStyle}"/>
     </Style>
 
