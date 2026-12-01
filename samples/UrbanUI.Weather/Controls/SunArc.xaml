@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:UrbanUI.Weather.Controls">
+    <ControlTemplate x:Key="Weather.SunArcTemplate" TargetType="{x:Type local:SunArc}">
+        <Canvas x:Name="PART_Canvas">
+            <!-- Arc path -->
+            <Path x:Name="PART_Arc" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+            <!-- Horizon line -->
+            <Line x:Name="PART_Horizon" StrokeThickness="1"/>
+            <!-- Sun marker -->
+            <Ellipse x:Name="PART_Sun" Width="16" Height="16"/>
+            <!-- Labels -->
+            <TextBlock x:Name="PART_SunriseLabel" FontSize="11"/>
+            <TextBlock x:Name="PART_SunsetLabel" FontSize="11"/>
+        </Canvas>
+    </ControlTemplate>
+    <Style x:Key="Weather.SunArcStyle" TargetType="{x:Type local:SunArc}">
+        <Setter Property="Template" Value="{StaticResource Weather.SunArcTemplate}"/>
+    </Style>
+    <Style TargetType="{x:Type local:SunArc}" BasedOn="{StaticResource Weather.SunArcStyle}"/>
+</ResourceDictionary>

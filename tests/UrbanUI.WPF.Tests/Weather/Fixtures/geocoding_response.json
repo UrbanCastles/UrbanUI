@@ -1,0 +1,43 @@
+{
+  "results": [
+    {
+      "id": 1701668,
+      "name": "Manila",
+      "latitude": 14.5995,
+      "longitude": 120.9842,
+      "elevation": 13.0,
+      "timezone": "Asia/Manila",
+      "feature_code": "PPLC",
+      "country_code": "PH",
+      "country": "Philippines",
+      "admin1": "National Capital Region",
+      "admin1_id": 7521311
+    },
+    {
+      "id": 5128581,
+      "name": "New York",
+      "latitude": 40.7143,
+      "longitude": -74.006,
+      "elevation": 10.0,
+      "timezone": "America/New_York",
+      "feature_code": "PPL",
+      "country_code": "US",
+      "country": "United States",
+      "admin1": "New York",
+      "admin1_id": 5128638
+    },
+    {
+      "id": 2643743,
+      "name": "London",
+      "latitude": 51.5074,
+      "longitude": -0.1278,
+      "elevation": 25.0,
+      "timezone": "Europe/London",
+      "feature_code": "PPLC",
+      "country_code": "GB",
+      "country": "United Kingdom",
+      "admin1": "England",
+      "admin1_id": 6269131
+    }
+  ]
+}

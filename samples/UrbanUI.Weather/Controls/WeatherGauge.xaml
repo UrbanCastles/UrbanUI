@@ -1,0 +1,46 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:UrbanUI.Weather.Controls">
+    <ControlTemplate x:Key="Weather.WeatherGaugeTemplate" TargetType="{x:Type local:WeatherGauge}">
+        <Grid>
+            <Canvas x:Name="PART_Canvas">
+                <!-- Track arc -->
+                <Path x:Name="PART_Track"
+                      Stroke="{TemplateBinding TrackBrush}"
+                      StrokeThickness="{TemplateBinding RingThickness}"
+                      StrokeStartLineCap="Round"
+                      StrokeEndLineCap="Round"/>
+                <!-- Value arc -->
+                <Path x:Name="PART_Value"
+                      Stroke="{TemplateBinding ValueBrush}"
+                      StrokeThickness="{TemplateBinding RingThickness}"
+                      StrokeStartLineCap="Round"
+                      StrokeEndLineCap="Round"/>
+            </Canvas>
+            <!-- Center content -->
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="{TemplateBinding Value}"
+                           FontSize="24"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                           FontSize="11"
+                           HorizontalAlignment="Center">
+                    <Run Text="{TemplateBinding Unit}"/>
+                </TextBlock>
+                <TextBlock Text="{TemplateBinding Label}"
+                           FontSize="11"
+                           Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                           HorizontalAlignment="Center"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+        </Grid>
+    </ControlTemplate>
+    <Style x:Key="Weather.WeatherGaugeStyle" TargetType="{x:Type local:WeatherGauge}">
+        <Setter Property="TrackBrush" Value="{DynamicResource UrbanUI.Brush.Control.Fill}"/>
+        <Setter Property="ValueBrush" Value="{DynamicResource UrbanUI.Brush.Accent}"/>
+        <Setter Property="Template" Value="{StaticResource Weather.WeatherGaugeTemplate}"/>
+    </Style>
+    <Style TargetType="{x:Type local:WeatherGauge}" BasedOn="{StaticResource Weather.WeatherGaugeStyle}"/>
+</ResourceDictionary>

@@ -1,0 +1,37 @@
+<UserControl x:Class="UrbanUI.Weather.Views.HourlySection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+             xmlns:wx="clr-namespace:UrbanUI.Weather.Controls">
+    <Border Height="120" Margin="20,8,20,0"
+            Background="{DynamicResource UrbanUI.Brush.Surface.Layer}"
+            CornerRadius="{DynamicResource UrbanUI.CornerRadius.Card}">
+        <wx:HourlyStrip ItemsSource="{Binding HourlyForecast}" ItemWidth="56" ItemSpacing="4">
+            <wx:HourlyStrip.ItemTemplate>
+                <DataTemplate>
+                    <Border Width="56" Padding="8"
+                            Background="{DynamicResource UrbanUI.Brush.Control.Subtle.Rest}"
+                            CornerRadius="{DynamicResource UrbanUI.CornerRadius.Control}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Hour}" 
+                                       FontSize="12"
+                                       Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                                       HorizontalAlignment="Center"/>
+                            <Path Data="{Binding IconPath}"
+                                  Fill="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                                  Width="20" Height="20"
+                                  Stretch="Uniform"
+                                  Margin="0,8,0,8"
+                                  HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding Temperature}"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </wx:HourlyStrip.ItemTemplate>
+        </wx:HourlyStrip>
+    </Border>
+</UserControl>

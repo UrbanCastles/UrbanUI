@@ -1,0 +1,342 @@
+using System;
+using System.Collections.Generic;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Shapes;
+
+namespace UrbanUI.Weather.Controls
+{
+    public partial class SkyBackground : UserControl
+    {
+        private readonly List<Shape> _particles = new();
+        private readonly Random _random = new();
+        private bool _animating;
+        private DateTime _lastFrame;
+
+        public static readonly DependencyProperty ConditionProperty =
+            DependencyProperty.Register(nameof(Condition), typeof(string), typeof(SkyBackground),
+                new PropertyMetadata("Clear", OnConditionChanged));
+
+        public static readonly DependencyProperty TimeOfDayProperty =
+            DependencyProperty.Register(nameof(TimeOfDay), typeof(string), typeof(SkyBackground),
+                new PropertyMetadata("Day", OnTimeOfDayChanged));
+
+        public static readonly DependencyProperty AnimationsEnabledProperty =
+            DependencyProperty.Register(nameof(AnimationsEnabled), typeof(bool), typeof(SkyBackground),
+                new PropertyMetadata(true, OnAnimationsEnabledChanged));
+
+        public string Condition
+        {
+            get => (string)GetValue(ConditionProperty);
+            set => SetValue(ConditionProperty, value);
+        }
+
+        public string TimeOfDay
+        {
+            get => (string)GetValue(TimeOfDayProperty);
+            set => SetValue(TimeOfDayProperty, value);
+        }
+
+        public bool AnimationsEnabled
+        {
+            get => (bool)GetValue(AnimationsEnabledProperty);
+            set => SetValue(AnimationsEnabledProperty, value);
+        }
+
+        public SkyBackground()
+        {
+            InitializeComponent();
+            Loaded += OnLoaded;
+            Unloaded += OnUnloaded;
+        }
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            UpdateSkyGradient();
+            UpdateParticles();
+            if (AnimationsEnabled)
+                StartAnimation();
+        }
+
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            StopAnimation();
+        }
+
+        private static void OnConditionChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (d is SkyBackground sky)
+            {
+                sky.UpdateSkyGradient();
+                sky.UpdateParticles();
+            }
+        }
+
+        private static void OnTimeOfDayChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (d is SkyBackground sky)
+                sky.UpdateSkyGradient();
+        }
+
+        private static void OnAnimationsEnabledChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (d is SkyBackground sky)
+            {
+                if (sky.AnimationsEnabled)
+                    sky.StartAnimation();
+                else
+                    sky.StopAnimation();
+            }
+        }
+
+        private void UpdateSkyGradient()
+        {
+            var (top, bottom) = GetGradientColors(Condition, TimeOfDay);
+            
+            var topAnim = new ColorAnimation
+            {
+                To = top,
+                Duration = TimeSpan.FromSeconds(2),
+                EasingFunction = new QuadraticEase()
+            };
+            
+            var bottomAnim = new ColorAnimation
+            {
+                To = bottom,
+                Duration = TimeSpan.FromSeconds(2),
+                EasingFunction = new QuadraticEase()
+            };
+
+            TopStop.BeginAnimation(GradientStop.ColorProperty, topAnim);
+            BottomStop.BeginAnimation(GradientStop.ColorProperty, bottomAnim);
+        }
+
+        private (Color top, Color bottom) GetGradientColors(string condition, string timeOfDay)
+        {
+            bool isNight = timeOfDay == "Night";
+
+            return condition switch
+            {
+                "Clear" when isNight => (Color.FromRgb(15, 27, 76), Color.FromRgb(26, 35, 126)),
+                "Clear" => (Color.FromRgb(52, 152, 219), Color.FromRgb(135, 206, 235)),
+                "Cloudy" when isNight => (Color.FromRgb(31, 45, 61), Color.FromRgb(55, 71, 79)),
+                "Cloudy" => (Color.FromRgb(96, 125, 139), Color.FromRgb(144, 164, 174)),
+                "Rain" when isNight => (Color.FromRgb(26, 26, 46), Color.FromRgb(45, 52, 54)),
+                "Rain" => (Color.FromRgb(69, 90, 100), Color.FromRgb(120, 144, 156)),
+                "Snow" when isNight => (Color.FromRgb(52, 73, 94), Color.FromRgb(68, 85, 102)),
+                "Snow" => (Color.FromRgb(176, 190, 197), Color.FromRgb(207, 216, 220)),
+                "Storm" when isNight => (Color.FromRgb(13, 17, 23), Color.FromRgb(22, 27, 34)),
+                "Storm" => (Color.FromRgb(44, 62, 80), Color.FromRgb(52, 73, 94)),
+                _ => (Color.FromRgb(52, 152, 219), Color.FromRgb(135, 206, 235))
+            };
+        }
+
+        private void UpdateParticles()
+        {
+            ParticleCanvas.Children.Clear();
+            _particles.Clear();
+
+            if (!AnimationsEnabled)
+                return;
+
+            switch (Condition)
+            {
+                case "Cloudy":
+                    CreateClouds(5);
+                    break;
+                case "Rain":
+                    CreateClouds(3);
+                    CreateRain(15);
+                    break;
+                case "Snow":
+                    CreateSnow(20);
+                    break;
+                case "Clear" when TimeOfDay == "Night":
+                    CreateStars(40);
+                    break;
+            }
+        }
+
+        private void CreateClouds(int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var cloud = new Ellipse
+                {
+                    Width = _random.Next(60, 120),
+                    Height = _random.Next(30, 50),
+                    Fill = new SolidColorBrush(Colors.White) { Opacity = _random.NextDouble() * 0.3 + 0.3 },
+                    Tag = new ParticleData
+                    {
+                        VelocityX = _random.NextDouble() * 10 + 10,
+                        StartX = _random.NextDouble() * ActualWidth
+                    }
+                };
+                Canvas.SetLeft(cloud, ((ParticleData)cloud.Tag).StartX);
+                Canvas.SetTop(cloud, _random.NextDouble() * ActualHeight * 0.6);
+                ParticleCanvas.Children.Add(cloud);
+                _particles.Add(cloud);
+            }
+        }
+
+        private void CreateRain(int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var rain = new Line
+                {
+                    X1 = 0, Y1 = 0, X2 = 0, Y2 = 20,
+                    Stroke = new SolidColorBrush(Colors.White) { Opacity = 0.5 },
+                    StrokeThickness = 1,
+                    Tag = new ParticleData
+                    {
+                        VelocityY = _random.NextDouble() * 100 + 150,
+                        StartX = _random.NextDouble() * ActualWidth,
+                        StartY = _random.NextDouble() * ActualHeight
+                    }
+                };
+                Canvas.SetLeft(rain, ((ParticleData)rain.Tag).StartX);
+                Canvas.SetTop(rain, ((ParticleData)rain.Tag).StartY);
+                ParticleCanvas.Children.Add(rain);
+                _particles.Add(rain);
+            }
+        }
+
+        private void CreateSnow(int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var snow = new Ellipse
+                {
+                    Width = _random.Next(2, 5),
+                    Height = _random.Next(2, 5),
+                    Fill = Brushes.White,
+                    Tag = new ParticleData
+                    {
+                        VelocityY = _random.NextDouble() * 20 + 20,
+                        VelocityX = _random.NextDouble() * 10 - 5,
+                        StartX = _random.NextDouble() * ActualWidth,
+                        StartY = _random.NextDouble() * ActualHeight,
+                        Phase = _random.NextDouble() * Math.PI * 2
+                    }
+                };
+                Canvas.SetLeft(snow, ((ParticleData)snow.Tag).StartX);
+                Canvas.SetTop(snow, ((ParticleData)snow.Tag).StartY);
+                ParticleCanvas.Children.Add(snow);
+                _particles.Add(snow);
+            }
+        }
+
+        private void CreateStars(int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var star = new Ellipse
+                {
+                    Width = 2,
+                    Height = 2,
+                    Fill = Brushes.White,
+                    Opacity = _random.NextDouble() * 0.6 + 0.4,
+                    Tag = new ParticleData
+                    {
+                        StartX = _random.NextDouble() * ActualWidth,
+                        StartY = _random.NextDouble() * ActualHeight,
+                        Phase = _random.NextDouble() * Math.PI * 2,
+                        Period = _random.NextDouble() * 1.5 + 0.5
+                    }
+                };
+                Canvas.SetLeft(star, ((ParticleData)star.Tag).StartX);
+                Canvas.SetTop(star, ((ParticleData)star.Tag).StartY);
+                ParticleCanvas.Children.Add(star);
+                _particles.Add(star);
+            }
+        }
+
+        private void StartAnimation()
+        {
+            if (_animating)
+                return;
+
+            _animating = true;
+            _lastFrame = DateTime.Now;
+            CompositionTarget.Rendering += OnRendering;
+        }
+
+        private void StopAnimation()
+        {
+            _animating = false;
+            CompositionTarget.Rendering -= OnRendering;
+        }
+
+        private void OnRendering(object? sender, EventArgs e)
+        {
+            if (!_animating || ActualWidth == 0 || ActualHeight == 0)
+                return;
+
+            var now = DateTime.Now;
+            var delta = (now - _lastFrame).TotalSeconds;
+            _lastFrame = now;
+
+            if (delta > 0.1) // Cap at 10 FPS to avoid large jumps
+                delta = 0.1;
+
+            foreach (var particle in _particles)
+            {
+                if (particle.Tag is not ParticleData data)
+                    continue;
+
+                var left = Canvas.GetLeft(particle);
+                var top = Canvas.GetTop(particle);
+
+                if (Condition == "Cloudy" || (Condition == "Rain" && particle is Ellipse))
+                {
+                    // Clouds move horizontally
+                    left += data.VelocityX * delta;
+                    if (left > ActualWidth)
+                        left = -particle.Width;
+                    Canvas.SetLeft(particle, left);
+                }
+                else if (Condition == "Rain" && particle is Line)
+                {
+                    // Rain falls
+                    top += data.VelocityY * delta;
+                    if (top > ActualHeight)
+                        top = -20;
+                    Canvas.SetTop(particle, top);
+                }
+                else if (Condition == "Snow")
+                {
+                    // Snow drifts
+                    top += data.VelocityY * delta;
+                    data.Phase += delta;
+                    left = data.StartX + Math.Sin(data.Phase) * 20;
+                    if (top > ActualHeight)
+                    {
+                        top = -particle.Height;
+                        data.StartX = _random.NextDouble() * ActualWidth;
+                    }
+                    Canvas.SetLeft(particle, left);
+                    Canvas.SetTop(particle, top);
+                }
+                else if (Condition == "Clear" && TimeOfDay == "Night")
+                {
+                    // Stars twinkle
+                    data.Phase += delta;
+                    particle.Opacity = 0.4 + Math.Abs(Math.Sin(data.Phase / data.Period)) * 0.6;
+                }
+            }
+        }
+
+        private class ParticleData
+        {
+            public double VelocityX { get; set; }
+            public double VelocityY { get; set; }
+            public double StartX { get; set; }
+            public double StartY { get; set; }
+            public double Phase { get; set; }
+            public double Period { get; set; } = 1.0;
+        }
+    }
+}

@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:UrbanUI.Weather.Controls">
+    <ControlTemplate x:Key="Weather.WindCompassTemplate" TargetType="{x:Type local:WindCompass}">
+        <Canvas x:Name="PART_Canvas">
+            <!-- Compass ring -->
+            <Ellipse x:Name="PART_Ring" Stroke="{DynamicResource UrbanUI.Brush.Control.Stroke}" StrokeThickness="1"/>
+            <!-- Cardinal markers -->
+            <TextBlock x:Name="PART_North" Text="N" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+            <TextBlock x:Name="PART_East" Text="E" FontSize="11" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
+            <TextBlock x:Name="PART_South" Text="S" FontSize="11" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
+            <TextBlock x:Name="PART_West" Text="W" FontSize="11" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
+            <!-- Wind arrow -->
+            <Path x:Name="PART_Arrow" Fill="{DynamicResource UrbanUI.Brush.Accent}"/>
+            <!-- Center content -->
+            <StackPanel x:Name="PART_Center">
+                <TextBlock Text="{TemplateBinding Speed}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}" HorizontalAlignment="Center"/>
+                <TextBlock Text="{TemplateBinding Unit}" FontSize="10" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Canvas>
+    </ControlTemplate>
+    <Style x:Key="Weather.WindCompassStyle" TargetType="{x:Type local:WindCompass}">
+        <Setter Property="Template" Value="{StaticResource Weather.WindCompassTemplate}"/>
+    </Style>
+    <Style TargetType="{x:Type local:WindCompass}" BasedOn="{StaticResource Weather.WindCompassStyle}"/>
+</ResourceDictionary>
