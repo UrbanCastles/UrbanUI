@@ -4,10 +4,12 @@
                    xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
                    xmlns:controls="clr-namespace:UrbanUI.Weather.Controls"
                    xmlns:views="clr-namespace:UrbanUI.Weather.Views"
+                   x:Name="Root"
                    Title="UrbanUI Weather" Width="1100" Height="720" MinWidth="420" MinHeight="560"
                    WindowStartupLocation="CenterScreen"
                    Style="{DynamicResource UrbanUI.Style.GlassWindow}"
-                   Backdrop="AcrylicBlur">
+                   Backdrop="AcrylicBlur"
+                   TitleBarStyle="Immersive">
     <Grid x:Name="RootGrid">
         <!-- Animated sky background -->
         <controls:SkyBackground x:Name="SkyBg"
@@ -25,8 +27,8 @@
             <!-- Cities panel (left side) -->
             <Border x:Name="CitiesPanelBorder"
                     Grid.Column="0"
-                    Background="{DynamicResource UrbanUI.Brush.Surface.Base}"
-                    Opacity="0.95"
+                    Background="{DynamicResource UrbanUI.Brush.Surface.Pane}"
+                    Padding="{Binding TitleBarInset, ElementName=Root}"
                     BorderBrush="{DynamicResource UrbanUI.Brush.Divider}"
                     BorderThickness="0,0,1,0">
                 <views:CitiesPanel x:Name="CitiesPanelView"/>
@@ -35,7 +37,7 @@
             <!-- Main weather content -->
             <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
                 <Grid>
-                    <StackPanel x:Name="ContentStack" Margin="0,40,0,0">
+                    <StackPanel x:Name="ContentStack" Margin="{Binding TitleBarInset, ElementName=Root}">
                         <!-- Loading indicator -->
                         <Border x:Name="LoadingBorder"
                                 Height="200"

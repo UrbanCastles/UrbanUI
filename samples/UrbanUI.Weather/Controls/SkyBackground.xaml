@@ -4,7 +4,7 @@
              x:Name="Root">
     <Grid ClipToBounds="True">
         <!-- Sky gradient background -->
-        <Rectangle x:Name="SkyRectangle">
+        <Rectangle x:Name="SkyRectangle" Opacity="0.55">
             <Rectangle.Fill>
                 <LinearGradientBrush x:Name="SkyGradient" StartPoint="0,0" EndPoint="0,1">
                     <GradientStop x:Name="TopStop" Color="#3498db" Offset="0"/>
