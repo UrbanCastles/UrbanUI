@@ -30,18 +30,42 @@ namespace UrbanUI.Weather.Services
                     var json = File.ReadAllText(_settingsPath);
                     _settings = JsonSerializer.Deserialize<WeatherSettings>(json);
                     if (_settings != null)
+                    {
+                        MigrateLegacyCities(_settings);
                         return _settings;
+                    }
                 }
                 catch { }
             }
 
             _settings = new WeatherSettings
             {
-                LastCity = new CityInfo { Name = "Manila", Latitude = 14.5995, Longitude = 120.9842 }
+                LastCity = new CityInfo { Name = "Manila", Latitude = 14.5995, Longitude = 120.9842, Country = "Philippines", Admin1 = "Metro Manila" }
             };
             _settings.SavedCities.Add(_settings.LastCity);
             Save(_settings);
             return _settings;
+        }
+
+        /// <summary>
+        /// Marks cities saved before the Country/Admin1 fields were added as needing refresh.
+        /// These cities display coordinates-only subtitles until the user re-searches them.
+        /// </summary>
+        private static void MigrateLegacyCities(WeatherSettings settings)
+        {
+            foreach (var city in settings.SavedCities)
+            {
+                if (string.IsNullOrEmpty(city.Country) && string.IsNullOrEmpty(city.Admin1))
+                {
+                    city.NeedsRefresh = true;
+                }
+            }
+            if (settings.LastCity != null &&
+                string.IsNullOrEmpty(settings.LastCity.Country) &&
+                string.IsNullOrEmpty(settings.LastCity.Admin1))
+            {
+                settings.LastCity.NeedsRefresh = true;
+            }
         }
 
         public virtual void Save(WeatherSettings settings)

@@ -21,6 +21,10 @@ namespace UrbanUI.Weather.Models
         public string? Country { get; set; }
         public string? Admin1 { get; set; }
 
+        /// <summary>Gets or sets whether this city was saved before Country/Admin1 were available and may have incomplete info.</summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        public bool NeedsRefresh { get; set; }
+
         /// <summary>Gets a display subtitle like "Calabarzon, Philippines" or the coordinates if no location info.</summary>
         public string Subtitle
         {
@@ -31,9 +35,10 @@ namespace UrbanUI.Weather.Models
                     parts.Add(Admin1);
                 if (!string.IsNullOrWhiteSpace(Country))
                     parts.Add(Country);
-                return parts.Count > 0 
-                    ? string.Join(", ", parts) 
-                    : $"{Latitude:F2}, {Longitude:F2}";
+                if (parts.Count > 0)
+                    return string.Join(", ", parts);
+                // Legacy city: show coordinates only with a warning indicator
+                return NeedsRefresh ? $"⚠ {Latitude:F2}, {Longitude:F2}" : $"{Latitude:F2}, {Longitude:F2}";
             }
         }
 
