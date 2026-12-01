@@ -166,13 +166,16 @@ namespace UrbanUI.WPF.Tests.Docs.Snippets.Theming
       }
       #endregion
       #region doc: docs/theming.md #5
-      private void ApplyThemeFromFile(string key)
+      private void ApplyThemeFromFile(string path)
       {
-          var tool = new ThemesTool(new Uri("Assets/themes.json", UriKind.Relative));
-          Theme theme = tool.GetTheme(key);
-          if (theme != null)
+          if (ThemeDefinition.TryLoad(path, out ThemeDefinition definition, out string error))
           {
-              ThemeManager.ApplyLegacyTheme(theme);
+              ThemeManager.RegisterTheme(definition);
+              ThemeManager.ApplyTheme(definition);
+          }
+          else
+          {
+              Trace.WriteLine("Theme file rejected: " + error);
           }
       }
       #endregion

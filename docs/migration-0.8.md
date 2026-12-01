@@ -5,7 +5,7 @@
 ## Checklist
 
 1. Update the package: `dotnet add package UrbanUI.WPF`.
-2. Keep `ControlsDictionary` in App.xaml. Add `SyncLegacyControls="True"` if you use `Card`, `Menu`, `SideBarMenuItem` or the JSON themes, so they follow the new palette.
+2. Keep `ControlsDictionary` in App.xaml. Add `SyncLegacyControls="True"` if you use `Card`, `Menu`, `SideBarMenuItem` or the deprecated JSON themes (see [migration-0.10.md](migration-0.10.md)), so they follow the new palette.
 3. Look at screens with `ButtonAppearance`, `PathIconer`, `Card` and custom `UrbanWindow` templates (below).
 4. Replace the obsolete names when convenient; the compiler warns about each one.
 

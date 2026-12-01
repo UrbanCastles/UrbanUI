@@ -141,32 +141,61 @@ Leave High Contrast alone, as above: its palette comes from the user's system co
 
 Check the contrast of your colors: body text needs 4.5:1 against its surface, large text, icons and control outlines 3:1.
 
-## The legacy theme bridge
-
-The original UrbanUI controls (`Card`, `Jumbotron`, `Menu`, `MenuItem`, `SideBarMenuItem`, `CollapsibleStackPane` (deprecated, use `Expander`), `UrbanWindow`'s chrome) predate tokens. They take a `Theme` object through the `ITheme` interface (`SetThemeUI(theme, updateContentThemes)` and `GetTheme()`), usually from a JSON file. That still works, and two bridges connect it to the token theme.
-
-### From tokens to the legacy controls
-
-`SyncLegacyControls="True"` on `ControlsDictionary` (or `ThemeManager.SyncLegacyControls = true`) builds a `Theme` from the current palette after every change and pushes it to every open window through the inherited `ThemeManager.Theme` attached property. The original controls then match the new ones. `ThemeManager.CreateLegacyTheme()` builds the same object on demand, and `ThemeManager.SetTheme(element, theme)` applies one to a part of the tree.
-
-### From a legacy theme to the tokens
-
-`ThemeManager.ApplyLegacyTheme(theme)` maps a `Theme` onto the token palette: the mode comes from `IsDarkTheme`, the accent from `MenuFocusMarkerColor`, and the brushes from the table below. New and original controls then share the legacy colors.
-
-```csharp
-private void ApplyThemeFromFile(string key)
+## Theme files
+A theme file lets users and apps add themes at runtime without recompiling. It is a small JSON file with a base mode, an optional accent and optional token overrides. UrbanUI maps it onto the same tokens as the sections above, so it covers every control. A theme file is data only. It is read as JSON and never loaded as XAML, so it is safe to accept from users.
+```json
 {
-    var tool = new ThemesTool(new Uri("Assets/themes.json", UriKind.Relative));
-    Theme theme = tool.GetTheme(key);
-    if (theme != null)
+  "format": 1,
+  "key": "midnight",
+  "name": "Midnight",
+  "details": "Deep blue",
+  "base": "Dark",
+  "accent": "#7AA2FF",
+  "tokens": {
+    "Surface.Window": "#0F1424",
+    "Text.Primary": "#F2F4FF"
+  }
+}
+```
+| Property | Meaning |
+|---|---|
+| `format` | Optional. The file format version. It is `1`. |
+| `key` | Required. 1 to 64 letters, digits, dots, dashes or underscores. Keys are compared ignoring case. |
+| `name`, `details` | Optional text for pickers, up to 200 characters each. `name` defaults to the key. |
+| `base` | Required. `Dark`, `Light` or `Glass`. `HighContrast` and `System` are rejected: High Contrast comes from the Windows colors and is never overridden. |
+| `accent` | Optional hex color. Without it the current accent stays. The alpha channel is forced to 255, as for `SetAccent`. |
+| `tokens` | Optional. A token name is the resource key without the `UrbanUI.Color.` prefix, for example `Surface.Window` for `UrbanUI.Color.Surface.Window`. Each value is a hex color: `#RGB`, `#RRGGBB` or `#AARRGGBB`. A name that is not an UrbanUI color is skipped with a trace warning, so a file written for a newer UrbanUI still loads. |
+A token writes both `UrbanUI.Color.X` and `UrbanUI.Brush.X`, so controls that read either one follow. Token overrides land after the generated accent family, so `Accent.Hover` and the other accent tokens can be overridden too. A file is limited to 256 KB, 32 levels of nesting and 200 tokens. A file that breaks a rule is rejected as a whole and the others still load.
+```csharp
+private void ApplyThemeFromFile(string path)
+{
+    if (ThemeDefinition.TryLoad(path, out ThemeDefinition definition, out string error))
     {
-        ThemeManager.ApplyLegacyTheme(theme);
+        ThemeManager.RegisterTheme(definition);
+        ThemeManager.ApplyTheme(definition);
+    }
+    else
+    {
+        Trace.WriteLine("Theme file rejected: " + error);
     }
 }
 ```
-
-`ThemesTool` (in `UrbanUI.WPF.Tools`) reads a JSON file that is a `Content` item of the app, with a `themes` array of objects; `GetThemes()` returns them all and `GetTheme(key)` finds one by `Key`, ignoring case. Entries without a `Key` are skipped with a warning.
-
+`ThemeManager` keeps the list a theme picker needs:
+- `ThemeManager.AvailableThemes` lists the built-in Dark, Light and Glass themes, then the registered ones.
+- `ThemeManager.RegisterTheme(definition)` adds a theme, replacing one with the same key. `UnregisterTheme(key)` removes it.
+- `ThemeManager.LoadThemesFromDirectory(folder)` registers every `*.json` file in a folder, for example a per-user themes folder, and returns the ones it loaded. A file that cannot be read or is invalid is skipped with a warning.
+- `ThemeManager.CurrentDefinition` is the applied definition, or `null` after a plain `ApplyTheme(mode)`, `SetAccent` or `ApplyLegacyTheme`. `ThemeChangedEventArgs.Definition` carries the same value.
+- `definition.ToJson()` writes a definition back out, and `ThemeDefinition.Parse` and `TryParse` read JSON text.
+To remember the user's choice, store the theme `Key` in your own settings and apply the matching entry of `AvailableThemes` at start-up. In the showcase, the Theme Files page shows cards built from `AvailableThemes`.
+In code you write yourself, merge a `ResourceDictionary` after `ControlsDictionary` as described under [Override a few tokens](#override-a-few-tokens). A theme file is the runtime equivalent for themes that come from users.
+## Deprecated: legacy themes and `ThemesTool`
+The original UrbanUI controls (`Card`, `Jumbotron`, `Menu`, `MenuItem`, `SideBarMenuItem`, `CollapsibleStackPane` (deprecated, use `Expander`), `UrbanWindow`'s chrome) predate tokens. They take a `Theme` object through the `ITheme` interface (`SetThemeUI(theme, updateContentThemes)` and `GetTheme()`). Two bridges connect it to the token theme and stay supported. Reading `Theme` objects from a JSON file with `ThemesTool` is deprecated and is removed in 1.0. Use [theme files](#theme-files) instead; [migration-0.10.md](migration-0.10.md) shows how to convert a JSON theme.
+### From tokens to the legacy controls
+`SyncLegacyControls="True"` on `ControlsDictionary` (or `ThemeManager.SyncLegacyControls = true`) builds a `Theme` from the current palette after every change and pushes it to every open window through the inherited `ThemeManager.Theme` attached property. The original controls then match the new ones. `ThemeManager.CreateLegacyTheme()` builds the same object on demand, and `ThemeManager.SetTheme(element, theme)` applies one to a part of the tree.
+### From a legacy theme to the tokens
+`ThemeManager.ApplyLegacyTheme(theme)` maps a `Theme` onto the token palette: the mode comes from `IsDarkTheme`, the accent from `MenuFocusMarkerColor`, and the brushes from the table below. New and original controls then share the legacy colors.
+### The JSON format (deprecated)
+`ThemesTool` (in `UrbanUI.WPF.Tools`, marked `[Obsolete]`) reads a JSON file that is a `Content` item of the app, with a `themes` array of objects; `GetThemes()` returns them all and `GetTheme(key)` finds one by `Key`, ignoring case. Entries without a `Key` are skipped with a warning. Invalid JSON throws `FormatException`.
 ```json
 {
   "themes": [
@@ -182,9 +211,7 @@ private void ApplyThemeFromFile(string key)
   ]
 }
 ```
-
 `ThemeChanger.ChangeThemeOfPages(theme)` (in `UrbanUI.WPF.Themes`) applies a legacy theme to every open window without touching the tokens, for apps that still theme only the original controls.
-
 | Legacy `Theme` property | Token |
 |---|---|
 | `ThemeBackground` | `Surface.Window` |
@@ -205,10 +232,7 @@ private void ApplyThemeFromFile(string key)
 | `ItemHighlightForeground` | `Text.Primary` |
 | `DisabledBackground` | `Control.Fill.Disabled` |
 | `DisabledForeground` | `Text.Disabled` |
-
-For new work, prefer tokens: they cover every control, follow High Contrast and need no JSON. The JSON format stays supported for existing apps.
-
-## Scroll bars
+For new work, use tokens and theme files: they cover every control, follow High Contrast and need no legacy objects.## Scroll bars
 
 The thin overlay scroll bars read their own tokens, so they can be tuned without touching other controls:
 

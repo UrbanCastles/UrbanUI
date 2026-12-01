@@ -91,8 +91,9 @@ The single XML namespace `https://github.com/UrbanCastles/UrbanUI` maps every co
 - [Getting started](docs/getting-started.md): install, App.xaml and a first `UrbanWindow`.
 - [UrbanWindow](docs/urbanwindow.md): title bar content, every window material, tint, corners and the fallback matrix.
 - [Liquid glass](docs/glass.md): the `LiquidGlass` control, its limits and its performance.
-- [Theming](docs/theming.md): tokens, `ThemeManager`, accents, custom themes and the legacy JSON themes.
+- [Theming](docs/theming.md): tokens, `ThemeManager`, accents, custom themes and theme files.
 - [Styled stock controls](docs/native-controls.md): `StyleNativeControls` and the keyed styles.
+- [Migrating to 0.10.0](docs/migration-0.10.md): theme files replace the JSON themes, and the Newtonsoft.Json dependency is gone.
 - [Migrating to 0.9.2](docs/migration-0.9.md): `CollapsibleStackPane` to `Expander`, with a before and an after.
 - [Migrating from 0.8.x](docs/migration-0.8.md): every visible change, with a before and an after.
 - [Showcase](#showcase): the gallery app with every control.
@@ -163,7 +164,7 @@ ThemeManager.SetAccent(Colors.OrangeRed);
 ThemeManager.ApplyTheme(UrbanThemeMode.System);
 ```
 
-`Mode` is the last requested mode and `ActualMode` is what is in effect (`Dark`, `Light` or `HighContrast`, never `System`). `ThemeChanged` is raised after every change. Every color, size and duration is a token with a constant on `UrbanResourceKeys`; [docs/theming.md](docs/theming.md) lists them, shows custom themes and covers the bridge to the original JSON themes (`ThemesTool`, `ThemeManager.ApplyLegacyTheme`).
+`Mode` is the last requested mode and `ActualMode` is what is in effect (`Dark`, `Light` or `HighContrast`, never `System`). `ThemeChanged` is raised after every change. Every color, size and duration is a token with a constant on `UrbanResourceKeys`; [docs/theming.md](docs/theming.md) lists them, shows custom themes and describes theme files: small JSON files with a base mode, an accent and token overrides that users can load at runtime with `ThemeManager.ApplyTheme(ThemeDefinition)`. The old JSON themes (`ThemesTool`) are deprecated; see [docs/migration-0.10.md](docs/migration-0.10.md).
 
 ## Glass window
 
