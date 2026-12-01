@@ -56,7 +56,7 @@ All four `ExpandDirection` values lay out the header and the arrow for that side
 <urban:Expander IsExpanded="True">
     <urban:Expander.Header>
         <StackPanel Orientation="Horizontal">
-            <urban:Badge Content="3"/>
+            <urban:Badge Value="3"/>
             <TextBlock Text="Alerts" Margin="8,0,0,0"/>
         </StackPanel>
     </urban:Expander.Header>
