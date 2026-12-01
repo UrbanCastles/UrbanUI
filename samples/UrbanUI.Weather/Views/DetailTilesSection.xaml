@@ -183,14 +183,19 @@
                                    Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
                     </StackPanel>
                     
-                    <Viewbox Grid.Row="1" Margin="0,16,0,16">
-                        <wx:SunArc Width="120" Height="60"/>
+                    <Viewbox Grid.Row="1" Margin="0,8,0,8">
+                        <wx:SunArc Width="120" Height="70"
+                                   Sunrise="{Binding Sunrise}"
+                                   Sunset="{Binding Sunset}"
+                                   CurrentTime="{Binding CurrentTime}"
+                                   Use24HourFormat="{Binding Use24HourFormat}"
+                                   ShowLabels="True"/>
                     </Viewbox>
                     
                     <TextBlock Grid.Row="2"
                                Text="{Binding Value}"
-                               Style="{DynamicResource UrbanUI.Text.Body}"
-                               Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                               Style="{DynamicResource UrbanUI.Text.Caption}"
+                               Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
                                HorizontalAlignment="Center"/>
                 </Grid>
             </Border>

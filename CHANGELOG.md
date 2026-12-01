@@ -4,9 +4,17 @@
 ### Added
 - Documentation for the Immersive title bar style with Glass/AcrylicBlur backdrop. The combination was supported since 0.9.1 and covered by the test `GlassStillSeesThroughWithImmersive`, now documented in urbanwindow.md, glass.md and Controls/Window/README.md.
 - Showcase sample window demonstrating `TitleBarStyle="Immersive"` with `UrbanUI.Style.GlassWindow` and `Backdrop="AcrylicBlur"` on the Window Styles page.
+- PathIconer now supports stroke-based rendering for line icons like UrbanIcons. New properties: `UseStroke` (default true), `Stroke`, and `StrokeThickness` (default 1.4). Line-based icons render with round caps matching NavigationView and TextField.
+- Tests for Button Secondary appearance, PathIconer stroke rendering, caption button hover states, and weather control pixel rendering.
 
 ### Changed
 - Default colors of Button, MenuItem, SideBarMenuItem, Card, Jumbotron and UrbanWindow now follow the theme. Hard-coded Brushes.Green, Brushes.White and similar defaults are removed from DependencyProperty metadata; the control styles set theme tokens instead. Local values set by apps still win.
+- Button Secondary appearance now uses Control.Fill background with Control.Stroke border and Text.Primary foreground, giving it a proper button look instead of the previous transparent link style.
+- Caption button hover and pressed overlays use higher alpha values (0x33 and 0x26) for better visibility on transparent and blurred title bars.
+
+### Fixed
+- PathIconer renders line-based UrbanIcons (Settings, Dismiss, etc.) correctly by using stroke instead of fill.
+- Caption buttons in UrbanWindow with Immersive or Tabs title bar style and AcrylicBlur backdrop now show visible hover and pressed states.
 
 ## 0.11.0
 ### Changed

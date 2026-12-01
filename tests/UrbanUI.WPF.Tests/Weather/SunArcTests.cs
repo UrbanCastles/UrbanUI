@@ -21,7 +21,7 @@ namespace UrbanUI.WPF.Tests.ControlTests
                 Assert.AreEqual(TimeSpan.FromHours(18), arc.Sunset);
                 Assert.AreEqual(TimeSpan.FromHours(12), arc.CurrentTime);
                 Assert.IsTrue(arc.ShowLabels);
-                Assert.AreEqual(8.0, arc.SunRadius);
+                Assert.AreEqual(6.0, arc.SunRadius);
                 Assert.AreEqual(2.0, arc.ArcStroke);
             });
         }

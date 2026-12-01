@@ -12,10 +12,9 @@
             <TextBlock x:Name="PART_West" Text="W" FontSize="11" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
             <!-- Wind arrow -->
             <Path x:Name="PART_Arrow" Fill="{DynamicResource UrbanUI.Brush.Accent}"/>
-            <!-- Center content -->
+            <!-- Center content (speed only, no unit) -->
             <StackPanel x:Name="PART_Center">
-                <TextBlock Text="{TemplateBinding Speed}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}" HorizontalAlignment="Center"/>
-                <TextBlock Text="{TemplateBinding Unit}" FontSize="10" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}" HorizontalAlignment="Center"/>
+                <TextBlock Text="{TemplateBinding Speed}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}" HorizontalAlignment="Center"/>
             </StackPanel>
         </Canvas>
     </ControlTemplate>

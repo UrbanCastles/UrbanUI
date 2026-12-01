@@ -1,3 +1,4 @@
+using System;
 using System.Windows.Media;
 
 namespace UrbanUI.Weather.ViewModels
@@ -13,6 +14,10 @@ namespace UrbanUI.Weather.ViewModels
         private double _gaugeMax = 100;
         private double _gaugeMin;
         private bool _showGauge;
+        private TimeSpan _sunrise = new TimeSpan(6, 0, 0);
+        private TimeSpan _sunset = new TimeSpan(18, 0, 0);
+        private TimeSpan _currentTime = new TimeSpan(12, 0, 0);
+        private bool _use24HourFormat = true;
 
         public string Title
         {
@@ -66,6 +71,30 @@ namespace UrbanUI.Weather.ViewModels
         {
             get => _showGauge;
             set => SetProperty(ref _showGauge, value);
+        }
+
+        public TimeSpan Sunrise
+        {
+            get => _sunrise;
+            set => SetProperty(ref _sunrise, value);
+        }
+
+        public TimeSpan Sunset
+        {
+            get => _sunset;
+            set => SetProperty(ref _sunset, value);
+        }
+
+        public TimeSpan CurrentTime
+        {
+            get => _currentTime;
+            set => SetProperty(ref _currentTime, value);
+        }
+
+        public bool Use24HourFormat
+        {
+            get => _use24HourFormat;
+            set => SetProperty(ref _use24HourFormat, value);
         }
     }
 }

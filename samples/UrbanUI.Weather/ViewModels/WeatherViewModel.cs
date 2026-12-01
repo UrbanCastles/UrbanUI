@@ -247,14 +247,21 @@ namespace UrbanUI.Weather.ViewModels
             {
                 var sunrise = DateTime.Parse(data.Daily.Sunrise[0]);
                 var sunset = DateTime.Parse(data.Daily.Sunset[0]);
+                var now = DateTime.Now;
+                var settingsData = _settings.Load();
+                var use24h = settingsData.TimeFormat == "24h";
                 DetailTiles.Add(new DetailTileViewModel
                 {
                     Title = "Sun",
-                    Value = $"{sunrise:HH:mm} - {sunset:HH:mm}",
+                    Value = $"{(sunset - sunrise).Hours}h {(sunset - sunrise).Minutes}m daylight",
                     Unit = "",
-                    Description = $"Daylight {(sunset - sunrise).Hours}h {(sunset - sunrise).Minutes}m",
+                    Description = "",
                     IconPath = WeatherIcons.WeatherSun,
-                    ShowGauge = false
+                    ShowGauge = false,
+                    Sunrise = sunrise.TimeOfDay,
+                    Sunset = sunset.TimeOfDay,
+                    CurrentTime = now.TimeOfDay,
+                    Use24HourFormat = use24h
                 });
             }
 

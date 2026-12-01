@@ -42,9 +42,17 @@
                             <TextBlock Text="{Binding Name}"
                                        Style="{DynamicResource UrbanUI.Text.Body}"
                                        Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
-                            <TextBlock Style="{DynamicResource UrbanUI.Text.Caption}"
+                            <TextBlock Text="{Binding Subtitle}"
+                                       Style="{DynamicResource UrbanUI.Text.Caption}"
                                        Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}">
-                                <Run Text="{Binding Latitude, StringFormat=F2}"/><Run Text=", "/><Run Text="{Binding Longitude, StringFormat=F2}"/>
+                                <TextBlock.ToolTip>
+                                    <ToolTip>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Latitude, StringFormat='Latitude: {0:F4}'}"/>
+                                            <TextBlock Text="{Binding Longitude, StringFormat='Longitude: {0:F4}'}"/>
+                                        </StackPanel>
+                                    </ToolTip>
+                                </TextBlock.ToolTip>
                             </TextBlock>
                         </StackPanel>
                     </StackPanel>
@@ -102,9 +110,17 @@
                                     <TextBlock Text="{Binding Name}"
                                                Style="{DynamicResource UrbanUI.Text.BodyStrong}"
                                                Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
-                                    <TextBlock Style="{DynamicResource UrbanUI.Text.Caption}"
+                                    <TextBlock Text="{Binding Subtitle}"
+                                               Style="{DynamicResource UrbanUI.Text.Caption}"
                                                Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}">
-                                        <Run Text="{Binding Latitude, StringFormat=F2}"/><Run Text=", "/><Run Text="{Binding Longitude, StringFormat=F2}"/>
+                                        <TextBlock.ToolTip>
+                                            <ToolTip>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Latitude, StringFormat='Latitude: {0:F4}'}"/>
+                                                    <TextBlock Text="{Binding Longitude, StringFormat='Longitude: {0:F4}'}"/>
+                                                </StackPanel>
+                                            </ToolTip>
+                                        </TextBlock.ToolTip>
                                     </TextBlock>
                                 </StackPanel>
                                 

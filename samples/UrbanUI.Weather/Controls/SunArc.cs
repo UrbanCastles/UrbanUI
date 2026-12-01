@@ -88,7 +88,7 @@ namespace UrbanUI.Weather.Controls
       #region DP: SunRadius
       public static readonly DependencyProperty SunRadiusProperty =
          DependencyProperty.Register(nameof(SunRadius), typeof(double), typeof(SunArc),
-            new PropertyMetadata(8.0));
+            new PropertyMetadata(6.0));
 
       /// <summary>Gets or sets the sun circle radius.</summary>
       public double SunRadius
@@ -150,6 +150,19 @@ namespace UrbanUI.Weather.Controls
       }
       #endregion
 
+      #region DP: Use24HourFormat
+      public static readonly DependencyProperty Use24HourFormatProperty =
+         DependencyProperty.Register(nameof(Use24HourFormat), typeof(bool), typeof(SunArc),
+            new PropertyMetadata(true, OnTimeChanged));
+
+      /// <summary>Gets or sets whether to show times in 24-hour format.</summary>
+      public bool Use24HourFormat
+      {
+         get => (bool)GetValue(Use24HourFormatProperty);
+         set => SetValue(Use24HourFormatProperty, value);
+      }
+      #endregion
+
       public override void OnApplyTemplate()
       {
          base.OnApplyTemplate();
@@ -175,21 +188,25 @@ namespace UrbanUI.Weather.Controls
 
          double width = ActualWidth;
          double height = ActualHeight;
-         double radius = Math.Min(width / 2 - 10, height - 10);
+         // Reserve space for labels at bottom
+         double labelHeight = ShowLabels ? 16 : 0;
+         double arcHeight = height - labelHeight;
+         double radius = Math.Min(width / 2 - 10, arcHeight - 10);
          double centerX = width / 2;
-         double centerY = height;
+         // Position the horizon line above the label area
+         double horizonY = arcHeight - 2;
 
          // Draw horizon line
          if (_horizon != null)
          {
             _horizon.X1 = 5;
-            _horizon.Y1 = centerY - 2;
+            _horizon.Y1 = horizonY;
             _horizon.X2 = width - 5;
-            _horizon.Y2 = centerY - 2;
+            _horizon.Y2 = horizonY;
             _horizon.Stroke = HorizonBrush ?? (Brush)FindResource("UrbanUI.Brush.Divider");
          }
 
-         // Draw arc
+         // Draw arc - arch ABOVE the horizon (clockwise from left to right)
          if (_arc != null)
          {
             var arcBrush = ArcBrush ?? new LinearGradientBrush(
@@ -198,11 +215,13 @@ namespace UrbanUI.Weather.Controls
                0);
             
             var geometry = new PathGeometry();
-            var figure = new PathFigure { StartPoint = new Point(centerX - radius, centerY - 2), IsClosed = false };
+            // Start at left endpoint on horizon, arc ABOVE (smaller Y values)
+            var figure = new PathFigure { StartPoint = new Point(centerX - radius, horizonY), IsClosed = false };
+            // Use Clockwise to draw arc above the line (upward)
             figure.Segments.Add(new ArcSegment(
-               new Point(centerX + radius, centerY - 2),
+               new Point(centerX + radius, horizonY),
                new Size(radius, radius),
-               0, false, SweepDirection.Counterclockwise, true));
+               0, false, SweepDirection.Clockwise, true));
             geometry.Figures.Add(figure);
             
             _arc.Data = geometry;
@@ -210,39 +229,73 @@ namespace UrbanUI.Weather.Controls
             _arc.StrokeThickness = ArcStroke;
          }
 
-         // Position sun
+         // Position sun ON the arc
          if (_sun != null)
          {
             double dayLength = (Sunset - Sunrise).TotalMinutes;
             double currentMinutes = (CurrentTime - Sunrise).TotalMinutes;
             double ratio = dayLength > 0 ? Math.Max(0, Math.Min(1, currentMinutes / dayLength)) : 0.5;
             
+            // For a clockwise arc above horizon: angle goes from PI (left, 180°) to 0 (right, 0°)
+            // At ratio=0 (sunrise), angle = PI (left side)
+            // At ratio=1 (sunset), angle = 0 (right side)
             double angle = Math.PI * (1 - ratio);
             double sunX = centerX + radius * Math.Cos(angle);
-            double sunY = centerY - 2 - radius * Math.Sin(angle);
+            // For the arc above horizon, Y decreases (smaller) as we go up
+            double sunY = horizonY - radius * Math.Sin(angle);
             
             _sun.Width = SunRadius * 2;
             _sun.Height = SunRadius * 2;
-            _sun.Fill = SunBrush ?? (Brush)FindResource("UrbanUI.Brush.Accent");
+            
+            // Dim the sun if it's night time (before sunrise or after sunset)
+            bool isNight = CurrentTime < Sunrise || CurrentTime > Sunset;
+            var sunBrush = SunBrush ?? (Brush)FindResource("UrbanUI.Brush.Accent");
+            if (isNight && sunBrush is SolidColorBrush solidBrush)
+            {
+               var dimColor = solidBrush.Color;
+               dimColor.A = 128; // 50% opacity
+               _sun.Fill = new SolidColorBrush(dimColor);
+            }
+            else
+            {
+               _sun.Fill = sunBrush;
+            }
+            
             Canvas.SetLeft(_sun, sunX - SunRadius);
             Canvas.SetTop(_sun, sunY - SunRadius);
          }
 
-         // Position labels
+         // Position labels below the horizon line
          if (_sunriseLabel != null && ShowLabels)
          {
-            _sunriseLabel.Text = $"{Sunrise.Hours:D2}:{Sunrise.Minutes:D2}";
+            _sunriseLabel.Text = FormatTime(Sunrise);
             _sunriseLabel.Foreground = (Brush)FindResource("UrbanUI.Brush.Text.Secondary");
             Canvas.SetLeft(_sunriseLabel, 5);
-            Canvas.SetTop(_sunriseLabel, centerY + 2);
+            Canvas.SetTop(_sunriseLabel, horizonY + 2);
          }
          if (_sunsetLabel != null && ShowLabels)
          {
-            _sunsetLabel.Text = $"{Sunset.Hours:D2}:{Sunset.Minutes:D2}";
+            _sunsetLabel.Text = FormatTime(Sunset);
             _sunsetLabel.Foreground = (Brush)FindResource("UrbanUI.Brush.Text.Secondary");
             _sunsetLabel.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             Canvas.SetLeft(_sunsetLabel, width - _sunsetLabel.DesiredSize.Width - 5);
-            Canvas.SetTop(_sunsetLabel, centerY + 2);
+            Canvas.SetTop(_sunsetLabel, horizonY + 2);
+         }
+      }
+
+      private string FormatTime(TimeSpan time)
+      {
+         if (Use24HourFormat)
+         {
+            return $"{time.Hours:D2}:{time.Minutes:D2}";
+         }
+         else
+         {
+            int hour = time.Hours;
+            string ampm = hour >= 12 ? "PM" : "AM";
+            if (hour > 12) hour -= 12;
+            if (hour == 0) hour = 12;
+            return $"{hour}:{time.Minutes:D2} {ampm}";
          }
       }
    }

@@ -75,7 +75,9 @@ namespace UrbanUI.Weather.ViewModels
                         {
                             Name = result.Name,
                             Latitude = result.Latitude,
-                            Longitude = result.Longitude
+                            Longitude = result.Longitude,
+                            Country = result.Country,
+                            Admin1 = result.Admin1
                         });
                     }
                 }
