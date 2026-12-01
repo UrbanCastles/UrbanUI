@@ -3,6 +3,11 @@ using System.Windows.Media;
 
 namespace UrbanUI.WPF.Themes
 {
+   /// <summary>
+   /// Color set that feeds the original (legacy) controls. To theme an application use the UrbanUI.* tokens and
+   /// <see cref="ThemeManager"/>; <see cref="Theme"/> only carries colors to the original controls.
+   /// Loading themes from JSON through <see cref="UrbanUI.WPF.Tools.ThemesTool"/> is deprecated.
+   /// </summary>
    public class Theme
    {
       public string Key { get; set; }

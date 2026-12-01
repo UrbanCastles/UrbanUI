@@ -185,6 +185,7 @@ namespace UrbanUI.WPF.Tests.Legacy
          Assert.IsFalse(Hyperlink.TryGetLaunchUri(null, out uri));
       }
 
+#pragma warning disable CS0618 // ThemesTool is deprecated but supported until 1.0
       [TestMethod]
       public void ThemesToolSkipsThemesWithoutKeyAndMatchesKeysIgnoringCase()
       {
@@ -198,6 +199,7 @@ namespace UrbanUI.WPF.Tests.Legacy
          tool.LoadThemesFromJson(string.Empty);
          Assert.AreEqual(0, tool.GetThemes().Count);
       }
+#pragma warning restore CS0618
 
       [TestMethod]
       public void DefaultThemeBrushesAreFrozen()

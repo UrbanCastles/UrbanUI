@@ -3,6 +3,8 @@ using System.Windows.Media;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using UrbanUI.WPF.Tests.Infrastructure;
 using UrbanUI.WPF.Tools;
+// ThemesTool is deprecated but keeps working until 1.0; these tests pin its behavior.
+#pragma warning disable CS0618
 namespace UrbanUI.WPF.Tests.Legacy
 {
    [TestClass]

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
 using UrbanUI.WPF.Themes;
@@ -17,6 +18,7 @@ namespace UrbanUI.WPF.Controls
       private const int AccentSlot = 2;
       private const int LegacyIndex = 3;
       private const int NativeSlot = 4;
+      private const int OverrideSlot = 5;
 
       private UrbanThemeMode _theme = UrbanThemeMode.Dark;
       private Color _accent = Color.FromRgb(0x1A, 0xA8, 0x4E);
@@ -26,6 +28,7 @@ namespace UrbanUI.WPF.Controls
       public ControlsDictionary()
       {
          MergedDictionaries.Add(new ResourceDictionary { Source = new Uri(BaseUri + "Themes/Generic.xaml", UriKind.Absolute) });
+         MergedDictionaries.Add(new ResourceDictionary());
          MergedDictionaries.Add(new ResourceDictionary());
          MergedDictionaries.Add(new ResourceDictionary());
          MergedDictionaries.Add(new ResourceDictionary());
@@ -79,7 +82,10 @@ namespace UrbanUI.WPF.Controls
 
       internal ResourceDictionary LegacySlot => MergedDictionaries[LegacyIndex];
 
-      internal void Apply(UrbanThemeMode requested, UrbanThemeMode actual, Color accent)
+      /// <summary>
+      /// Rebuilds the palette, accent and override slots. Returns the override names that are not UrbanUI colors, or null.
+      /// </summary>
+      internal IReadOnlyList<string> Apply(UrbanThemeMode requested, UrbanThemeMode actual, Color accent, IReadOnlyDictionary<string, Color> overrides = null)
       {
          _theme = requested;
          _accent = accent;
@@ -96,6 +102,26 @@ namespace UrbanUI.WPF.Controls
          MergedDictionaries[PaletteSlot] = paletteDictionary;
          MergedDictionaries[AccentSlot] = accentDictionary;
          MergedDictionaries[LegacyIndex] = new ResourceDictionary();
+         var overrideDictionary = new ResourceDictionary();
+         List<string> unknown = null;
+         if (overrides != null && actual != UrbanThemeMode.HighContrast)
+         {
+            foreach (KeyValuePair<string, Color> pair in overrides)
+            {
+               string colorKey = "UrbanUI.Color." + pair.Key;
+               if (!(paletteDictionary[colorKey] is Color))
+               {
+                  (unknown ?? (unknown = new List<string>())).Add(pair.Key);
+                  continue;
+               }
+               var brush = new SolidColorBrush(pair.Value);
+               brush.Freeze();
+               overrideDictionary[colorKey] = pair.Value;
+               overrideDictionary["UrbanUI.Brush." + pair.Key] = brush;
+            }
+         }
+         MergedDictionaries[OverrideSlot] = overrideDictionary;
+         return unknown;
       }
    }
 }

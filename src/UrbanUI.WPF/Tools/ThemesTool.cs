@@ -11,6 +11,14 @@ using UrbanUI.WPF.Themes;
 
 namespace UrbanUI.WPF.Tools
 {
+   /// <summary>
+   /// Reads the JSON theme list used by the original controls.
+   /// </summary>
+   /// <remarks>
+   /// Deprecated. Theme the application with token themes and <see cref="ThemeDefinition"/> files through
+   /// <see cref="ThemeManager"/> instead. The type keeps working until 1.0.
+   /// </remarks>
+   [Obsolete("ThemesTool and the JSON theme format are deprecated and are removed in 1.0. Use ThemeDefinition and ThemeManager.ApplyTheme(ThemeDefinition); see docs/migration-0.10.md.")]
    public class ThemesTool
    {
       private List<Theme> availableThemes = new List<Theme>();
