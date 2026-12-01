@@ -37,7 +37,8 @@ namespace UrbanUI.WPF.Tests.Weather
             "UrbanUI.Style.GlassWindow",
             
             // Converters defined in app
-            "BoolToVisibilityConverter"
+            "BoolToVisibilityConverter",
+            "StringMatchConverter"
         };
 
         private static readonly HashSet<string> KnownWeatherKeys = new(StringComparer.OrdinalIgnoreCase)

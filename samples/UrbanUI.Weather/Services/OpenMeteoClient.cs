@@ -40,7 +40,7 @@ namespace UrbanUI.Weather.Services
                 return cached;
 
             var url = $"v1/forecast?latitude={lat:F4}&longitude={lon:F4}" +
-                      "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,relative_humidity_2m,surface_pressure,visibility" +
+                      "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,relative_humidity_2m,pressure_msl,visibility" +
                       "&hourly=temperature_2m,weather_code,visibility" +
                       "&daily=temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset,uv_index_max" +
                       "&timezone=auto";

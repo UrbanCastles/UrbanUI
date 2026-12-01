@@ -131,12 +131,14 @@
         
         <!-- Settings button -->
         <urban:Button Grid.Row="2"
+                      x:Name="SettingsButton"
                       Content="Settings"
                       Margin="16"
                       HorizontalAlignment="Stretch"
                       ButtonAppearance="Secondary"
                       IconPath="{x:Static urban:UrbanIcons.Settings}"
                       PathIconWidth="16" PathIconHeight="16"
-                      IconMargin="0,0,8,0"/>
+                      IconMargin="0,0,8,0"
+                      Click="OnSettingsClick"/>
     </Grid>
 </UserControl>

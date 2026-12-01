@@ -1,0 +1,128 @@
+<UserControl x:Class="UrbanUI.Weather.Views.SettingsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+             xmlns:helpers="clr-namespace:UrbanUI.Weather.Helpers"
+             Background="Transparent">
+    <UserControl.Resources>
+        <helpers:StringMatchConverter x:Key="StringMatchConverter"/>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header with back button -->
+        <Grid Grid.Row="0" Margin="16,8,16,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <urban:Button Grid.Column="0"
+                          ButtonAppearance="Transparent"
+                          Width="32" Height="32"
+                          Padding="0"
+                          Click="OnBackClick"
+                          ToolTip="Back to cities">
+                <Path Data="{x:Static urban:UrbanIcons.ChevronLeft}"
+                      Stroke="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                      StrokeThickness="1.5"
+                      Width="16" Height="16"
+                      Stretch="Uniform"/>
+            </urban:Button>
+            
+            <TextBlock Grid.Column="1"
+                       Text="Settings"
+                       Style="{DynamicResource UrbanUI.Text.Subtitle}"
+                       Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                       VerticalAlignment="Center"
+                       Margin="8,0,0,0"/>
+        </Grid>
+        
+        <!-- Settings content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="16,8,16,16">
+                
+                <!-- Temperature Unit -->
+                <TextBlock Text="Temperature"
+                           Style="{DynamicResource UrbanUI.Text.BodyStrong}"
+                           Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                           Margin="0,0,0,8"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                    <RadioButton Content="Celsius (°C)"
+                                 IsChecked="{Binding TemperatureUnit, Converter={StaticResource StringMatchConverter}, ConverterParameter=Celsius}"
+                                 GroupName="TempUnit"
+                                 Margin="0,0,16,0"
+                                 Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+                    <RadioButton Content="Fahrenheit (°F)"
+                                 IsChecked="{Binding TemperatureUnit, Converter={StaticResource StringMatchConverter}, ConverterParameter=Fahrenheit}"
+                                 GroupName="TempUnit"
+                                 Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+                </StackPanel>
+                
+                <!-- Time Format -->
+                <TextBlock Text="Time format"
+                           Style="{DynamicResource UrbanUI.Text.BodyStrong}"
+                           Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                           Margin="0,0,0,8"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                    <RadioButton Content="24-hour"
+                                 IsChecked="{Binding TimeFormat, Converter={StaticResource StringMatchConverter}, ConverterParameter=24h}"
+                                 GroupName="TimeFormat"
+                                 Margin="0,0,16,0"
+                                 Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+                    <RadioButton Content="12-hour"
+                                 IsChecked="{Binding TimeFormat, Converter={StaticResource StringMatchConverter}, ConverterParameter=12h}"
+                                 GroupName="TimeFormat"
+                                 Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+                </StackPanel>
+                
+                <!-- Theme -->
+                <TextBlock Text="Theme"
+                           Style="{DynamicResource UrbanUI.Text.BodyStrong}"
+                           Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                           Margin="0,0,0,8"/>
+                <StackPanel Margin="0,0,0,16">
+                    <RadioButton Content="Auto (follow system)"
+                                 IsChecked="{Binding ThemeMode, Converter={StaticResource StringMatchConverter}, ConverterParameter=Auto}"
+                                 GroupName="Theme"
+                                 Margin="0,0,0,4"
+                                 Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+                    <RadioButton Content="Light"
+                                 IsChecked="{Binding ThemeMode, Converter={StaticResource StringMatchConverter}, ConverterParameter=Light}"
+                                 GroupName="Theme"
+                                 Margin="0,0,0,4"
+                                 Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+                    <RadioButton Content="Dark"
+                                 IsChecked="{Binding ThemeMode, Converter={StaticResource StringMatchConverter}, ConverterParameter=Dark}"
+                                 GroupName="Theme"
+                                 Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+                </StackPanel>
+                
+                <!-- Animations -->
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="Animations"
+                                   Style="{DynamicResource UrbanUI.Text.BodyStrong}"
+                                   Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+                        <TextBlock Text="Clouds and weather effects"
+                                   Style="{DynamicResource UrbanUI.Text.Caption}"
+                                   Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
+                    </StackPanel>
+                    
+                    <urban:ToggleSwitch Grid.Column="1"
+                                        IsChecked="{Binding AnimationsEnabled, Mode=TwoWay}"
+                                        VerticalAlignment="Center"/>
+                </Grid>
+                
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

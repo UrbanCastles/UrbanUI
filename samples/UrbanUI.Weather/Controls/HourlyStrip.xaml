@@ -2,8 +2,9 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="clr-namespace:UrbanUI.Weather.Controls">
     <ControlTemplate x:Key="Weather.HourlyStripTemplate" TargetType="{x:Type local:HourlyStrip}">
-        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-            <ItemsPresenter/>
+        <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                      PanningMode="HorizontalOnly">
+            <ItemsPresenter Margin="0,0,16,0"/>
         </ScrollViewer>
     </ControlTemplate>
     <Style x:Key="Weather.HourlyStripStyle" TargetType="{x:Type local:HourlyStrip}">

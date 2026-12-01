@@ -164,19 +164,19 @@ namespace UrbanUI.Weather.Controls
         {
             for (int i = 0; i < count; i++)
             {
-                var cloudWidth = _random.Next(100, 180);
-                var cloudHeight = _random.Next(40, 70);
+                var cloudWidth = _random.Next(300, 500);
+                var cloudHeight = _random.Next(120, 200);
                 
                 var cloud = new Ellipse
                 {
                     Width = cloudWidth,
                     Height = cloudHeight,
                     Fill = CreateCloudBrush(),
-                    Opacity = _random.NextDouble() * 0.15 + 0.08,
-                    Effect = new BlurEffect { Radius = _random.Next(15, 30), KernelType = KernelType.Gaussian },
+                    Opacity = _random.NextDouble() * 0.20 + 0.20,
+                    Effect = new BlurEffect { Radius = _random.Next(25, 45), KernelType = KernelType.Gaussian },
                     Tag = new ParticleData
                     {
-                        VelocityX = _random.NextDouble() * 8 + 5,
+                        VelocityX = _random.NextDouble() * 6 + 3,
                         StartX = _random.NextDouble() * ActualWidth
                     }
                 };
@@ -207,16 +207,25 @@ namespace UrbanUI.Weather.Controls
         {
             for (int i = 0; i < count; i++)
             {
+                var length = _random.Next(30, 50);
+                var angle = _random.NextDouble() * 10 + 10; // 10-20 degree angle
                 var rain = new Line
                 {
-                    X1 = 0, Y1 = 0, X2 = 0, Y2 = 20,
-                    Stroke = new SolidColorBrush(Color.FromArgb(80, 255, 255, 255)),
-                    StrokeThickness = 1,
+                    X1 = 0, Y1 = 0, 
+                    X2 = angle, Y2 = length,
+                    Stroke = new LinearGradientBrush(
+                        Color.FromArgb(0, 255, 255, 255),
+                        Color.FromArgb(120, 200, 220, 255),
+                        90),
+                    StrokeThickness = 1.5,
+                    StrokeStartLineCap = PenLineCap.Round,
+                    StrokeEndLineCap = PenLineCap.Round,
                     Tag = new ParticleData
                     {
-                        VelocityY = _random.NextDouble() * 100 + 150,
+                        VelocityY = _random.NextDouble() * 150 + 200,
+                        VelocityX = angle * 2,
                         StartX = _random.NextDouble() * ActualWidth,
-                        StartY = _random.NextDouble() * ActualHeight
+                        StartY = _random.NextDouble() * ActualHeight - 100
                     }
                 };
                 Canvas.SetLeft(rain, ((ParticleData)rain.Tag).StartX);
@@ -324,9 +333,14 @@ namespace UrbanUI.Weather.Controls
                 else if (Condition == "Rain" && particle is Line)
                 {
                     top += data.VelocityY * delta;
+                    left += data.VelocityX * delta;
                     if (top > ActualHeight)
-                        top = -20;
+                    {
+                        top = -60;
+                        left = _random.NextDouble() * ActualWidth;
+                    }
                     Canvas.SetTop(particle, top);
+                    Canvas.SetLeft(particle, left);
                 }
                 else if (Condition == "Snow")
                 {

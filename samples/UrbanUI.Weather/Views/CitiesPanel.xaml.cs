@@ -1,3 +1,5 @@
+using System;
+using System.Windows;
 using System.Windows.Controls;
 using UrbanUI.Weather.Models;
 using UrbanUI.Weather.ViewModels;
@@ -13,6 +15,8 @@ namespace UrbanUI.Weather.Views
         }
 
         private CitiesViewModel? ViewModel => DataContext as CitiesViewModel;
+
+        public event EventHandler? SettingsRequested;
 
         private void OnSearchTextChanged(object sender, AutoSuggestBoxTextChangedEventArgs e)
         {
@@ -41,6 +45,11 @@ namespace UrbanUI.Weather.Views
                 ViewModel.SelectCityCommand.Execute(city);
                 CitySearchBox.Text = string.Empty;
             }
+        }
+
+        private void OnSettingsClick(object sender, RoutedEventArgs e)
+        {
+            SettingsRequested?.Invoke(this, EventArgs.Empty);
         }
     }
 }

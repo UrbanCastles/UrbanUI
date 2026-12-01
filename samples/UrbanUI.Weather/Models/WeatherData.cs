@@ -35,7 +35,7 @@ namespace UrbanUI.Weather.Models
         [JsonPropertyName("relative_humidity_2m")]
         public int Humidity { get; set; }
 
-        [JsonPropertyName("surface_pressure")]
+        [JsonPropertyName("pressure_msl")]
         public double Pressure { get; set; }
 
         [JsonPropertyName("visibility")]
