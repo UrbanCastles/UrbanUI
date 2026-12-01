@@ -143,7 +143,7 @@ Check the contrast of your colors: body text needs 4.5:1 against its surface, la
 
 ## The legacy theme bridge
 
-The original UrbanUI controls (`Card`, `Jumbotron`, `Menu`, `MenuItem`, `SideBarMenuItem`, `CollapsibleStackPane`, `UrbanWindow`'s chrome) predate tokens. They take a `Theme` object through the `ITheme` interface (`SetThemeUI(theme, updateContentThemes)` and `GetTheme()`), usually from a JSON file. That still works, and two bridges connect it to the token theme.
+The original UrbanUI controls (`Card`, `Jumbotron`, `Menu`, `MenuItem`, `SideBarMenuItem`, `CollapsibleStackPane` (deprecated, use `Expander`), `UrbanWindow`'s chrome) predate tokens. They take a `Theme` object through the `ITheme` interface (`SetThemeUI(theme, updateContentThemes)` and `GetTheme()`), usually from a JSON file. That still works, and two bridges connect it to the token theme.
 
 ### From tokens to the legacy controls
 

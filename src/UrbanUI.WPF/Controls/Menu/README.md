@@ -239,5 +239,5 @@ These misspelled names still work and forward to the new ones:
 
 ## Related controls
 
-- [NavigationView](../NavigationView/README.md) and [CollapsibleStackPane](../CollapsibleStackPane/README.md).
+- [NavigationView](../NavigationView/README.md) and [CollapsibleStackPane](../CollapsibleStackPane/README.md) (deprecated, replaced by [Expander](../Expander/README.md)).
 - [CommandPalette](../CommandPalette/README.md) for keyboard command search.

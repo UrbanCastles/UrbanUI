@@ -29,15 +29,46 @@
     <urban:Avatar DisplayName="Margaret Hamilton" Size="64"/>
 </StackPanel>]]></sc:ExampleBlock.Xaml>
             </sc:ExampleBlock>
-            <sc:ExampleBlock Title="CollapsibleStackPane" Description="A header that expands and collapses its content.">
+            <sc:ExampleBlock Title="Expander" Description="A header that expands and collapses its content. Colors, arrow, padding and animation are properties; unset ones follow the theme.">
+                <StackPanel>
+                    <urban:Expander x:Name="DemoExpander" Header="Advanced options" IsExpanded="True" Width="360" HorizontalAlignment="Left" Margin="0,0,0,12">
+                        <StackPanel>
+                            <CheckBox Content="Enable logging" Margin="0,0,0,6"/>
+                            <CheckBox Content="Verbose output"/>
+                        </StackPanel>
+                    </urban:Expander>
+                    <urban:SettingsCard Header="IsAnimated" Description="Off shows and hides the content at once. The system animation setting also applies." Margin="0,0,0,4">
+                        <urban:ToggleSwitch x:Name="AnimatedSwitch" IsChecked="True" Checked="OnAnimatedChanged" Unchecked="OnAnimatedChanged"/>
+                    </urban:SettingsCard>
+                    <urban:SettingsCard Header="AnimationDuration" Description="Milliseconds" Margin="0,0,0,4">
+                        <Slider x:Name="DurationSlider" Minimum="0" Maximum="800" Value="167" Width="160" VerticalAlignment="Center" ValueChanged="OnDurationChanged"/>
+                    </urban:SettingsCard>
+                    <urban:SettingsCard Header="ArrowPosition" Margin="0,0,0,4">
+                        <ComboBox x:Name="ArrowBox" Width="160" SelectionChanged="OnArrowChanged"/>
+                    </urban:SettingsCard>
+                    <urban:SettingsCard Header="ExpandDirection" Margin="0,0,0,4">
+                        <ComboBox x:Name="DirectionBox" Width="160" SelectionChanged="OnDirectionChanged"/>
+                    </urban:SettingsCard>
+                    <urban:SettingsCard Header="Colors" Description="HeaderBackground, HeaderHoverBackground, ArrowBrush and ContentBackground" Margin="0,0,0,4">
+                        <StackPanel Orientation="Horizontal">
+                            <urban:Button Content="Ocean" ButtonAppearance="Secondary" Margin="0,0,8,0" Click="OnBlueColors"/>
+                            <urban:Button Content="Forest" ButtonAppearance="Secondary" Margin="0,0,8,0" Click="OnGreenColors"/>
+                            <urban:Button Content="Reset" ButtonAppearance="Secondary" Click="OnResetColors"/>
+                        </StackPanel>
+                    </urban:SettingsCard>
+                </StackPanel>
                 <sc:ExampleBlock.Xaml><![CDATA[
-<urban:CollapsibleStackPane Text="Advanced options" IsExpanded="True" Width="320">
-    <StackPanel Margin="12">
+<urban:Expander Header="Advanced options" IsExpanded="True" Width="360"
+                HeaderBackground="#33007ACC" HeaderHoverBackground="#55007ACC"
+                ArrowBrush="#007ACC" ContentBackground="#11007ACC"
+                ArrowPosition="Left" AnimationDuration="0:0:0.25">
+    <StackPanel>
         <CheckBox Content="Enable logging" Margin="0,0,0,6"/>
         <CheckBox Content="Verbose output"/>
     </StackPanel>
-</urban:CollapsibleStackPane>]]></sc:ExampleBlock.Xaml>
+</urban:Expander>]]></sc:ExampleBlock.Xaml>
             </sc:ExampleBlock>
+            <urban:InfoBar Severity="Warning" Title="CollapsibleStackPane is deprecated" Message="Use Expander instead. CollapsibleStackPane stays until 1.0; see docs/migration-0.9.md for the property mapping." Margin="0,0,0,16"/>
             <sc:ExampleBlock Title="Jumbotron" Description="A large banner with a call to action.">
                 <sc:ExampleBlock.Xaml><![CDATA[
 <urban:Jumbotron HeaderText="Welcome" IntroText="Build something sleek" TitleText="UrbanUI" MessageText="Modern controls for WPF." ButtonText="Get started" Width="560" Height="220"/>]]></sc:ExampleBlock.Xaml>

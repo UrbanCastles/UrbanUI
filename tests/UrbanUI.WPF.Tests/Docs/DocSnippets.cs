@@ -286,6 +286,8 @@ namespace UrbanUI.WPF.Tests.Docs.Snippets.CardDocs
       #endregion
    }
 }
+// The CollapsibleStackPane snippet documents the deprecated control until it is removed in 1.0.
+#pragma warning disable CS0618
 namespace UrbanUI.WPF.Tests.Docs.Snippets.CollapsibleStackPaneDocs
 {
    internal sealed class CollapsibleStackPaneHost
@@ -295,6 +297,21 @@ namespace UrbanUI.WPF.Tests.Docs.Snippets.CollapsibleStackPaneDocs
       private void ApplyTheme(Theme theme)
       {
           ReportsPane.SetThemeUI(theme, true);
+      }
+      #endregion
+   }
+}
+#pragma warning restore CS0618
+namespace UrbanUI.WPF.Tests.Docs.Snippets.ExpanderDocs
+{
+   internal sealed class ExpanderHost
+   {
+      #region doc: src/UrbanUI.WPF/Controls/Expander/README.md #1
+      private void Customize(UrbanUI.WPF.Controls.Expander expander)
+      {
+          expander.HeaderBackground = Brushes.SteelBlue;
+          expander.ArrowPosition = ExpanderArrowPosition.Left;
+          expander.AnimationDuration = new Duration(TimeSpan.FromMilliseconds(300));
       }
       #endregion
    }
