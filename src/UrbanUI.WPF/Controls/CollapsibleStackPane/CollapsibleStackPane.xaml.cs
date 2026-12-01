@@ -13,7 +13,6 @@ namespace UrbanUI.WPF.Controls
    [TemplatePart(Name = "collapseController", Type = typeof(SideBarMenuItem))]
    public partial class CollapsibleStackPane : UserControl
    {
-      private bool _isControllerInitialized = false;
       private SideBarMenuItem _collapseController;
       private Grid _contentGrid;
       private bool _isExpanded = false;
@@ -108,7 +107,6 @@ namespace UrbanUI.WPF.Controls
             this._collapseController.IsActiveFocusableMenu = true;
             this._collapseController.Text = this.Text;
 
-            _isControllerInitialized = true;
          }
       }
 
