@@ -11,10 +11,13 @@
 - Default colors of Button, MenuItem, SideBarMenuItem, Card, Jumbotron and UrbanWindow now follow the theme. Hard-coded Brushes.Green, Brushes.White and similar defaults are removed from DependencyProperty metadata; the control styles set theme tokens instead. Local values set by apps still win.
 - Button Secondary appearance now uses Control.Fill background with Control.Stroke border and Text.Primary foreground, giving it a proper button look instead of the previous transparent link style.
 - Caption button hover and pressed overlays use higher alpha values (0x33 and 0x26) for better visibility on transparent and blurred title bars.
+- Control.Stroke in Light mode is now #BFBFBF (was #E0E0E0), making borders on Secondary buttons and other controls more visible against white backgrounds.
+- GlassWindow with AcrylicBlur backdrop uses a higher auto tint opacity (0.85) in Light mode when no explicit BackdropTintOpacity is set, ensuring dark text remains readable over any desktop.
 
 ### Fixed
 - PathIconer renders line-based UrbanIcons (Settings, Dismiss, etc.) correctly by using stroke instead of fill.
 - Caption buttons in UrbanWindow with Immersive or Tabs title bar style and AcrylicBlur backdrop now show visible hover and pressed states.
+- GlassWindow tint now updates when the theme changes, applying the appropriate opacity for the new mode.
 
 ## 0.11.0
 ### Changed

@@ -675,7 +675,19 @@ namespace UrbanUI.WPF.Controls
          else
          {
             double requested = BackdropTintOpacity;
-            tint = double.IsNaN(requested) ? _autoTintOpacity : requested;
+            if (double.IsNaN(requested))
+            {
+               // Auto tint: use higher opacity in Light mode so text remains readable
+               tint = _autoTintOpacity;
+               if (!ThemeManager.IsActualModeDark && tint < 0.85 && _backdropMechanism == BackdropMechanism.AccentBlur)
+               {
+                  tint = 0.85;
+               }
+            }
+            else
+            {
+               tint = requested;
+            }
          }
          SetValue(ActualBackdropTintOpacityPropertyKey, tint);
          Brush backdropTint = BackdropTint;
@@ -803,6 +815,7 @@ namespace UrbanUI.WPF.Controls
          _chrome?.SetDarkMode(ThemeManager.IsActualModeDark);
          ApplyThemeCaptionColors();
          UpdateTitleBarColors();
+         UpdateTint();
       }
       #endregion Themeing
 
