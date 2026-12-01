@@ -110,10 +110,10 @@ namespace UrbanUI.Showcase.Infrastructure
          },
          new CatalogEntry
          {
-            Id = "legacy-themes", Title = "Legacy Themes", Category = FooterCategory, Icon = UrbanIcons.Eye, PageType = typeof(LegacyThemesPage),
-            Summary = "Load themes from JSON and apply them to the legacy controls.",
-            Covers = new[] { typeof(Card) },
-            Keywords = new[] { "json", "theme", "legacy", "generator" }
+            Id = "theme-files", Title = "Theme Files", Category = FooterCategory, Icon = UrbanIcons.Eye, PageType = typeof(ThemeFilesPage),
+            Summary = "Pick a built-in or user theme file and apply it to every control.",
+            Covers = new[] { typeof(SettingsCard) },
+            Keywords = new[] { "json", "theme", "custom", "file", "token" }
          },
          new CatalogEntry
          {

@@ -15,6 +15,11 @@ namespace UrbanUI.WPF.Themes
          Accent = accent;
       }
 
+      internal ThemeChangedEventArgs(UrbanThemeMode mode, UrbanThemeMode actualMode, Color accent, ThemeDefinition definition)
+         : this(mode, actualMode, accent)
+      {
+         Definition = definition;
+      }
       /// <summary>Gets the mode that was requested.</summary>
       public UrbanThemeMode Mode { get; }
 
@@ -23,5 +28,7 @@ namespace UrbanUI.WPF.Themes
 
       /// <summary>Gets the accent color in effect.</summary>
       public Color Accent { get; }
+      /// <summary>Gets the theme definition that was applied, or null when a plain mode, accent or legacy theme was applied.</summary>
+      public ThemeDefinition Definition { get; }
    }
 }

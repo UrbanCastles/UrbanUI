@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
+using System.Linq;
+using System.Security;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Threading;
@@ -12,7 +15,7 @@ using UrbanUI.WPF.Win32.Helper;
 namespace UrbanUI.WPF.Themes
 {
    /// <summary>
-   /// Switches the UrbanUI palette and accent color at runtime and bridges the legacy <see cref="Theme"/> type.
+   /// Switches the UrbanUI palette, accent color and token overrides at runtime, and feeds the legacy <see cref="Theme"/> type to the original controls.
    /// All members must be called on the UI thread.
    /// </summary>
    public static class ThemeManager
@@ -25,6 +28,14 @@ namespace UrbanUI.WPF.Themes
       private static UrbanThemeMode _mode = UrbanThemeMode.Dark;
       private static UrbanThemeMode _actualMode = UrbanThemeMode.Dark;
       private static Color _accent = DefaultAccent;
+      private static readonly List<ThemeDefinition> _registered = new List<ThemeDefinition>();
+      private static readonly IReadOnlyList<ThemeDefinition> _builtIn = new[]
+      {
+         ThemeDefinition.CreateBuiltIn(UrbanThemeMode.Dark),
+         ThemeDefinition.CreateBuiltIn(UrbanThemeMode.Light),
+         ThemeDefinition.CreateBuiltIn(UrbanThemeMode.Glass)
+      };
+      private static ThemeDefinition _definition;
       private static bool _subscribed;
       private static Dispatcher _systemDispatcher;
 
@@ -80,6 +91,19 @@ namespace UrbanUI.WPF.Themes
       /// <summary>Gets the accent color in effect.</summary>
       public static Color Accent => _accent;
 
+      /// <summary>Gets the theme definition applied last, or null when a plain mode, accent or legacy theme was applied after it.</summary>
+      public static ThemeDefinition CurrentDefinition => _definition;
+      /// <summary>Gets the built-in Dark, Light and Glass themes followed by the registered ones.</summary>
+      public static IReadOnlyList<ThemeDefinition> AvailableThemes
+      {
+         get
+         {
+            lock (_registered)
+            {
+               return _builtIn.Concat(_registered).ToList();
+            }
+         }
+      }
       /// <summary>Gets or sets whether controls animate state changes. Defaults to the Windows animation setting.</summary>
       public static bool AnimationsEnabled { get; set; } = SystemParameters.ClientAreaAnimation;
 
@@ -102,6 +126,7 @@ namespace UrbanUI.WPF.Themes
          accent.A = 255;
          _mode = mode;
          _accent = accent;
+         _definition = null;
          _actualMode = ResolveActual(mode);
          UpdateSubscription();
          foreach (ControlsDictionary dictionary in live)
@@ -114,6 +139,113 @@ namespace UrbanUI.WPF.Themes
          }
          RaiseThemeChanged();
       }
+      /// <summary>
+      /// Applies a theme file: its base mode, its accent (the current accent when it has none) and its token overrides.
+      /// Tokens that are not UrbanUI colors are skipped with a trace warning.
+      /// </summary>
+      public static void ApplyTheme(ThemeDefinition definition)
+      {
+         if (definition == null)
+         {
+            throw new ArgumentNullException(nameof(definition));
+         }
+         List<ControlsDictionary> live = GetLiveDictionaries();
+         Color accent = definition.Accent ?? _accent;
+         accent.A = 255;
+         _mode = definition.BaseMode;
+         _actualMode = definition.BaseMode;
+         _accent = accent;
+         _definition = definition;
+         UpdateSubscription();
+         bool reported = false;
+         foreach (ControlsDictionary dictionary in live)
+         {
+            IReadOnlyList<string> unknown = dictionary.Apply(_mode, _actualMode, accent, definition.Tokens);
+            if (unknown != null && !reported)
+            {
+               reported = true;
+               foreach (string name in unknown)
+               {
+                  UrbanTrace.Warn("Theme", "Token '" + name + "' in theme '" + definition.Key + "' is not an UrbanUI color and was skipped.");
+               }
+            }
+         }
+         if (SyncLegacyControls)
+         {
+            PushLegacyTheme(CreateLegacyTheme());
+         }
+         RaiseThemeChanged();
+      }
+      /// <summary>Adds a theme to <see cref="AvailableThemes"/>, replacing a registered theme with the same key (ignoring case).</summary>
+      public static void RegisterTheme(ThemeDefinition definition)
+      {
+         if (definition == null)
+         {
+            throw new ArgumentNullException(nameof(definition));
+         }
+         if (_builtIn.Any(b => string.Equals(b.Key, definition.Key, StringComparison.OrdinalIgnoreCase)))
+         {
+            throw new ArgumentException("The key '" + definition.Key + "' belongs to a built-in theme.", nameof(definition));
+         }
+         lock (_registered)
+         {
+            _registered.RemoveAll(r => string.Equals(r.Key, definition.Key, StringComparison.OrdinalIgnoreCase));
+            _registered.Add(definition);
+         }
+      }
+      /// <summary>Removes a registered theme. Returns false when no theme has that key.</summary>
+      public static bool UnregisterTheme(string key)
+      {
+         if (key == null)
+         {
+            throw new ArgumentNullException(nameof(key));
+         }
+         lock (_registered)
+         {
+            return _registered.RemoveAll(r => string.Equals(r.Key, key, StringComparison.OrdinalIgnoreCase)) > 0;
+         }
+      }
+      /// <summary>
+      /// Reads every <c>*.json</c> theme file in a folder and registers the valid ones. A file that cannot be read or is not
+      /// a valid theme is skipped with a trace warning. A missing folder gives an empty result.
+      /// </summary>
+      public static IReadOnlyList<ThemeDefinition> LoadThemesFromDirectory(string folder)
+      {
+         if (folder == null)
+         {
+            throw new ArgumentNullException(nameof(folder));
+         }
+         var loaded = new List<ThemeDefinition>();
+         string[] files;
+         try
+         {
+            files = Directory.Exists(folder) ? Directory.GetFiles(folder, "*.json") : new string[0];
+         }
+         catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is SecurityException || ex is ArgumentException || ex is NotSupportedException)
+         {
+            UrbanTrace.Warn("Theme", "Could not list the theme folder '" + folder + "': " + ex.Message);
+            return loaded;
+         }
+         Array.Sort(files, StringComparer.OrdinalIgnoreCase);
+         foreach (string file in files)
+         {
+            if (!ThemeDefinition.TryLoad(file, out ThemeDefinition definition, out string error))
+            {
+               UrbanTrace.Warn("Theme", "Skipped theme file '" + Path.GetFileName(file) + "': " + error);
+               continue;
+            }
+            try
+            {
+               RegisterTheme(definition);
+               loaded.Add(definition);
+            }
+            catch (ArgumentException ex)
+            {
+               UrbanTrace.Warn("Theme", "Skipped theme file '" + Path.GetFileName(file) + "': " + ex.Message);
+            }
+         }
+         return loaded;
+      }
 
       /// <summary>Changes the accent color and keeps the current mode.</summary>
       public static void SetAccent(Color accent)
@@ -121,7 +253,10 @@ namespace UrbanUI.WPF.Themes
          ApplyTheme(_mode, accent);
       }
 
-      /// <summary>Maps a legacy <see cref="Theme"/> onto the semantic palette keys.</summary>
+      /// <summary>
+      /// Maps a legacy <see cref="Theme"/> onto the semantic palette keys. Themes read from JSON through the deprecated
+      /// ThemesTool arrive here; new code applies a theme file with <c>ApplyTheme(ThemeDefinition)</c>.
+      /// </summary>
       public static void ApplyLegacyTheme(Theme theme)
       {
          if (theme == null)
@@ -139,6 +274,7 @@ namespace UrbanUI.WPF.Themes
          _mode = mode;
          _actualMode = mode;
          _accent = accent;
+         _definition = null;
          UpdateSubscription();
          foreach (ControlsDictionary dictionary in live)
          {
@@ -190,6 +326,7 @@ namespace UrbanUI.WPF.Themes
       {
          _mode = mode;
          _accent = accent;
+         _definition = null;
          _actualMode = ResolveActual(mode);
          UpdateSubscription();
          return _actualMode;
@@ -240,7 +377,7 @@ namespace UrbanUI.WPF.Themes
 
       private static void RaiseThemeChanged()
       {
-         ThemeChanged?.Invoke(null, new ThemeChangedEventArgs(_mode, _actualMode, _accent));
+         ThemeChanged?.Invoke(null, new ThemeChangedEventArgs(_mode, _actualMode, _accent, _definition));
       }
 
       private static void PushLegacyTheme(Theme theme)

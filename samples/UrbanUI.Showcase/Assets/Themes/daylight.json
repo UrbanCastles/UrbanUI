@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "key": "daylight",
+  "name": "Daylight",
+  "details": "Bright light surfaces with a blue accent",
+  "base": "Light",
+  "accent": "#1F5FD1",
+  "tokens": {
+    "Surface.Window": "#FBFCFE",
+    "Surface.Layer": "#EEF2FA",
+    "Text.Primary": "#1D2433",
+    "Text.Secondary": "#38425A"
+  }
+}

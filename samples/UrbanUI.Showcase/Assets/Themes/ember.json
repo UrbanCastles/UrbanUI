@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "key": "ember",
+  "name": "Ember",
+  "details": "Warm dark brown with an orange accent",
+  "base": "Dark",
+  "accent": "#FF8A4C",
+  "tokens": {
+    "Surface.Window": "#1F1512",
+    "Surface.Layer": "#2C1C17",
+    "Text.Primary": "#FFF1E8",
+    "Text.Secondary": "#E8CFC2"
+  }
+}

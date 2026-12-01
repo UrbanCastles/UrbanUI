@@ -54,6 +54,49 @@ namespace UrbanUI.WPF.Tests.ControlTests
          });
       }
       [TestMethod]
+      public void MultiLineTextBoxContentHostFillsTheBox()
+      {
+         WpfTestHost.Run(() =>
+         {
+            var multi = new TextBox { Style = (Style)Application.Current.FindResource("UrbanUI.Style.TextBox"), AcceptsReturn = true, Text = "one\ntwo\nthree", Height = 160, Width = 240 };
+            using (TestWindow host = TestWindow.Show(multi, 300, 220))
+            {
+               var contentHost = Part<System.Windows.Controls.ScrollViewer>(multi, "PART_ContentHost");
+               double expected = multi.ActualHeight - multi.Padding.Top - multi.Padding.Bottom;
+               Assert.AreEqual(expected, contentHost.ActualHeight, Tolerance, "multi-line content host fills the box height");
+            }
+            var single = new TextBox { Style = (Style)Application.Current.FindResource("UrbanUI.Style.TextBox"), Text = "one", Height = 60, Width = 240 };
+            using (TestWindow host = TestWindow.Show(single, 300, 120))
+            {
+               var contentHost = Part<System.Windows.Controls.ScrollViewer>(single, "PART_ContentHost");
+               Assert.IsTrue(contentHost.ActualHeight < single.ActualHeight - 10, "single-line content host does not fill the box");
+               double hostCenter = contentHost.TransformToAncestor(single).Transform(new Point(0, contentHost.ActualHeight / 2)).Y;
+               Assert.AreEqual(single.ActualHeight / 2, hostCenter, Tolerance, "single-line content host stays centered");
+            }
+         });
+      }
+      [TestMethod]
+      public void MultiLineTextFieldContentHostFillsTheFieldAndPlaceholderMovesToTop()
+      {
+         WpfTestHost.Run(() =>
+         {
+            var multi = new TextField { AcceptsReturn = true, Text = "one\ntwo\nthree", PlaceholderText = "Notes", Height = 160, Width = 240 };
+            using (TestWindow host = TestWindow.Show(multi, 300, 220))
+            {
+               var contentHost = Part<System.Windows.Controls.ScrollViewer>(multi, "PART_ContentHost");
+               Assert.AreEqual(multi.ActualHeight, contentHost.ActualHeight, 2, "multi-line content host fills the field height");
+               Assert.AreEqual(VerticalAlignment.Top, Part<TextBlock>(multi, "Placeholder").VerticalAlignment, "multi-line placeholder sits at the top");
+            }
+            var single = new TextField { Text = "one", PlaceholderText = "Name", Width = 240 };
+            using (TestWindow host = TestWindow.Show(single, 300, 120))
+            {
+               var contentHost = Part<System.Windows.Controls.ScrollViewer>(single, "PART_ContentHost");
+               Assert.AreEqual(VerticalAlignment.Center, contentHost.VerticalAlignment, "single-line content host stays centered");
+               Assert.AreEqual(VerticalAlignment.Center, Part<TextBlock>(single, "Placeholder").VerticalAlignment, "single-line placeholder stays centered");
+            }
+         });
+      }
+      [TestMethod]
       public void NumberBoxPlaceholderAndTextShareOneOrigin()
       {
          WpfTestHost.Run(() =>

@@ -1,4 +1,18 @@
 # Changelog
+## 0.10.0
+### Added
+- Theme files. ThemeDefinition reads a small JSON file with a base mode (Dark, Light or Glass), an optional accent and optional color token overrides. Files are data only and are never loaded as XAML. ThemeDefinition has Parse, TryParse, Load, TryLoad and ToJson.
+- ThemeManager.ApplyTheme(ThemeDefinition), CurrentDefinition, AvailableThemes, RegisterTheme, UnregisterTheme and LoadThemesFromDirectory. A token override writes both the UrbanUI.Color.* and the UrbanUI.Brush.* key, so every control follows.
+- The showcase has a Theme Files page with sample theme files. It replaces the Legacy Themes page.
+- [docs/migration-0.10.md](docs/migration-0.10.md).
+### Changed
+- ThemeChangedEventArgs.Definition carries the applied ThemeDefinition.
+- Invalid JSON in ThemesTool and IconTools now throws FormatException instead of Newtonsoft.Json's JsonReaderException or JsonSerializationException. The file formats and the public members are unchanged.
+- [docs/theming.md](docs/theming.md) documents theme files as the way to add themes at runtime. The JSON themes are in a section marked deprecated.
+### Deprecated
+- ThemesTool and the JSON theme format are obsolete and stay until 1.0. Use ThemeDefinition and ThemeManager.ApplyTheme(ThemeDefinition); see [docs/migration-0.10.md](docs/migration-0.10.md).
+### Removed
+- The Newtonsoft.Json dependency is gone. UrbanUI.WPF has no NuGet dependencies; ThemesTool and IconTools use a small JSON reader inside the library.
 ## 0.9.2
 ### Added
 - `Expander` (`urban:Expander`), a real control that derives from the stock `Expander`, so `IsExpanded`, `Header`, `ExpandDirection` and the `Expanded` and `Collapsed` events keep working. It adds `HeaderBackground`, `HeaderForeground`, `HeaderHoverBackground`, `HeaderPressedBackground`, `ArrowBrush`, `ArrowPosition`, `ContentBackground`, `CornerRadius`, `HeaderPadding`, `ContentPadding`, `IsAnimated` and `AnimationDuration`. Unset values resolve to theme tokens, and the animation follows `ThemeManager.AnimationsEnabled`. Enter and Space toggle it from the header.

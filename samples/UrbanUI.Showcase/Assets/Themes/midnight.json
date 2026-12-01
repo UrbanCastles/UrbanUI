@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "key": "midnight",
+  "name": "Midnight",
+  "details": "Deep blue surfaces with a soft blue accent",
+  "base": "Dark",
+  "accent": "#7AA2FF",
+  "tokens": {
+    "Surface.Window": "#0F1424",
+    "Surface.Layer": "#1B2240",
+    "Text.Primary": "#F2F4FF",
+    "Text.Secondary": "#C9CFEE"
+  }
+}
