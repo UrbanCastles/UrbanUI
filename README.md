@@ -19,6 +19,7 @@ We're constantly evolving to bring you even more stunning designs and enhanced f
 [![.NET](https://img.shields.io/badge/.NET-net462%20%7C%20net6%20%7C%20net8-blue?logo=dotnet)](https://dotnet.microsoft.com/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey?logo=windows)](https://www.microsoft.com/windows/)
 [![Sponsor](https://img.shields.io/github/sponsors/UrbanCastles?label=Sponsor&logo=GitHub&color=ea4aaa)](https://github.com/sponsors/UrbanCastles)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-urbancastle-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/urbancastle)
 
 <img src="docs/images/readme-home-dark.png" alt="The UrbanUI showcase in the Dark theme: navigation pane, the skyline hero and glass cards" width="900">
 
@@ -326,9 +327,10 @@ Visual references only, no code used: [FluentWpfChromes](https://github.com/vbob
 ---
 
 ## Sponsor
-UrbanUI is free and MIT-licensed, and I build it in my spare time. If it saves you time or ends up in something you ship, consider sponsoring it on GitHub. Sponsorships keep new controls, fixes and docs coming.
+UrbanUI is free and MIT-licensed, and I build it in my spare time. If it saves you time or ends up in something you ship, consider sponsoring it on GitHub or buying me a coffee on Ko-fi. Sponsorships keep new controls, fixes and docs coming.
 
 [![Sponsor UrbanUI](https://img.shields.io/badge/Sponsor-UrbanUI-ea4aaa?logo=GitHub-Sponsors&logoColor=white&style=for-the-badge)](https://github.com/sponsors/UrbanCastles)
+[![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white&style=for-the-badge)](https://ko-fi.com/urbancastle)
 
 Starring the repo, reporting bugs and sharing screenshots of what you build also help a lot.
 
