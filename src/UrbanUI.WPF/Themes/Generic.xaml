@@ -8,7 +8,6 @@
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Themes/Tokens.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Themes/Palettes/Dark.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Themes/NativeControls.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/Expander/Expander.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/PathIconer/PathIconer.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/ClipBorder/ClipBorder.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/Marker/HighlightMarker.xaml" />

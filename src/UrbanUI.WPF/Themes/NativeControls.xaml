@@ -655,7 +655,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Expander}">
-                    <Border CornerRadius="{Binding (local:ExpanderAssist.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                    <Border CornerRadius="{TemplateBinding local:ExpanderAssist.CornerRadius}"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
@@ -668,13 +668,32 @@
                                           ContentTemplate="{TemplateBinding HeaderTemplate}"
                                           ContentTemplateSelector="{TemplateBinding HeaderTemplateSelector}"
                                           FocusVisualStyle="{DynamicResource UrbanUI.Style.FocusVisual}"
+                                          Tag="{Binding ExpandDirection, RelativeSource={RelativeSource TemplatedParent}}"
+                                          local:ExpanderAssist.HeaderBackground="{TemplateBinding local:ExpanderAssist.HeaderBackground}"
+                                          local:ExpanderAssist.HeaderForeground="{TemplateBinding local:ExpanderAssist.HeaderForeground}"
+                                          local:ExpanderAssist.HeaderHoverBackground="{TemplateBinding local:ExpanderAssist.HeaderHoverBackground}"
+                                          local:ExpanderAssist.HeaderPressedBackground="{TemplateBinding local:ExpanderAssist.HeaderPressedBackground}"
+                                          local:ExpanderAssist.ArrowBrush="{TemplateBinding local:ExpanderAssist.ArrowBrush}"
+                                          local:ExpanderAssist.ArrowPosition="{TemplateBinding local:ExpanderAssist.ArrowPosition}"
+                                          local:ExpanderAssist.CornerRadius="{TemplateBinding local:ExpanderAssist.CornerRadius}"
+                                          local:ExpanderAssist.HeaderPadding="{TemplateBinding local:ExpanderAssist.HeaderPadding}"
                                           IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
                                 <ToggleButton.Template>
                                     <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                        <Grid>
+                                        <Border x:Name="HeaderFill"
+                                                Background="{TemplateBinding local:ExpanderAssist.HeaderBackground}"
+                                                CornerRadius="{TemplateBinding local:ExpanderAssist.CornerRadius}"/>
+                                        <Border x:Name="HoverFill"
+                                                Visibility="Collapsed"
+                                                Background="{TemplateBinding local:ExpanderAssist.HeaderHoverBackground}"
+                                                CornerRadius="{TemplateBinding local:ExpanderAssist.CornerRadius}"/>
+                                        <Border x:Name="PressedFill"
+                                                Visibility="Collapsed"
+                                                Background="{TemplateBinding local:ExpanderAssist.HeaderPressedBackground}"
+                                                CornerRadius="{TemplateBinding local:ExpanderAssist.CornerRadius}"/>
                                         <Border x:Name="Frame"
-                                                Background="{Binding (local:ExpanderAssist.HeaderBackground), RelativeSource={RelativeSource AncestorType={x:Type Expander}}}"
-                                                CornerRadius="{Binding (local:ExpanderAssist.CornerRadius), RelativeSource={RelativeSource AncestorType={x:Type Expander}}}"
-                                                Padding="{Binding (local:ExpanderAssist.HeaderPadding), RelativeSource={RelativeSource AncestorType={x:Type Expander}}}">
+                                                Padding="{TemplateBinding local:ExpanderAssist.HeaderPadding}">
                                             <DockPanel LastChildFill="True">
                                                 <Path x:Name="Chevron"
                                                       DockPanel.Dock="Right"
@@ -683,39 +702,36 @@
                                                       VerticalAlignment="Center"
                                                       RenderTransformOrigin="0.5,0.5"
                                                       Data="{x:Static themes:UrbanIcons.ChevronDown}"
-                                                      Stroke="{Binding (local:ExpanderAssist.ArrowBrush), RelativeSource={RelativeSource AncestorType={x:Type Expander}}}"
+                                                      Stroke="{TemplateBinding local:ExpanderAssist.ArrowBrush}"
                                                       StrokeThickness="1.4"
-                                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round">
-                                                    <Path.RenderTransform>
-                                                        <RotateTransform Angle="0"/>
-                                                    </Path.RenderTransform>
-                                                </Path>
+                                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
                                                 <ContentPresenter x:Name="HeaderSite"
                                                                   VerticalAlignment="Center"
-                                                                  TextElement.Foreground="{Binding (local:ExpanderAssist.HeaderForeground), RelativeSource={RelativeSource AncestorType={x:Type Expander}}}"
+                                                                  TextElement.Foreground="{TemplateBinding local:ExpanderAssist.HeaderForeground}"
                                                                   RecognizesAccessKey="True"/>
                                             </DockPanel>
                                         </Border>
+                                        </Grid>
                                         <ControlTemplate.Triggers>
-                                            <DataTrigger Binding="{Binding (local:ExpanderAssist.ArrowPosition), RelativeSource={RelativeSource AncestorType={x:Type Expander}}}" Value="Left">
+                                            <Trigger Property="local:ExpanderAssist.ArrowPosition" Value="Left">
                                                 <Setter TargetName="Chevron" Property="DockPanel.Dock" Value="Left"/>
                                                 <Setter TargetName="Chevron" Property="Margin" Value="0,0,8,0"/>
-                                            </DataTrigger>
-                                            <DataTrigger Binding="{Binding ExpandDirection, RelativeSource={RelativeSource AncestorType={x:Type Expander}}}" Value="Up">
+                                            </Trigger>
+                                            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="{x:Static ExpandDirection.Up}">
                                                 <Setter TargetName="Chevron" Property="RenderTransform">
                                                     <Setter.Value>
                                                         <RotateTransform Angle="180"/>
                                                     </Setter.Value>
                                                 </Setter>
                                             </DataTrigger>
-                                            <DataTrigger Binding="{Binding ExpandDirection, RelativeSource={RelativeSource AncestorType={x:Type Expander}}}" Value="Right">
+                                            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="{x:Static ExpandDirection.Right}">
                                                 <Setter TargetName="Chevron" Property="RenderTransform">
                                                     <Setter.Value>
                                                         <RotateTransform Angle="-90"/>
                                                     </Setter.Value>
                                                 </Setter>
                                             </DataTrigger>
-                                            <DataTrigger Binding="{Binding ExpandDirection, RelativeSource={RelativeSource AncestorType={x:Type Expander}}}" Value="Left">
+                                            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="{x:Static ExpandDirection.Left}">
                                                 <Setter TargetName="Chevron" Property="RenderTransform">
                                                     <Setter.Value>
                                                         <RotateTransform Angle="90"/>
@@ -723,10 +739,13 @@
                                                 </Setter>
                                             </DataTrigger>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Frame" Property="Background" Value="{Binding (local:ExpanderAssist.HeaderHoverBackground), RelativeSource={RelativeSource AncestorType={x:Type Expander}}}"/>
+                                                <Setter TargetName="HeaderFill" Property="Visibility" Value="Collapsed"/>
+                                                <Setter TargetName="HoverFill" Property="Visibility" Value="Visible"/>
                                             </Trigger>
                                             <Trigger Property="IsPressed" Value="True">
-                                                <Setter TargetName="Frame" Property="Background" Value="{Binding (local:ExpanderAssist.HeaderPressedBackground), RelativeSource={RelativeSource AncestorType={x:Type Expander}}}"/>
+                                                <Setter TargetName="HeaderFill" Property="Visibility" Value="Collapsed"/>
+                                                <Setter TargetName="HoverFill" Property="Visibility" Value="Collapsed"/>
+                                                <Setter TargetName="PressedFill" Property="Visibility" Value="Visible"/>
                                             </Trigger>
                                             <Trigger Property="IsChecked" Value="True">
                                                 <Setter TargetName="Chevron" Property="Data" Value="{x:Static themes:UrbanIcons.ChevronUp}"/>
@@ -742,8 +761,8 @@
                             <Border x:Name="PART_ExpandHost"
                                     Visibility="Collapsed"
                                     ClipToBounds="True"
-                                    Background="{Binding (local:ExpanderAssist.ContentBackground), RelativeSource={RelativeSource TemplatedParent}}"
-                                    Padding="{Binding (local:ExpanderAssist.ContentPadding), RelativeSource={RelativeSource TemplatedParent}}">
+                                    Background="{TemplateBinding local:ExpanderAssist.ContentBackground}"
+                                    Padding="{TemplateBinding local:ExpanderAssist.ContentPadding}">
                                 <ContentPresenter x:Name="PART_ExpandSite"
                                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                                   VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
@@ -771,4 +790,6 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <!-- The default style of UrbanUI.WPF.Controls.Expander shares the keyed template above. -->
+    <Style TargetType="{x:Type local:Expander}" BasedOn="{StaticResource UrbanUI.Style.Expander}"/>
 </ResourceDictionary>
