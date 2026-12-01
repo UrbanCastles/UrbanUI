@@ -51,8 +51,8 @@
                     </urban:SettingsCard>
                     <urban:SettingsCard Header="Colors" Description="HeaderBackground, HeaderHoverBackground, ArrowBrush and ContentBackground" Margin="0,0,0,4">
                         <StackPanel Orientation="Horizontal">
-                            <urban:Button Content="Blue" ButtonAppearance="Secondary" Margin="0,0,8,0" Click="OnBlueColors"/>
-                            <urban:Button Content="Green" ButtonAppearance="Secondary" Margin="0,0,8,0" Click="OnGreenColors"/>
+                            <urban:Button Content="Ocean" ButtonAppearance="Secondary" Margin="0,0,8,0" Click="OnBlueColors"/>
+                            <urban:Button Content="Forest" ButtonAppearance="Secondary" Margin="0,0,8,0" Click="OnGreenColors"/>
                             <urban:Button Content="Reset" ButtonAppearance="Secondary" Click="OnResetColors"/>
                         </StackPanel>
                     </urban:SettingsCard>
