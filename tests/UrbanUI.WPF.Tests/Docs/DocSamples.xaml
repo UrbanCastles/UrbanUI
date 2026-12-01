@@ -85,6 +85,11 @@
         <StackPanel x:Name="Sample_CollapsibleStackPane" HorizontalAlignment="Left">
             <urban:CollapsibleStackPane Text="Advanced options" IsExpanded="False" Width="320"/>
         </StackPanel>
+        <StackPanel x:Name="Sample_Expander" HorizontalAlignment="Left">
+            <urban:Expander Header="Advanced options" IsExpanded="True" Width="320">
+                <TextBlock Text="Content of the section." TextWrapping="Wrap"/>
+            </urban:Expander>
+        </StackPanel>
         <StackPanel x:Name="Sample_CommandPalette" HorizontalAlignment="Left">
             <urban:CommandPalette ItemsSource="{Binding Commands}"
                                   IsOpen="{Binding IsPaletteOpen}"
