@@ -38,7 +38,8 @@
         </Grid>
     </ControlTemplate>
     <Style x:Key="Weather.WeatherGaugeStyle" TargetType="{x:Type local:WeatherGauge}">
-        <Setter Property="TrackBrush" Value="{DynamicResource UrbanUI.Brush.Control.Fill}"/>
+        <!-- Use Control.Stroke for a subtle track that works in both themes -->
+        <Setter Property="TrackBrush" Value="{DynamicResource UrbanUI.Brush.Control.Stroke}"/>
         <Setter Property="ValueBrush" Value="{DynamicResource UrbanUI.Brush.Accent}"/>
         <Setter Property="Template" Value="{StaticResource Weather.WeatherGaugeTemplate}"/>
     </Style>

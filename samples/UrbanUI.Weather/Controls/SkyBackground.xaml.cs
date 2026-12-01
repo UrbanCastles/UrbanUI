@@ -28,6 +28,10 @@ namespace UrbanUI.Weather.Controls
             DependencyProperty.Register(nameof(AnimationsEnabled), typeof(bool), typeof(SkyBackground),
                 new PropertyMetadata(true, OnAnimationsEnabledChanged));
 
+        public static readonly DependencyProperty IsLightThemeProperty =
+            DependencyProperty.Register(nameof(IsLightTheme), typeof(bool), typeof(SkyBackground),
+                new PropertyMetadata(false, OnThemeChanged));
+
         public string Condition
         {
             get => (string)GetValue(ConditionProperty);
@@ -44,6 +48,12 @@ namespace UrbanUI.Weather.Controls
         {
             get => (bool)GetValue(AnimationsEnabledProperty);
             set => SetValue(AnimationsEnabledProperty, value);
+        }
+
+        public bool IsLightTheme
+        {
+            get => (bool)GetValue(IsLightThemeProperty);
+            set => SetValue(IsLightThemeProperty, value);
         }
 
         public SkyBackground()
@@ -92,9 +102,18 @@ namespace UrbanUI.Weather.Controls
             }
         }
 
+        private static void OnThemeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (d is SkyBackground sky)
+            {
+                sky.UpdateSkyGradient();
+                sky.UpdateParticles();
+            }
+        }
+
         private void UpdateSkyGradient()
         {
-            var (top, bottom) = GetGradientColors(Condition, TimeOfDay);
+            var (top, bottom) = GetGradientColors(Condition, TimeOfDay, IsLightTheme);
             
             var topAnim = new ColorAnimation
             {
@@ -114,10 +133,30 @@ namespace UrbanUI.Weather.Controls
             BottomStop.BeginAnimation(GradientStop.ColorProperty, bottomAnim);
         }
 
-        private (Color top, Color bottom) GetGradientColors(string condition, string timeOfDay)
+        private static (Color top, Color bottom) GetGradientColors(string condition, string timeOfDay, bool isLightTheme)
         {
             bool isNight = timeOfDay == "Night";
 
+            // Light theme uses lighter, more pastel sky colors
+            if (isLightTheme)
+            {
+                return condition switch
+                {
+                    "Clear" when isNight => (Color.FromRgb(100, 120, 180), Color.FromRgb(140, 160, 200)),
+                    "Clear" => (Color.FromRgb(135, 206, 250), Color.FromRgb(200, 230, 255)),
+                    "Cloudy" when isNight => (Color.FromRgb(120, 140, 160), Color.FromRgb(160, 175, 190)),
+                    "Cloudy" => (Color.FromRgb(180, 200, 220), Color.FromRgb(210, 220, 235)),
+                    "Rain" when isNight => (Color.FromRgb(100, 115, 135), Color.FromRgb(140, 155, 175)),
+                    "Rain" => (Color.FromRgb(160, 180, 200), Color.FromRgb(190, 205, 220)),
+                    "Snow" when isNight => (Color.FromRgb(140, 155, 175), Color.FromRgb(170, 185, 200)),
+                    "Snow" => (Color.FromRgb(220, 230, 245), Color.FromRgb(240, 245, 255)),
+                    "Storm" when isNight => (Color.FromRgb(80, 95, 115), Color.FromRgb(110, 125, 145)),
+                    "Storm" => (Color.FromRgb(140, 155, 175), Color.FromRgb(170, 185, 200)),
+                    _ => (Color.FromRgb(135, 206, 250), Color.FromRgb(200, 230, 255))
+                };
+            }
+
+            // Dark/Glass theme uses the original darker sky colors
             return condition switch
             {
                 "Clear" when isNight => (Color.FromRgb(15, 27, 76), Color.FromRgb(26, 35, 126)),
@@ -189,6 +228,17 @@ namespace UrbanUI.Weather.Controls
 
         private Brush CreateCloudBrush()
         {
+            // In light theme, use darker clouds for contrast; in dark theme, use white clouds
+            var cloudColor = IsLightTheme
+                ? Color.FromArgb(140, 100, 100, 110) // Darker gray-blue clouds for light theme
+                : Color.FromArgb(180, 255, 255, 255); // White clouds for dark theme
+            var cloudEdge = IsLightTheme
+                ? Color.FromArgb(60, 100, 100, 110)
+                : Color.FromArgb(80, 255, 255, 255);
+            var cloudFade = IsLightTheme
+                ? Color.FromArgb(0, 100, 100, 110)
+                : Color.FromArgb(0, 255, 255, 255);
+
             var brush = new RadialGradientBrush
             {
                 GradientOrigin = new Point(0.5, 0.5),
@@ -196,9 +246,9 @@ namespace UrbanUI.Weather.Controls
                 RadiusX = 0.5,
                 RadiusY = 0.5
             };
-            brush.GradientStops.Add(new GradientStop(Color.FromArgb(180, 255, 255, 255), 0.0));
-            brush.GradientStops.Add(new GradientStop(Color.FromArgb(80, 255, 255, 255), 0.6));
-            brush.GradientStops.Add(new GradientStop(Color.FromArgb(0, 255, 255, 255), 1.0));
+            brush.GradientStops.Add(new GradientStop(cloudColor, 0.0));
+            brush.GradientStops.Add(new GradientStop(cloudEdge, 0.6));
+            brush.GradientStops.Add(new GradientStop(cloudFade, 1.0));
             brush.Freeze();
             return brush;
         }

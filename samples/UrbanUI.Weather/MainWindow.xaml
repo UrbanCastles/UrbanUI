@@ -12,9 +12,10 @@
                    BackdropTintOpacity="0.18"
                    TitleBarStyle="Immersive">
     <urban:UrbanWindow.Resources>
-        <!-- Translucent frosted surface for cards -->
-        <SolidColorBrush x:Key="Weather.Brush.FrostedSurface" Color="#20FFFFFF"/>
-        <SolidColorBrush x:Key="Weather.Brush.FrostedPane" Color="#30000000"/>
+        <!-- Theme-aware translucent frosted surface for cards (uses Surface.Layer with alpha) -->
+        <SolidColorBrush x:Key="Weather.Brush.FrostedSurface" Color="{DynamicResource UrbanUI.Color.Surface.Layer}"/>
+        <!-- Theme-aware translucent pane (uses Surface.Pane with alpha for dark, opaque for light) -->
+        <SolidColorBrush x:Key="Weather.Brush.FrostedPane" Color="{DynamicResource UrbanUI.Color.Surface.Pane}"/>
     </urban:UrbanWindow.Resources>
     
     <Grid x:Name="RootGrid">

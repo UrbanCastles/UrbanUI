@@ -3,14 +3,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
              xmlns:wx="clr-namespace:UrbanUI.Weather.Controls">
-    <UserControl.Resources>
-        <SolidColorBrush x:Key="FrostedCardBg" Color="#28FFFFFF"/>
-        <SolidColorBrush x:Key="FrostedItemBg" Color="#18FFFFFF"/>
-    </UserControl.Resources>
     
-    <!-- Translucent frosted glass card for hourly forecast -->
+    <!-- Theme-aware translucent card for hourly forecast -->
     <Border Height="130" Margin="20,12,20,0"
-            Background="{StaticResource FrostedCardBg}"
+            Background="{DynamicResource UrbanUI.Brush.Surface.Layer}"
             BorderBrush="{DynamicResource UrbanUI.Brush.Control.Stroke}"
             BorderThickness="1"
             CornerRadius="{DynamicResource UrbanUI.CornerRadius.Overlay}"
@@ -19,7 +15,7 @@
             <wx:HourlyStrip.ItemTemplate>
                 <DataTemplate>
                     <Border Width="56" Padding="8"
-                            Background="{StaticResource FrostedItemBg}"
+                            Background="{DynamicResource UrbanUI.Brush.Surface.LayerAlt}"
                             CornerRadius="{DynamicResource UrbanUI.CornerRadius.Control}">
                         <StackPanel>
                             <TextBlock Text="{Binding Hour}" 

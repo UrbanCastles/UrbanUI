@@ -3,7 +3,7 @@
                     xmlns:local="clr-namespace:UrbanUI.Weather.Controls">
     <ControlTemplate x:Key="Weather.TemperatureRangeBarTemplate" TargetType="{x:Type local:TemperatureRangeBar}">
         <Grid Height="{TemplateBinding BarHeight}" VerticalAlignment="Center">
-            <!-- Track (full width, cold color) -->
+            <!-- Track (full width, uses Control.Stroke for subtle contrast) -->
             <Border x:Name="PART_Track"
                     Background="{TemplateBinding TrackBrush}"
                     CornerRadius="{TemplateBinding CornerRadius}"
@@ -22,12 +22,13 @@
         </Grid>
     </ControlTemplate>
     <Style x:Key="Weather.TemperatureRangeBarStyle" TargetType="{x:Type local:TemperatureRangeBar}">
-        <Setter Property="TrackBrush" Value="{DynamicResource UrbanUI.Brush.Control.Fill}"/>
+        <!-- Use Control.Stroke for a subtle track visible in both themes -->
+        <Setter Property="TrackBrush" Value="{DynamicResource UrbanUI.Brush.Control.Stroke}"/>
         <Setter Property="RangeBrush">
             <Setter.Value>
                 <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
-                    <GradientStop Color="{DynamicResource Weather.Color.Temperature.Cold}" Offset="0"/>
-                    <GradientStop Color="{DynamicResource Weather.Color.Temperature.Warm}" Offset="1"/>
+                    <GradientStop Color="#5DA3D9" Offset="0"/>
+                    <GradientStop Color="#F5A623" Offset="1"/>
                 </LinearGradientBrush>
             </Setter.Value>
         </Setter>

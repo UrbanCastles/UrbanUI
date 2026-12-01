@@ -3,13 +3,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
              xmlns:wx="clr-namespace:UrbanUI.Weather.Controls">
-    <UserControl.Resources>
-        <SolidColorBrush x:Key="FrostedCardBg" Color="#28FFFFFF"/>
-    </UserControl.Resources>
     
-    <!-- Translucent frosted glass card for 10-day forecast -->
+    <!-- Theme-aware translucent card for 10-day forecast -->
     <Border Margin="20,12,20,0"
-            Background="{StaticResource FrostedCardBg}"
+            Background="{DynamicResource UrbanUI.Brush.Surface.Layer}"
             BorderBrush="{DynamicResource UrbanUI.Brush.Control.Stroke}"
             BorderThickness="1"
             CornerRadius="{DynamicResource UrbanUI.CornerRadius.Overlay}"

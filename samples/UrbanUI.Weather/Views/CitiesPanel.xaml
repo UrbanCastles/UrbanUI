@@ -4,10 +4,6 @@
              xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
              xmlns:wx="clr-namespace:UrbanUI.Weather.Helpers"
              Background="Transparent">
-    <UserControl.Resources>
-        <SolidColorBrush x:Key="FrostedItemBg" Color="#18FFFFFF"/>
-        <SolidColorBrush x:Key="FrostedItemHoverBg" Color="#28FFFFFF"/>
-    </UserControl.Resources>
     
     <Grid>
         <Grid.RowDefinitions>
@@ -68,14 +64,14 @@
                         <Border x:Name="CityItemBorder"
                                 Margin="8,4"
                                 Padding="12,10"
-                                Background="{StaticResource FrostedItemBg}"
+                                Background="{DynamicResource UrbanUI.Brush.Surface.Layer}"
                                 CornerRadius="{DynamicResource UrbanUI.CornerRadius.Control}"
                                 Cursor="Hand">
                             <Border.Style>
                                 <Style TargetType="Border">
                                     <Style.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="Background" Value="{StaticResource FrostedItemHoverBg}"/>
+                                            <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Surface.LayerAlt}"/>
                                         </Trigger>
                                     </Style.Triggers>
                                 </Style>
@@ -92,7 +88,7 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 
-                                <!-- Weather icon as city avatar -->
+                                <!-- Weather icon as city avatar - uses accent color -->
                                 <Border Grid.Column="0"
                                         Width="36" Height="36"
                                         CornerRadius="18"
