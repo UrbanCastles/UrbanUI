@@ -57,6 +57,7 @@ namespace UrbanUI.Showcase.Pages
          TitleBarPicker.SelectedColorChanged += (s, e) => ApplyToPlaygrounds();
          OpenTabbed.Click += (s, e) => new TabbedSampleWindow().Show();
          OpenImmersive.Click += (s, e) => CreateImmersiveWindow().Show();
+         OpenImmersiveGlass.Click += (s, e) => new ImmersiveGlassSampleWindow().Show();
          OpenPlayground.Click += (s, e) => CreatePlaygroundWindow().Show();
          bool windowsDraws = Environment.OSVersion.Version >= new Version(10, 0, 22000);
          BorderInfo.Message = windowsDraws

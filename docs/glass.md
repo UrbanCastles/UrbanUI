@@ -186,6 +186,9 @@ fxc /T ps_2_0 /E main /O3 /Fo LiquidGlass.ps LiquidGlass.hlsl
 ## 6. The Glass preset
 `UrbanThemeMode.Glass` is a palette for a whole app drawn on an `AcrylicBlur` window. It is the dark palette with translucent surfaces: layers, control fills and strokes are white at low alpha, dividers are 1 px lines at about 12% white, and secondary text is 78% white. Apply it like any other mode with `ThemeManager.ApplyTheme(UrbanThemeMode.Glass)`, or set `Theme="Glass"` on the `ControlsDictionary`.
 The window side is the style `UrbanUI.Style.GlassWindow`. It sets `Backdrop` to `AcrylicBlur`, `BackdropTintOpacity` to 0.4, a 1 px `BorderBrush` from `UrbanUI.Brush.Glass.Stroke` (about 20% white) and round corners. It also sets `BackdropTintEnd` to `UrbanUI.Brush.Glass.TintEnd`.
+
+The GlassWindow style works with `TitleBarStyle="Immersive"` for a full-bleed glass window where content runs under a transparent title row. The blur shows through behind the title bar, with only the icon, title and caption buttons drawn over it. Bind `TitleBarInset` to keep content below the title row. See [Immersive with glass](urbanwindow.md#immersive-with-glass) for the pattern and the Window Styles page in the Showcase for a sample.
+
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `BackdropTintEnd` | `Brush` | `null` | When set, the tint runs diagonally from `BackdropTint` at the top left to this brush at the bottom right. The start is drawn at 60% of its alpha, so the corner is lighter and more see-through. Only solid color brushes are used. |

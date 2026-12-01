@@ -167,7 +167,7 @@ Corners apply on Windows 11; Windows 10 windows stay square.
 | Value | Description |
 |---|---|
 | `Standard` | The title bar is a row of its own above the content (the default) |
-| `Immersive` | Content and `Background` start at the top edge under a transparent title row. Only the icon, title, `TitleBarContent` and caption buttons are drawn over it. Empty title bar space moves the window; mark clickable content there with `WindowChrome.IsHitTestVisibleInChrome` |
+| `Immersive` | Content and `Background` start at the top edge under a transparent title row. Only the icon, title, `TitleBarContent` and caption buttons are drawn over it. Empty title bar space moves the window; mark clickable content there with `WindowChrome.IsHitTestVisibleInChrome`. Works with any backdrop including `AcrylicBlur` and the `GlassWindow` style |
 | `Tabs` | Like `Immersive` with the icon, title and `TitleBarContent` hidden, for a `TabView` with `UrbanUI.Style.TitleBarTabView`. `UrbanUI.Style.TabbedWindow` sets it with a 40 px title row and Mica Alt |
 
 ## WindowShadowMode
