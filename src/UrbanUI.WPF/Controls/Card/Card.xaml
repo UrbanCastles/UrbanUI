@@ -105,6 +105,14 @@
 
     <Style x:Key="UrbanUI.WPF.CardDefaultStyle" TargetType="{x:Type local:Card}">
         <Setter Property="Template" Value="{StaticResource CardControlTemplateStyle}"/>
+        <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Surface.Layer}"/>
+        <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+        <Setter Property="MouseHoverBackground" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Hover}"/>
+        <Setter Property="MouseHoverForeground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+        <Setter Property="PressedBackground" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Pressed}"/>
+        <Setter Property="PressedForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}"/>
+        <Setter Property="DisabledBackground" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Disabled}"/>
+        <Setter Property="DisabledForeground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}"/>
     </Style>
 
     <Style BasedOn="{StaticResource UrbanUI.WPF.CardDefaultStyle}" TargetType="{x:Type local:Card}"/>

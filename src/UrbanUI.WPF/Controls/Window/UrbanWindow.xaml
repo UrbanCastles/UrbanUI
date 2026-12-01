@@ -101,6 +101,7 @@
         <Setter Property="WindowStyle" Value="SingleBorderWindow" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Linear" />
         <Setter Property="RenderOptions.EdgeMode" Value="Unspecified" />
+        <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Surface.Window}" />
         <Setter Property="UseLayoutRounding" Value="True" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template" Value="{StaticResource UrbanUI.WPF.WindowStyle}"/>

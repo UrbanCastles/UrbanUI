@@ -137,6 +137,23 @@ namespace UrbanUI.WPF.Tests.Windowing
          Assert.AreEqual(WindowBackdropType.Mica, result.Actual);
       }
 
+      [DataTestMethod]
+      [DataRow("SystemBackdrop", "38=1")]
+      [DataRow("LegacyMica", "1029=0")]
+      [DataRow("AccentBlur", "accent:0")]
+      public void ReleaseSendsTheResetOfThePreviousMechanism(string previous, string expected)
+      {
+         var api = new FakeDwmApi();
+         BackdropApplier.Release(Hwnd, (BackdropMechanism)Enum.Parse(typeof(BackdropMechanism), previous), api);
+         CollectionAssert.AreEqual(new[] { expected }, api.Calls);
+      }
+      [TestMethod]
+      public void ReleaseWithoutAPreviousMechanismMakesNoCalls()
+      {
+         var api = new FakeDwmApi();
+         BackdropApplier.Release(Hwnd, BackdropMechanism.None, api);
+         Assert.AreEqual(0, api.Calls.Count);
+      }
       [TestMethod]
       public void AcrylicBlurMakesOneAccentCallWithItsColor()
       {

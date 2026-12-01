@@ -41,7 +41,7 @@ The slide distance is half the host's height (or width), so it looks the same in
 
 ## SlideUpGrid
 
-A `UserControl` that implements the legacy `ITheme` interface (`SetThemeUI`, `GetTheme`; the theme does not change its look). A second constructor, `SlideUpGrid(Theme theme)`, takes a legacy theme.
+A `UserControl` that slides its content in. The theme does not change its look.
 
 ### Properties
 

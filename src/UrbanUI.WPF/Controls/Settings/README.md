@@ -34,7 +34,7 @@ The dictionary has no picture of its own; every image in these docs shows contro
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <urban:ControlsDictionary Theme="System" Accent="#0067C0" StyleNativeControls="True" SyncLegacyControls="True"/>
+                <urban:ControlsDictionary Theme="System" Accent="#0067C0" StyleNativeControls="True"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
@@ -72,10 +72,9 @@ A `ResourceDictionary`. Setting `Theme` or `Accent` in XAML applies at once; `Th
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `Theme` | `UrbanThemeMode` | `Dark` | `Dark`, `Light`, `HighContrast` or `System` |
+| `Theme` | `UrbanThemeMode` | `Dark` | `Dark`, `Light`, `Glass`, `HighContrast` or `System` |
 | `Accent` | `Color` | `#1AA84E` | Accent color. The alpha channel is ignored |
 | `StyleNativeControls` | `bool` | `false` | Applies UrbanUI styles to stock WPF controls (see [docs/native-controls.md](../../../../docs/native-controls.md)) |
-| `SyncLegacyControls` | `bool` | `false` | Pushes the palette to every window as a legacy `Theme`, so the original controls follow the token theme |
 
 ### Events
 

@@ -9,10 +9,8 @@ namespace UrbanUI.WPF.Controls
    /// <summary>
    /// Interaction logic for Jumbotron.xaml
    /// </summary>
-   public partial class Jumbotron : UserControl, ITheme
+   public partial class Jumbotron : UserControl
    {
-      private Theme _theme = new Theme();
-
       #region Dependency Properties
 
       #region DP: ImageSource
@@ -206,37 +204,16 @@ namespace UrbanUI.WPF.Controls
       public Jumbotron()
       {
          InitializeComponent();
+
+         SetResourceReference(ForegroundProperty, UrbanResourceKeys.TextPrimaryBrush);
+         SetResourceReference(ButtonBackgroundProperty, UrbanResourceKeys.SurfacePaneBrush);
+         SetResourceReference(ButtonForegroundProperty, UrbanResourceKeys.TextSecondaryBrush);
+         SetResourceReference(ButtonPressedBackgroundProperty, UrbanResourceKeys.AccentSubtleBrush);
+         SetResourceReference(ButtonPressedForegroundProperty, UrbanResourceKeys.AccentTextBrush);
+         SetResourceReference(ButtonHighlightBackgroundProperty, UrbanResourceKeys.ControlFillHoverBrush);
+         SetResourceReference(ButtonHighlightForegroundProperty, UrbanResourceKeys.TextPrimaryBrush);
       }
 
-      public Jumbotron(Theme theme)
-      {
-         InitializeComponent();
-
-         if(theme != null)
-         {
-            SetThemeUI(theme, true);
-         }
-      }
-
-      public void SetThemeUI(Theme theme, bool UpdateContentThemes = false)
-      {
-         _theme = theme;
-         this.Foreground = theme.ThemeForeground;
-
-         var themeMenuBackground = theme.MenuBackground.Clone();
-         themeMenuBackground.Opacity = 0.6;
-         this.ButtonBackground = themeMenuBackground;
-         this.ButtonForeground = theme.MenuForeground;
-         this.ButtonPressedBackground = theme.MenuFocusBackground;
-         this.ButtonPressedForeground = theme.MenuFocusForeground;
-         this.ButtonHighlightBackground = theme.MenuHighlightBackground;
-         this.ButtonHighlightForeground = theme.MenuHighlightForeground;
-      }
-
-      public Theme GetTheme()
-      {
-         return _theme;
-      }
 
       private void mainButton_Click(object sender, RoutedEventArgs e)
       {

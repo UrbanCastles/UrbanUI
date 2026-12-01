@@ -12,10 +12,8 @@ namespace UrbanUI.WPF.Controls
    /// <summary>
    /// Interaction logic for SideBarMenuItem.xaml
    /// </summary>
-   public partial class SideBarMenuItem : UserControl, ITheme
+   public partial class SideBarMenuItem : UserControl
    {
-      private Theme _theme;
-
       #region Custom Properties
       private bool IsMouseEntered { get; set; } = false;
       public bool IsSubMenuItem { get; set; } = false;
@@ -482,13 +480,18 @@ namespace UrbanUI.WPF.Controls
       public SideBarMenuItem()
       {
          InitializeComponent();
+
+         SetResourceReference(ItemBackgroundProperty, UrbanResourceKeys.SurfacePaneBrush);
+         SetResourceReference(MouseHighlightColorProperty, UrbanResourceKeys.ControlFillHoverBrush);
+         SetResourceReference(FocusMarkerColorProperty, UrbanResourceKeys.AccentBrush);
+         SetResourceReference(IconColorProperty, UrbanResourceKeys.TextSecondaryBrush);
+         SetResourceReference(FocusIconColorProperty, UrbanResourceKeys.AccentTextBrush);
+         SetResourceReference(IconHighlightColorProperty, UrbanResourceKeys.TextPrimaryBrush);
+         SetResourceReference(TextForegroundProperty, UrbanResourceKeys.TextSecondaryBrush);
+         SetResourceReference(FocusTextColorProperty, UrbanResourceKeys.AccentTextBrush);
+         SetResourceReference(TextHighlightColorProperty, UrbanResourceKeys.TextPrimaryBrush);
       }
 
-      public SideBarMenuItem(Theme theme)
-      {
-         InitializeComponent();
-         SetThemeUI(theme, true);
-      }
 
 
 
@@ -596,28 +599,5 @@ namespace UrbanUI.WPF.Controls
       }
       #endregion Default Events
 
-
-
-      public void SetThemeUI(Theme theme, bool UpdateContentThemes = false)
-      {
-         _theme = theme;
-         if(theme != null)
-         {
-            ItemBackground = theme?.MenuBackground;
-            MouseHighlightColor = theme?.MenuHighlightBackground;
-            FocusMarkerColor = theme?.MenuFocusMarkerColor;
-            IconColor = theme?.MenuForeground;
-            FocusIconColor = theme?.MenuFocusIconColor;
-            IconHighlightColor = theme?.ThemeForeground;
-            TextForeground = theme?.MenuForeground;
-            FocusTextColor = theme?.MenuFocusForeground;
-            TextHighlightColor = theme?.MenuHighlightForeground;
-         }
-      }
-
-      public Theme GetTheme()
-      {
-         return _theme;
-      }
    }
 }

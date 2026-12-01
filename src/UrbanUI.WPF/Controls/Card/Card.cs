@@ -6,7 +6,7 @@ using UrbanUI.WPF.Themes;
 namespace UrbanUI.WPF.Controls
 {
    [TemplatePart(Name = "PART_mainBorderButton", Type = typeof(Button))]
-   public partial class Card : Control, ITheme
+   public partial class Card : Control
    {
 
       #region Dependency Properties
@@ -270,8 +270,6 @@ namespace UrbanUI.WPF.Controls
 
       #endregion Routing Events
 
-      private Theme _theme;
-
       private Button _mainBorderButton;
 
       public Card()
@@ -293,39 +291,8 @@ namespace UrbanUI.WPF.Controls
             {
                this.RaiseClickEvent();
             };
-
-            if (_theme == null)
-            {
-               _theme = Defaults.getDefaultThemeSetups();
-            }
-            SetThemeUI(_theme);
          }
       }
       #endregion On Apply Template
-
-
-      #region Set Theme UIs
-      public Theme GetTheme()
-      {
-         return _theme;
-      }
-
-      public void SetThemeUI(Theme theme, bool UpdateContentThemes = false)
-      {
-         _theme = theme;
-
-         Background = theme.ItemBackground;
-         MouseHoverBackground = theme.ItemHighlightBackground;
-         MouseHoverForeground = theme.ItemHighlightForeground;
-         PressedBackground = theme.ItemFocusBackground;
-
-         Foreground = theme.ItemForeground;
-
-         DisabledBackground = theme.DisabledBackground;
-         DisabledForeground = theme.DisabledForeground;
-
-         PressedForeground = theme.ItemFocusForeground;
-      }
-      #endregion Set Theme UIs
    }
 }

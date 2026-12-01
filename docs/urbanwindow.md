@@ -247,7 +247,7 @@ Each window reads its own DPI and follows it when it moves between monitors. A m
 
 ## Theme
 
-The window follows the token theme: its default `Background` is `UrbanUI.Brush.Surface.Window`, the title and caption glyphs use `UrbanUI.Brush.Text.Primary`, and the close button turns `UrbanUI.Brush.Caption.CloseHover` under the pointer. A `Background` set on the window itself wins over the theme. With `SyncLegacyControls="True"`, the window also receives the legacy `Theme` built from the palette. See [theming.md](theming.md).
+The window follows the token theme: its default `Background` is `UrbanUI.Brush.Surface.Window`, the title and caption glyphs use `UrbanUI.Brush.Text.Primary`, and the close button turns `UrbanUI.Brush.Caption.CloseHover` under the pointer. A `Background` set on the window itself wins over the theme. The window follows `ThemeManager.ApplyTheme(...)` while it is open, with no flag to set. See [theming.md](theming.md).
 
 ## Related guides
 

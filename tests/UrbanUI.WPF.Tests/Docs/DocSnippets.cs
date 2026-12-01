@@ -102,18 +102,6 @@ namespace UrbanUI.WPF.Tests.Docs.Snippets.Glass
       }
    }
 }
-namespace UrbanUI.WPF.Tests.Docs.Snippets.Migration
-{
-   internal sealed class MigrationHost
-   {
-      #region doc: docs/migration-0.8.md #1
-      private void ApplyLegacy(Theme theme)
-      {
-          ThemeChanger.ChangeThemeOfPages(theme);
-      }
-      #endregion
-   }
-}
 namespace UrbanUI.WPF.Tests.Docs.Snippets.Theming
 {
    #region doc: docs/theming.md #4
@@ -289,22 +277,6 @@ namespace UrbanUI.WPF.Tests.Docs.Snippets.CardDocs
       #endregion
    }
 }
-// The CollapsibleStackPane snippet documents the deprecated control until it is removed in 1.0.
-#pragma warning disable CS0618
-namespace UrbanUI.WPF.Tests.Docs.Snippets.CollapsibleStackPaneDocs
-{
-   internal sealed class CollapsibleStackPaneHost
-   {
-      private readonly CollapsibleStackPane ReportsPane = new CollapsibleStackPane();
-      #region doc: src/UrbanUI.WPF/Controls/CollapsibleStackPane/README.md #1
-      private void ApplyTheme(Theme theme)
-      {
-          ReportsPane.SetThemeUI(theme, true);
-      }
-      #endregion
-   }
-}
-#pragma warning restore CS0618
 namespace UrbanUI.WPF.Tests.Docs.Snippets.ExpanderDocs
 {
    internal sealed class ExpanderHost

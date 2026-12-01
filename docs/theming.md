@@ -1,6 +1,6 @@
 # Theming
 
-UrbanUI themes are built from tokens: named colors, brushes, sizes and durations that every control template reads with `DynamicResource`. Switching the theme swaps the palette behind those names, so the whole UI changes at once without restyling anything.
+UrbanUI themes are built from tokens: named colors, brushes, sizes and durations that every control template reads with `DynamicResource`. Switching the theme swaps the palette behind those names, so the whole UI changes at once without restyling anything. Windows and controls that are already open update on the spot, and ones created later start in the current theme. This includes the `UrbanWindow` title, caption buttons and background.
 
 ## Modes and accent
 
@@ -17,6 +17,7 @@ ThemeManager.ApplyTheme(UrbanThemeMode.System);
 |---|---|
 | `Dark` | The dark palette (the default) |
 | `Light` | The light palette |
+| `Glass` | The translucent palette for windows with the acrylic blur backdrop ([glass.md](glass.md)) |
 | `HighContrast` | Colors from the Windows high contrast theme (`SystemColors`) |
 | `System` | Follows the Windows app mode and high contrast setting, and keeps following them while the app runs |
 
@@ -25,13 +26,13 @@ The accent is one color. UrbanUI derives the hover, pressed, subtle and text sha
 | Member | Description |
 |---|---|
 | `ThemeManager.ApplyTheme(mode)` / `ApplyTheme(mode, accent)` | Applies a mode, and optionally an accent |
+| `ThemeManager.ApplyTheme(definition)` | Applies a [theme file](#theme-files): its base mode, accent and token overrides |
 | `ThemeManager.SetAccent(accent)` | Changes the accent and keeps the mode |
 | `ThemeManager.Mode` | The mode requested last |
-| `ThemeManager.ActualMode` | The mode in effect: `Dark`, `Light` or `HighContrast`, never `System` |
+| `ThemeManager.ActualMode` | The mode in effect: `Dark`, `Light`, `Glass` or `HighContrast`, never `System` |
 | `ThemeManager.Accent` | The accent in effect |
 | `ThemeManager.ThemeChanged` | Raised once after each change, with `Mode`, `ActualMode` and `Accent` |
 | `ThemeManager.AnimationsEnabled` | Whether controls animate. Defaults to the Windows animation setting |
-| `ThemeManager.SyncLegacyControls` | Same as `ControlsDictionary.SyncLegacyControls` |
 
 ```csharp
 private void WatchTheme()
@@ -184,55 +185,16 @@ private void ApplyThemeFromFile(string path)
 - `ThemeManager.AvailableThemes` lists the built-in Dark, Light and Glass themes, then the registered ones.
 - `ThemeManager.RegisterTheme(definition)` adds a theme, replacing one with the same key. `UnregisterTheme(key)` removes it.
 - `ThemeManager.LoadThemesFromDirectory(folder)` registers every `*.json` file in a folder, for example a per-user themes folder, and returns the ones it loaded. A file that cannot be read or is invalid is skipped with a warning.
-- `ThemeManager.CurrentDefinition` is the applied definition, or `null` after a plain `ApplyTheme(mode)`, `SetAccent` or `ApplyLegacyTheme`. `ThemeChangedEventArgs.Definition` carries the same value.
+- `ThemeManager.CurrentDefinition` is the applied definition, or `null` after a plain `ApplyTheme(mode)` or `SetAccent`. `ThemeChangedEventArgs.Definition` carries the same value.
 - `definition.ToJson()` writes a definition back out, and `ThemeDefinition.Parse` and `TryParse` read JSON text.
 To remember the user's choice, store the theme `Key` in your own settings and apply the matching entry of `AvailableThemes` at start-up. In the showcase, the Theme Files page shows cards built from `AvailableThemes`.
 In code you write yourself, merge a `ResourceDictionary` after `ControlsDictionary` as described under [Override a few tokens](#override-a-few-tokens). A theme file is the runtime equivalent for themes that come from users.
-## Deprecated: legacy themes and `ThemesTool`
-The original UrbanUI controls (`Card`, `Jumbotron`, `Menu`, `MenuItem`, `SideBarMenuItem`, `CollapsibleStackPane` (deprecated, use `Expander`), `UrbanWindow`'s chrome) predate tokens. They take a `Theme` object through the `ITheme` interface (`SetThemeUI(theme, updateContentThemes)` and `GetTheme()`). Two bridges connect it to the token theme and stay supported. Reading `Theme` objects from a JSON file with `ThemesTool` is deprecated and is removed in 1.0. Use [theme files](#theme-files) instead; [migration-0.10.md](migration-0.10.md) shows how to convert a JSON theme.
-### From tokens to the legacy controls
-`SyncLegacyControls="True"` on `ControlsDictionary` (or `ThemeManager.SyncLegacyControls = true`) builds a `Theme` from the current palette after every change and pushes it to every open window through the inherited `ThemeManager.Theme` attached property. The original controls then match the new ones. `ThemeManager.CreateLegacyTheme()` builds the same object on demand, and `ThemeManager.SetTheme(element, theme)` applies one to a part of the tree.
-### From a legacy theme to the tokens
-`ThemeManager.ApplyLegacyTheme(theme)` maps a `Theme` onto the token palette: the mode comes from `IsDarkTheme`, the accent from `MenuFocusMarkerColor`, and the brushes from the table below. New and original controls then share the legacy colors.
-### The JSON format (deprecated)
-`ThemesTool` (in `UrbanUI.WPF.Tools`, marked `[Obsolete]`) reads a JSON file that is a `Content` item of the app, with a `themes` array of objects; `GetThemes()` returns them all and `GetTheme(key)` finds one by `Key`, ignoring case. Entries without a `Key` are skipped with a warning. Invalid JSON throws `FormatException`.
-```json
-{
-  "themes": [
-    {
-      "Key": "midnight",
-      "Name": "Midnight",
-      "IsDarkTheme": true,
-      "ThemeBackground": "#0f1424",
-      "ThemeForeground": "#f2f4ff",
-      "MenuFocusMarkerColor": "#7aa2ff",
-      "ItemBackground": "#1b2240"
-    }
-  ]
-}
-```
-`ThemeChanger.ChangeThemeOfPages(theme)` (in `UrbanUI.WPF.Themes`) applies a legacy theme to every open window without touching the tokens, for apps that still theme only the original controls.
-| Legacy `Theme` property | Token |
-|---|---|
-| `ThemeBackground` | `Surface.Window` |
-| `ThemeForeground` | `Text.Primary` |
-| `MenuBackground` | `Surface.Pane` |
-| `MenuForeground` | `Text.Secondary` |
-| `MenuFocusBackground` | `Accent.Subtle` |
-| `MenuFocusForeground` | `Accent.Text` |
-| `MenuHighlightBackground` | `Control.Fill.Hover` |
-| `MenuHighlightForeground` | `Text.Primary` |
-| `MenuFocusMarkerColor` | `Accent` |
-| `MenuFocusIconColor` | `Accent.Text` |
-| `ItemBackground` | `Surface.Layer` |
-| `ItemForeground` | `Text.Primary` |
-| `ItemFocusBackground` | `Control.Fill.Pressed` |
-| `ItemFocusForeground` | `Accent.Text` |
-| `ItemHighlightBackground` | `Control.Fill.Hover` |
-| `ItemHighlightForeground` | `Text.Primary` |
-| `DisabledBackground` | `Control.Fill.Disabled` |
-| `DisabledForeground` | `Text.Disabled` |
-For new work, use tokens and theme files: they cover every control, follow High Contrast and need no legacy objects.## Scroll bars
+## Removed: the `Theme` object and the JSON themes
+Every control and `UrbanWindow` read the UrbanUI tokens, so one call to `ThemeManager` changes the whole UI, including windows and controls that were created before or after the call. The `Theme` object, the `ITheme` interface (`SetThemeUI`, `GetTheme`), `ThemeChanger`, `ThemesTool`, `ThemeManager.ApplyLegacyTheme`, `CreateLegacyTheme`, `SetTheme`, `GetTheme` and `SyncLegacyControls` are removed in 0.11. [migration-0.11.md](migration-0.11.md) maps each of them to its replacement and shows how to convert a JSON theme to a theme file.
+
+To theme one part of the UI differently, override tokens in the `Resources` of an element ([Override a few tokens](#override-a-few-tokens)); the controls under it pick them up.
+
+## Scroll bars
 
 The thin overlay scroll bars read their own tokens, so they can be tuned without touching other controls:
 

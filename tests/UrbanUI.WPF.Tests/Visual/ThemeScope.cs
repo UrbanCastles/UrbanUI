@@ -38,8 +38,7 @@ namespace UrbanUI.WPF.Tests.Visual
          }
       }
       /// <summary>
-      /// Wraps an element in a border that stands in for the showcase window: the window surface, the text defaults and
-      /// the legacy theme that <c>UrbanWindow</c> pushes when <c>SyncLegacyControls</c> is on (as in the showcase).
+      /// Wraps an element in a border that stands in for the showcase window: the window surface and the text defaults.
       /// </summary>
       internal static Border CreateHost(UIElement child, double surfaceOpacity = 1.0)
       {
@@ -49,7 +48,6 @@ namespace UrbanUI.WPF.Tests.Visual
          host.SetResourceReference(TextElement.ForegroundProperty, UrbanResourceKeys.TextPrimaryBrush);
          host.SetResourceReference(TextElement.FontFamilyProperty, UrbanResourceKeys.FontFamilyText);
          host.SetResourceReference(TextElement.FontSizeProperty, UrbanResourceKeys.FontSizeBody);
-         ThemeManager.SetTheme(host, ThemeManager.CreateLegacyTheme());
          host.Child = child;
          return host;
       }

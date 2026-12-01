@@ -73,5 +73,5 @@ foreach (ThemeDefinition theme in ThemeManager.AvailableThemes)
 ThemeManager.ApplyTheme(chosenTheme);
 ```
 `ThemeManager.RegisterTheme` adds a single definition, for example one read with `ThemeDefinition.TryLoad`. `AvailableThemes` lists Dark, Light and Glass first. `ThemeManager.CurrentDefinition` tells which definition is applied.
-## Keeping the JSON path until 1.0
-Nothing has to change to keep `ThemesTool` and `ThemeManager.ApplyLegacyTheme` working. To silence CS0618 in the files that use them, wrap the usage in `#pragma warning disable CS0618` and restore it afterwards, and plan to move to theme files before 1.0.
+## Keeping the JSON path in 0.10
+Nothing has to change to keep `ThemesTool` and `ThemeManager.ApplyLegacyTheme` working in 0.10. To silence CS0618 in the files that use them, wrap the usage in `#pragma warning disable CS0618` and restore it afterwards. They are removed in 0.11.0; see [migration-0.11.md](migration-0.11.md).

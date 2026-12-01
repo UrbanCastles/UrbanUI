@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using UrbanUI.Showcase.Infrastructure;
 using UrbanUI.WPF.Controls.Code;
 namespace UrbanUI.Showcase.Pages
 {
@@ -16,10 +17,19 @@ namespace UrbanUI.Showcase.Pages
          [CodeLexers.PlainText] = "Plain text keeps its color.\nUse it for output, logs or any language\nthat has no lexer registered.",
          [CodeLexers.Auto] = "{ \"detected\": \"as JSON from the first characters\" }"
       };
+      public const string ColorSchemeSourceText = "using System.Windows.Media;\nusing UrbanUI.WPF.Controls.Code;\n\ncodeBlock.ColorScheme = new CodeColorScheme\n{\n    Element = new SolidColorBrush(Colors.Orange),\n    Comment = Brushes.Gray\n};";
+      /// <summary>Registers the sample INI language before any sample on the page is parsed.</summary>
+      static CodeBlockPage()
+      {
+         CodeLexers.Register("Ini", new IniLexer(), "cfg");
+      }
+
       /// <summary>Creates the page.</summary>
       public CodeBlockPage()
       {
          InitializeComponent();
+         IniLexerSource.Code = IniLexer.SourceText;
+         ColorSchemeSource.Code = ColorSchemeSourceText;
          foreach (string name in new[] { CodeLexers.Auto, CodeLexers.Xaml, CodeLexers.Xml, CodeLexers.Json, CodeLexers.Yaml, CodeLexers.PlainText })
          {
             LanguageBox.Items.Add(name);

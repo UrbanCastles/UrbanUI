@@ -8,7 +8,7 @@ namespace UrbanUI.WPF.Controls
    [TemplatePart(Name = "PART_mainBorder", Type = typeof(Border))]
    [TemplatePart(Name = "PART_contentHost", Type = typeof(ContentPresenter))]
    [TemplatePart(Name = "PART_iconControl", Type = typeof(PathIconer))]
-   public partial class Button : System.Windows.Controls.Button, ITheme
+   public partial class Button : System.Windows.Controls.Button
    {
       #region Dependency Properties
 
@@ -179,8 +179,6 @@ namespace UrbanUI.WPF.Controls
 
       #endregion Dependency Properties
 
-      private Theme _theme;
-
       private Border _mainBorder;
       private PathIconer _iconControl;
       private ContentPresenter _contentHost;
@@ -243,28 +241,9 @@ namespace UrbanUI.WPF.Controls
                   _iconControl.DataPath = this.IconPath;
                }
             };
-
-            if (_theme == null)
-            {
-               _theme = Defaults.getDefaultThemeSetups();
-            }
-            SetThemeUI(_theme);
          }
       }
       #endregion On Apply Template
-
-
-      #region Set Theme
-      public void SetThemeUI(Theme theme, bool UpdateContentThemes = false)
-      {
-         _theme = theme;
-      }
-
-      public Theme GetTheme()
-      {
-         return _theme;
-      }
-      #endregion Set Theme
 
 
       #region Manually Invoke IsMouseOver And IsPressed

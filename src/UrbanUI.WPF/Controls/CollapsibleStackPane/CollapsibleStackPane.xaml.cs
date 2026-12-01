@@ -3,7 +3,6 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Animation;
-using UrbanUI.WPF.Themes;
 using UrbanUI.WPF.Tools;
 
 namespace UrbanUI.WPF.Controls
@@ -12,13 +11,11 @@ namespace UrbanUI.WPF.Controls
    [Obsolete("CollapsibleStackPane is deprecated and will be removed in 1.0. Use UrbanUI.WPF.Controls.Expander instead.")]
    [TemplatePart(Name = "contentGrid", Type = typeof(Grid))]
    [TemplatePart(Name = "collapseController", Type = typeof(SideBarMenuItem))]
-   public partial class CollapsibleStackPane : UserControl, ITheme
+   public partial class CollapsibleStackPane : UserControl
    {
-      private Theme _theme;
       private bool _isControllerInitialized = false;
       private SideBarMenuItem _collapseController;
       private Grid _contentGrid;
-      private bool IsThereAwaitingThemeUpdateForContents = false;
       private bool _isExpanded = false;
 
 
@@ -73,27 +70,12 @@ namespace UrbanUI.WPF.Controls
       #endregion Dependency Properties
 
 
+
       public CollapsibleStackPane()
       {
          InitializeComponent();
-
-
-         this.Loaded += delegate
-         {
-            SetThemeUI(_theme, true);
-         };
-      }
-      public CollapsibleStackPane(Theme theme)
-      {
-         InitializeComponent();
-
-         this.Loaded += delegate
-         {
-            SetThemeUI(theme, true);
-         };
       }
 
-      #region Themeing
       public override void OnApplyTemplate()
       {
          base.OnApplyTemplate();
@@ -103,33 +85,12 @@ namespace UrbanUI.WPF.Controls
 
          if(_collapseController != null )
          {
-            InitMenuController(_theme);
+            InitMenuController();
             _collapseController.IsActiveSelected = this.IsExpanded;
          }
-
-         if(IsThereAwaitingThemeUpdateForContents)
-         {
-            UpdateContentThemes();
-         }
       }
 
-
-
-      public Theme GetTheme()
-      {
-         return _theme;
-      }
-
-      public void SetThemeUI(Theme theme, bool UpdateContentThemes = false)
-      {
-         if(theme != null)
-         {
-            _theme = theme;
-            UpdateControllerTheme(theme, UpdateContentThemes);
-         }
-      }
-
-      private void InitMenuController(Theme theme)
+      private void InitMenuController()
       {
          var strokedPathArrowIcon = "M582 576c0 -8 -4 -17 -10 -23l-466 -466c-6 -6 -15 -10 -23 -10s-17 4 -23 10l-50 50c-6 6 -10 14 -10 23c0 8 4 17 10 23l393 393l-393 393c-6 6 -10 15 -10 23s4 17 10 23l50 50c6 6 15 10 23 10s17 -4 23 -10l466 -466c6 -6 10 -15 10 -23z";
 
@@ -147,25 +108,9 @@ namespace UrbanUI.WPF.Controls
             this._collapseController.IsActiveFocusableMenu = true;
             this._collapseController.Text = this.Text;
 
-            this._collapseController.SetThemeUI(theme);
-
             _isControllerInitialized = true;
          }
       }
-
-      public void UpdateControllerTheme(Theme theme, bool UpdateContentThemes = false)
-      {
-         _theme = theme;
-         if (_isControllerInitialized && UpdateContentThemes)
-         {
-            this._collapseController.SetThemeUI(theme);
-         }
-         else
-         {
-            InitMenuController(theme);
-         }
-      }
-      #endregion Themeing
 
       #region Animations
 
@@ -255,26 +200,6 @@ namespace UrbanUI.WPF.Controls
          ToggleContentHeight(expanded);
       }
       #endregion
-
-      #region Children Themeing
-      public void UpdateContentThemes()
-      {
-         if(_theme != null && _contentGrid != null)
-         {
-            var childrenImplementingITheme = VisualTreeHelperExtensions.FindVisualChildrenOfChildren(_contentGrid).Where(child => child is ITheme).Cast<ITheme>();
-
-            foreach (var themeChild in childrenImplementingITheme)
-            {
-               themeChild?.SetThemeUI(_theme);
-            }
-            IsThereAwaitingThemeUpdateForContents = false;
-         }
-         else
-         {
-            IsThereAwaitingThemeUpdateForContents = true;
-         }
-      }
-      #endregion Children Themeing
 
    }
 }

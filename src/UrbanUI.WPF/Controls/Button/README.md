@@ -97,10 +97,6 @@ Base a style on `UrbanUI.WPF.FlatButtonUIStyle`.
 
 The green and white defaults only matter without `ButtonAppearance`; set the brushes you need in that case.
 
-### Methods
-
-`SetThemeUI(Theme theme, bool UpdateContentThemes = false)` and `GetTheme()` implement the legacy `ITheme` interface; see [docs/theming.md](../../../../docs/theming.md).
-
 ### Events
 
 None of its own; `Click` comes from `ButtonBase`.

@@ -5,7 +5,7 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <urban:ControlsDictionary Theme="Dark" StyleNativeControls="True" SyncLegacyControls="True"/>
+                <urban:ControlsDictionary Theme="Dark" StyleNativeControls="True"/>
                 <ResourceDictionary Source="Themes/ShowcaseDark.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>

@@ -1,5 +1,4 @@
-﻿using UrbanUI.WPF.Themes;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 
@@ -9,7 +8,7 @@ namespace UrbanUI.WPF.Controls
    /// A scroll viewer with the thin UrbanUI scroll bars laid over its content. The thumb and track colors come from the
    /// <c>UrbanUI.Brush.ScrollBar.*</c> tokens unless <see cref="ScrollBrush"/> or <see cref="ScrollTrackBrush"/> is set.
    /// </summary>
-   public class ScrollViewer : System.Windows.Controls.ScrollViewer, ITheme
+   public class ScrollViewer : System.Windows.Controls.ScrollViewer
    {
       private const string PartVerticalScrollBar = "PART_VerticalScrollBar";
       private const string PartHorizontalScrollBar = "PART_HorizontalScrollBar";
@@ -40,8 +39,6 @@ namespace UrbanUI.WPF.Controls
       }
       #endregion Dependency Properties
 
-      private Theme _theme;
-
       static ScrollViewer()
       {
          //DefaultStyleKeyProperty.OverrideMetadata(typeof(ScrollViewer), new FrameworkPropertyMetadata(typeof(ScrollViewer)));
@@ -51,29 +48,8 @@ namespace UrbanUI.WPF.Controls
       public override void OnApplyTemplate()
       {
          base.OnApplyTemplate();
-         if (_theme == null)
-         {
-            _theme = Defaults.getDefaultThemeSetups();
-         }
-         SetThemeUI(_theme);
          ApplyScrollBrushes();
       }
-
-      /// <summary>Gets the legacy theme last given to this viewer.</summary>
-      public Theme GetTheme()
-      {
-         return _theme;
-      }
-
-      /// <summary>
-      /// Stores the legacy theme. The scroll bar colors no longer come from it: they follow the theme tokens, so they stay readable
-      /// in every theme. Set <see cref="ScrollBrush"/> to use a color of your own.
-      /// </summary>
-      public void SetThemeUI(Theme theme, bool UpdateContentThemes = false)
-      {
-         _theme = theme;
-      }
-
       private static void OnScrollBrushChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
       {
          ((ScrollViewer)d).ApplyScrollBrushes();

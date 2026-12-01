@@ -99,7 +99,7 @@ The window style is the implicit one for `UrbanWindow`, with the template `Urban
 
 ## UrbanWindow
 
-A `System.Windows.Window` that implements the legacy `ITheme` interface (`SetThemeUI`, `GetTheme`).
+A `System.Windows.Window` whose background, title and caption buttons follow the theme tokens and `ThemeManager` at run time.
 
 ### Properties
 
@@ -129,13 +129,6 @@ A `System.Windows.Window` that implements the legacy `ITheme` interface (`SetThe
 | `ShadowOpacity` | `double` | `0.3` | Opacity of the `Custom` shadow right at the window edge, kept between 0 and 1 |
 
 The usual `Window` members (`Title`, `Icon`, `WindowState`, `ResizeMode`, `WindowStyle`) work as before; `WindowStyle="None"` hides the title bar, and `ResizeMode="CanResizeWithGrip"` shows the UrbanUI grip. Without an `Icon` of your own the window shows the UrbanUI mark, drawn from vector art, so it stays sharp at 125%, 150% and every other display scale.
-
-### Methods
-
-| Method | Description |
-|---|---|
-| `SetThemeUI(Theme theme, bool UpdateContentThemes = false)` | Applies a legacy theme to the window chrome |
-| `GetTheme()` | Gets the legacy theme in use |
 
 ### Events
 

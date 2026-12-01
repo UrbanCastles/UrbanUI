@@ -14,11 +14,10 @@ using UrbanUI.WPF.Themes;
 namespace UrbanUI.WPF.Controls
 {
    [TemplatePart(Name = "PART_ContentHost", Type = typeof(UrbanUI.WPF.Controls.ScrollViewer))]
-   public partial class RichTextBox : System.Windows.Controls.RichTextBox, ITheme
+   public partial class RichTextBox : System.Windows.Controls.RichTextBox
    {
 
       private UrbanUI.WPF.Controls.ScrollViewer _ContentHost;
-      private Theme _theme;
       public RichTextBox()
       {
          //DefaultStyleKeyProperty.OverrideMetadata(typeof(RichTextBox), new FrameworkPropertyMetadata(typeof(RichTextBox)));
@@ -30,11 +29,6 @@ namespace UrbanUI.WPF.Controls
          _ContentHost = GetTemplateChild("PART_ContentHost") as UrbanUI.WPF.Controls.ScrollViewer;
 
          base.OnApplyTemplate();
-         if (_theme == null)
-         {
-            _theme = Defaults.getDefaultThemeSetups();
-         }
-         SetThemeUI(_theme);
       }
       #endregion Apply Template
 
@@ -66,25 +60,6 @@ namespace UrbanUI.WPF.Controls
          set => SetValue(TextSelectionEnabledProperty, value);
       }
       #endregion Dependency Properties
-
-      #region Themeing
-      public Theme GetTheme()
-      {
-         return _theme;
-      }
-
-      public void SetThemeUI(Theme theme, bool UpdateContentThemes = false)
-      {
-         _theme = theme;
-
-
-         if (_ContentHost != null)
-         {
-            _ContentHost.SetThemeUI(theme);
-         }
-
-      }
-      #endregion Themeing
 
 
       //public void HighlightXml()

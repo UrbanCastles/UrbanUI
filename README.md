@@ -93,6 +93,7 @@ The single XML namespace `https://github.com/UrbanCastles/UrbanUI` maps every co
 - [Liquid glass](docs/glass.md): the `LiquidGlass` control, its limits and its performance.
 - [Theming](docs/theming.md): tokens, `ThemeManager`, accents, custom themes and theme files.
 - [Styled stock controls](docs/native-controls.md): `StyleNativeControls` and the keyed styles.
+- [Migrating to 0.11.0](docs/migration-0.11.md): the `Theme` object and `ThemesTool` are removed, and every control follows `ThemeManager`.
 - [Migrating to 0.10.0](docs/migration-0.10.md): theme files replace the JSON themes, and the Newtonsoft.Json dependency is gone.
 - [Migrating to 0.9.2](docs/migration-0.9.md): `CollapsibleStackPane` to `Expander`, with a before and an after.
 - [Migrating from 0.8.x](docs/migration-0.8.md): every visible change, with a before and an after.
@@ -149,7 +150,6 @@ Stock controls (CheckBox, RadioButton, ComboBox, Slider, ProgressBar, ToolTip, L
 | `Theme` | `UrbanThemeMode` | `Dark` | `Dark`, `Light`, `HighContrast` or `System` (follows the Windows setting) |
 | `Accent` | `Color` | `#1AA84E` | Accent color. The alpha channel is ignored |
 | `StyleNativeControls` | `bool` | `false` | Applies UrbanUI styles to stock WPF controls |
-| `SyncLegacyControls` | `bool` | `false` | Pushes the current palette to the original UrbanUI controls that use the older `Theme` object |
 
 ## ThemeManager
 
@@ -164,7 +164,7 @@ ThemeManager.SetAccent(Colors.OrangeRed);
 ThemeManager.ApplyTheme(UrbanThemeMode.System);
 ```
 
-`Mode` is the last requested mode and `ActualMode` is what is in effect (`Dark`, `Light` or `HighContrast`, never `System`). `ThemeChanged` is raised after every change. Every color, size and duration is a token with a constant on `UrbanResourceKeys`; [docs/theming.md](docs/theming.md) lists them, shows custom themes and describes theme files: small JSON files with a base mode, an accent and token overrides that users can load at runtime with `ThemeManager.ApplyTheme(ThemeDefinition)`. The old JSON themes (`ThemesTool`) are deprecated; see [docs/migration-0.10.md](docs/migration-0.10.md).
+`Mode` is the last requested mode and `ActualMode` is what is in effect (`Dark`, `Light`, `Glass` or `HighContrast`, never `System`). `ThemeChanged` is raised after every change. Every color, size and duration is a token with a constant on `UrbanResourceKeys`; [docs/theming.md](docs/theming.md) lists them, shows custom themes and describes theme files: small JSON files with a base mode, an accent and token overrides that users can load at runtime with `ThemeManager.ApplyTheme(ThemeDefinition)`. The old JSON themes (`ThemesTool`) and the `Theme` object are removed; see [docs/migration-0.11.md](docs/migration-0.11.md).
 
 ## Glass window
 

@@ -16,9 +16,8 @@ namespace UrbanUI.WPF.Controls
       private const string BaseUri = "pack://application:,,,/UrbanUI.WPF;component/";
       private const int PaletteSlot = 1;
       private const int AccentSlot = 2;
-      private const int LegacyIndex = 3;
-      private const int NativeSlot = 4;
-      private const int OverrideSlot = 5;
+      private const int NativeSlot = 3;
+      private const int OverrideSlot = 4;
 
       private UrbanThemeMode _theme = UrbanThemeMode.Dark;
       private Color _accent = Color.FromRgb(0x1A, 0xA8, 0x4E);
@@ -28,7 +27,6 @@ namespace UrbanUI.WPF.Controls
       public ControlsDictionary()
       {
          MergedDictionaries.Add(new ResourceDictionary { Source = new Uri(BaseUri + "Themes/Generic.xaml", UriKind.Absolute) });
-         MergedDictionaries.Add(new ResourceDictionary());
          MergedDictionaries.Add(new ResourceDictionary());
          MergedDictionaries.Add(new ResourceDictionary());
          MergedDictionaries.Add(new ResourceDictionary());
@@ -73,15 +71,6 @@ namespace UrbanUI.WPF.Controls
          }
       }
 
-      /// <summary>Gets or sets whether theme changes are also pushed to windows as a legacy theme. The default is false.</summary>
-      public bool SyncLegacyControls
-      {
-         get => ThemeManager.SyncLegacyControls;
-         set => ThemeManager.SyncLegacyControls = value;
-      }
-
-      internal ResourceDictionary LegacySlot => MergedDictionaries[LegacyIndex];
-
       /// <summary>
       /// Rebuilds the palette, accent and override slots. Returns the override names that are not UrbanUI colors, or null.
       /// </summary>
@@ -101,7 +90,6 @@ namespace UrbanUI.WPF.Controls
          }
          MergedDictionaries[PaletteSlot] = paletteDictionary;
          MergedDictionaries[AccentSlot] = accentDictionary;
-         MergedDictionaries[LegacyIndex] = new ResourceDictionary();
          var overrideDictionary = new ResourceDictionary();
          List<string> unknown = null;
          if (overrides != null && actual != UrbanThemeMode.HighContrast)
