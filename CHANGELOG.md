@@ -1,4 +1,15 @@
 # Changelog
+## 0.11.0
+### Changed
+- UrbanWindow, Card, Menu, MenuItem, SideBarMenuItem, Jumbotron, CollapsibleStackPane, SlideUpGrid, RichTextBox, HighlightMarker, Button and ScrollViewer read the UrbanUI tokens. ThemeManager.ApplyTheme, SetAccent and ApplyTheme(ThemeDefinition) change all of them, open or new, at run time with no opt-in flag. A color set on a control still wins.
+- The default Background of UrbanWindow is UrbanUI.Brush.Surface.Window, set by its style. A GlassWindow with no BackdropTint tints with it too.
+- Invalid JSON in IconTools throws FormatException; ThemesTool is gone.
+### Fixed
+- Switching from a Glass window (AcrylicBlur) to a Mica or system backdrop released the accent blur after the Mica attribute was set, which could leave a black window. The accent is now released first.
+- Windows opened after a theme change no longer start with the dark default colors.
+- Showcase: the Code Block samples for a custom language and for a color scheme show the C# separately from the XAML, and the custom INI language is registered so the sample is highlighted.
+### Removed
+- The Theme class, ITheme (SetThemeUI, GetTheme), ThemeChanger, ThemesTool, ControlGenerator, ThemeManager.ApplyLegacyTheme, CreateLegacyTheme, SetTheme, GetTheme and ThemeProperty, and SyncLegacyControls on ThemeManager and ControlsDictionary. See [docs/migration-0.11.md](docs/migration-0.11.md) for the replacement of each. Glass, the Glass theme file and the acrylic blur backdrop are unchanged.
 ## 0.10.0
 ### Added
 - Theme files. ThemeDefinition reads a small JSON file with a base mode (Dark, Light or Glass), an optional accent and optional color token overrides. Files are data only and are never loaded as XAML. ThemeDefinition has Parse, TryParse, Load, TryLoad and ToJson.

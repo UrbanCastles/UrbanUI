@@ -301,9 +301,7 @@ namespace UrbanUI.WPF.Tests.Windowing
          }
          WpfTestHost.Run(() =>
          {
-            bool syncLegacyControls = ThemeManager.SyncLegacyControls;
             var showcaseDark = new ResourceDictionary { Source = new Uri(ShowcaseDarkUri, UriKind.Absolute) };
-            ThemeManager.SyncLegacyControls = true;
             Application.Current.Resources.MergedDictionaries.Add(showcaseDark);
             UrbanWindow window = null;
             try
@@ -354,8 +352,7 @@ namespace UrbanUI.WPF.Tests.Windowing
             {
                WpfTestHost.CloseWindow(window);
                Application.Current.Resources.MergedDictionaries.Remove(showcaseDark);
-               ThemeManager.SyncLegacyControls = syncLegacyControls;
-            }
+               }
          });
       }
 

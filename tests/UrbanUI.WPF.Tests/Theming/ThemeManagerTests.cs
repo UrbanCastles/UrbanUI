@@ -120,50 +120,8 @@ namespace UrbanUI.WPF.Tests.Theming
             var ex = Assert.ThrowsException<InvalidOperationException>(() => ThemeManager.ApplyTheme(UrbanThemeMode.Light));
             StringAssert.Contains(ex.Message, "ControlsDictionary");
             Assert.ThrowsException<InvalidOperationException>(() => ThemeManager.SetAccent(Colors.Red));
-            Assert.ThrowsException<InvalidOperationException>(() => ThemeManager.CreateLegacyTheme());
          });
       }
-
-      [TestMethod]
-      public void SyncLegacyControlsPushesToWindows()
-      {
-         WpfTestHost.Run(() =>
-         {
-            var window = new Window();
-            try
-            {
-               ThemeManager.SyncLegacyControls = true;
-               ThemeManager.ApplyTheme(UrbanThemeMode.Light);
-               Theme pushed = ThemeManager.GetTheme(window);
-               Assert.IsNotNull(pushed);
-               Assert.AreEqual("urbanui-light", pushed.Key);
-               Assert.IsFalse(pushed.IsDarkTheme);
-            }
-            finally
-            {
-               window.Close();
-            }
-         });
-      }
-
-      [TestMethod]
-      public void WindowsAreLeftAloneWhenSyncIsOff()
-      {
-         WpfTestHost.Run(() =>
-         {
-            var window = new Window();
-            try
-            {
-               ThemeManager.ApplyTheme(UrbanThemeMode.Light);
-               Assert.IsNull(ThemeManager.GetTheme(window));
-            }
-            finally
-            {
-               window.Close();
-            }
-         });
-      }
-
       [TestMethod]
       public void ControlsDictionaryPropertiesDriveThemeManager()
       {

@@ -60,7 +60,7 @@ Base a style on `UrbanUI.WPF.ScrollBar.RichTextBoxStyle` (the name is historical
 
 ## RichTextBox
 
-A `System.Windows.Controls.RichTextBox` that implements the legacy `ITheme` interface (`SetThemeUI`, `GetTheme`).
+A `System.Windows.Controls.RichTextBox` with the UrbanUI template and scroll bars.
 
 ### Properties
 

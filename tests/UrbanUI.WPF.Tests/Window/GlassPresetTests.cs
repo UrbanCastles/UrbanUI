@@ -57,7 +57,6 @@ namespace UrbanUI.WPF.Tests.Windowing
             var divider = (Color)Application.Current.FindResource(UrbanResourceKeys.DividerColor);
             Assert.IsTrue(divider.A >= 0x10 && divider.A <= 0x20, "divider is 6-12% white");
             Assert.AreEqual(ThemeTestSupport.DefaultAccent, (Color)Application.Current.FindResource(UrbanResourceKeys.AccentColor));
-            Assert.IsTrue(ThemeManager.CreateLegacyTheme().IsDarkTheme);
          });
       }
       [TestMethod]

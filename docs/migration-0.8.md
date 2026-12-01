@@ -5,7 +5,7 @@
 ## Checklist
 
 1. Update the package: `dotnet add package UrbanUI.WPF`.
-2. Keep `ControlsDictionary` in App.xaml. Add `SyncLegacyControls="True"` if you use `Card`, `Menu`, `SideBarMenuItem` or the deprecated JSON themes (see [migration-0.10.md](migration-0.10.md)), so they follow the new palette.
+2. Keep `ControlsDictionary` in App.xaml. `SyncLegacyControls` and the JSON themes existed in 0.8 and are removed in 0.11; see [migration-0.11.md](migration-0.11.md).
 3. Look at screens with `ButtonAppearance`, `PathIconer`, `Card` and custom `UrbanWindow` templates (below).
 4. Replace the obsolete names when convenient; the compiler warns about each one.
 
@@ -138,14 +138,7 @@ Checking an item of a `MenuItemGrouper.GroupName` group used to uncheck items wi
 
 ## ThemeChanger.ChangeThemeOfPages works
 
-It used to do nothing. It now applies the theme to every open window. Remove workarounds that applied the theme window by window.
-
-```csharp
-private void ApplyLegacy(Theme theme)
-{
-    ThemeChanger.ChangeThemeOfPages(theme);
-}
-```
+It used to do nothing. In 0.8 it applied the theme to every open window. `ThemeChanger` and the `Theme` object are removed in 0.11; see [migration-0.11.md](migration-0.11.md).
 
 ## Smaller visual changes
 

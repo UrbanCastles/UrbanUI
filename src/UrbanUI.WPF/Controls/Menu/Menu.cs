@@ -7,7 +7,7 @@ using UrbanUI.WPF.Themes;
 
 namespace UrbanUI.WPF.Controls
 {
-   public partial class Menu : System.Windows.Controls.Menu, ITheme
+   public partial class Menu : System.Windows.Controls.Menu
    {
 
       #region Dependency Properties
@@ -61,37 +61,7 @@ namespace UrbanUI.WPF.Controls
 
       #endregion Dependency Properties
 
-      private Theme _theme;
       public Menu() { }
-
-      #region Themeing
-      public void SetThemeUI(Theme theme, bool UpdateContentThemes = false)
-      {
-         _theme = theme;
-
-         var menuItems_TopHeader = this.GetTopLevelMenus();
-         foreach (var menuItem in menuItems_TopHeader)
-         {
-            menuItem.Background = _theme.MenuBackground;
-            menuItem.Foreground = _theme.MenuForeground;
-            menuItem.MouseEnterBackground = _theme.MenuHighlightBackground;
-            menuItem.MouseEnterForeground = _theme.MenuHighlightForeground;
-            menuItem.MousePressedBackground = _theme.MenuFocusBackground;
-            menuItem.MousePressedForeground = _theme.MenuFocusForeground;
-            menuItem.CheckedBackground = _theme.MenuFocusBackground;
-            menuItem.CheckedForeground = _theme.MenuFocusForeground;
-            menuItem.FocusMarkerColor = _theme.MenuFocusMarkerColor;
-            menuItem.IconColor = _theme.MenuForeground;
-            menuItem.MouseEnterIconColor = _theme.MenuForeground;
-            menuItem.PressedIconColor = menuItem.CheckedIconColor = _theme.MenuFocusIconColor;
-         }
-      }
-
-      public Theme GetTheme()
-      {
-         return _theme;
-      }
-      #endregion Themeing
    }
 
 

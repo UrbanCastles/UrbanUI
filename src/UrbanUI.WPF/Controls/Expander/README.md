@@ -87,11 +87,11 @@ private void Customize(UrbanUI.WPF.Controls.Expander expander)
 | `Text` | `Header` |
 | `IsExpanded` (default `true`) | `IsExpanded` (default `false`, set it explicitly) |
 | `AnimationSpeed="250"` (milliseconds) | `AnimationDuration="0:0:0.25"` |
-| legacy `ItemBackground` of the header | `HeaderBackground` |
-| legacy `ItemForeground` of the header | `HeaderForeground` |
+| `ItemBackground` of the header | `HeaderBackground` |
+| `ItemForeground` of the header | `HeaderForeground` |
 | hover color of the header | `HeaderHoverBackground` |
 | `Background` of the pane | `ContentBackground` |
-| `SetThemeUI`, `UpdateControllerTheme`, `UpdateContentThemes`, `GetTheme` | none. Tokens follow `ThemeManager`; update `ITheme` content in your page |
+| `SetThemeUI`, `UpdateControllerTheme`, `UpdateContentThemes`, `GetTheme` | none. Tokens follow `ThemeManager` |
 See [migration-0.9.md](../../../../docs/migration-0.9.md) for a before and after.
 ## Expander
 `Expander : System.Windows.Controls.Expander`. Every property below is a dependency property. Unset values resolve to the token in the table.

@@ -4,7 +4,7 @@ A large banner with a background picture, a header, an intro line, a title, a me
 
 ## Purpose and when to use it
 
-Use `Jumbotron` at the top of a start page or a landing view. The button raises `Click`. Text and button colors come from the legacy `Theme`; set `SyncLegacyControls="True"` on `ControlsDictionary` so they follow the token theme (see [docs/theming.md](../../../../docs/theming.md)).
+Use `Jumbotron` at the top of a start page or a landing view. The button raises `Click`. Text and button colors come from the theme tokens, so it follows `ThemeManager` at run time (see [docs/theming.md](../../../../docs/theming.md)).
 
 ## Namespace and minimal example
 
@@ -44,11 +44,11 @@ Hook it with `Banner.Click += OnJumbotronClick;`. `Click` is a bubbling routed e
                  ButtonHighlightBackground="{DynamicResource UrbanUI.Brush.Accent.Hover}" ButtonPressedBackground="{DynamicResource UrbanUI.Brush.Accent.Pressed}"/>
 ```
 
-A legacy theme sets these brushes again when it is applied, so set them after theme changes or leave them to the theme.
+A brush you set this way wins over the theme and stays when the theme changes. Leave it unset to follow the theme.
 
 ## Jumbotron
 
-A `UserControl` that implements the legacy `ITheme` interface (`SetThemeUI`, `GetTheme`). `SetThemeUI` sets `Foreground` and the button brushes from the theme's menu colors.
+A `UserControl` that takes `Foreground` and the button brushes from the theme tokens until you set them.
 
 ### Properties
 
@@ -61,7 +61,7 @@ A `UserControl` that implements the legacy `ITheme` interface (`SetThemeUI`, `Ge
 | `ButtonText` | `string` | empty | Text of the button |
 | `ImageSource` | `ImageSource` | `null` | Background picture, filled to the banner |
 | `ImageOpacity` | `double` | `1` | Opacity of the picture |
-| `ButtonBackground` | `Brush` | White | Button background (set by the legacy theme) |
+| `ButtonBackground` | `Brush` | White | Button background (default `UrbanUI.Brush.Surface.Pane`) |
 | `ButtonForeground` | `Brush` | White | Button text |
 | `ButtonHighlightBackground` | `Brush` | White | Button background under the pointer |
 | `ButtonHighlightForeground` | `Brush` | White | Button text under the pointer |
@@ -76,7 +76,7 @@ A `UserControl` that implements the legacy `ITheme` interface (`SetThemeUI`, `Ge
 
 ## Theme tokens and restyling
 
-The colors come from the legacy theme (`ThemeForeground`, `MenuBackground`, `MenuForeground`, `MenuHighlightBackground`, `MenuFocusBackground` and the matching foregrounds), which `SyncLegacyControls` fills from the token palette. There is no keyed style; the control uses its own XAML.
+The colors come from the tokens `Text.Primary` (text), `Surface.Pane`, `Text.Secondary`, `Control.Fill.Hover`, `Accent.Subtle` and `Accent.Text` (button). There is no keyed style; the control uses its own XAML.
 
 ## Keyboard and accessibility
 

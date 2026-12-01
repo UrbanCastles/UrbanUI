@@ -2,18 +2,16 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Animation;
-using UrbanUI.WPF.Themes;
 
 namespace UrbanUI.WPF.Controls
 {
    [TemplatePart(Name = "PART_mainGrid", Type = typeof(System.Windows.Controls.Grid))]
    [TemplatePart(Name = "PART_mainBorder", Type = typeof(System.Windows.Controls.Border))]
-   internal partial class HighlightMarker : System.Windows.Controls.ContentControl, ITheme
+   internal partial class HighlightMarker : System.Windows.Controls.ContentControl
    {
 
       private System.Windows.Controls.Grid _mainGrid;
       private System.Windows.Controls.Border _mainBorder;
-      private Theme _theme;
       private bool _templateApplied = false;
       private bool _hasUnfinishedSetupAnim = false;
       private MarkerState? _unfinishedAnimState = null;
@@ -98,7 +96,6 @@ namespace UrbanUI.WPF.Controls
          if ( _mainGrid != null && _mainBorder != null)
          {
             _templateApplied = true;
-            SetThemeUI(_theme);
          }
       }
       #endregion Apply Templates
@@ -180,18 +177,6 @@ namespace UrbanUI.WPF.Controls
          return element.Height is double.NaN ? element.ActualHeight : element.Height;
       }
       #endregion Width and Height Fetcher
-
-      #region Themeing
-      public Theme GetTheme()
-      {
-         return _theme;
-      }
-
-      public void SetThemeUI(Theme theme, bool UpdateContentThemes = false)
-      {
-         _theme = theme;
-      }
-      #endregion Themeing
    }
 
    internal enum MarkerState

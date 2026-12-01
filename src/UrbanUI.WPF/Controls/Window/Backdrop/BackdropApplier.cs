@@ -19,7 +19,7 @@ namespace UrbanUI.WPF.Controls.Window
       /// <param name="logOwner">Instance used to log each failure once; null logs every failure.</param>
       internal static BackdropResult Apply(IntPtr hwnd, BackdropPlan plan, BackdropMechanism previous, IDwmApi api, object logOwner = null)
       {
-         Reset(hwnd, previous, api);
+         Release(hwnd, previous, api);
          if (plan != null)
          {
             foreach (BackdropStep step in plan.Steps)
@@ -57,7 +57,11 @@ namespace UrbanUI.WPF.Controls.Window
          return true;
       }
 
-      private static void Reset(IntPtr hwnd, BackdropMechanism previous, IDwmApi api)
+      /// <summary>Undoes the previously applied mechanism so another material can be set.</summary>
+      /// <param name="hwnd">The window handle.</param>
+      /// <param name="previous">The mechanism currently applied.</param>
+      /// <param name="api">The native call surface.</param>
+      internal static void Release(IntPtr hwnd, BackdropMechanism previous, IDwmApi api)
       {
          switch (previous)
          {

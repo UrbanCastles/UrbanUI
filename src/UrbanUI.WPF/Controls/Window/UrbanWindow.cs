@@ -35,7 +35,7 @@ namespace UrbanUI.WPF.Controls
    [System.Windows.TemplatePart(Name = "PART_TitleBarBackground", Type = typeof(Border))]
    [System.Windows.TemplatePart(Name = "PART_CaptionButtons", Type = typeof(Panel))]
    [System.Windows.TemplatePart(Name = "PART_WindowBorder", Type = typeof(Border))]
-   public partial class UrbanWindow : System.Windows.Window, ITheme
+   public partial class UrbanWindow : System.Windows.Window
    {
       #region Dependency Properties
       #region DP: CornerPreference
@@ -293,8 +293,6 @@ namespace UrbanUI.WPF.Controls
 
       #region Initializations
       private bool mRestoreIfMove = false;
-      private Theme _theme;
-      private Brush _lastThemeBackground;
       internal Button minimizeButton, maximizeButton, restoreButton, closeButton;
       private ResizeGrip windowResizeGrip;
       private Grid dragGrid;
@@ -339,6 +337,7 @@ namespace UrbanUI.WPF.Controls
                nativeWindowInterop.Dispose();
                nativeWindowInterop = null;
             }
+            UnsubscribeFromThemeChanges();
             _chrome = null;
             _inSizeMove = false;
             _clientAlphaEnabled = false;
@@ -392,10 +391,6 @@ namespace UrbanUI.WPF.Controls
          ApplyBackdrop();
          UpdateScrollBarStyles();
          nativeWindowInterop.AddContextMenuHook(minimizeButton, maximizeButton, restoreButton, closeButton);
-         if (ThemeManager.SyncLegacyControls && ReadLocalValue(ThemeManager.ThemeProperty) == DependencyProperty.UnsetValue)
-         {
-            ThemeManager.SetTheme(this, ThemeManager.CreateLegacyTheme());
-         }
          base.OnSourceInitialized(e);
       }
 
@@ -467,11 +462,10 @@ namespace UrbanUI.WPF.Controls
          _templateApplied = true;
          SetWindowButtonsStateVisibility();
          AddPressedAndHoveredFunctions();
-         if (_theme == null)
-         {
-            _theme = Defaults.getDefaultThemeSetups();
-         }
-         SetThemeUI(_theme);
+         ApplyThemeCaptionColors();
+         _chrome?.SetDarkMode(ThemeManager.IsActualModeDark);
+         UpdateTitleBarColors();
+         SubscribeToThemeChanges();
       }
 
       private void DetachTemplateParts()
@@ -583,7 +577,15 @@ namespace UrbanUI.WPF.Controls
          {
             UrbanTrace.Info("Backdrop", "Requested " + Backdrop + " is not fully available: " + plan.FallbackReason + ".");
          }
-         BackdropResult result = BackdropApplier.Apply(hwnd, plan, _backdropMechanism, DwmApi, this);
+         BackdropMechanism previous = _backdropMechanism;
+         if (previous == BackdropMechanism.AccentBlur && (plan.Steps.Count == 0 || plan.Steps[0].Mechanism != BackdropMechanism.AccentBlur))
+         {
+            // Leaving the accent materials: drop the accent state, the blur-behind opt-in and the glass frame before the new material is set.
+            BackdropApplier.Release(hwnd, previous, DwmApi);
+            UpdateClientTransparency(hwnd, BackdropMechanism.None);
+            previous = BackdropMechanism.None;
+         }
+         BackdropResult result = BackdropApplier.Apply(hwnd, plan, previous, DwmApi, this);
          _backdropMechanism = result.Mechanism;
          _activeStep = result.Step;
          if (_inSizeMove)
@@ -615,7 +617,7 @@ namespace UrbanUI.WPF.Controls
          ApplyFrameColors();
          ApplyWindowFrame(true);
          UpdateTitleBarColors();
-         _chrome.SetDarkMode(_theme?.IsDarkTheme ?? true);
+         _chrome.SetDarkMode(ThemeManager.IsActualModeDark);
       }
 
       /// <summary>
@@ -719,41 +721,27 @@ namespace UrbanUI.WPF.Controls
       #endregion Backdrop
 
       #region Themeing
-      public void SetThemeUI(Theme theme, bool UpdateContentThemes = false)
-      {
-         _theme = theme;
-         ChangeTheme(theme);
-      }
+      private bool _themeSubscribed;
 
-      public Theme GetTheme()
+      /// <summary>
+      /// Colors the title and the caption buttons from the UrbanUI tokens, so they follow <see cref="ThemeManager"/> changes without
+      /// further calls. The close button keeps its red hover colors.
+      /// </summary>
+      private void ApplyThemeCaptionColors()
       {
-         return _theme;
-      }
-
-      #region Change Theme
-      private void ChangeTheme(Theme theme)
-      {
-         if (!_templateApplied || theme == null)
+         foreach (Button winButton in new[] { minimizeButton, maximizeButton, restoreButton, closeButton })
          {
-            return;
+            if (winButton == null)
+            {
+               continue;
+            }
+            winButton.Background = System.Windows.Media.Brushes.Transparent;
+            winButton.SetResourceReference(Button.MouseEnterBackgroundProperty, UrbanResourceKeys.ControlFillHoverBrush);
+            winButton.SetResourceReference(Button.MousePressedBackgroundProperty, UrbanResourceKeys.AccentSubtleBrush);
+            winButton.SetResourceReference(Button.MouseEnterIconColorProperty, UrbanResourceKeys.TextSecondaryBrush);
+            winButton.SetResourceReference(Button.IconColorProperty, UrbanResourceKeys.TextSecondaryBrush);
+            winButton.SetResourceReference(Button.PressedIconColorProperty, UrbanResourceKeys.TextSecondaryBrush);
          }
-         ApplyThemeCaptionColors(theme);
-         if (ReadLocalValue(BackgroundProperty) == DependencyProperty.UnsetValue || ReferenceEquals(Background, _lastThemeBackground))
-         {
-            _lastThemeBackground = theme.ThemeBackground;
-            Background = theme.ThemeBackground;
-         }
-         _chrome?.SetDarkMode(theme.IsDarkTheme);
-         UpdateTitleBarColors();
-      }
-
-      /// <summary>Colors the caption buttons and the title from the theme.</summary>
-      private void ApplyThemeCaptionColors(Theme theme)
-      {
-         ChangeWindowButtonColor(minimizeButton, theme, null);
-         ChangeWindowButtonColor(maximizeButton, theme, null);
-         ChangeWindowButtonColor(restoreButton, theme, null);
-         ChangeWindowButtonColor(closeButton, theme, null);
          if (closeButton != null)
          {
             closeButton.SetResourceReference(Button.MouseEnterBackgroundProperty, UrbanResourceKeys.CaptionCloseHoverBrush);
@@ -761,28 +749,33 @@ namespace UrbanUI.WPF.Controls
          }
          if (windowTitle != null)
          {
-            windowTitle.Foreground = theme.ThemeForeground;
+            windowTitle.SetResourceReference(TextBlock.ForegroundProperty, UrbanResourceKeys.TextPrimaryBrush);
          }
       }
 
-      private void ChangeWindowButtonColor(Button winButton, Theme theme, Icon icon)
+      private void SubscribeToThemeChanges()
       {
-         if (theme == null || winButton == null)
+         if (!_themeSubscribed)
          {
-            return;
-         }
-         winButton.Background = System.Windows.Media.Brushes.Transparent;
-         winButton.MouseEnterBackground = theme.MenuHighlightBackground;
-         winButton.MousePressedBackground = theme.MenuFocusBackground;
-         winButton.MouseEnterIconColor = theme.MenuForeground;
-         winButton.IconColor = theme.MenuForeground;
-         winButton.PressedIconColor = winButton.IconColor;
-         if (icon != null)
-         {
-            winButton.IconPath = Geometry.Parse(icon?.StrokePath);
+            _themeSubscribed = true;
+            ThemeManager.ThemeChanged += OnThemeManagerChanged;
          }
       }
-      #endregion Change Theme
+
+      private void UnsubscribeFromThemeChanges()
+      {
+         if (_themeSubscribed)
+         {
+            _themeSubscribed = false;
+            ThemeManager.ThemeChanged -= OnThemeManagerChanged;
+         }
+      }
+
+      private void OnThemeManagerChanged(object sender, ThemeChangedEventArgs e)
+      {
+         _chrome?.SetDarkMode(ThemeManager.IsActualModeDark);
+         UpdateTitleBarColors();
+      }
       #endregion Themeing
 
       #region Window Styling Functions

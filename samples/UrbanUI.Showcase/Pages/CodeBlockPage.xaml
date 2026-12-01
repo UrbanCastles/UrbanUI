@@ -65,16 +65,22 @@
                      Code="&lt;Button Content=&quot;Save&quot; IsDefault=&quot;True&quot;/&gt;"/>
 </Grid>]]></sc:ExampleBlock.Xaml>
             </sc:ExampleBlock>
-            <sc:ExampleBlock Title="Colors for one block" Description="A ColorScheme set in code wins over the theme tokens for that block. A brush left null keeps following the theme. Assign the scheme again after you change one of its brushes.">
+            <sc:ExampleBlock Title="Colors for one block" Description="A ColorScheme wins over the theme tokens for that block. A brush left null keeps following the theme. XAML cannot create a ColorScheme, so you assign it in C# (the code is below). The block here shows the XAML side only.">
                 <sc:ExampleBlock.Xaml><![CDATA[
-<urban:CodeBlock Header="C#" Language="PlainText" Width="420" Height="170"
-                 Code="using System.Windows.Media;&#10;using UrbanUI.WPF.Controls.Code;&#10;&#10;codeBlock.ColorScheme = new CodeColorScheme&#10;{&#10;    Element = new SolidColorBrush(Colors.Orange),&#10;    Comment = Brushes.Gray&#10;};"/>]]></sc:ExampleBlock.Xaml>
+<urban:CodeBlock x:Name="codeBlock" Header="Window.xaml" Language="Xaml" Width="420" Height="90"
+                 Code="&lt;Button Content=&quot;Save&quot; IsDefault=&quot;True&quot;/&gt;"/>]]></sc:ExampleBlock.Xaml>
             </sc:ExampleBlock>
-            <sc:ExampleBlock Title="Register your own language" Description="Write an ICodeLexer that reports spans in order, then register it with CodeLexers.Register. After that, Language=Ini works anywhere. Set Lexer to use one for a single block.">
+            <TextBlock Style="{DynamicResource UrbanUI.Text.Caption}" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}" Margin="0,4,0,6"
+                       Text="In C#: assign the scheme to the block above. Assign it again after you change one of its brushes."/>
+            <urban:CodeBlock x:Name="ColorSchemeSource" Header="C#" Language="PlainText" Height="170" Margin="0,0,0,16"/>
+            <sc:ExampleBlock Title="Register your own language" Description="Step 1, in C#: write an ICodeLexer that reports spans in order and register it once at startup with CodeLexers.Register (the code is below). Step 2, in XAML: set Language to the registered name, as in this sample. Set Lexer instead to use a lexer for a single block.">
                 <sc:ExampleBlock.Xaml><![CDATA[
-<urban:CodeBlock Header="IniLexer.cs" Language="PlainText" ShowLineNumbers="True" Width="560" Height="300"
-                 Code="using UrbanUI.WPF.Controls.Code;&#10;&#10;public sealed class IniLexer : ICodeLexer&#10;{&#10;    public void Tokenize(string text, CodeSpanWriter output)&#10;    {&#10;        int position = 0;&#10;        foreach (string line in text.Split('\n'))&#10;        {&#10;            CodeTokenKind kind = line.StartsWith(&quot;;&quot;) ? CodeTokenKind.Comment : CodeTokenKind.Plain;&#10;            output.Add(kind, position, line.Length);&#10;            position += line.Length + 1;&#10;        }&#10;    }&#10;}&#10;&#10;CodeLexers.Register(&quot;Ini&quot;, new IniLexer(), &quot;cfg&quot;);"/>]]></sc:ExampleBlock.Xaml>
+<urban:CodeBlock Header="settings.ini" Language="Ini" Width="420" Height="150"
+                 Code="; Connection settings&#10;[server]&#10;host=localhost&#10;port=8080&#10;&#10;[logging]&#10;level=debug"/>]]></sc:ExampleBlock.Xaml>
             </sc:ExampleBlock>
+            <TextBlock Style="{DynamicResource UrbanUI.Text.Caption}" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}" Margin="0,4,0,6"
+                       Text="Step 1 (C#): the lexer behind the sample above, and its registration."/>
+            <urban:CodeBlock x:Name="IniLexerSource" Header="IniLexer.cs (C#)" Language="PlainText" ShowLineNumbers="True" Height="360"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

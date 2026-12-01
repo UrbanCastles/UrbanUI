@@ -1,4 +1,5 @@
 using System;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Markup;
@@ -7,6 +8,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using UrbanUI.WPF.Controls;
 using UrbanUI.WPF.Controls.Window;
 using UrbanUI.WPF.Tests.Infrastructure;
+using UrbanUI.WPF.Tests.Theming;
 using UrbanUI.WPF.Themes;
 using ContentPresenter = System.Windows.Controls.ContentPresenter;
 namespace UrbanUI.WPF.Tests.Windowing
@@ -38,8 +40,14 @@ namespace UrbanUI.WPF.Tests.Windowing
          return window.Template.FindName(name, window) as T;
       }
 
+      [TestCleanup]
+      public void Cleanup()
+      {
+         ThemeTestSupport.Reset();
+      }
+
       [TestMethod]
-      public void GradientBackgroundSurvivesSetThemeUI()
+      public void GradientBackgroundSurvivesAThemeChange()
       {
          WpfTestHost.Run(() =>
          {
@@ -47,31 +55,51 @@ namespace UrbanUI.WPF.Tests.Windowing
             WithWindow(new UrbanWindow { Background = gradient }, window =>
             {
                window.ApplyTemplate();
-               window.SetThemeUI(Defaults.getDefaultThemeSetups());
+               ThemeManager.ApplyTheme(UrbanThemeMode.Light);
+               Assert.AreSame(gradient, window.Background);
+               ThemeManager.ApplyTheme(UrbanThemeMode.Dark);
                Assert.AreSame(gradient, window.Background);
             });
          });
       }
 
       [TestMethod]
-      public void ThemeBackgroundIsAppliedWhenNotSetLocally()
+      public void BackgroundFollowsTheSurfaceWindowToken()
       {
          WpfTestHost.Run(() =>
          {
             WithWindow(new UrbanWindow(), window =>
             {
                window.ApplyTemplate();
-               Theme first = Defaults.getDefaultThemeSetups();
-               window.SetThemeUI(first);
-               Assert.AreSame(first.ThemeBackground, window.Background);
-               Theme second = Defaults.getDefaultThemeSetups();
-               second.ThemeBackground = new SolidColorBrush(Colors.DarkSlateBlue);
-               window.SetThemeUI(second);
-               Assert.AreSame(second.ThemeBackground, window.Background);
+               ThemeManager.ApplyTheme(UrbanThemeMode.Dark);
+               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.SurfaceWindowBrush), window.Background);
+               Brush dark = window.Background;
+               ThemeManager.ApplyTheme(UrbanThemeMode.Light);
+               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.SurfaceWindowBrush), window.Background);
+               Assert.AreNotSame(dark, window.Background);
             });
          });
       }
 
+      [TestMethod]
+      public void TitleAndCaptionButtonsFollowTheTextTokens()
+      {
+         WpfTestHost.Run(() =>
+         {
+            WithWindow(new UrbanWindow(), window =>
+            {
+               window.ApplyTemplate();
+               ThemeManager.ApplyTheme(UrbanThemeMode.Light);
+               var title = Part<TextBlock>(window, "PART_windowTitle");
+               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextPrimaryBrush), title.Foreground);
+               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextSecondaryBrush), window.minimizeButton.IconColor);
+               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.ControlFillHoverBrush), window.minimizeButton.MouseEnterBackground);
+               ThemeManager.ApplyTheme(UrbanThemeMode.Dark);
+               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextPrimaryBrush), title.Foreground);
+               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextSecondaryBrush), window.minimizeButton.IconColor);
+            });
+         });
+      }
       [TestMethod]
       public void TitleBarContentLandsInItsPresenter()
       {

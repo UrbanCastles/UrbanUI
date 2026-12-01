@@ -14,7 +14,6 @@ namespace UrbanUI.WPF.Tests.Theming
       {
          WpfTestHost.Run(() =>
          {
-            ThemeManager.SyncLegacyControls = false;
             ThemeManager.ApplyTheme(UrbanThemeMode.Dark, DefaultAccent);
          });
       }

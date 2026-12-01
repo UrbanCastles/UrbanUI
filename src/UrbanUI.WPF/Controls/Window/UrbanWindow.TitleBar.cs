@@ -250,10 +250,7 @@ namespace UrbanUI.WPF.Controls
          Brush foreground = ResolveTitleBarForeground(highContrast);
          if (foreground == null)
          {
-            if (_theme != null)
-            {
-               ApplyThemeCaptionColors(_theme);
-            }
+            ApplyThemeCaptionColors();
          }
          else
          {

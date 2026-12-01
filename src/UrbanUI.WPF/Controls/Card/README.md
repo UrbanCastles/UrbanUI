@@ -4,7 +4,7 @@ A clickable content card with an image area, a title, a sub text, a message and 
 
 ## Purpose and when to use it
 
-Use `Card` for tiles that open something: a report, a project, a theme. The whole card is a button and raises `Click`. Its colors come from the legacy `Theme` object; set `SyncLegacyControls="True"` on `ControlsDictionary` so they follow the token theme (see [docs/theming.md](../../../../docs/theming.md)).
+Use `Card` for tiles that open something: a report, a project, a theme. The whole card is a button and raises `Click`. Its colors come from the theme tokens, so it follows `ThemeManager` at run time (see [docs/theming.md](../../../../docs/theming.md)). A color you set on the card wins over the theme.
 
 For a settings row, use [SettingsCard](../SettingsCard/README.md). For a plain surface, a `Border` with `UrbanUI.Brush.Surface.Layer` is enough.
 
@@ -71,7 +71,7 @@ Hook it with `ReportList.AddHandler(Card.ClickEvent, new RoutedEventHandler(OnCa
 
 ## Card
 
-A `Control` that implements the legacy `ITheme` interface (`SetThemeUI`, `GetTheme`). `SetThemeUI` sets `Background`, `Foreground`, the hover, pressed and disabled brushes from the theme.
+A `Control` whose default style sets `Background`, `Foreground` and the hover, pressed and disabled brushes from the theme tokens.
 
 ### Properties
 
@@ -90,7 +90,7 @@ A `Control` that implements the legacy `ITheme` interface (`SetThemeUI`, `GetThe
 | `IconBorderMinWidth` | `double` | `0` | Smallest width of the icon area |
 | `IconBorderMinHeight` | `double` | `0` | Smallest height of the icon area |
 | `CornerRadius` | `CornerRadius` | `10` | Corners of the card |
-| `MouseHoverBackground` | `Brush` | LightGray | Background under the pointer (set by the legacy theme) |
+| `MouseHoverBackground` | `Brush` | LightGray | Background under the pointer (default style: `UrbanUI.Brush.Control.Fill.Hover`) |
 | `MouseHoverForeground` | `Brush` | White | Foreground under the pointer |
 | `PressedBackground` | `Brush` | Gray | Background while pressed |
 | `PressedForeground` | `Brush` | White | Foreground while pressed |
@@ -111,7 +111,7 @@ A `Control` that implements the legacy `ITheme` interface (`SetThemeUI`, `GetThe
 
 ## Theme tokens and restyling
 
-The card colors come from the legacy theme (`ItemBackground`, `ItemForeground`, `ItemHighlightBackground`, `ItemFocusBackground`, `DisabledBackground` and the matching foregrounds), which `SyncLegacyControls` fills from the token palette. The focus ring uses `UrbanUI.Style.FocusVisual`. Style `UrbanUI.WPF.CardDefaultStyle`, template `CardControlTemplateStyle`.
+The default style sets the card colors from tokens: `Background` from `UrbanUI.Brush.Surface.Layer`, `Foreground` and `MouseHoverForeground` from `Text.Primary`, `MouseHoverBackground` from `Control.Fill.Hover`, `PressedBackground` from `Control.Fill.Pressed`, `PressedForeground` from `Accent.Text`, and `DisabledBackground` and `DisabledForeground` from `Control.Fill.Disabled` and `Text.Disabled`. The focus ring uses `UrbanUI.Style.FocusVisual`. Style `UrbanUI.WPF.CardDefaultStyle`, template `CardControlTemplateStyle`.
 
 ## Keyboard and accessibility
 

@@ -1039,9 +1039,35 @@
         <Style.Triggers>
             <Trigger Property="Role" Value="TopLevelHeader">
                 <Setter Property="Template" Value="{StaticResource MenuItem.TopLevelHeaderControlTemplateStyle}" />
+                <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Surface.Pane}" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
+                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Hover}" />
+                <Setter Property="MouseEnterForeground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
+                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Accent.Subtle}" />
+                <Setter Property="MousePressedForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
+                <Setter Property="CheckedBackground" Value="{DynamicResource UrbanUI.Brush.Accent.Subtle}" />
+                <Setter Property="CheckedForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
+                <Setter Property="FocusMarkerColor" Value="{DynamicResource UrbanUI.Brush.Accent}" />
+                <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
+                <Setter Property="MouseEnterIconColor" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
+                <Setter Property="PressedIconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
+                <Setter Property="CheckedIconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
             </Trigger>
             <Trigger Property="Role" Value="TopLevelItem">
                 <Setter Property="Template" Value="{StaticResource MenuItem.TopLevelItemControlTemplateStyle}" />
+                <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Surface.Pane}" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
+                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Hover}" />
+                <Setter Property="MouseEnterForeground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
+                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Accent.Subtle}" />
+                <Setter Property="MousePressedForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
+                <Setter Property="CheckedBackground" Value="{DynamicResource UrbanUI.Brush.Accent.Subtle}" />
+                <Setter Property="CheckedForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
+                <Setter Property="FocusMarkerColor" Value="{DynamicResource UrbanUI.Brush.Accent}" />
+                <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
+                <Setter Property="MouseEnterIconColor" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
+                <Setter Property="PressedIconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
+                <Setter Property="CheckedIconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
             </Trigger>
             <Trigger Property="Role" Value="SubmenuHeader">
                 <Setter Property="Template" Value="{StaticResource MenuItem.SubMenuHeaderControlTemplateStyle}" />

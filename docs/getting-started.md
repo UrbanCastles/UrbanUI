@@ -35,7 +35,6 @@ Glass backdrops need Windows 10 or later; older systems keep a solid background.
 - `Theme`: `Dark` (the default), `Light`, `HighContrast`, or `System` to follow Windows.
 - `Accent`: one color; hover, pressed and text shades are derived from it.
 - `StyleNativeControls`: also styles stock controls such as `CheckBox` and `ComboBox` ([native-controls.md](native-controls.md)).
-- `SyncLegacyControls`: makes the original UrbanUI controls (`Card`, `Menu`, `SideBarMenuItem`) follow the theme ([theming.md](theming.md)).
 
 The XML namespace `https://github.com/UrbanCastles/UrbanUI` maps the controls, the window types, the themes and the converters. The older form still works:
 

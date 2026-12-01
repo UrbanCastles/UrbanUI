@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -329,7 +329,7 @@ namespace UrbanUI.WPF.Tests.Windowing
                window.Background = new SolidColorBrush(Color.FromRgb(0xF3, 0xF3, 0xF3));
                Assert.AreEqual(TitleBarColors.DarkText, BrushColorOf(window.minimizeButton.IconColor));
                window.Background = new ImageBrush(new WriteableBitmap(2, 2, 96, 96, PixelFormats.Bgra32, null));
-               Assert.AreSame(window.GetTheme().MenuForeground, window.minimizeButton.IconColor, "an image background keeps the theme colors");
+               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextSecondaryBrush), window.minimizeButton.IconColor, "an image background keeps the theme colors");
             }
             finally
             {
@@ -365,7 +365,7 @@ namespace UrbanUI.WPF.Tests.Windowing
             try
             {
                Show(window, highContrast: true);
-               Assert.AreSame(window.GetTheme().MenuForeground, window.minimizeButton.IconColor);
+               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextSecondaryBrush), window.minimizeButton.IconColor);
             }
             finally
             {
@@ -382,8 +382,8 @@ namespace UrbanUI.WPF.Tests.Windowing
             try
             {
                Show(window);
-               Assert.AreSame(window.GetTheme().MenuForeground, window.minimizeButton.IconColor);
-               Assert.AreSame(window.GetTheme().MenuHighlightBackground, window.minimizeButton.MouseEnterBackground);
+               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextSecondaryBrush), window.minimizeButton.IconColor);
+               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.ControlFillHoverBrush), window.minimizeButton.MouseEnterBackground);
             }
             finally
             {

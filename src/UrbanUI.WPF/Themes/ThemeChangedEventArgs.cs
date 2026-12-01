@@ -28,7 +28,7 @@ namespace UrbanUI.WPF.Themes
 
       /// <summary>Gets the accent color in effect.</summary>
       public Color Accent { get; }
-      /// <summary>Gets the theme definition that was applied, or null when a plain mode, accent or legacy theme was applied.</summary>
+      /// <summary>Gets the theme definition that was applied, or null when a plain mode or accent was applied.</summary>
       public ThemeDefinition Definition { get; }
    }
 }

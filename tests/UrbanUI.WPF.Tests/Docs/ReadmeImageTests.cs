@@ -65,7 +65,6 @@ namespace UrbanUI.WPF.Tests.Docs
             BitmapSource bitmap = null;
             ThemeScope.Apply(mode, ThemeTestSupport.DefaultAccent, () =>
             {
-               ThemeManager.SyncLegacyControls = true;
                var window = new MainWindow { Width = Width, Height = Height };
                try
                {
@@ -78,7 +77,6 @@ namespace UrbanUI.WPF.Tests.Docs
                finally
                {
                   WpfTestHost.CloseWindow(window);
-                  ThemeManager.SyncLegacyControls = false;
                }
             });
             return bitmap;

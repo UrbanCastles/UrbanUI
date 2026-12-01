@@ -60,7 +60,7 @@ Prefer overriding the `UrbanUI.Brush.ScrollBar.*` tokens to change every scroll 
 
 ## ScrollViewer
 
-A `System.Windows.Controls.ScrollViewer` that implements the legacy `ITheme` interface (`SetThemeUI`, `GetTheme`). The legacy theme no longer colors the bars.
+A `System.Windows.Controls.ScrollViewer` with the thin overlay bars. The bar colors come from the `ScrollBar.*` tokens.
 
 ### Properties
 

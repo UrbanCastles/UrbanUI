@@ -8,7 +8,7 @@ The original UrbanUI menu family: `Menu` and `MenuItem` for menu bars and drop-d
 - `MenuItemGrouper.GroupName` turns checkable menu items into a group where only one is checked at a time, per window.
 - `SideBarMenuItem` is a single icon-and-text button for a side bar, which shows a marker while it is the active page.
 
-Their colors come from the legacy `Theme` object; set `SyncLegacyControls="True"` on `ControlsDictionary` so they follow the token theme (see [docs/theming.md](../../../../docs/theming.md)). Sub-menus already use the theme tokens. For new side navigation, [NavigationView](../NavigationView/README.md) is the modern choice.
+Their colors come from the theme tokens, so they follow `ThemeManager` at run time (see [docs/theming.md](../../../../docs/theming.md)). Sub-menus already use the theme tokens. For new side navigation, [NavigationView](../NavigationView/README.md) is the modern choice.
 
 ## Namespace and minimal example
 
@@ -89,7 +89,7 @@ Base a style on `UrbanUI.WPF.MenuUIStyle` for the bar. Menu items use the templa
 
 ## Menu
 
-A `System.Windows.Controls.Menu` that implements the legacy `ITheme` interface. `SetThemeUI` pushes the theme's menu colors to the top-level items.
+A `System.Windows.Controls.Menu`. Its top-level items take their colors from the theme tokens.
 
 | Property | Type | Default | Description |
 |---|---|---|---|
@@ -99,11 +99,9 @@ A `System.Windows.Controls.Menu` that implements the legacy `ITheme` interface. 
 | `IconTextOrientation` | `Orientation` | `Horizontal` | Whether icons sit beside or above the item text |
 | `ShowSelectionMarker` | `bool` | `true` | Whether checked top-level items show the marker |
 
-Methods: `SetThemeUI(Theme theme, bool UpdateContentThemes = false)` and `GetTheme()`.
-
 ## MenuItem
 
-A `System.Windows.Controls.MenuItem` with icons, state brushes, a focus marker and themed drop-downs. `Header`, `Command`, `IsCheckable`, `IsChecked` and `InputGestureText` work as usual. The defaults below are the property defaults; the menu style and the legacy theme replace most colors.
+A `System.Windows.Controls.MenuItem` with icons, state brushes, a focus marker and themed drop-downs. `Header`, `Command`, `IsCheckable`, `IsChecked` and `InputGestureText` work as usual. The defaults below are the property defaults; the menu style replaces most colors with theme tokens.
 
 | Property | Type | Default | Description |
 |---|---|---|---|
@@ -154,7 +152,7 @@ A `DependencyObject` that only carries the attached property `GroupName` (`GetGr
 
 ## SideBarMenuItem
 
-A `UserControl` for one side bar entry: an icon (`PathIconer`), a text and a selection marker. It implements the legacy `ITheme` interface (`SetThemeUI`, `GetTheme`) and has `RotateIcon(double milliseconds, double rotationAngle)` to animate its icon.
+A `UserControl` for one side bar entry: an icon (`PathIconer`), a text and a selection marker. Its colors come from the theme tokens. It has `RotateIcon(double milliseconds, double rotationAngle)` to animate its icon.
 
 ### Properties
 
@@ -216,7 +214,7 @@ The `RoutedEventArgs` of `SideBarMenuItem.Toggled`. Constructor: `MenuItemToggle
 
 ## Theme tokens and restyling
 
-Top-level items and side bar items take their colors from the legacy theme (`MenuBackground`, `MenuForeground`, `MenuHighlightBackground`, `MenuFocusBackground`, `MenuFocusMarkerColor`, `MenuFocusIconColor`, `ItemBackground` and others), which `SyncLegacyControls` fills from the token palette. Sub-menu items use `UrbanUI.Brush.Text.Primary`, `UrbanUI.Brush.Text.Secondary` (shortcut text) and `UrbanUI.Brush.Control.Subtle.Hover` and `.Pressed`. Drop-downs scroll with the UrbanUI [ScrollViewer](../ScrollViewer/README.md).
+Top-level items and side bar items take their colors from tokens: `Surface.Pane` (background), `Text.Secondary` (text and icons), `Control.Fill.Hover` (hover), `Accent.Subtle` (pressed and checked), `Accent.Text` (pressed and checked text) and `Accent` (focus marker). Set a color on the item to override its token. Sub-menu items use `UrbanUI.Brush.Text.Primary`, `UrbanUI.Brush.Text.Secondary` (shortcut text) and `UrbanUI.Brush.Control.Subtle.Hover` and `.Pressed`. Drop-downs scroll with the UrbanUI [ScrollViewer](../ScrollViewer/README.md).
 
 Keys: `UrbanUI.WPF.MenuUIStyle` and `MenuDefaultControlTemplateStyle` for the bar; `MenuItem.TopLevelHeaderControlTemplateStyle`, `MenuItem.TopLevelItemControlTemplateStyle`, `MenuItem.SubMenuHeaderControlTemplateStyle`, `MenuItem.SubMenuItemControlTemplateStyle` and the `WpfUiMenuItem` style for items.
 

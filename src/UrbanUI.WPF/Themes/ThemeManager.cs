@@ -15,7 +15,7 @@ using UrbanUI.WPF.Win32.Helper;
 namespace UrbanUI.WPF.Themes
 {
    /// <summary>
-   /// Switches the UrbanUI palette, accent color and token overrides at runtime, and feeds the legacy <see cref="Theme"/> type to the original controls.
+   /// Switches the UrbanUI palette, accent color and token overrides at runtime.
    /// All members must be called on the UI thread.
    /// </summary>
    public static class ThemeManager
@@ -38,52 +38,13 @@ namespace UrbanUI.WPF.Themes
       private static ThemeDefinition _definition;
       private static bool _subscribed;
       private static Dispatcher _systemDispatcher;
-
       internal static Func<bool?> AppsUseLightThemeReader = () => PersonalizationSettings.AppsUseLightTheme;
       internal static Func<bool> HighContrastReader = () => SystemParameters.HighContrast;
-
-      #region DP: Theme
-      /// <summary>
-      /// Attached property that carries a legacy <see cref="Theme"/> down the visual tree. Elements implementing
-      /// <see cref="ITheme"/> receive it through <see cref="ITheme.SetThemeUI"/>.
-      /// </summary>
-      public static readonly DependencyProperty ThemeProperty = DependencyProperty.RegisterAttached(
-         "Theme",
-         typeof(Theme),
-         typeof(ThemeManager),
-         new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.Inherits, OnThemeChanged));
-
-      /// <summary>Gets the legacy theme in effect for an element.</summary>
-      public static Theme GetTheme(DependencyObject element)
-      {
-         if (element == null)
-         {
-            throw new ArgumentNullException(nameof(element));
-         }
-         return (Theme)element.GetValue(ThemeProperty);
-      }
-
-      /// <summary>Sets the legacy theme for an element and its descendants.</summary>
-      public static void SetTheme(DependencyObject element, Theme value)
-      {
-         if (element == null)
-         {
-            throw new ArgumentNullException(nameof(element));
-         }
-         element.SetValue(ThemeProperty, value);
-      }
-
-      private static void OnThemeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-      {
-         if (d is ITheme target && e.NewValue is Theme theme)
-         {
-            target.SetThemeUI(theme, true);
-         }
-      }
-      #endregion DP: Theme
-
       /// <summary>Gets the mode that was requested last.</summary>
       public static UrbanThemeMode Mode => _mode;
+
+      /// <summary>Gets whether the mode in effect (<see cref="ActualMode"/>) is a dark one: Dark or Glass.</summary>
+      internal static bool IsActualModeDark => _actualMode == UrbanThemeMode.Dark || _actualMode == UrbanThemeMode.Glass;
 
       /// <summary>Gets the mode in effect: Dark, Light, HighContrast or Glass.</summary>
       public static UrbanThemeMode ActualMode => _actualMode;
@@ -91,7 +52,7 @@ namespace UrbanUI.WPF.Themes
       /// <summary>Gets the accent color in effect.</summary>
       public static Color Accent => _accent;
 
-      /// <summary>Gets the theme definition applied last, or null when a plain mode, accent or legacy theme was applied after it.</summary>
+      /// <summary>Gets the theme definition applied last, or null when a plain mode or accent was applied after it.</summary>
       public static ThemeDefinition CurrentDefinition => _definition;
       /// <summary>Gets the built-in Dark, Light and Glass themes followed by the registered ones.</summary>
       public static IReadOnlyList<ThemeDefinition> AvailableThemes
@@ -106,9 +67,6 @@ namespace UrbanUI.WPF.Themes
       }
       /// <summary>Gets or sets whether controls animate state changes. Defaults to the Windows animation setting.</summary>
       public static bool AnimationsEnabled { get; set; } = SystemParameters.ClientAreaAnimation;
-
-      /// <summary>Gets or sets whether theme changes are also pushed to every window as a legacy <see cref="Theme"/>.</summary>
-      public static bool SyncLegacyControls { get; set; }
 
       /// <summary>Raised once after each theme or accent change.</summary>
       public static event EventHandler<ThemeChangedEventArgs> ThemeChanged;
@@ -132,10 +90,6 @@ namespace UrbanUI.WPF.Themes
          foreach (ControlsDictionary dictionary in live)
          {
             dictionary.Apply(mode, _actualMode, accent);
-         }
-         if (SyncLegacyControls)
-         {
-            PushLegacyTheme(CreateLegacyTheme());
          }
          RaiseThemeChanged();
       }
@@ -169,10 +123,6 @@ namespace UrbanUI.WPF.Themes
                   UrbanTrace.Warn("Theme", "Token '" + name + "' in theme '" + definition.Key + "' is not an UrbanUI color and was skipped.");
                }
             }
-         }
-         if (SyncLegacyControls)
-         {
-            PushLegacyTheme(CreateLegacyTheme());
          }
          RaiseThemeChanged();
       }
@@ -253,58 +203,6 @@ namespace UrbanUI.WPF.Themes
          ApplyTheme(_mode, accent);
       }
 
-      /// <summary>
-      /// Maps a legacy <see cref="Theme"/> onto the semantic palette keys. Themes read from JSON through the deprecated
-      /// ThemesTool arrive here; new code applies a theme file with <c>ApplyTheme(ThemeDefinition)</c>.
-      /// </summary>
-      public static void ApplyLegacyTheme(Theme theme)
-      {
-         if (theme == null)
-         {
-            throw new ArgumentNullException(nameof(theme));
-         }
-         List<ControlsDictionary> live = GetLiveDictionaries();
-         UrbanThemeMode mode = theme.IsDarkTheme ? UrbanThemeMode.Dark : UrbanThemeMode.Light;
-         Color accent = _accent;
-         if (BrushColor.TryGetColor(theme.MenuFocusMarkerColor, out Color marker))
-         {
-            accent = marker;
-            accent.A = 255;
-         }
-         _mode = mode;
-         _actualMode = mode;
-         _accent = accent;
-         _definition = null;
-         UpdateSubscription();
-         foreach (ControlsDictionary dictionary in live)
-         {
-            dictionary.Apply(mode, mode, accent);
-            WriteLegacySlot(dictionary.LegacySlot, theme);
-         }
-         RaiseThemeChanged();
-      }
-
-      /// <summary>Builds a legacy <see cref="Theme"/> from the current palette.</summary>
-      public static Theme CreateLegacyTheme()
-      {
-         List<ControlsDictionary> live = GetLiveDictionaries();
-         ResourceDictionary source = live[0];
-         string suffix = _actualMode == UrbanThemeMode.Light ? "light" : (_actualMode == UrbanThemeMode.HighContrast ? "highcontrast" : "dark");
-         string name = _actualMode == UrbanThemeMode.Light ? "UrbanUI Light" : (_actualMode == UrbanThemeMode.HighContrast ? "UrbanUI High Contrast" : "UrbanUI Dark");
-         var theme = new Theme
-         {
-            Key = "urbanui-" + suffix,
-            Name = name,
-            Details = name,
-            IsDarkTheme = _actualMode == UrbanThemeMode.Dark || _actualMode == UrbanThemeMode.Glass
-         };
-         foreach (LegacyThemeEntry entry in LegacyThemeMap.Entries)
-         {
-            entry.Set(theme, ResolveFrozenBrush(source, entry));
-         }
-         return theme;
-      }
-
       internal static void Register(ControlsDictionary dictionary)
       {
          lock (_dictionaries)
@@ -378,68 +276,6 @@ namespace UrbanUI.WPF.Themes
       private static void RaiseThemeChanged()
       {
          ThemeChanged?.Invoke(null, new ThemeChangedEventArgs(_mode, _actualMode, _accent, _definition));
-      }
-
-      private static void PushLegacyTheme(Theme theme)
-      {
-         Application app = Application.Current;
-         if (app == null)
-         {
-            return;
-         }
-         var windows = new List<System.Windows.Window>();
-         foreach (System.Windows.Window window in app.Windows)
-         {
-            windows.Add(window);
-         }
-         foreach (System.Windows.Window window in windows)
-         {
-            SetTheme(window, theme);
-         }
-      }
-
-      private static void WriteLegacySlot(ResourceDictionary slot, Theme theme)
-      {
-         var written = new HashSet<string>();
-         foreach (LegacyThemeEntry entry in LegacyThemeMap.Entries)
-         {
-            Brush brush = entry.Get(theme);
-            if (brush == null || !written.Add(entry.Suffix))
-            {
-               continue;
-            }
-            Brush stored = brush.IsFrozen ? brush : brush.CloneCurrentValue();
-            if (!stored.IsFrozen && stored.CanFreeze)
-            {
-               stored.Freeze();
-            }
-            slot[entry.BrushKey] = stored;
-            if (stored is SolidColorBrush solid)
-            {
-               slot[entry.ColorKey] = solid.Color;
-            }
-         }
-      }
-
-      private static Brush ResolveFrozenBrush(ResourceDictionary source, LegacyThemeEntry entry)
-      {
-         if (source[entry.BrushKey] is Brush brush && brush.IsFrozen && !(brush is SolidColorBrush))
-         {
-            return brush;
-         }
-         if (source[entry.ColorKey] is Color color)
-         {
-            var solid = new SolidColorBrush(color);
-            solid.Freeze();
-            return solid;
-         }
-         if (source[entry.BrushKey] is Brush other && BrushColor.TryGetColor(other, out Color fallback))
-         {
-            var solid = new SolidColorBrush(fallback);
-            solid.Freeze();
-            return solid;
-         }
-         return null;
       }
 
       #region System mode

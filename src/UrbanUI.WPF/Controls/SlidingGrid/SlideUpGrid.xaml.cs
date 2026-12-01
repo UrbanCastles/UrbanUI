@@ -9,10 +9,8 @@ using UrbanUI.WPF.Themes;
 namespace UrbanUI.WPF.Controls
 {
 
-   public partial class SlideUpGrid : UserControl, ITheme
+   public partial class SlideUpGrid : UserControl
    {
-      private Theme _theme;
-
 
       #region Dependency Properties
 
@@ -64,23 +62,6 @@ namespace UrbanUI.WPF.Controls
       {
          InitializeComponent();
       }
-      public SlideUpGrid(Theme theme)
-      {
-         InitializeComponent();
-         SetThemeUI(theme, true);
-      }
-
-      #region Interface Methods
-      public Theme GetTheme()
-      {
-         return _theme;
-      }
-
-      public void SetThemeUI(Theme theme, bool UpdateContentThemes = false)
-      {
-         _theme = theme;
-      }
-      #endregion Interface Methods
 
       private void contentPresenter_ContentChanged(object sender, DependencyPropertyChangedEventArgs e)
       {

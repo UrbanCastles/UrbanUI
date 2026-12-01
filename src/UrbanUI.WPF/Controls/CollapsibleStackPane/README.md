@@ -15,7 +15,7 @@ A header that expands and collapses the content under it, with a rotating arrow 
 
 ## Purpose and when to use it
 
-Use `CollapsibleStackPane` for groups in a side bar or for "Advanced options" sections. The header is a [SideBarMenuItem](../Menu/README.md) that toggles `IsExpanded`. Its colors come from the legacy `Theme`; set `SyncLegacyControls="True"` on `ControlsDictionary` so they follow the token theme. For new layouts, the styled stock `Expander` is the lighter option (see [native controls](../../../../docs/native-controls.md)).
+Use `CollapsibleStackPane` for groups in a side bar or for "Advanced options" sections. The header is a [SideBarMenuItem](../Menu/README.md) that toggles `IsExpanded`. Its colors come from the theme tokens, so it follows `ThemeManager` at run time. For new layouts, the styled stock `Expander` is the lighter option (see [native controls](../../../../docs/native-controls.md)).
 
 ## Namespace and minimal example
 
@@ -42,17 +42,6 @@ The content is any element, usually a `StackPanel` of [SideBarMenuItem](../Menu/
 </urban:CollapsibleStackPane>
 ```
 
-### Theming the content
-
-`UpdateContentThemes()` pushes the current legacy theme to every `ITheme` element inside the pane; `SetThemeUI(theme, true)` does it as part of a theme change.
-
-```csharp
-private void ApplyTheme(Theme theme)
-{
-    ReportsPane.SetThemeUI(theme, true);
-}
-```
-
 ## CollapsibleStackPane
 Deprecated since 0.9.2. Use [Expander](../Expander/README.md). It stays until 1.0.
 
@@ -66,7 +55,7 @@ Deprecated since 0.9.2. Use [Expander](../Expander/README.md). It stays until 1.
 
 See [migration-0.9.md](../../../../docs/migration-0.9.md).
 
-A `UserControl` that implements the legacy `ITheme` interface. Its `Content` is the collapsible part.
+A `UserControl`. Its `Content` is the collapsible part.
 
 ### Properties
 
@@ -76,22 +65,13 @@ A `UserControl` that implements the legacy `ITheme` interface. Its `Content` is 
 | `Text` | `string` | empty | Header text |
 | `AnimationSpeed` | `double` | `300` | Duration of the expand and collapse animation, in milliseconds |
 
-### Methods
-
-| Method | Description |
-|---|---|
-| `SetThemeUI(Theme theme, bool UpdateContentThemes = false)` | Applies a legacy theme to the header, and to the content when the second argument is true |
-| `GetTheme()` | Gets the legacy theme in use |
-| `UpdateControllerTheme(Theme theme, bool UpdateContentThemes = false)` | Applies a legacy theme to the header only |
-| `UpdateContentThemes()` | Applies the current legacy theme to the `ITheme` elements in the content |
-
 ### Events
 
 None of its own. The header raises `SideBarMenuItem.Toggled` with `MenuItemToggledEventArgs`, which bubbles out of the pane.
 
 ## Theme tokens and restyling
 
-Colors come from the legacy theme of the header `SideBarMenuItem` (`ItemBackground`, `ItemForeground`, `MenuFocusMarkerColor` and others), which `SyncLegacyControls` fills from the token palette. There is no keyed style; the control uses its own template.
+Colors come from the theme tokens of the header `SideBarMenuItem` (see [Menu](../Menu/README.md)), so the header follows `ThemeManager`. There is no keyed style; the control uses its own template.
 
 ## Keyboard and accessibility
 
