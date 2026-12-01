@@ -99,7 +99,7 @@ See [migration-0.9.md](../../../../docs/migration-0.9.md) for a before and after
 | Property | Type | Default | Description |
 |---|---|---|---|
 | `HeaderBackground` | `Brush` | `Transparent` | Background of the header row |
-| `HeaderForeground` | `Brush` | `UrbanUI.Brush.Text.Primary` | Foreground of the header content |
+| `HeaderForeground` | `Brush` | the control's `Foreground` (`UrbanUI.Brush.Text.Primary` by default) | Foreground of the header content. Leave it unset to follow `Foreground` |
 | `HeaderHoverBackground` | `Brush` | `UrbanUI.Brush.Control.Fill.Hover` | Header background under the pointer |
 | `HeaderPressedBackground` | `Brush` | `UrbanUI.Brush.Control.Fill.Pressed` | Header background while pressed |
 | `ArrowBrush` | `Brush` | `UrbanUI.Brush.Text.Secondary` | Stroke of the arrow |

@@ -281,9 +281,6 @@ namespace UrbanUI.WPF.Tests.ControlTests
       {
          WpfTestHost.Run(() =>
          {
-            Assert.IsTrue(UrbanExpander.IsToggleKey(Key.Enter));
-            Assert.IsTrue(UrbanExpander.IsToggleKey(Key.Space));
-            Assert.IsFalse(UrbanExpander.IsToggleKey(Key.A));
             UrbanExpander expander = Create();
             ToggleButton toggle = Toggle(expander);
             Assert.IsTrue(toggle.Focusable);
@@ -351,6 +348,22 @@ namespace UrbanUI.WPF.Tests.ControlTests
                Assert.AreSame(Brushes.Crimson, Inner<Border>(stock, "HeaderFill").Background);
                Assert.AreEqual(Dock.Left, DockPanel.GetDock(Inner<Path>(stock, "Chevron")));
             });
+         });
+      }
+      [TestMethod]
+      public void HeaderFollowsForegroundUntilHeaderForegroundIsSet()
+      {
+         WpfTestHost.Run(() =>
+         {
+            var stock = new StockExpander { Header = "Header", Content = new TextBlock { Text = "Body" }, Style = Resource<Style>("UrbanUI.Style.Expander"), Foreground = Brushes.Crimson };
+            PartAssert.Init(stock);
+            WpfTestHost.Layout(stock, 300, 300);
+            Assert.AreSame(Brushes.Crimson, Inner<System.Windows.Controls.ContentPresenter>(stock, "HeaderSite").GetValue(TextElement.ForegroundProperty));
+            ExpanderAssist.SetHeaderForeground(stock, Brushes.SeaGreen);
+            Assert.AreSame(Brushes.SeaGreen, Inner<System.Windows.Controls.ContentPresenter>(stock, "HeaderSite").GetValue(TextElement.ForegroundProperty));
+            UrbanExpander urban = Create();
+            urban.Foreground = Brushes.Crimson;
+            Assert.AreSame(Brushes.Crimson, urban.HeaderForeground);
          });
       }
       [TestMethod]

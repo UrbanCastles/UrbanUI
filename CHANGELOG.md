@@ -4,7 +4,7 @@
 - `Expander` (`urban:Expander`), a real control that derives from the stock `Expander`, so `IsExpanded`, `Header`, `ExpandDirection` and the `Expanded` and `Collapsed` events keep working. It adds `HeaderBackground`, `HeaderForeground`, `HeaderHoverBackground`, `HeaderPressedBackground`, `ArrowBrush`, `ArrowPosition`, `ContentBackground`, `CornerRadius`, `HeaderPadding`, `ContentPadding`, `IsAnimated` and `AnimationDuration`. Unset values resolve to theme tokens, and the animation follows `ThemeManager.AnimationsEnabled`. Enter and Space toggle it from the header.
 - `ExpanderAssist`: the same properties as attached properties, so a stock `Expander` with `UrbanUI.Style.Expander` accepts them too.
 ### Changed
-- `UrbanUI.Style.Expander` (and the implicit style) uses the new Expander template: all four `ExpandDirection` values, an arrow on either side, and the customization properties. Stock and UrbanUI expanders now look the same. The header is a tab stop.
+- `UrbanUI.Style.Expander` (and the implicit style) uses the new Expander template: all four `ExpandDirection` values, an arrow on either side, and the customization properties. Stock and UrbanUI expanders now look the same. The header text follows `Foreground` unless `HeaderForeground` is set. The header is a tab stop.
 ### Deprecated
 - `CollapsibleStackPane` is obsolete and stays until 1.0. Use `Expander`; see [docs/migration-0.9.md](docs/migration-0.9.md) for the property mapping.
 

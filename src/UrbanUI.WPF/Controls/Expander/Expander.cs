@@ -147,11 +147,6 @@ namespace UrbanUI.WPF.Controls
       #endregion DP: AnimationDuration
       /// <summary>Gets whether an expand or collapse animation is running.</summary>
       internal bool IsAnimating { get; private set; }
-      /// <summary>Gets whether a key toggles the expander when its header has the focus.</summary>
-      internal static bool IsToggleKey(Key key)
-      {
-         return key == Key.Enter || key == Key.Space;
-      }
       /// <inheritdoc/>
       public override void OnApplyTemplate()
       {
