@@ -271,6 +271,9 @@
                                       VerticalScrollBarVisibility="Hidden"/>
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="AcceptsReturn" Value="True">
+                            <Setter TargetName="PART_ContentHost" Property="VerticalAlignment" Value="Stretch"/>
+                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Frame" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Hover}"/>
                         </Trigger>

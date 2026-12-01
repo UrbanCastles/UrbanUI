@@ -3,12 +3,18 @@
                     xmlns:local="clr-namespace:UrbanUI.WPF.Controls"
                     xmlns:themes="clr-namespace:UrbanUI.WPF.Themes">
     <ControlTemplate x:Key="UrbanUI.WPF.TextFieldTemplate" TargetType="{x:Type local:TextField}">
-        <StackPanel SnapsToDevicePixels="True">
+        <Grid SnapsToDevicePixels="True">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
             <ContentPresenter x:Name="HeaderHost"
                               Margin="{DynamicResource UrbanUI.Thickness.FieldHeader}"
                               Content="{TemplateBinding Header}"
                               TextElement.Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
-            <Grid MinHeight="{DynamicResource UrbanUI.Size.ControlHeight}">
+            <Grid Grid.Row="1" MinHeight="{DynamicResource UrbanUI.Size.ControlHeight}">
                 <Border x:Name="Frame"
                         CornerRadius="{TemplateBinding CornerRadius}"
                         Background="{DynamicResource UrbanUI.Brush.Control.Fill}"
@@ -86,20 +92,20 @@
                     </Button>
                 </Grid>
             </Grid>
-            <TextBlock x:Name="HelperHost"
+            <TextBlock x:Name="HelperHost" Grid.Row="2"
                        Margin="2,4,0,0"
                        FontSize="{DynamicResource UrbanUI.FontSize.Caption}"
                        Text="{TemplateBinding HelperText}"
                        Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
                        TextWrapping="Wrap"/>
-            <TextBlock x:Name="ErrorHost"
+            <TextBlock x:Name="ErrorHost" Grid.Row="3"
                        Margin="2,4,0,0"
                        Visibility="Collapsed"
                        FontSize="{DynamicResource UrbanUI.FontSize.Caption}"
                        Text="{TemplateBinding DisplayErrorText}"
                        Foreground="{DynamicResource UrbanUI.Brush.Status.Danger.Foreground}"
                        TextWrapping="Wrap"/>
-        </StackPanel>
+        </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="Header" Value="{x:Null}">
                 <Setter TargetName="HeaderHost" Property="Visibility" Value="Collapsed"/>
@@ -112,6 +118,10 @@
             </Trigger>
             <Trigger Property="HelperText" Value="">
                 <Setter TargetName="HelperHost" Property="Visibility" Value="Collapsed"/>
+            </Trigger>
+            <Trigger Property="AcceptsReturn" Value="True">
+                <Setter TargetName="PART_ContentHost" Property="VerticalAlignment" Value="Stretch"/>
+                <Setter TargetName="Placeholder" Property="VerticalAlignment" Value="Top"/>
             </Trigger>
             <Trigger Property="Text" Value="">
                 <Setter TargetName="Placeholder" Property="Visibility" Value="Visible"/>
