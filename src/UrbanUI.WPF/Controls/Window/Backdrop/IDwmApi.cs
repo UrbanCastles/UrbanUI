@@ -14,5 +14,11 @@ namespace UrbanUI.WPF.Controls.Window
 
       /// <summary>Extends the window frame into the client area. Returns the HRESULT; 0 means success.</summary>
       int ExtendFrameIntoClientArea(IntPtr hwnd, int left, int right, int top, int bottom);
+
+      /// <summary>
+      /// Turns per-pixel alpha for the client area on or off. On, it registers a blur-behind region outside the client area,
+      /// so nothing is blurred or darkened and DWM only starts using the alpha of the window's pixels. Returns the HRESULT; 0 means success.
+      /// </summary>
+      int EnableBlurBehind(IntPtr hwnd, bool enable);
    }
 }

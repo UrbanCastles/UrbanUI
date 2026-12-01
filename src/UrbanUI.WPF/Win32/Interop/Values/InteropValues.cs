@@ -19,12 +19,14 @@
       internal const int HTMINBUTTON = 8;
       internal const int HTCLOSE = 20;
       internal const int HTCLIENT = 1;
+      internal const int HTCAPTION = 2;
       #endregion HT Buttons
 
       #region Window Menus
       internal const int WM_NCHITTEST = 0x0084;
       internal const int WM_NCLBUTTONDOWN = 0x00A1;
       internal const int WM_NCLBUTTONUP = 0x00A2;
+      internal const int WM_NCRBUTTONUP = 0x00A5;
 
       internal const int SC_RESTORE = 0xF120;
       internal const int SC_MOVE = 0xF010;
@@ -83,6 +85,12 @@
       internal const int WS_MINIMIZEBOX = 0x00020000;
       internal const int WS_MAXIMIZEBOX = 0x00010000;
       internal const int WS_SYSMENU = 0x00080000;
+      internal const int WS_POPUP = unchecked((int)0x80000000);
+      internal const int WS_DISABLED = 0x08000000;
+      internal const int WS_EX_TRANSPARENT = 0x00000020;
+      internal const int WS_EX_TOOLWINDOW = 0x00000080;
+      internal const int WS_EX_LAYERED = 0x00080000;
+      internal const int WS_EX_NOACTIVATE = 0x08000000;
       internal const int WM_PAINT = 0x000F;
 
       internal const uint SWP_NOSIZE = 0x0001;
@@ -113,10 +121,16 @@
       internal const int DWMWA_BORDER_COLOR = 34;
       internal const int DWMWA_USE_IMMERSIVE_DARK_MODE_BEFORE_20H1 = 19;
       internal const int DWMWA_COLOR_DEFAULT = unchecked((int)0xFFFFFFFF);
+      internal const int DWMWA_COLOR_NONE = unchecked((int)0xFFFFFFFE);
+      internal const int DWMWA_NCRENDERING_POLICY = 2;
+      internal const int DWMNCRP_USEWINDOWSTYLE = 0;
+      internal const int DWMNCRP_DISABLED = 1;
       internal const int DWMSBT_NONE = 1;
       internal const int DWMSBT_MAINWINDOW = 2;
       internal const int DWMSBT_TRANSIENTWINDOW = 3;
       internal const int DWMSBT_TABBEDWINDOW = 4;
+      internal const int DWM_BB_ENABLE = 0x00000001;
+      internal const int DWM_BB_BLURREGION = 0x00000002;
       internal const int WCA_ACCENT_POLICY = 19;
       internal const int ACCENT_DISABLED = 0;
       internal const int ACCENT_ENABLE_BLURBEHIND = 3;
@@ -132,5 +146,22 @@
       internal const uint TPM_LEFTBUTTON = 0x0000;
       internal const uint TPM_RETURNCMD = 0x0100;
       #endregion Window UI
+
+      #region Shadow Windows
+      internal const int WM_DESTROY = 0x0002;
+      internal const int WM_SHOWWINDOW = 0x0018;
+      internal const int WM_MOUSEACTIVATE = 0x0021;
+      internal const int WM_NCDESTROY = 0x0082;
+      internal const int WM_DPICHANGED = 0x02E0;
+      internal const int MA_NOACTIVATE = 3;
+      internal const int HTTRANSPARENT = -1;
+      internal const int SW_HIDE = 0;
+      internal const int SW_SHOWNOACTIVATE = 4;
+      internal const int ULW_ALPHA = 0x00000002;
+      internal const byte AC_SRC_OVER = 0x00;
+      internal const byte AC_SRC_ALPHA = 0x01;
+      internal const int BI_RGB = 0;
+      internal const uint DIB_RGB_COLORS = 0;
+      #endregion Shadow Windows
    }
 }

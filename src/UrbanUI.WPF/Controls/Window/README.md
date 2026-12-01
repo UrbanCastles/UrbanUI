@@ -64,6 +64,18 @@ Read `ActualBackdrop` to see what Windows accepted, and `IsBackdropActive` to kn
 </urban:UrbanWindow>
 ```
 
+### A shadow in your own color
+
+Windows draws the same gray shadow for every window. `ShadowMode="Custom"` replaces it with one the window draws, for example a glow in the accent color. It costs the Windows 11 rounded corners and system border, so keep it for windows where the look matters.
+
+```xml
+<urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   Title="Contoso" ShadowMode="Custom" ShadowBlurRadius="24" ShadowOpacity="0.45"
+                   ShadowColor="{DynamicResource UrbanUI.Color.Accent}"
+                   WindowBorderBrush="{DynamicResource UrbanUI.Brush.Accent}"/>
+```
+
 ### Binding the material to settings
 
 ```xml
@@ -104,8 +116,19 @@ A `System.Windows.Window` that implements the legacy `ITheme` interface (`SetThe
 | `CornerPreference` | `WindowCornerPreference` | `Default` | Window corners on Windows 11 |
 | `TitleBarContent` | `object` | `null` | Content in the title bar, between the title and the caption buttons |
 | `UseModernScrollBars` | `bool` | `true` | Whether stock `ScrollViewer` and `ScrollBar` controls in the window use the thin UrbanUI scroll bars. Controls with a style of their own keep it |
+| `TitleBarStyle` | `WindowTitleBarStyle` | `Standard` | Layout and input model of the title bar (see `WindowTitleBarStyle` below) |
+| `TitleBarBackground` | `Brush` | `null` | Brush painted behind the title row. Null paints nothing. Hidden in high contrast |
+| `TitleBarForeground` | `Brush` | `null` | Title and caption glyph brush. Null picks white or near-black text for contrast with `TitleBarBackground` or, in the immersive styles, `Background` |
+| `TitleBarHeight` | `double` | `35` | Minimum height of the title row |
+| `TitleBarInset` | `Thickness` | `0` | Margin content needs to stay clear of the title row: 0 in `Standard`, the title row height at the top otherwise (read-only) |
+| `CaptionButtonsWidth` | `double` | `0` | Width of the visible caption buttons, 0 when they are hidden (read-only) |
+| `WindowBorderBrush` | `Brush` | `null` | Window border color. Windows 11 draws it (a transparent brush hides the border); Windows 10, a window without its shadow, or a brush without a single color get a 1 px border drawn by the window. Null keeps the Windows border |
+| `ShadowMode` | `WindowShadowMode` | `System` | Which shadow the window gets: the Windows one, none, or one it draws itself (see `WindowShadowMode` below) |
+| `ShadowColor` | `Color` | `Black` | Color of the shadow the window draws in `Custom` mode. Its alpha scales `ShadowOpacity` |
+| `ShadowBlurRadius` | `double` | `16` | How far, in DIPs, the `Custom` shadow fades out past the window edges, from 0 (no shadow) to 100 |
+| `ShadowOpacity` | `double` | `0.3` | Opacity of the `Custom` shadow right at the window edge, kept between 0 and 1 |
 
-The usual `Window` members (`Title`, `Icon`, `WindowState`, `ResizeMode`, `WindowStyle`) work as before; `WindowStyle="None"` hides the title bar, and `ResizeMode="CanResizeWithGrip"` shows the UrbanUI grip.
+The usual `Window` members (`Title`, `Icon`, `WindowState`, `ResizeMode`, `WindowStyle`) work as before; `WindowStyle="None"` hides the title bar, and `ResizeMode="CanResizeWithGrip"` shows the UrbanUI grip. Without an `Icon` of your own the window shows the UrbanUI mark, drawn from vector art, so it stays sharp at 125%, 150% and every other display scale.
 
 ### Methods
 
@@ -120,7 +143,7 @@ None of its own.
 
 ### Template parts
 
-`PART_MainGridContainer`, `PART_BackdropTint`, `PART_TopBarGrid`, `PART_dragGrid`, `PART_windowIcon`, `PART_windowTitle`, `PART_TitleBarContent`, `PART_minimizeButton`, `PART_maximizeButton`, `PART_restoreButton`, `PART_closeButton`, `PART_ContentPresenter`, `PART_WindowResizeGrip` and `PART_DialogHost` (a `ContentDialogHost`).
+`PART_MainGridContainer`, `PART_BackdropTint`, `PART_TopBarGrid`, `PART_dragGrid`, `PART_windowIcon`, `PART_windowTitle`, `PART_TitleBarContent`, `PART_minimizeButton`, `PART_maximizeButton`, `PART_restoreButton`, `PART_closeButton`, `PART_ContentPresenter`, `PART_WindowResizeGrip`, `PART_DialogHost` (a `ContentDialogHost`), `PART_TitleBarBackground` (a `Border` behind the title row), `PART_CaptionButtons` (the `Panel` that holds the caption buttons) and `PART_WindowBorder` (the `Border` drawn when Windows cannot draw `WindowBorderBrush`). The title bar styles, colors and border need only the parts they use.
 
 ## WindowBackdropType
 
@@ -146,6 +169,22 @@ None of its own.
 
 Corners apply on Windows 11; Windows 10 windows stay square.
 
+## WindowTitleBarStyle
+
+| Value | Description |
+|---|---|
+| `Standard` | The title bar is a row of its own above the content (the default) |
+| `Immersive` | Content and `Background` start at the top edge under a transparent title row. Only the icon, title, `TitleBarContent` and caption buttons are drawn over it. Empty title bar space moves the window; mark clickable content there with `WindowChrome.IsHitTestVisibleInChrome` |
+| `Tabs` | Like `Immersive` with the icon, title and `TitleBarContent` hidden, for a `TabView` with `UrbanUI.Style.TitleBarTabView`. `UrbanUI.Style.TabbedWindow` sets it with a 40 px title row and Mica Alt |
+
+## WindowShadowMode
+
+| Value | Description |
+|---|---|
+| `System` | Windows draws its shadow (the default) |
+| `None` | No shadow. Windows also stops drawing its border and, on Windows 11, its rounded corners, so `WindowBorderBrush` is drawn by the window. Ignored while Mica, Mica Alt or the system Acrylic shows |
+| `Custom` | A soft shadow the window draws itself in `ShadowColor`, `ShadowBlurRadius` and `ShadowOpacity`, on Windows 10 and 11. It turns the Windows frame off as `None` does, so the corners are square, and it is ignored the same way while a system material shows. In high contrast the Windows shadow stays. Opt in only where the look is worth it; see [Border and shadow](../../../../docs/urbanwindow.md#border-and-shadow) |
+
 ## Theme tokens and restyling
 
 The title bar and the frame follow the token theme: `UrbanUI.Brush.Surface.Window` (the default `Background`), `UrbanUI.Brush.Text.Primary`, `UrbanUI.Brush.Caption.CloseHover` and `UrbanUI.Brush.Caption.CloseForeground` (the close button), and the caption strings `UrbanUI.String.Minimize`, `.Maximize`, `.Restore` and `.Close`. A `Background` set on the window itself wins over the theme. See [docs/theming.md](../../../../docs/theming.md).
@@ -154,7 +193,8 @@ The title bar and the frame follow the token theme: `UrbanUI.Brush.Surface.Windo
 
 - Right-clicking the title bar opens the system menu at the pointer, and the Windows snap shortcuts (Win+Up, Win+Down, Win+Left, Win+Right) work as with a normal window.
 - The caption buttons have accessible names from the string tokens and are not tab stops, so Tab goes straight into your content.
-- In high contrast, or with transparency effects turned off, the window drops to a solid `Background`.
+- In high contrast, or with transparency effects turned off, the window drops to a solid `Background`. In high contrast a `Custom` shadow also gives way to the Windows shadow and border.
+- The windows that draw a `Custom` shadow never take focus or clicks and have no taskbar button or Alt+Tab entry.
 
 ## Obsolete aliases
 

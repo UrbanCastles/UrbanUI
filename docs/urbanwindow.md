@@ -22,6 +22,8 @@ The code-behind class derives from `UrbanWindow` instead of `Window`. `ControlsD
 
 The title bar shows the icon, the title and the minimize, maximize or restore, and close buttons. Dragging it moves the window, double-clicking maximizes, dragging a maximized window restores it under the pointer, and right-clicking opens the system menu at the pointer. Hovering the maximize button shows Snap Layouts on Windows 11.
 
+Without an `Icon` of your own the window shows the UrbanUI mark, a green tile with a bold "U". It is vector art, so the title bar draws it at the monitor's DPI and it stays sharp at 125% and 150%, and the taskbar and Alt+Tab get icons rendered from it at the sizes Windows asks for. `Themes/default_icon.ico` in the library holds the same mark at 16 to 256 px.
+
 `TitleBarContent` places your own content between the title and the caption buttons, for example a search box. Empty parts still drag the window, and the content gets the mouse as usual.
 
 ```xml
@@ -41,10 +43,72 @@ The title bar shows the icon, the title and the minimize, maximize or restore, a
 </urban:UrbanWindow>
 ```
 
+`TitleBarBackground` paints a brush behind the title row, for example a header color or gradient that matches your content. The title and the caption buttons then pick white or near-black for contrast with it; set `TitleBarForeground` to choose the color yourself. `TitleBarHeight` sets the minimum height of the title row (35 by default). A window `Background` already runs under the title bar, so a gradient set there needs no title bar color of its own. In high contrast the theme colors win.
+
+```xml
+<urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   Title="Contoso" TitleBarHeight="40" TitleBarBackground="{DynamicResource UrbanUI.Brush.Accent}"/>
+```
+
 `WindowStyle="None"` hides the title bar. `ResizeMode="CanResizeWithGrip"` shows the UrbanUI resize grip. The caption buttons have accessible names from the `UrbanUI.String.Minimize`, `.Maximize`, `.Restore` and `.Close` tokens and are not tab stops.
 
-## Window materials
+## Title bar styles
 
+`TitleBarStyle` decides how the title bar is laid out:
+
+| Style | What you get |
+|---|---|
+| `Standard` | The title bar is a row of its own above the content. This is the default |
+| `Immersive` | The content and the background start at the top edge. The title row is transparent, so only the icon, the title, `TitleBarContent` and the caption buttons are drawn over your content |
+| `Tabs` | Like `Immersive`, with the icon, the title and `TitleBarContent` hidden, so a tab strip can sit next to the caption buttons |
+
+### Content under the title bar
+
+In `Immersive` and `Tabs`, Windows itself moves the window from the title row: empty space there drags, double-click maximizes and restores, the window snaps, and right-click opens the system menu. Your content in that row counts as empty space unless you mark it with `WindowChrome.IsHitTestVisibleInChrome="True"`; marked elements and everything inside them get the mouse as usual. `TitleBarContent` and the caption buttons are always clickable, and the 8 px resize border at the top edge still resizes.
+
+Bind `TitleBarInset` as a margin for content that should start below the title row, and use `CaptionButtonsWidth` to keep content in the row clear of the caption buttons. The caption buttons pick a readable color from `TitleBarBackground` or from a solid or gradient `Background`. Over an image, a visual brush or a material they keep the theme colors, so set `TitleBarForeground` when your own art sits under them.
+
+```xml
+<urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+                   x:Name="Root" Title="Field Map" TitleBarStyle="Immersive">
+    <urban:UrbanWindow.Background>
+        <LinearGradientBrush>
+            <GradientStop Color="#0E3B43" Offset="0"/>
+            <GradientStop Color="#05080A" Offset="1"/>
+        </LinearGradientBrush>
+    </urban:UrbanWindow.Background>
+    <Grid>
+        <Grid Margin="{Binding TitleBarInset, ElementName=Root}"/>
+        <urban:Button Content="Share" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,150,0"
+                      shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+    </Grid>
+</urban:UrbanWindow>
+```
+
+### Tabs in the title bar
+
+Give the window `UrbanUI.Style.TabbedWindow` (`TitleBarStyle="Tabs"`, a 40 px title row and the Mica Alt backdrop, `Tabbed`) and the `TabView` `UrbanUI.Style.TitleBarTabView`. The tabs, their close buttons, the add button and the strip header and footer are clickable; empty strip space and the gap above the tabs move the window. Tabs share the strip between 240 and 72 px; when even 72 px tabs don't fit, the strip scrolls with the mouse wheel and keeps the selected tab in view. Bind the `TabView` commands to keys on the window so they work wherever focus is. With `CanReorderTabs="True"` on the `TabView` the user can drag a tab to a new place in the strip; tabs never leave the window. The [TabView README](../src/UrbanUI.WPF/Controls/TabView/README.md#reordering-tabs) shows how to move bound items.
+
+```xml
+<urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   Style="{DynamicResource UrbanUI.Style.TabbedWindow}">
+    <urban:UrbanWindow.InputBindings>
+        <KeyBinding Gesture="Ctrl+T" Command="{x:Static urban:TabView.AddTabCommand}" CommandTarget="{Binding ElementName=Tabs}"/>
+        <KeyBinding Gesture="Ctrl+W" Command="{x:Static urban:TabView.CloseTabCommand}" CommandTarget="{Binding ElementName=Tabs}"/>
+        <KeyBinding Gesture="Ctrl+Tab" Command="{x:Static urban:TabView.SelectNextTabCommand}" CommandTarget="{Binding ElementName=Tabs}"/>
+        <KeyBinding Gesture="Ctrl+Shift+Tab" Command="{x:Static urban:TabView.SelectPreviousTabCommand}" CommandTarget="{Binding ElementName=Tabs}"/>
+    </urban:UrbanWindow.InputBindings>
+    <urban:TabView x:Name="Tabs" Style="{DynamicResource UrbanUI.Style.TitleBarTabView}" ItemsSource="{Binding Tabs}"/>
+</urban:UrbanWindow>
+```
+
+## Window materials
 Set `Backdrop` to let the desktop and the windows behind your app show through.
 
 ```xml
@@ -66,6 +130,8 @@ Set `Backdrop` to let the desktop and the windows behind your app show through.
 | `Transparent` | A clear view of what is behind the window, no blur | Stays glass | Windows 10 |
 
 `Acrylic` and `AcrylicBlur` look alike but come from different places. `Acrylic` asks Windows for its system material, so it follows the system look and goes flat when the window loses focus. `AcrylicBlur` uses the window's own accent policy: it keeps the glass when the window is inactive and lets you pick the tint color. Pick `Acrylic` to match other Windows 11 apps, and `AcrylicBlur` for glass all the time.
+
+The system materials (`Mica`, `Tabbed`, and `Acrylic` on Windows 11 22H2 and later) are drawn by Windows as the window frame, so `UrbanWindow` extends the frame over the whole window. The accent materials (`AcrylicBlur`, `Blur`, `Transparent`, and `Acrylic` before 22H2) are drawn behind the window. The frame is opaque on Windows 10 and 11, so for these materials `UrbanWindow` keeps the frame to a one-pixel strip at the bottom edge and asks Windows to use the alpha of the window's own pixels. The window keeps its normal style: the title bar, caption buttons, Snap Layouts, resizing and the system menu work as before, and you need neither `AllowsTransparency` nor `WindowStyle="None"`. Content that paints an opaque background still covers the glass, for example the navigation pane in the Dark and Light themes.
 
 `Transparent` only changes how the window looks. The window still gets every click, including over the see-through areas.
 
@@ -108,8 +174,40 @@ If you replace the template, bind `PART_BackdropTint` to `ActualBackdropTint` an
 
 `CornerPreference` asks Windows 11 for `Round`, `RoundSmall` or square (`DoNotRound`) corners; `Default` lets the system decide. Windows 10 windows stay square.
 
-## Fallback matrix
+## Border and shadow
 
+`WindowBorderBrush` colors the window border. Who draws it depends on the system:
+
+- On Windows 11 Windows draws it in the brush's color. A transparent brush hides the border.
+- On Windows 10, with the shadow turned off, for a brush without a single color (an image or visual brush), or when Windows refuses the color, the window draws a 1 px border itself. It hides while the window is maximized.
+- Null keeps the border Windows draws, which follows the accent color when "Show accent color on title bars and window borders" is on. In high contrast the system border always wins.
+
+`WindowBorderBrush="{DynamicResource UrbanUI.Brush.Accent}"` follows the UrbanUI accent and updates when the theme or the accent changes. A brush changed in place is not tracked; set a new brush instead.
+
+`ShadowMode="None"` turns off the shadow Windows draws around the window. Windows then also stops drawing its border and, on Windows 11, its rounded corners, so the corners turn square and `WindowBorderBrush` is drawn by the window. Mica, Mica Alt and the system Acrylic are drawn by Windows together with the shadow, so the shadow stays while one of them shows.
+
+### Custom shadow
+
+Windows has no setting for the color, size or offset of its shadow. `ShadowMode="Custom"` turns the Windows shadow off and has the window draw its own: a soft shadow on all four sides in `ShadowColor`, fading out over `ShadowBlurRadius` DIPs (16 by default), with `ShadowOpacity` (0.3 by default) right at the window edge. The color's own alpha scales the opacity, so `ShadowColor="{DynamicResource UrbanUI.Color.Accent}"` gives a glow that follows the accent.
+
+```xml
+<urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   Title="Contoso" ShadowMode="Custom" ShadowBlurRadius="24" ShadowOpacity="0.45"
+                   ShadowColor="{DynamicResource UrbanUI.Color.Accent}"/>
+```
+
+Owned windows always sit above their owner, so the shadow cannot be one window behind yours. The window puts four thin windows around its edges instead. They are layered and click-through, never take focus, have no taskbar button or Alt+Tab entry, and are destroyed with the window. They follow it from inside its own move and size messages, so they are in place before Windows shows the new position; a move only repositions them and a resize redraws them. They hide while the window is minimized, maximized or hidden, and they are redrawn for the DPI of the monitor the window is on.
+
+`Custom` is opt-in, and `System` stays the default, for these reasons:
+
+- It turns the Windows frame off as `None` does, so on Windows 11 the corners are square and `WindowBorderBrush` is drawn by the window.
+- Like `None`, it is ignored while Mica, Mica Alt or the system Acrylic shows. `AcrylicBlur`, `Blur` and `Transparent` work with it.
+- In high contrast the Windows shadow and border come back.
+- Windows animates minimize and restore, while the shadow appears at once when the window is restored.
+- The tests prove that the edges are in place when each move returns, but how smooth a fast drag looks can only be judged by eye.
+
+## Fallback matrix
 This is the only copy of the matrix; other docs link here. The first matching row applies. "solid" means the window keeps its normal `Background`. "S n" is the Windows 11 system backdrop type n, "L" is the older Mica attribute, and "A n" is accent state n (2 transparent, 3 blur, 4 acrylic). "x > y" means x is tried first and y if x fails.
 
 | Condition | `None` | `Auto` | `Mica` | `Tabbed` | `Acrylic` | `AcrylicBlur` | `Blur` | `Transparent` |
@@ -131,11 +229,15 @@ Acrylic blur is expensive to redraw. With `AcrylicBlur`, Windows would recompute
 
 Dragging by the title bar, drag-to-restore and resizing from the edges all use the switch. Snapping with the keyboard and the maximize button change the window once and do not need it.
 
+In the `Immersive` and `Tabs` title bar styles Windows moves the window itself, so dragging, snapping and drag-to-restore also work with touch and pen.
+
+A `Custom` shadow is moved from the window's own move messages, so it keeps up with drags, snaps and keyboard moves without a timer.
+
 Resizing pays one more cost that this does not remove: WPF redraws the window frame on every `WM_SIZE`, so a large window with heavy content can still feel slower to resize than to move.
 
 ## Monitors and DPI
 
-Each window reads its own DPI and follows it when it moves between monitors. A maximized window fills the work area of its monitor without covering the taskbar, and hit testing of the edges works on mixed-DPI setups.
+Each window reads its own DPI and follows it when it moves between monitors. A maximized window fills the work area of its monitor without covering the taskbar, and hit testing of the edges works on mixed-DPI setups. The default icon and a `Custom` shadow are drawn again for the new DPI.
 
 ## Dialogs, snackbars and scroll bars
 

@@ -1,0 +1,87 @@
+<UserControl x:Class="UrbanUI.Showcase.Pages.WindowStylesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+             xmlns:sc="clr-namespace:UrbanUI.Showcase.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20,24,32" MaxWidth="1040" HorizontalAlignment="Stretch">
+            <sc:PageHeader Category="Window" Title="Window Styles" Description="Tabs in the title bar, content under the title bar, and the window border and shadow."/>
+            <sc:ExampleBlock Title="Tabs in the title bar" Description="The tab strip sits next to the caption buttons. Empty strip space moves the window, and a tab can be dragged to a new place.">
+                <StackPanel Width="620">
+                    <urban:Button x:Name="OpenTabbed" Content="Open the tabbed window" HorizontalAlignment="Left" Padding="16,6"/>
+                </StackPanel>
+                <sc:ExampleBlock.Xaml><![CDATA[
+<Grid.Resources>
+    <Style TargetType="urban:UrbanWindow">
+        <Setter Property="TitleBarStyle" Value="Tabs"/>
+        <Setter Property="TitleBarHeight" Value="40"/>
+        <Setter Property="Backdrop" Value="Tabbed"/>
+    </Style>
+    <Style TargetType="urban:TabView" BasedOn="{StaticResource UrbanUI.Style.TitleBarTabView}">
+        <Setter Property="CanReorderTabs" Value="True"/>
+    </Style>
+</Grid.Resources>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="Content under the title bar" Description="The background and the content start at the top edge. Only the title and the caption buttons are drawn over them.">
+                <StackPanel Width="620">
+                    <urban:SettingsCard Header="Backdrop" Description="The material behind the window" HeaderIcon="{x:Static urban:UrbanIcons.Glass}" Margin="0,0,0,4">
+                        <ComboBox x:Name="ImmersiveBackdropBox" Width="160"/>
+                    </urban:SettingsCard>
+                    <urban:SettingsCard Header="Background" Description="Any brush runs under the title bar" HeaderIcon="{x:Static urban:UrbanIcons.Palette}" Margin="0,0,0,12">
+                        <ComboBox x:Name="ImmersiveBackgroundBox" Width="160"/>
+                    </urban:SettingsCard>
+                    <urban:Button x:Name="OpenImmersive" Content="Open the immersive window" HorizontalAlignment="Left" Padding="16,6"/>
+                </StackPanel>
+                <sc:ExampleBlock.Xaml><![CDATA[
+<Grid.Resources>
+    <Style TargetType="urban:UrbanWindow">
+        <Setter Property="TitleBarStyle" Value="Immersive"/>
+    </Style>
+</Grid.Resources>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+            <sc:ExampleBlock Title="Border, shadow and title bar color" Description="Changes apply live to every open playground window. The custom shadow turns the Windows shadow, border and rounded corners off.">
+                <StackPanel Width="620">
+                    <urban:SettingsCard Header="Border" Description="The window border color" HeaderIcon="{x:Static urban:UrbanIcons.Window}" Margin="0,0,0,4">
+                        <StackPanel Orientation="Horizontal">
+                            <ComboBox x:Name="BorderBox" Width="120" Margin="0,0,16,0"/>
+                            <sc:SwatchPicker x:Name="BorderPicker" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </urban:SettingsCard>
+                    <urban:SettingsCard Header="Shadow" Description="The shadow Windows draws around the window" HeaderIcon="{x:Static urban:UrbanIcons.Window}" Margin="0,0,0,4">
+                        <urban:ToggleSwitch x:Name="ShadowSwitch" OnContent="On" OffContent="Off" IsChecked="True"/>
+                    </urban:SettingsCard>
+                    <urban:SettingsCard Header="Custom shadow" Description="A shadow the window draws in your color, in place of the Windows one" HeaderIcon="{x:Static urban:UrbanIcons.Palette}" Margin="0,0,0,4">
+                        <StackPanel Orientation="Horizontal">
+                            <urban:ToggleSwitch x:Name="CustomShadowSwitch" OnContent="On" OffContent="Off" IsChecked="False" Margin="0,0,16,0"/>
+                            <sc:SwatchPicker x:Name="ShadowPicker" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </urban:SettingsCard>
+                    <urban:SettingsCard Header="Shadow blur" Description="How far the custom shadow reaches, in DIPs" HeaderIcon="{x:Static urban:UrbanIcons.Window}" Margin="0,0,0,4">
+                        <Slider x:Name="ShadowBlurSlider" Minimum="0" Maximum="48" Value="16" Width="160" VerticalAlignment="Center"/>
+                    </urban:SettingsCard>
+                    <urban:SettingsCard Header="Shadow opacity" Description="How dark the custom shadow is at the window edge" HeaderIcon="{x:Static urban:UrbanIcons.Window}" Margin="0,0,0,4">
+                        <Slider x:Name="ShadowOpacitySlider" Minimum="0" Maximum="1" Value="0.3" Width="160" VerticalAlignment="Center"/>
+                    </urban:SettingsCard>
+                    <urban:SettingsCard Header="Title bar color" Description="Caption buttons pick a readable color" HeaderIcon="{x:Static urban:UrbanIcons.Palette}" Margin="0,0,0,12">
+                        <StackPanel Orientation="Horizontal">
+                            <urban:ToggleSwitch x:Name="TitleBarNone" OnContent="None" OffContent="Custom" IsChecked="True" Margin="0,0,16,0"/>
+                            <sc:SwatchPicker x:Name="TitleBarPicker" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </urban:SettingsCard>
+                    <urban:Button x:Name="OpenPlayground" Content="Open a playground window" HorizontalAlignment="Left" Padding="16,6" Margin="0,0,0,12"/>
+                    <urban:InfoBar x:Name="BorderInfo" Severity="Informational" IsClosable="False" Title="Border"/>
+                </StackPanel>
+                <sc:ExampleBlock.Xaml><![CDATA[
+<Grid.Resources>
+    <Style TargetType="urban:UrbanWindow">
+        <Setter Property="WindowBorderBrush" Value="{DynamicResource UrbanUI.Brush.Accent}"/>
+        <Setter Property="ShadowMode" Value="Custom"/>
+        <Setter Property="ShadowColor" Value="{DynamicResource UrbanUI.Color.Accent}"/>
+        <Setter Property="ShadowBlurRadius" Value="24"/>
+        <Setter Property="ShadowOpacity" Value="0.45"/>
+    </Style>
+</Grid.Resources>]]></sc:ExampleBlock.Xaml>
+            </sc:ExampleBlock>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

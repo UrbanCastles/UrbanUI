@@ -3,8 +3,6 @@ using System.Windows.Input;
 using UrbanUI.WPF.Themes;
 using UrbanUI.WPF.Win32.Interop.Methods;
 using Icon = UrbanUI.WPF.Themes.Icon;
-using System.Windows.Media.Imaging;
-using System.IO;
 using System.Windows.Media;
 using static UrbanUI.WPF.Win32.Interop.Structs.InteropStructs;
 using System.Windows.Controls.Primitives;
@@ -33,6 +31,10 @@ namespace UrbanUI.WPF.Controls
    [System.Windows.TemplatePart(Name = "PART_ContentPresenter", Type = typeof(ContentPresenter))]
    [System.Windows.TemplatePart(Name = "PART_WindowResizeGrip", Type = typeof(ResizeGrip))]
    [System.Windows.TemplatePart(Name = "PART_DialogHost", Type = typeof(ContentDialogHost))]
+   [System.Windows.TemplatePart(Name = "PART_TopBarGrid", Type = typeof(Grid))]
+   [System.Windows.TemplatePart(Name = "PART_TitleBarBackground", Type = typeof(Border))]
+   [System.Windows.TemplatePart(Name = "PART_CaptionButtons", Type = typeof(Panel))]
+   [System.Windows.TemplatePart(Name = "PART_WindowBorder", Type = typeof(Border))]
    public partial class UrbanWindow : System.Windows.Window, ITheme
    {
       #region Dependency Properties
@@ -232,6 +234,7 @@ namespace UrbanUI.WPF.Controls
          if (d is UrbanWindow window && e.NewValue is WindowCornerPreference newPref)
          {
             window._chrome?.SetCornerPreference(newPref);
+            window.UpdateWindowBorderVisual();
          }
       }
 
@@ -310,6 +313,7 @@ namespace UrbanUI.WPF.Controls
       private Color? _originalCompositionColor;
       private BackdropStep _activeStep;
       private bool _inSizeMove;
+      private bool _clientAlphaEnabled;
       #endregion Initializations
 
       static UrbanWindow()
@@ -337,6 +341,8 @@ namespace UrbanUI.WPF.Controls
             }
             _chrome = null;
             _inSizeMove = false;
+            _clientAlphaEnabled = false;
+            ResetWindowFrame();
          };
       }
 
@@ -362,28 +368,8 @@ namespace UrbanUI.WPF.Controls
          {
             return;
          }
-         try
-         {
-            var resource = System.Windows.Application.GetResourceStream(new Uri("/UrbanUI.WPF;component/Themes/default_icon.ico", UriKind.Relative));
-            if (resource == null)
-            {
-               return;
-            }
-            using (Stream iconStream = resource.Stream)
-            {
-               BitmapImage iconBitmap = new BitmapImage();
-               iconBitmap.BeginInit();
-               iconBitmap.CacheOption = BitmapCacheOption.OnLoad;
-               iconBitmap.StreamSource = iconStream;
-               iconBitmap.EndInit();
-               iconBitmap.Freeze();
-               this.Icon = iconBitmap;
-            }
-         }
-         catch (Exception ex) when (ex is IOException || ex is NotSupportedException || ex is UriFormatException)
-         {
-            UrbanTrace.Verbose("Window", "The default window icon could not be loaded: " + ex.Message);
-         }
+         // The vector mark is drawn at the monitor's DPI in the title bar, so it stays sharp at every scale.
+         this.Icon = DefaultWindowIcon.Image;
       }
       #endregion Default Icon
 
@@ -420,6 +406,7 @@ namespace UrbanUI.WPF.Controls
          {
             UpdateTint();
             ApplyFrameColors();
+            UpdateTitleBarColors();
          }
       }
 
@@ -428,6 +415,7 @@ namespace UrbanUI.WPF.Controls
          base.OnStateChanged(e);
          SetWindowButtonsStateVisibility();
          UpdateMaximizedPadding();
+         UpdateWindowBorderVisual();
       }
 
       protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
@@ -441,6 +429,7 @@ namespace UrbanUI.WPF.Controls
       public override void OnApplyTemplate()
       {
          DetachTemplateParts();
+         DetachTitleBarParts();
          base.OnApplyTemplate();
          if (DependencyPropertyHelper.GetValueSource(this, BorderBrushProperty).BaseValueSource == BaseValueSource.Default)
          {
@@ -472,6 +461,9 @@ namespace UrbanUI.WPF.Controls
          MainGridContainer = GetTemplateChild("PART_MainGridContainer") as ClipBorder;
          windowIcon = GetTemplateChild("PART_windowIcon") as System.Windows.Controls.Image;
          windowTitle = GetTemplateChild("PART_windowTitle") as TextBlock;
+         AttachTitleBarParts();
+         UpdateTitleBarMetrics();
+         UpdateWindowBorderVisual();
          _templateApplied = true;
          SetWindowButtonsStateVisibility();
          AddPressedAndHoveredFunctions();
@@ -598,6 +590,7 @@ namespace UrbanUI.WPF.Controls
          {
             BackdropApplier.ApplyMotionState(hwnd, _activeStep, true, DwmApi, this);
          }
+         UpdateClientTransparency(hwnd, result.Mechanism);
          HwndSource source = HwndSource.FromHwnd(hwnd);
          if (source?.CompositionTarget != null)
          {
@@ -620,7 +613,32 @@ namespace UrbanUI.WPF.Controls
          SetValue(IsBackdropActivePropertyKey, result.Actual != WindowBackdropType.None);
          UpdateTint();
          ApplyFrameColors();
+         ApplyWindowFrame(true);
+         UpdateTitleBarColors();
          _chrome.SetDarkMode(_theme?.IsDarkTheme ?? true);
+      }
+
+      /// <summary>
+      /// Lets the accent materials show through the window. Windows draws them behind the window, but the window frame is
+      /// opaque on Windows 10 and 11, so for them the frame shrinks to a 1 px strip at the bottom edge and DWM is asked to
+      /// use the alpha of the window's own pixels. The system materials are drawn as the frame, so they keep it over the
+      /// whole window. The opt-in is sent again on every accent update, so it comes back after DWM restarts.
+      /// </summary>
+      private void UpdateClientTransparency(IntPtr hwnd, BackdropMechanism mechanism)
+      {
+         bool accent = mechanism == BackdropMechanism.AccentBlur;
+         WindowChromeHelper.SetGlassFrameThickness(this, accent ? WindowChromeHelper.AccentGlassFrame : WindowChromeHelper.SheetGlassFrame);
+         if (!accent && !_clientAlphaEnabled)
+         {
+            return;
+         }
+         int hr = DwmApi.EnableBlurBehind(hwnd, accent);
+         if (hr != 0)
+         {
+            UrbanTrace.WarnOnce(this, "Backdrop.ClientAlpha." + accent, "DwmEnableBlurBehindWindow failed with HRESULT 0x" + hr.ToString("X8") + "; the material may not show through the window.");
+            return;
+         }
+         _clientAlphaEnabled = accent;
       }
 
       /// <summary>
@@ -719,6 +737,19 @@ namespace UrbanUI.WPF.Controls
          {
             return;
          }
+         ApplyThemeCaptionColors(theme);
+         if (ReadLocalValue(BackgroundProperty) == DependencyProperty.UnsetValue || ReferenceEquals(Background, _lastThemeBackground))
+         {
+            _lastThemeBackground = theme.ThemeBackground;
+            Background = theme.ThemeBackground;
+         }
+         _chrome?.SetDarkMode(theme.IsDarkTheme);
+         UpdateTitleBarColors();
+      }
+
+      /// <summary>Colors the caption buttons and the title from the theme.</summary>
+      private void ApplyThemeCaptionColors(Theme theme)
+      {
          ChangeWindowButtonColor(minimizeButton, theme, null);
          ChangeWindowButtonColor(maximizeButton, theme, null);
          ChangeWindowButtonColor(restoreButton, theme, null);
@@ -732,12 +763,6 @@ namespace UrbanUI.WPF.Controls
          {
             windowTitle.Foreground = theme.ThemeForeground;
          }
-         if (ReadLocalValue(BackgroundProperty) == DependencyProperty.UnsetValue || ReferenceEquals(Background, _lastThemeBackground))
-         {
-            _lastThemeBackground = theme.ThemeBackground;
-            Background = theme.ThemeBackground;
-         }
-         _chrome?.SetDarkMode(theme.IsDarkTheme);
       }
 
       private void ChangeWindowButtonColor(Button winButton, Theme theme, Icon icon)

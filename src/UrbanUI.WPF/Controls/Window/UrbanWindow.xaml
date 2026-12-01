@@ -15,7 +15,8 @@
                                 <RowDefinition Height="auto"/>
                                 <RowDefinition/>
                             </Grid.RowDefinitions>
-                            <Grid x:Name="PART_TopBarGrid" MinHeight="35">
+                            <Border x:Name="PART_TitleBarBackground" Panel.ZIndex="1" IsHitTestVisible="False" Background="{TemplateBinding TitleBarBackground}"/>
+                            <Grid x:Name="PART_TopBarGrid" MinHeight="{TemplateBinding TitleBarHeight}" Panel.ZIndex="1">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="auto"/>
                                     <ColumnDefinition Width="*"/>
@@ -31,7 +32,7 @@
                                     </Style>
                                 </Grid.Style>
                                 <Grid x:Name="PART_dragGrid" Grid.ColumnSpan="2" IsHitTestVisible="True" Background="Transparent"/>
-                                <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="15, 0 0 0" IsHitTestVisible="False">
+                                <StackPanel x:Name="TitleHost" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="15, 0 0 0" IsHitTestVisible="False">
                                     <Image x:Name="PART_windowIcon" Width="16" Height="16" Source="{TemplateBinding Icon}"/>
                                     <TextBlock x:Name="PART_windowTitle" Text="{TemplateBinding Title}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="15,0,0,0" TextTrimming="CharacterEllipsis"
                                        IsEnabled="{TemplateBinding IsActive}"
@@ -46,7 +47,7 @@
                                         <sys:Double x:Key="UrbanUI.Size.ControlHeight">28</sys:Double>
                                     </ContentPresenter.Resources>
                                 </ContentPresenter>
-                                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Height="30" MaxHeight="30">
+                                <StackPanel x:Name="PART_CaptionButtons" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Height="30" MaxHeight="30">
                                     <controls:Button x:Name="PART_minimizeButton" Width="46" PathIconWidth="11" PathIconHeight="11" IsTabStop="False" AutomationProperties.Name="{DynamicResource UrbanUI.String.Minimize}" IconPath="M2048 819v205H0V819h2048z"/>
                                     <controls:Button x:Name="PART_maximizeButton" Width="46" PathIconWidth="11" PathIconHeight="11" IsTabStop="False" AutomationProperties.Name="{DynamicResource UrbanUI.String.Maximize}" IconPath="M3 3v10h10V3H3zm9 9H4V4h8v8z"/>
                                     <controls:Button x:Name="PART_restoreButton" Width="46" PathIconWidth="11" PathIconHeight="11" IsTabStop="False" AutomationProperties.Name="{DynamicResource UrbanUI.String.Restore}" IconPath="M2048 1638h-410v410H0V410h410V0h1638v1638zM1434 614H205v1229h1229V614zm409-409H614v205h1024v1024h205V205z"/>
@@ -63,6 +64,7 @@
                         </Grid>
                     </Grid>
                 </controls:ClipBorder>
+                <Border x:Name="PART_WindowBorder" BorderThickness="1" BorderBrush="{TemplateBinding WindowBorderBrush}" IsHitTestVisible="False" Visibility="Collapsed"/>
             </Grid>
         </AdornerDecorator>
         <ControlTemplate.Triggers>
@@ -73,6 +75,20 @@
                 </MultiTrigger.Conditions>
                 <Setter Property="Visibility" TargetName="PART_WindowResizeGrip" Value="Collapsed"/>
             </MultiTrigger>
+            <Trigger Property="TitleBarStyle" Value="Immersive">
+                <Setter TargetName="SubContainerGrid" Property="Grid.Row" Value="0"/>
+                <Setter TargetName="SubContainerGrid" Property="Grid.RowSpan" Value="2"/>
+                <Setter TargetName="PART_ContentPresenter" Property="Margin" Value="0"/>
+                <Setter TargetName="PART_dragGrid" Property="IsHitTestVisible" Value="False"/>
+            </Trigger>
+            <Trigger Property="TitleBarStyle" Value="Tabs">
+                <Setter TargetName="SubContainerGrid" Property="Grid.Row" Value="0"/>
+                <Setter TargetName="SubContainerGrid" Property="Grid.RowSpan" Value="2"/>
+                <Setter TargetName="PART_ContentPresenter" Property="Margin" Value="0"/>
+                <Setter TargetName="PART_dragGrid" Property="IsHitTestVisible" Value="False"/>
+                <Setter TargetName="TitleHost" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="PART_TitleBarContent" Property="Visibility" Value="Collapsed"/>
+            </Trigger>
             <Trigger Property="WindowStyle" Value="None">
                 <Setter TargetName="PART_dragGrid" Property="IsHitTestVisible" Value="False"/>
                 <Setter TargetName="PART_TopBarGrid" Property="Visibility" Value="Collapsed"/>
@@ -99,6 +115,11 @@
         <Setter Property="BorderBrush" Value="{DynamicResource UrbanUI.Brush.Glass.Stroke}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="CornerPreference" Value="Round"/>
+    </Style>
+    <Style x:Key="UrbanUI.Style.TabbedWindow" BasedOn="{StaticResource UrbanUI.WPF.WindowStyleTemplate}" TargetType="{x:Type controls:UrbanWindow}">
+        <Setter Property="TitleBarStyle" Value="Tabs"/>
+        <Setter Property="TitleBarHeight" Value="40"/>
+        <Setter Property="Backdrop" Value="Tabbed"/>
     </Style>
 
 

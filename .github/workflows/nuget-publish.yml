@@ -1,58 +1,71 @@
 name: Publish NuGet package
-
 on:
+  release:
+    types: [published]
   push:
     branches:
       - release/*
     paths:
       - 'src/**'
       - '.github/workflows/**'
-
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: windows-latest
-
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
-
+        uses: actions/checkout@v7
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '8.x'
-
+      - name: Check the release version
+        shell: pwsh
+        run: ./.github/scripts/check-release-version.ps1
       - name: Restore dependencies
         run: dotnet restore src/UrbanUI.WPF/UrbanUI.WPF.csproj
-
+      - name: Test
+        env:
+          URBANUI_TESTS_HEADLESS: '1'
+        run: dotnet test tests\UrbanUI.WPF.Tests\UrbanUI.WPF.Tests.csproj --configuration Release --filter "TestCategory!=VisualAudit&TestCategory!=Perf&FullyQualifiedName!~DocImageTests&FullyQualifiedName!~ReadmeImageTests" --blame-hang-timeout 5m
       - name: Build
         run: dotnet build src\UrbanUI.WPF\UrbanUI.WPF.csproj --configuration Release --no-restore -p:SourceLinkEnabled=true
-
       - name: Pack
         run: dotnet pack src\UrbanUI.WPF\UrbanUI.WPF.csproj --configuration Release --no-build --output ./nupkg
-
+      - name: Attach the package to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $packages = @(Get-ChildItem -Path "./nupkg" -Filter *.nupkg | ForEach-Object { $_.FullName })
+          gh release upload "$env:RELEASE_TAG" @packages --clobber --repo "$env:GITHUB_REPOSITORY"
+      # Trusted Publishing: nuget.org trades the workflow's OIDC token for an API key that lasts one hour, so it is requested right before the push.
+      - name: Log in to NuGet
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
       - name: Push to NuGet Packages
         run: |
           Get-ChildItem -Path "./nupkg" -Filter *.nupkg | ForEach-Object {
             Write-Host "Pushing $($_.FullName) to NuGet..."
             dotnet nuget push $($_.FullName) `
               --source https://api.nuget.org/v3/index.json `
-              --api-key "${{ secrets.NUGET_API_KEY }}" `
+              --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" `
               --skip-duplicate
           }
-          
-      - name: Add Github Packages Source
-        run: dotnet nuget add source --username UrbanCastles --password ${{ secrets.GITHUB_TOKEN }} --store-password-in-clear-text --name github "https://nuget.pkg.github.com/UrbanCastles/index.json"
-          
       - name: Push to Github Packages
         run: |
           Get-ChildItem -Path "./nupkg" -Filter *.nupkg | ForEach-Object {
-            Write-Host "Pushing $($_.FullName) to NuGet..."
+            Write-Host "Pushing $($_.FullName) to GitHub Packages..."
             dotnet nuget push $($_.FullName) `
-              --source "github" `
-              --api-key "${{ secrets.NUPKG_GITHUB_PAT }}" `
+              --source "https://nuget.pkg.github.com/UrbanCastles/index.json" `
+              --api-key "${{ secrets.GITHUB_TOKEN }}" `
               --skip-duplicate
           }
-
-        

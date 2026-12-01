@@ -82,5 +82,38 @@ namespace UrbanUI.WPF.Controls.Window
             return E_FAIL;
          }
       }
+
+      public int EnableBlurBehind(IntPtr hwnd, bool enable)
+      {
+         IntPtr region = IntPtr.Zero;
+         try
+         {
+            var blur = new DWM_BLURBEHIND { dwFlags = InteropValues.DWM_BB_ENABLE, fEnable = enable ? 1 : 0 };
+            if (enable)
+            {
+               // The single pixel at -1,-1 lies outside the client area, so DWM blurs nothing and only honors the pixel alpha.
+               region = InteropMethods.CreateRectRgn(0, 0, -1, -1);
+               if (region == IntPtr.Zero)
+               {
+                  return E_FAIL;
+               }
+               blur.dwFlags |= InteropValues.DWM_BB_BLURREGION;
+               blur.hRgnBlur = region;
+            }
+            return InteropMethods.DwmEnableBlurBehindWindow(hwnd, ref blur);
+         }
+         catch (Exception ex) when (ex is EntryPointNotFoundException || ex is DllNotFoundException)
+         {
+            UrbanTrace.Verbose("Backdrop", "DwmEnableBlurBehindWindow is not available: " + ex.Message);
+            return E_FAIL;
+         }
+         finally
+         {
+            if (region != IntPtr.Zero)
+            {
+               InteropMethods.DeleteObject(region);
+            }
+         }
+      }
    }
 }

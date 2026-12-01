@@ -1,0 +1,58 @@
+<urban:UrbanWindow x:Class="UrbanUI.Showcase.Pages.ImmersiveSampleWindow"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+                   x:Name="Root"
+                   Title="Field Map" Width="1100" Height="700" MinWidth="720" MinHeight="460"
+                   TitleBarStyle="Immersive"
+                   Background="{DynamicResource Showcase.Immersive.Gradient}"
+                   Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}">
+    <urban:UrbanWindow.Resources>
+        <DrawingImage x:Key="MapImage">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Geometry="M0,0 L1200,0 L1200,800 L0,800 Z" Brush="Transparent"/>
+                    <GeometryDrawing Geometry="M0,620 C180,560 300,640 460,580 S760,420 920,470 S1120,560 1200,520 M0,420 C160,380 320,460 480,400 S780,240 960,300 S1140,360 1200,320 M0,220 C200,180 340,260 520,200 S820,60 1000,120 S1150,160 1200,140">
+                        <GeometryDrawing.Pen>
+                            <Pen Brush="{DynamicResource Showcase.Immersive.MapStroke}" Thickness="2"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                    <GeometryDrawing Geometry="M120,0 L240,800 M420,0 L380,800 M640,0 L700,800 M880,0 L820,800 M1080,0 L1140,800 M0,140 L1200,180 M0,360 L1200,330 M0,560 L1200,600 M0,740 L1200,720">
+                        <GeometryDrawing.Pen>
+                            <Pen Brush="{DynamicResource Showcase.Immersive.MapStroke}" Thickness="1"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+    </urban:UrbanWindow.Resources>
+    <Grid>
+        <Image x:Name="MapArt" Source="{StaticResource MapImage}" Stretch="UniformToFill" Opacity="0.5" IsHitTestVisible="False"/>
+        <Grid Margin="{Binding TitleBarInset, ElementName=Root}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border x:Name="LeftPanel" Background="{DynamicResource Showcase.Immersive.Panel}" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Sites" Style="{DynamicResource UrbanUI.Text.Subtitle}" Margin="0,0,0,12"/>
+                    <TextBlock Text="North ridge" Margin="0,0,0,8"/>
+                    <TextBlock Text="River crossing" Margin="0,0,0,8"/>
+                    <TextBlock Text="Harbor yard" Margin="0,0,0,8"/>
+                    <TextBlock Text="East quarry"/>
+                </StackPanel>
+            </Border>
+            <StackPanel Grid.Column="1" Margin="32,16">
+                <TextBlock Text="The map runs under the title bar" Style="{DynamicResource UrbanUI.Text.Title}" Margin="0,0,0,8"/>
+                <TextBlock Text="Only the title and the caption buttons are drawn over it. Drag the empty title bar to move the window."
+                           TextWrapping="Wrap" MaxWidth="520" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Grid>
+        <DockPanel Height="{Binding TitleBarInset.Top, ElementName=Root}" VerticalAlignment="Top" LastChildFill="False">
+            <Border DockPanel.Dock="Right" Width="{Binding CaptionButtonsWidth, ElementName=Root}"/>
+            <urban:Button x:Name="ShareButton" DockPanel.Dock="Right" Content="Share" Height="26" Padding="12,0" Margin="0,0,8,0"
+                          VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+        </DockPanel>
+    </Grid>
+</urban:UrbanWindow>

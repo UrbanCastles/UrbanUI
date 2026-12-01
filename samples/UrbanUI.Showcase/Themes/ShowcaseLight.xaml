@@ -5,4 +5,10 @@
     <SolidColorBrush x:Key="Showcase.Building.Back" Color="#A9B8D6"/>
     <SolidColorBrush x:Key="Showcase.Building.Mid" Color="#8797BA"/>
     <SolidColorBrush x:Key="Showcase.Building.Front" Color="#65769C"/>
+    <LinearGradientBrush x:Key="Showcase.Immersive.Gradient">
+        <GradientStop Color="#FFCFEFF0" Offset="0"/>
+        <GradientStop Color="#FFF7FAFA" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Showcase.Immersive.MapStroke" Color="#4D0E3B43"/>
+    <SolidColorBrush x:Key="Showcase.Immersive.Panel" Color="#99FFFFFF"/>
 </ResourceDictionary>

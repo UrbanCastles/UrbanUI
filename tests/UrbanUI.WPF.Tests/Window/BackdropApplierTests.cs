@@ -35,6 +35,12 @@ namespace UrbanUI.WPF.Tests.Windowing
             Calls.Add("extend");
             return 0;
          }
+
+         public int EnableBlurBehind(IntPtr hwnd, bool enable)
+         {
+            Calls.Add("blurbehind:" + enable);
+            return 0;
+         }
       }
 
       private static readonly IntPtr Hwnd = new IntPtr(0x1234);

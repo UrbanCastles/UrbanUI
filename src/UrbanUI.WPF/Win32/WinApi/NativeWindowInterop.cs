@@ -106,6 +106,10 @@ namespace UrbanUI.WPF.Win32.WinApi
                      break;
                }
 
+               // In the immersive and tab styles, empty title bar space is the caption, so Windows moves, snaps and maximizes the window.
+               if (buttonType == WindowHelper.ButtonType.NONE && this._windowSource.HitTestTitleBarAtScreenPoint(lParam) == UrbanUI.WPF.Controls.Window.TitleBarHit.Caption)
+                  returnPtr = new IntPtr(InteropValues.HTCAPTION);
+
                if (!_lastButtonMouseLeaveAlreadyTriggered)
                {
                   var button = GetButton(_lastButtonMouseLeave);
@@ -158,6 +162,18 @@ namespace UrbanUI.WPF.Win32.WinApi
                   }
                   else
                      handled = false;
+               }
+               else
+                  handled = false;
+               break;
+
+            case InteropValues.WM_NCRBUTTONUP:
+               // Right-clicking empty title bar space in the immersive and tab styles opens the system menu at the pointer.
+               if (wParam.ToInt32() == InteropValues.HTCAPTION && this._windowSource.TitleBarStyle != UrbanUI.WPF.Controls.Window.WindowTitleBarStyle.Standard)
+               {
+                  Point menuPoint = WindowGeometry.DecodeScreenPoint(lParam);
+                  ShowSystemMenu(new POINT { X = (int)menuPoint.X, Y = (int)menuPoint.Y });
+                  handled = true;
                }
                else
                   handled = false;
