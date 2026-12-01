@@ -1,8 +1,6 @@
 using System;
-using System.Diagnostics;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Navigation;
 using UrbanUI.Weather.Services;
 using UrbanUI.Weather.ViewModels;
 using UrbanUI.WPF.Controls;
@@ -53,16 +51,13 @@ namespace UrbanUI.Weather
 
         private void UpdateResponsiveLayout()
         {
-            // Manual responsive layout based on window width
             if (ActualWidth >= 1000)
             {
-                // Wide layout - show cities panel
                 CitiesPanelColumn.Width = new GridLength(280);
                 CitiesPanelBorder.Visibility = Visibility.Visible;
             }
             else
             {
-                // Medium/Narrow - hide cities panel (can add toggle button later)
                 CitiesPanelColumn.Width = new GridLength(0);
                 CitiesPanelBorder.Visibility = Visibility.Collapsed;
             }
@@ -81,12 +76,6 @@ namespace UrbanUI.Weather
                 SkyBg.TimeOfDay = "Day";
             else
                 SkyBg.TimeOfDay = "Night";
-        }
-
-        private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
-        {
-            Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
-            e.Handled = true;
         }
     }
 }

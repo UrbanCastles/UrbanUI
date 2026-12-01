@@ -3,13 +3,20 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
              xmlns:wx="clr-namespace:UrbanUI.Weather.Controls">
-    <Border Margin="20,8,20,0"
-            Background="{DynamicResource UrbanUI.Brush.Surface.Layer}"
-            CornerRadius="{DynamicResource UrbanUI.CornerRadius.Card}"
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="FrostedCardBg" Color="#28FFFFFF"/>
+    </UserControl.Resources>
+    
+    <!-- Translucent frosted glass card for 10-day forecast -->
+    <Border Margin="20,12,20,0"
+            Background="{StaticResource FrostedCardBg}"
+            BorderBrush="{DynamicResource UrbanUI.Brush.Control.Stroke}"
+            BorderThickness="1"
+            CornerRadius="{DynamicResource UrbanUI.CornerRadius.Overlay}"
             Padding="16">
         <StackPanel>
             <TextBlock Text="10-Day Forecast"
-                       Style="{DynamicResource UrbanUI.Style.Subtitle}"
+                       Style="{DynamicResource UrbanUI.Text.Subtitle}"
                        Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
                        Margin="0,0,0,12"/>
             
@@ -29,7 +36,7 @@
                                 
                                 <TextBlock Grid.Column="0"
                                            Text="{Binding Day}"
-                                           FontSize="14"
+                                           Style="{DynamicResource UrbanUI.Text.Body}"
                                            Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
                                            VerticalAlignment="Center"/>
                                 
@@ -42,21 +49,20 @@
                                       HorizontalAlignment="Center"/>
                                 
                                 <wx:TemperatureRangeBar Grid.Column="2"
-                                                           Minimum="-20" Maximum="40"
-                                                           LowValue="{Binding Low}"
-                                                           HighValue="{Binding High}"
-                                                           BarHeight="6"
-                                                           VerticalAlignment="Center"
-                                                           Margin="12,0"/>
+                                                       Minimum="-20" Maximum="40"
+                                                       LowValue="{Binding Low}"
+                                                       HighValue="{Binding High}"
+                                                       BarHeight="6"
+                                                       VerticalAlignment="Center"
+                                                       Margin="12,0"/>
                                 
                                 <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding LowText}"
-                                               FontSize="14"
+                                               Style="{DynamicResource UrbanUI.Text.Body}"
                                                Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
                                                Margin="0,0,8,0"/>
                                     <TextBlock Text="{Binding HighText}"
-                                               FontSize="14"
-                                               FontWeight="SemiBold"
+                                               Style="{DynamicResource UrbanUI.Text.BodyStrong}"
                                                Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
                                 </StackPanel>
                             </Grid>

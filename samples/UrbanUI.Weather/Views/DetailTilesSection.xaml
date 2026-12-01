@@ -3,21 +3,28 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
              xmlns:wx="clr-namespace:UrbanUI.Weather.Controls">
-    <Grid Margin="20,8,20,20">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="FrostedTileBg" Color="#28FFFFFF"/>
+    </UserControl.Resources>
+    
+    <Grid Margin="20,12,20,20">
         <WrapPanel Orientation="Horizontal">
             <WrapPanel.Resources>
-                <Style TargetType="Border">
+                <!-- Translucent frosted glass tile style -->
+                <Style TargetType="Border" x:Key="DetailTileBorder">
                     <Setter Property="Width" Value="180"/>
                     <Setter Property="Height" Value="160"/>
                     <Setter Property="Margin" Value="0,0,8,8"/>
-                    <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Surface.Layer}"/>
-                    <Setter Property="CornerRadius" Value="{DynamicResource UrbanUI.CornerRadius.Card}"/>
+                    <Setter Property="Background" Value="{StaticResource FrostedTileBg}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource UrbanUI.Brush.Control.Stroke}"/>
+                    <Setter Property="BorderThickness" Value="1"/>
+                    <Setter Property="CornerRadius" Value="{DynamicResource UrbanUI.CornerRadius.Overlay}"/>
                     <Setter Property="Padding" Value="16"/>
                 </Style>
             </WrapPanel.Resources>
             
             <!-- UV Index Tile -->
-            <Border DataContext="{Binding DetailTiles[0]}">
+            <Border Style="{StaticResource DetailTileBorder}" DataContext="{Binding DetailTiles[0]}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -32,20 +39,19 @@
                               Stretch="Uniform"
                               Margin="0,0,8,0"/>
                         <TextBlock Text="{Binding Title}"
-                                   FontSize="12"
+                                   Style="{DynamicResource UrbanUI.Text.Caption}"
                                    Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
                     </StackPanel>
                     
                     <wx:WeatherGauge Grid.Row="1"
-                                        Value="{Binding GaugeValue}"
-                                        Minimum="{Binding GaugeMin}"
-                                        Maximum="{Binding GaugeMax}"
-                                        Width="80" Height="80"
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"/>
+                                     Value="{Binding GaugeValue}"
+                                     Minimum="{Binding GaugeMin}"
+                                     Maximum="{Binding GaugeMax}"
+                                     Width="80" Height="80"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"/>
                     
-                    <TextBlock Grid.Row="2"
-                               HorizontalAlignment="Center">
+                    <TextBlock Grid.Row="2" HorizontalAlignment="Center">
                         <Run Text="{Binding Value}" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
                         <Run Text="{Binding Unit}" FontSize="14" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
                     </TextBlock>
@@ -53,7 +59,7 @@
             </Border>
             
             <!-- Wind Tile -->
-            <Border DataContext="{Binding DetailTiles[1]}">
+            <Border Style="{StaticResource DetailTileBorder}" DataContext="{Binding DetailTiles[1]}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -68,20 +74,19 @@
                               Stretch="Uniform"
                               Margin="0,0,8,0"/>
                         <TextBlock Text="{Binding Title}"
-                                   FontSize="12"
+                                   Style="{DynamicResource UrbanUI.Text.Caption}"
                                    Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
                     </StackPanel>
                     
                     <wx:WindCompass Grid.Row="1"
-                                       Direction="{Binding GaugeValue}"
-                                       Speed="{Binding Value}"
-                                       Unit="{Binding Unit}"
-                                       Width="80" Height="80"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"/>
+                                    Direction="{Binding GaugeValue}"
+                                    Speed="{Binding Value}"
+                                    Unit="{Binding Unit}"
+                                    Width="80" Height="80"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
                     
-                    <TextBlock Grid.Row="2"
-                               HorizontalAlignment="Center">
+                    <TextBlock Grid.Row="2" HorizontalAlignment="Center">
                         <Run Text="{Binding Value}" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
                         <Run Text="{Binding Unit}" FontSize="14" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
                     </TextBlock>
@@ -89,7 +94,7 @@
             </Border>
             
             <!-- Humidity Tile -->
-            <Border DataContext="{Binding DetailTiles[2]}">
+            <Border Style="{StaticResource DetailTileBorder}" DataContext="{Binding DetailTiles[2]}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -104,20 +109,19 @@
                               Stretch="Uniform"
                               Margin="0,0,8,0"/>
                         <TextBlock Text="{Binding Title}"
-                                   FontSize="12"
+                                   Style="{DynamicResource UrbanUI.Text.Caption}"
                                    Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
                     </StackPanel>
                     
                     <wx:WeatherGauge Grid.Row="1"
-                                        Value="{Binding GaugeValue}"
-                                        Minimum="{Binding GaugeMin}"
-                                        Maximum="{Binding GaugeMax}"
-                                        Width="80" Height="80"
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"/>
+                                     Value="{Binding GaugeValue}"
+                                     Minimum="{Binding GaugeMin}"
+                                     Maximum="{Binding GaugeMax}"
+                                     Width="80" Height="80"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"/>
                     
-                    <TextBlock Grid.Row="2"
-                               HorizontalAlignment="Center">
+                    <TextBlock Grid.Row="2" HorizontalAlignment="Center">
                         <Run Text="{Binding Value}" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
                         <Run Text="{Binding Unit}" FontSize="14" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
                     </TextBlock>
@@ -125,7 +129,7 @@
             </Border>
             
             <!-- Pressure Tile -->
-            <Border DataContext="{Binding DetailTiles[3]}">
+            <Border Style="{StaticResource DetailTileBorder}" DataContext="{Binding DetailTiles[3]}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -140,20 +144,19 @@
                               Stretch="Uniform"
                               Margin="0,0,8,0"/>
                         <TextBlock Text="{Binding Title}"
-                                   FontSize="12"
+                                   Style="{DynamicResource UrbanUI.Text.Caption}"
                                    Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
                     </StackPanel>
                     
                     <wx:WeatherGauge Grid.Row="1"
-                                        Value="{Binding GaugeValue}"
-                                        Minimum="{Binding GaugeMin}"
-                                        Maximum="{Binding GaugeMax}"
-                                        Width="80" Height="80"
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"/>
+                                     Value="{Binding GaugeValue}"
+                                     Minimum="{Binding GaugeMin}"
+                                     Maximum="{Binding GaugeMax}"
+                                     Width="80" Height="80"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"/>
                     
-                    <TextBlock Grid.Row="2"
-                               HorizontalAlignment="Center">
+                    <TextBlock Grid.Row="2" HorizontalAlignment="Center">
                         <Run Text="{Binding Value}" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
                         <Run Text="{Binding Unit}" FontSize="14" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
                     </TextBlock>
@@ -161,7 +164,7 @@
             </Border>
             
             <!-- Sun Tile -->
-            <Border DataContext="{Binding DetailTiles[4]}">
+            <Border Style="{StaticResource DetailTileBorder}" DataContext="{Binding DetailTiles[4]}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -176,7 +179,7 @@
                               Stretch="Uniform"
                               Margin="0,0,8,0"/>
                         <TextBlock Text="{Binding Title}"
-                                   FontSize="12"
+                                   Style="{DynamicResource UrbanUI.Text.Caption}"
                                    Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
                     </StackPanel>
                     
@@ -186,14 +189,14 @@
                     
                     <TextBlock Grid.Row="2"
                                Text="{Binding Value}"
-                               FontSize="14"
+                               Style="{DynamicResource UrbanUI.Text.Body}"
                                Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
                                HorizontalAlignment="Center"/>
                 </Grid>
             </Border>
 
             <!-- Visibility Tile -->
-            <Border DataContext="{Binding DetailTiles[5]}">
+            <Border Style="{StaticResource DetailTileBorder}" DataContext="{Binding DetailTiles[5]}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -208,24 +211,31 @@
                               Stretch="Uniform"
                               Margin="0,0,8,0"/>
                         <TextBlock Text="{Binding Title}"
-                                   FontSize="12"
+                                   Style="{DynamicResource UrbanUI.Text.Caption}"
                                    Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
                     </StackPanel>
                     
-                    <TextBlock Grid.Row="1"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Center">
-                        <Run Text="{Binding Value}" FontSize="32" FontWeight="SemiBold" Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
-                        <LineBreak/>
-                        <Run Text="{Binding Unit}" FontSize="16" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
-                    </TextBlock>
+                    <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding Value}"
+                                   Style="{DynamicResource UrbanUI.Text.TitleLarge}"
+                                   Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding Unit}"
+                                   Style="{DynamicResource UrbanUI.Text.Body}"
+                                   Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
                     
-                    <TextBlock Grid.Row="2" Text=" " FontSize="14"/>
+                    <TextBlock Grid.Row="2" 
+                               Text="{Binding Description}"
+                               Style="{DynamicResource UrbanUI.Text.Caption}"
+                               Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                               HorizontalAlignment="Center"/>
                 </Grid>
             </Border>
 
             <!-- Air Quality Tile -->
-            <Border DataContext="{Binding DetailTiles[6]}">
+            <Border Style="{StaticResource DetailTileBorder}" DataContext="{Binding DetailTiles[6]}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -240,24 +250,31 @@
                               Stretch="Uniform"
                               Margin="0,0,8,0"/>
                         <TextBlock Text="{Binding Title}"
-                                   FontSize="12"
+                                   Style="{DynamicResource UrbanUI.Text.Caption}"
                                    Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
                     </StackPanel>
                     
-                    <TextBlock Grid.Row="1"
-                               Text="{Binding Value}"
-                               FontSize="24"
-                               FontWeight="SemiBold"
-                               Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center"/>
+                    <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding Value}"
+                                   Style="{DynamicResource UrbanUI.Text.TitleLarge}"
+                                   Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding Unit}"
+                                   Style="{DynamicResource UrbanUI.Text.Body}"
+                                   Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
                     
-                    <TextBlock Grid.Row="2" Text=" " FontSize="14"/>
+                    <TextBlock Grid.Row="2"
+                               Text="{Binding Description}"
+                               Style="{DynamicResource UrbanUI.Text.Caption}"
+                               Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                               HorizontalAlignment="Center"/>
                 </Grid>
             </Border>
 
             <!-- Precipitation Tile -->
-            <Border DataContext="{Binding DetailTiles[7]}">
+            <Border Style="{StaticResource DetailTileBorder}" DataContext="{Binding DetailTiles[7]}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -272,19 +289,22 @@
                               Stretch="Uniform"
                               Margin="0,0,8,0"/>
                         <TextBlock Text="{Binding Title}"
-                                   FontSize="12"
+                                   Style="{DynamicResource UrbanUI.Text.Caption}"
                                    Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
                     </StackPanel>
                     
                     <TextBlock Grid.Row="1"
                                Text="{Binding Value}"
-                               FontSize="24"
-                               FontWeight="SemiBold"
+                               Style="{DynamicResource UrbanUI.Text.TitleLarge}"
                                Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center"/>
                     
-                    <TextBlock Grid.Row="2" Text=" " FontSize="14"/>
+                    <TextBlock Grid.Row="2"
+                               Text="{Binding Description}"
+                               Style="{DynamicResource UrbanUI.Text.Caption}"
+                               Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                               HorizontalAlignment="Center"/>
                 </Grid>
             </Border>
         </WrapPanel>

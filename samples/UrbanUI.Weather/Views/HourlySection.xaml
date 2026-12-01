@@ -3,18 +3,27 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
              xmlns:wx="clr-namespace:UrbanUI.Weather.Controls">
-    <Border Height="120" Margin="20,8,20,0"
-            Background="{DynamicResource UrbanUI.Brush.Surface.Layer}"
-            CornerRadius="{DynamicResource UrbanUI.CornerRadius.Card}">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="FrostedCardBg" Color="#28FFFFFF"/>
+        <SolidColorBrush x:Key="FrostedItemBg" Color="#18FFFFFF"/>
+    </UserControl.Resources>
+    
+    <!-- Translucent frosted glass card for hourly forecast -->
+    <Border Height="130" Margin="20,12,20,0"
+            Background="{StaticResource FrostedCardBg}"
+            BorderBrush="{DynamicResource UrbanUI.Brush.Control.Stroke}"
+            BorderThickness="1"
+            CornerRadius="{DynamicResource UrbanUI.CornerRadius.Overlay}"
+            Padding="8">
         <wx:HourlyStrip ItemsSource="{Binding HourlyForecast}" ItemWidth="56" ItemSpacing="4">
             <wx:HourlyStrip.ItemTemplate>
                 <DataTemplate>
                     <Border Width="56" Padding="8"
-                            Background="{DynamicResource UrbanUI.Brush.Control.Subtle.Rest}"
+                            Background="{StaticResource FrostedItemBg}"
                             CornerRadius="{DynamicResource UrbanUI.CornerRadius.Control}">
                         <StackPanel>
                             <TextBlock Text="{Binding Hour}" 
-                                       FontSize="12"
+                                       Style="{DynamicResource UrbanUI.Text.Caption}"
                                        Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
                                        HorizontalAlignment="Center"/>
                             <Path Data="{Binding IconPath}"
@@ -24,8 +33,7 @@
                                   Margin="0,8,0,8"
                                   HorizontalAlignment="Center"/>
                             <TextBlock Text="{Binding Temperature}"
-                                       FontSize="14"
-                                       FontWeight="SemiBold"
+                                       Style="{DynamicResource UrbanUI.Text.BodyStrong}"
                                        Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
                                        HorizontalAlignment="Center"/>
                         </StackPanel>

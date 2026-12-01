@@ -1,4 +1,7 @@
 using System.Windows.Controls;
+using UrbanUI.Weather.Models;
+using UrbanUI.Weather.ViewModels;
+using UrbanUI.WPF.Controls;
 
 namespace UrbanUI.Weather.Views
 {
@@ -7,6 +10,37 @@ namespace UrbanUI.Weather.Views
         public CitiesPanel()
         {
             InitializeComponent();
+        }
+
+        private CitiesViewModel? ViewModel => DataContext as CitiesViewModel;
+
+        private void OnSearchTextChanged(object sender, AutoSuggestBoxTextChangedEventArgs e)
+        {
+            if (e.Reason == AutoSuggestionBoxTextChangeReason.UserInput && ViewModel != null)
+            {
+                if (ViewModel.SearchCommand.CanExecute(null))
+                    ViewModel.SearchCommand.Execute(null);
+            }
+        }
+
+        private void OnCitySuggestionChosen(object sender, AutoSuggestBoxSuggestionChosenEventArgs e)
+        {
+            if (e.SelectedItem is CityInfo city && ViewModel != null)
+            {
+                ViewModel.AddCityCommand.Execute(city);
+                ViewModel.SelectCityCommand.Execute(city);
+                CitySearchBox.Text = string.Empty;
+            }
+        }
+
+        private void OnCitySearchSubmitted(object sender, AutoSuggestBoxQuerySubmittedEventArgs e)
+        {
+            if (e.ChosenSuggestion is CityInfo city && ViewModel != null)
+            {
+                ViewModel.AddCityCommand.Execute(city);
+                ViewModel.SelectCityCommand.Execute(city);
+                CitySearchBox.Text = string.Empty;
+            }
         }
     }
 }

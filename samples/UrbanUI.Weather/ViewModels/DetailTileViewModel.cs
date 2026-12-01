@@ -7,6 +7,7 @@ namespace UrbanUI.Weather.ViewModels
         private string _title = string.Empty;
         private string _value = string.Empty;
         private string _unit = string.Empty;
+        private string _description = string.Empty;
         private Geometry? _iconPath;
         private double _gaugeValue;
         private double _gaugeMax = 100;
@@ -29,6 +30,12 @@ namespace UrbanUI.Weather.ViewModels
         {
             get => _unit;
             set => SetProperty(ref _unit, value);
+        }
+
+        public string Description
+        {
+            get => _description;
+            set => SetProperty(ref _description, value);
         }
 
         public Geometry? IconPath

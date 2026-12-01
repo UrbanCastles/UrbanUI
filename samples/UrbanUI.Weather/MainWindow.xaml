@@ -9,13 +9,21 @@
                    WindowStartupLocation="CenterScreen"
                    Style="{DynamicResource UrbanUI.Style.GlassWindow}"
                    Backdrop="AcrylicBlur"
+                   BackdropTintOpacity="0.18"
                    TitleBarStyle="Immersive">
+    <urban:UrbanWindow.Resources>
+        <!-- Translucent frosted surface for cards -->
+        <SolidColorBrush x:Key="Weather.Brush.FrostedSurface" Color="#20FFFFFF"/>
+        <SolidColorBrush x:Key="Weather.Brush.FrostedPane" Color="#30000000"/>
+    </urban:UrbanWindow.Resources>
+    
     <Grid x:Name="RootGrid">
-        <!-- Animated sky background -->
+        <!-- Animated sky background - sits behind all content with low opacity -->
         <controls:SkyBackground x:Name="SkyBg"
                                 Condition="{Binding Condition, FallbackValue=Clear}"
                                 TimeOfDay="Day"
-                                AnimationsEnabled="True"/>
+                                AnimationsEnabled="True"
+                                Panel.ZIndex="-1"/>
         
         <!-- Main content overlay -->
         <Grid>
@@ -24,10 +32,10 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             
-            <!-- Cities panel (left side) -->
+            <!-- Cities panel (left side) - translucent frosted pane -->
             <Border x:Name="CitiesPanelBorder"
                     Grid.Column="0"
-                    Background="{DynamicResource UrbanUI.Brush.Surface.Pane}"
+                    Background="{StaticResource Weather.Brush.FrostedPane}"
                     Padding="{Binding TitleBarInset, ElementName=Root}"
                     BorderBrush="{DynamicResource UrbanUI.Brush.Divider}"
                     BorderThickness="0,0,1,0">
@@ -38,15 +46,17 @@
             <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
                 <Grid>
                     <StackPanel x:Name="ContentStack" Margin="{Binding TitleBarInset, ElementName=Root}">
-                        <!-- Loading indicator -->
+                        <!-- Loading indicator with ProgressRing -->
                         <Border x:Name="LoadingBorder"
                                 Height="200"
                                 Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <urban:ProgressRing Width="40" Height="40" IsActive="{Binding IsLoading}"/>
                                 <TextBlock Text="Loading weather data..."
-                                           FontSize="18"
-                                           Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
-                                           HorizontalAlignment="Center"/>
+                                           Style="{DynamicResource UrbanUI.Text.Body}"
+                                           Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,16,0,0"/>
                             </StackPanel>
                         </Border>
                         
@@ -55,13 +65,20 @@
                                 Height="200"
                                 Visibility="{Binding IsOffline, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Path Data="{x:Static urban:UrbanIcons.Warning}"
+                                      Stroke="{DynamicResource UrbanUI.Brush.Status.Warning.Foreground}"
+                                      StrokeThickness="1.5"
+                                      Width="32" Height="32"
+                                      Stretch="Uniform"
+                                      HorizontalAlignment="Center"
+                                      Margin="0,0,0,12"/>
                                 <TextBlock Text="Unable to load weather data"
-                                           FontSize="18"
+                                           Style="{DynamicResource UrbanUI.Text.Subtitle}"
                                            Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
                                            HorizontalAlignment="Center"
                                            Margin="0,0,0,8"/>
                                 <TextBlock Text="Check your connection and try again"
-                                           FontSize="14"
+                                           Style="{DynamicResource UrbanUI.Text.Body}"
                                            Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
                                            HorizontalAlignment="Center"/>
                             </StackPanel>
@@ -89,14 +106,11 @@
                             <views:DetailTilesSection DataContext="{Binding}"/>
                             
                             <!-- Open-Meteo credit -->
-                            <TextBlock Margin="20,16,20,20"
-                                       HorizontalAlignment="Center">
-                                <Hyperlink NavigateUri="https://open-meteo.com/"
-                                           RequestNavigate="Hyperlink_RequestNavigate"
-                                           Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}">
-                                    <Run Text="Weather data by Open-Meteo.com"/>
-                                </Hyperlink>
-                            </TextBlock>
+                            <urban:Hyperlink Content="Weather data by Open-Meteo.com"
+                                             Link="https://open-meteo.com/"
+                                             HorizontalAlignment="Center"
+                                             Margin="20,16,20,20"
+                                             ButtonAppearance="Transparent"/>
                         </StackPanel>
                     </StackPanel>
                 </Grid>

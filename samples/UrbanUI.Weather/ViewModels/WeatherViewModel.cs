@@ -22,6 +22,7 @@ namespace UrbanUI.Weather.ViewModels
         private bool _isLoading = true;
         private bool _isOffline;
         private WeatherData? _currentData;
+        private AirQualityData? _currentAirQuality;
 
         public WeatherViewModel(OpenMeteoClient client, SettingsService settings)
         {
@@ -102,8 +103,14 @@ namespace UrbanUI.Weather.ViewModels
 
             try
             {
-                var data = await _client.GetForecastAsync(city.Latitude, city.Longitude);
+                var dataTask = _client.GetForecastAsync(city.Latitude, city.Longitude);
+                var airQualityTask = _client.GetAirQualityAsync(city.Latitude, city.Longitude);
+                
+                await Task.WhenAll(dataTask, airQualityTask);
+                
+                var data = await dataTask;
                 _currentData = data;
+                _currentAirQuality = await airQualityTask;
                 
                 if (data?.Current != null)
                 {
@@ -153,7 +160,7 @@ namespace UrbanUI.Weather.ViewModels
                         }
                     }
 
-                    UpdateDetailTiles(data);
+                    UpdateDetailTiles(data, _currentAirQuality);
                 }
                 else
                 {
@@ -170,7 +177,7 @@ namespace UrbanUI.Weather.ViewModels
             }
         }
 
-        private void UpdateDetailTiles(WeatherData data)
+        private void UpdateDetailTiles(WeatherData data, AirQualityData? airQuality)
         {
             DetailTiles.Clear();
 
@@ -185,6 +192,7 @@ namespace UrbanUI.Weather.ViewModels
                     Title = "UV Index",
                     Value = data.Daily.UvIndexMax[0].ToString("F1"),
                     Unit = "",
+                    Description = GetUvDescription(data.Daily.UvIndexMax[0]),
                     IconPath = WeatherIcons.UvIndex,
                     ShowGauge = true,
                     GaugeValue = data.Daily.UvIndexMax[0],
@@ -199,6 +207,7 @@ namespace UrbanUI.Weather.ViewModels
                 Title = "Wind",
                 Value = data.Current.WindSpeed.ToString("F1"),
                 Unit = "km/h",
+                Description = GetWindDescription(data.Current.WindSpeed),
                 IconPath = WeatherIcons.WeatherWind,
                 GaugeValue = data.Current.WindDirection,
                 ShowGauge = false
@@ -210,6 +219,7 @@ namespace UrbanUI.Weather.ViewModels
                 Title = "Humidity",
                 Value = data.Current.Humidity.ToString(),
                 Unit = "%",
+                Description = GetHumidityDescription(data.Current.Humidity),
                 IconPath = WeatherIcons.Humidity,
                 ShowGauge = true,
                 GaugeValue = data.Current.Humidity,
@@ -223,6 +233,7 @@ namespace UrbanUI.Weather.ViewModels
                 Title = "Pressure",
                 Value = data.Current.Pressure.ToString("F0"),
                 Unit = "hPa",
+                Description = GetPressureDescription(data.Current.Pressure),
                 IconPath = WeatherIcons.Barometer,
                 ShowGauge = true,
                 GaugeValue = data.Current.Pressure,
@@ -241,41 +252,123 @@ namespace UrbanUI.Weather.ViewModels
                     Title = "Sun",
                     Value = $"{sunrise:HH:mm} - {sunset:HH:mm}",
                     Unit = "",
+                    Description = $"Daylight {(sunset - sunrise).Hours}h {(sunset - sunrise).Minutes}m",
                     IconPath = WeatherIcons.WeatherSun,
                     ShowGauge = false
                 });
             }
 
-            // Visibility (placeholder - would need additional API param)
+            // Visibility from real API data
+            var visibilityKm = data.Current.Visibility.HasValue 
+                ? data.Current.Visibility.Value / 1000.0 
+                : (data.Hourly?.Visibility != null && data.Hourly.Visibility.Length > 0 
+                    ? data.Hourly.Visibility[0] / 1000.0 
+                    : 10.0);
             DetailTiles.Add(new DetailTileViewModel
             {
                 Title = "Visibility",
-                Value = "10",
+                Value = visibilityKm.ToString("F1"),
                 Unit = "km",
+                Description = GetVisibilityDescription(visibilityKm),
                 IconPath = WeatherIcons.Visibility,
                 ShowGauge = false
             });
 
-            // Air Quality (placeholder - would need separate API call)
+            // Air Quality from real API data
+            var aqiValue = airQuality?.Current?.UsAqi ?? airQuality?.Current?.EuropeanAqi;
+            var aqiCategory = GetAqiCategory(aqiValue);
             DetailTiles.Add(new DetailTileViewModel
             {
                 Title = "Air Quality",
-                Value = "Good",
-                Unit = "",
+                Value = aqiValue?.ToString() ?? "N/A",
+                Unit = aqiValue.HasValue ? "AQI" : "",
+                Description = aqiCategory,
                 IconPath = WeatherIcons.AirQuality,
                 ShowGauge = false
             });
 
-            // Precipitation (derived from weather code)
+            // Precipitation
             var hasRain = data.Current.WeatherCode >= 51 && data.Current.WeatherCode <= 82;
             DetailTiles.Add(new DetailTileViewModel
             {
                 Title = "Precipitation",
                 Value = hasRain ? "Yes" : "No",
                 Unit = "",
+                Description = hasRain ? "Rain expected" : "No rain expected",
                 IconPath = WeatherIcons.WeatherRain,
                 ShowGauge = false
             });
+        }
+
+        private static string GetUvDescription(double uv)
+        {
+            return uv switch
+            {
+                < 3 => "Low",
+                < 6 => "Moderate",
+                < 8 => "High",
+                < 11 => "Very High",
+                _ => "Extreme"
+            };
+        }
+
+        private static string GetWindDescription(double speed)
+        {
+            return speed switch
+            {
+                < 5 => "Calm",
+                < 20 => "Light breeze",
+                < 40 => "Moderate wind",
+                < 60 => "Strong wind",
+                _ => "Very strong"
+            };
+        }
+
+        private static string GetHumidityDescription(int humidity)
+        {
+            return humidity switch
+            {
+                < 30 => "Dry",
+                < 60 => "Comfortable",
+                < 80 => "Humid",
+                _ => "Very humid"
+            };
+        }
+
+        private static string GetPressureDescription(double pressure)
+        {
+            return pressure switch
+            {
+                < 1000 => "Low pressure",
+                < 1020 => "Normal",
+                _ => "High pressure"
+            };
+        }
+
+        private static string GetVisibilityDescription(double km)
+        {
+            return km switch
+            {
+                < 1 => "Very poor",
+                < 4 => "Poor",
+                < 10 => "Moderate",
+                < 20 => "Good",
+                _ => "Excellent"
+            };
+        }
+
+        private static string GetAqiCategory(int? aqi)
+        {
+            if (!aqi.HasValue) return "Unavailable";
+            return aqi.Value switch
+            {
+                <= 50 => "Good",
+                <= 100 => "Moderate",
+                <= 150 => "Unhealthy for Sensitive",
+                <= 200 => "Unhealthy",
+                <= 300 => "Very Unhealthy",
+                _ => "Hazardous"
+            };
         }
     }
 }

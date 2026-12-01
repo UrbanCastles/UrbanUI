@@ -12,7 +12,7 @@
         <!-- City name -->
         <TextBlock Grid.Row="0"
                    Text="{Binding CurrentCity.Name, FallbackValue='Loading...'}"
-                   Style="{DynamicResource UrbanUI.Style.Title}"
+                   Style="{DynamicResource UrbanUI.Text.TitleLarge}"
                    Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
                    Margin="0,0,0,8"/>
         
@@ -25,17 +25,17 @@
             
             <TextBlock Grid.Column="0"
                        Text="{Binding Temperature, FallbackValue='--°'}"
-                       FontSize="72"
+                       Style="{DynamicResource UrbanUI.Text.Display}"
                        FontWeight="Light"
                        Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
                        VerticalAlignment="Center"/>
             
             <StackPanel Grid.Column="1" Margin="20,0,0,0" VerticalAlignment="Center">
                 <TextBlock Text="{Binding Condition, FallbackValue='Loading...'}"
-                           FontSize="24"
+                           Style="{DynamicResource UrbanUI.Text.Title}"
                            Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
                 <TextBlock Text="{Binding FeelsLike, FallbackValue='--'}"
-                           FontSize="14"
+                           Style="{DynamicResource UrbanUI.Text.Body}"
                            Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
                            Margin="0,4,0,0"/>
             </StackPanel>
@@ -44,19 +44,19 @@
         <!-- High / Low -->
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left">
             <TextBlock Text="H:" 
-                       FontSize="14"
+                       Style="{DynamicResource UrbanUI.Text.Body}"
                        Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
                        Margin="0,0,4,0"/>
             <TextBlock Text="{Binding High, FallbackValue='--°'}"
-                       FontSize="14"
+                       Style="{DynamicResource UrbanUI.Text.BodyStrong}"
                        Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
                        Margin="0,0,16,0"/>
             <TextBlock Text="L:" 
-                       FontSize="14"
+                       Style="{DynamicResource UrbanUI.Text.Body}"
                        Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
                        Margin="0,0,4,0"/>
             <TextBlock Text="{Binding Low, FallbackValue='--°'}"
-                       FontSize="14"
+                       Style="{DynamicResource UrbanUI.Text.BodyStrong}"
                        Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
         </StackPanel>
     </Grid>

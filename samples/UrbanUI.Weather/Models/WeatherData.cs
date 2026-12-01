@@ -37,6 +37,9 @@ namespace UrbanUI.Weather.Models
 
         [JsonPropertyName("surface_pressure")]
         public double Pressure { get; set; }
+
+        [JsonPropertyName("visibility")]
+        public double? Visibility { get; set; }
     }
 
     public class HourlyWeather
@@ -49,6 +52,9 @@ namespace UrbanUI.Weather.Models
 
         [JsonPropertyName("weather_code")]
         public int[]? WeatherCode { get; set; }
+
+        [JsonPropertyName("visibility")]
+        public double[]? Visibility { get; set; }
     }
 
     public class DailyWeather
@@ -73,5 +79,41 @@ namespace UrbanUI.Weather.Models
 
         [JsonPropertyName("uv_index_max")]
         public double[]? UvIndexMax { get; set; }
+    }
+
+    public class AirQualityData
+    {
+        [JsonPropertyName("current")]
+        public CurrentAirQuality? Current { get; set; }
+    }
+
+    public class CurrentAirQuality
+    {
+        [JsonPropertyName("time")]
+        public string? Time { get; set; }
+
+        [JsonPropertyName("european_aqi")]
+        public int? EuropeanAqi { get; set; }
+
+        [JsonPropertyName("us_aqi")]
+        public int? UsAqi { get; set; }
+
+        [JsonPropertyName("pm10")]
+        public double? Pm10 { get; set; }
+
+        [JsonPropertyName("pm2_5")]
+        public double? Pm25 { get; set; }
+
+        [JsonPropertyName("carbon_monoxide")]
+        public double? CarbonMonoxide { get; set; }
+
+        [JsonPropertyName("nitrogen_dioxide")]
+        public double? NitrogenDioxide { get; set; }
+
+        [JsonPropertyName("sulphur_dioxide")]
+        public double? SulphurDioxide { get; set; }
+
+        [JsonPropertyName("ozone")]
+        public double? Ozone { get; set; }
     }
 }

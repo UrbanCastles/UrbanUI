@@ -9,7 +9,8 @@ namespace UrbanUI.Weather.Services
     public class CacheService
     {
         private readonly string _cacheDir;
-        private readonly Dictionary<string, (WeatherData Data, DateTime Timestamp)> _memoryCache = new();
+        private readonly Dictionary<string, (WeatherData Data, DateTime Timestamp)> _weatherCache = new();
+        private readonly Dictionary<string, (AirQualityData Data, DateTime Timestamp)> _airQualityCache = new();
         private readonly TimeSpan _ttl = TimeSpan.FromMinutes(15);
 
         public CacheService()
@@ -21,14 +22,14 @@ namespace UrbanUI.Weather.Services
 
         public virtual WeatherData? GetWeatherData(string key)
         {
-            if (_memoryCache.TryGetValue(key, out var cached))
+            if (_weatherCache.TryGetValue(key, out var cached))
             {
                 if (DateTime.UtcNow - cached.Timestamp < _ttl)
                     return cached.Data;
-                _memoryCache.Remove(key);
+                _weatherCache.Remove(key);
             }
 
-            var filePath = Path.Combine(_cacheDir, $"{key}.json");
+            var filePath = Path.Combine(_cacheDir, $"weather_{key}.json");
             if (File.Exists(filePath))
             {
                 try
@@ -40,7 +41,7 @@ namespace UrbanUI.Weather.Services
                         var data = JsonSerializer.Deserialize<WeatherData>(json);
                         if (data != null)
                         {
-                            _memoryCache[key] = (data, fileInfo.LastWriteTimeUtc);
+                            _weatherCache[key] = (data, fileInfo.LastWriteTimeUtc);
                             return data;
                         }
                     }
@@ -53,9 +54,54 @@ namespace UrbanUI.Weather.Services
 
         public virtual void SetWeatherData(string key, WeatherData data)
         {
-            _memoryCache[key] = (data, DateTime.UtcNow);
+            _weatherCache[key] = (data, DateTime.UtcNow);
             
-            var filePath = Path.Combine(_cacheDir, $"{key}.json");
+            var filePath = Path.Combine(_cacheDir, $"weather_{key}.json");
+            try
+            {
+                var json = JsonSerializer.Serialize(data, new JsonSerializerOptions { WriteIndented = true });
+                File.WriteAllText(filePath, json);
+            }
+            catch { }
+        }
+
+        public virtual AirQualityData? GetAirQualityData(string key)
+        {
+            if (_airQualityCache.TryGetValue(key, out var cached))
+            {
+                if (DateTime.UtcNow - cached.Timestamp < _ttl)
+                    return cached.Data;
+                _airQualityCache.Remove(key);
+            }
+
+            var filePath = Path.Combine(_cacheDir, $"airquality_{key}.json");
+            if (File.Exists(filePath))
+            {
+                try
+                {
+                    var fileInfo = new FileInfo(filePath);
+                    if (DateTime.UtcNow - fileInfo.LastWriteTimeUtc < _ttl)
+                    {
+                        var json = File.ReadAllText(filePath);
+                        var data = JsonSerializer.Deserialize<AirQualityData>(json);
+                        if (data != null)
+                        {
+                            _airQualityCache[key] = (data, fileInfo.LastWriteTimeUtc);
+                            return data;
+                        }
+                    }
+                }
+                catch { }
+            }
+
+            return null;
+        }
+
+        public virtual void SetAirQualityData(string key, AirQualityData data)
+        {
+            _airQualityCache[key] = (data, DateTime.UtcNow);
+            
+            var filePath = Path.Combine(_cacheDir, $"airquality_{key}.json");
             try
             {
                 var json = JsonSerializer.Serialize(data, new JsonSerializerOptions { WriteIndented = true });

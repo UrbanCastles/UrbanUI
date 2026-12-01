@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Media.Effects;
 using System.Windows.Shapes;
 
 namespace UrbanUI.Weather.Controls
@@ -144,10 +145,10 @@ namespace UrbanUI.Weather.Controls
             switch (Condition)
             {
                 case "Cloudy":
-                    CreateClouds(5);
+                    CreateSoftClouds(4);
                     break;
                 case "Rain":
-                    CreateClouds(3);
+                    CreateSoftClouds(2);
                     CreateRain(15);
                     break;
                 case "Snow":
@@ -159,26 +160,47 @@ namespace UrbanUI.Weather.Controls
             }
         }
 
-        private void CreateClouds(int count)
+        private void CreateSoftClouds(int count)
         {
             for (int i = 0; i < count; i++)
             {
+                var cloudWidth = _random.Next(100, 180);
+                var cloudHeight = _random.Next(40, 70);
+                
                 var cloud = new Ellipse
                 {
-                    Width = _random.Next(60, 120),
-                    Height = _random.Next(30, 50),
-                    Fill = new SolidColorBrush(Colors.White) { Opacity = _random.NextDouble() * 0.3 + 0.3 },
+                    Width = cloudWidth,
+                    Height = cloudHeight,
+                    Fill = CreateCloudBrush(),
+                    Opacity = _random.NextDouble() * 0.15 + 0.08,
+                    Effect = new BlurEffect { Radius = _random.Next(15, 30), KernelType = KernelType.Gaussian },
                     Tag = new ParticleData
                     {
-                        VelocityX = _random.NextDouble() * 10 + 10,
+                        VelocityX = _random.NextDouble() * 8 + 5,
                         StartX = _random.NextDouble() * ActualWidth
                     }
                 };
                 Canvas.SetLeft(cloud, ((ParticleData)cloud.Tag).StartX);
-                Canvas.SetTop(cloud, _random.NextDouble() * ActualHeight * 0.6);
+                Canvas.SetTop(cloud, _random.NextDouble() * ActualHeight * 0.5);
                 ParticleCanvas.Children.Add(cloud);
                 _particles.Add(cloud);
             }
+        }
+
+        private Brush CreateCloudBrush()
+        {
+            var brush = new RadialGradientBrush
+            {
+                GradientOrigin = new Point(0.5, 0.5),
+                Center = new Point(0.5, 0.5),
+                RadiusX = 0.5,
+                RadiusY = 0.5
+            };
+            brush.GradientStops.Add(new GradientStop(Color.FromArgb(180, 255, 255, 255), 0.0));
+            brush.GradientStops.Add(new GradientStop(Color.FromArgb(80, 255, 255, 255), 0.6));
+            brush.GradientStops.Add(new GradientStop(Color.FromArgb(0, 255, 255, 255), 1.0));
+            brush.Freeze();
+            return brush;
         }
 
         private void CreateRain(int count)
@@ -188,7 +210,7 @@ namespace UrbanUI.Weather.Controls
                 var rain = new Line
                 {
                     X1 = 0, Y1 = 0, X2 = 0, Y2 = 20,
-                    Stroke = new SolidColorBrush(Colors.White) { Opacity = 0.5 },
+                    Stroke = new SolidColorBrush(Color.FromArgb(80, 255, 255, 255)),
                     StrokeThickness = 1,
                     Tag = new ParticleData
                     {
@@ -208,11 +230,13 @@ namespace UrbanUI.Weather.Controls
         {
             for (int i = 0; i < count; i++)
             {
+                var size = _random.Next(2, 5);
                 var snow = new Ellipse
                 {
-                    Width = _random.Next(2, 5),
-                    Height = _random.Next(2, 5),
-                    Fill = Brushes.White,
+                    Width = size,
+                    Height = size,
+                    Fill = new SolidColorBrush(Color.FromArgb(200, 255, 255, 255)),
+                    Effect = new BlurEffect { Radius = 1 },
                     Tag = new ParticleData
                     {
                         VelocityY = _random.NextDouble() * 20 + 20,
@@ -279,7 +303,7 @@ namespace UrbanUI.Weather.Controls
             var delta = (now - _lastFrame).TotalSeconds;
             _lastFrame = now;
 
-            if (delta > 0.1) // Cap at 10 FPS to avoid large jumps
+            if (delta > 0.1)
                 delta = 0.1;
 
             foreach (var particle in _particles)
@@ -292,7 +316,6 @@ namespace UrbanUI.Weather.Controls
 
                 if (Condition == "Cloudy" || (Condition == "Rain" && particle is Ellipse))
                 {
-                    // Clouds move horizontally
                     left += data.VelocityX * delta;
                     if (left > ActualWidth)
                         left = -particle.Width;
@@ -300,7 +323,6 @@ namespace UrbanUI.Weather.Controls
                 }
                 else if (Condition == "Rain" && particle is Line)
                 {
-                    // Rain falls
                     top += data.VelocityY * delta;
                     if (top > ActualHeight)
                         top = -20;
@@ -308,7 +330,6 @@ namespace UrbanUI.Weather.Controls
                 }
                 else if (Condition == "Snow")
                 {
-                    // Snow drifts
                     top += data.VelocityY * delta;
                     data.Phase += delta;
                     left = data.StartX + Math.Sin(data.Phase) * 20;
@@ -322,7 +343,6 @@ namespace UrbanUI.Weather.Controls
                 }
                 else if (Condition == "Clear" && TimeOfDay == "Night")
                 {
-                    // Stars twinkle
                     data.Phase += delta;
                     particle.Opacity = 0.4 + Math.Abs(Math.Sin(data.Phase / data.Period)) * 0.6;
                 }
