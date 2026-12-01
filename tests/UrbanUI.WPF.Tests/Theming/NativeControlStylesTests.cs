@@ -20,7 +20,7 @@ namespace UrbanUI.WPF.Tests.Theming
       private static readonly Type[] StyledTypes =
       {
          typeof(CheckBox), typeof(RadioButton), typeof(ComboBox), typeof(ComboBoxItem), typeof(Slider), typeof(ProgressBar),
-         typeof(ToolTip), typeof(ListBox), typeof(ListBoxItem), typeof(Expander), typeof(TextBox), typeof(PasswordBox)
+         typeof(ToolTip), typeof(ListBox), typeof(ListBoxItem), typeof(System.Windows.Controls.Expander), typeof(TextBox), typeof(PasswordBox)
       };
       private static FrameworkElement Create(Type type)
       {
