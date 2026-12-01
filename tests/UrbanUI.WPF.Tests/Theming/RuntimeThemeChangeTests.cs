@@ -98,6 +98,11 @@ namespace UrbanUI.WPF.Tests.Theming
       }
 
       /// <summary>Resolves the colors a user sees on the window chrome and on each control.</summary>
+      /// <remarks>
+      /// State-color properties (MouseEnterBackground, MousePressedBackground, etc.) were removed in 0.12.
+      /// Template triggers now use DynamicResource directly to theme tokens, so state colors change with the theme
+      /// automatically without control-level properties.
+      /// </remarks>
       private static Dictionary<string, string> Capture(Surface s)
       {
          return new Dictionary<string, string>
@@ -105,24 +110,15 @@ namespace UrbanUI.WPF.Tests.Theming
             ["Window.Background"] = Describe(s.Window.Background),
             ["Window.Title.Foreground"] = Describe(s.Title.Foreground),
             ["Window.Minimize.IconColor"] = Describe(s.Window.minimizeButton.IconColor),
-            ["Window.Minimize.MouseEnterBackground"] = Describe(s.Window.minimizeButton.MouseEnterBackground),
-            ["Window.Minimize.MousePressedBackground"] = Describe(s.Window.minimizeButton.MousePressedBackground),
             ["Card.Background"] = Describe(s.Card.Background),
             ["Card.Foreground"] = Describe(s.Card.Foreground),
-            ["Card.MouseHoverBackground"] = Describe(s.Card.MouseHoverBackground),
-            ["Card.PressedBackground"] = Describe(s.Card.PressedBackground),
-            ["Card.DisabledForeground"] = Describe(s.Card.DisabledForeground),
             ["MenuItem.Foreground"] = Describe(s.MenuItem.Foreground),
-            ["MenuItem.MouseEnterBackground"] = Describe(s.MenuItem.MouseEnterBackground),
-            ["MenuItem.CheckedBackground"] = Describe(s.MenuItem.CheckedBackground),
             ["MenuItem.FocusMarkerColor"] = Describe(s.MenuItem.FocusMarkerColor),
             ["SideBarMenuItem.ItemBackground"] = Describe(s.SideBarItem.ItemBackground),
             ["SideBarMenuItem.TextForeground"] = Describe(s.SideBarItem.TextForeground),
             ["SideBarMenuItem.IconColor"] = Describe(s.SideBarItem.IconColor),
             ["SideBarMenuItem.FocusMarkerColor"] = Describe(s.SideBarItem.FocusMarkerColor),
             ["Jumbotron.Foreground"] = Describe(s.Jumbotron.Foreground),
-            ["Jumbotron.ButtonBackground"] = Describe(s.Jumbotron.ButtonBackground),
-            ["Jumbotron.ButtonForeground"] = Describe(s.Jumbotron.ButtonForeground),
             ["RichTextBox.Foreground"] = Describe(s.RichTextBox.Foreground),
             ["RichTextBox.Background"] = Describe(s.RichTextBox.Background),
             ["Button.Foreground"] = Describe(s.Button.Foreground),
@@ -254,7 +250,6 @@ namespace UrbanUI.WPF.Tests.Theming
                   Assert.AreSame(Token(UrbanResourceKeys.SurfaceWindowBrush), open.Window.Background, mode + " window background");
                   Assert.AreSame(Token(UrbanResourceKeys.TextPrimaryBrush), open.Title.Foreground, mode + " title");
                   Assert.AreSame(Token(UrbanResourceKeys.TextSecondaryBrush), open.Window.minimizeButton.IconColor, mode + " caption glyph");
-                  Assert.AreSame(Token(UrbanResourceKeys.ControlFillHoverBrush), open.Window.minimizeButton.MouseEnterBackground, mode + " caption hover");
                   Assert.AreSame(Token(UrbanResourceKeys.SurfaceLayerBrush), open.Card.Background, mode + " card background");
                   Assert.AreSame(Token(UrbanResourceKeys.TextPrimaryBrush), open.Card.Foreground, mode + " card foreground");
                   Assert.AreSame(Token(UrbanResourceKeys.SurfacePaneBrush), open.SideBarItem.ItemBackground, mode + " side bar item");

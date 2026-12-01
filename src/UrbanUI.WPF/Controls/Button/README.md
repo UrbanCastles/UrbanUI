@@ -45,13 +45,11 @@ It derives from `System.Windows.Controls.Button`, so `Click`, `Command`, `IsDefa
 
 ### Custom colors and shape
 
-Without `ButtonAppearance`, the brush properties apply as set.
+Without `ButtonAppearance`, set `Background` and `Foreground` for a fixed look. The hover and pressed states use lighter and darker variations of your colors automatically.
 
 ```xml
 <urban:Button Content="Custom" Padding="16,6" CornerRadius="16"
-              Background="#FF2B2B2B" Foreground="White"
-              MouseEnterBackground="#FF3A3A3A" MousePressedBackground="#FF202020"
-              MouseEnterForeground="White" MousePressedForeground="White"/>
+              Background="#FF2B2B2B" Foreground="White"/>
 ```
 
 ### Restyling every button
@@ -76,26 +74,17 @@ Base a style on `UrbanUI.WPF.FlatButtonUIStyle`.
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `ButtonAppearance` | `ButtonAppearance?` | `null` | A ready-made color set. When set, it overrides the brush properties below |
+| `ButtonAppearance` | `ButtonAppearance?` | `null` | A ready-made color set. When set, it determines all colors |
 | `CornerRadius` | `CornerRadius` | `0` | Corners |
-| `MouseEnterBackground` | `Brush` | Green | Background under the pointer |
-| `MouseEnterForeground` | `Brush` | White | Foreground under the pointer |
-| `MousePressedBackground` | `Brush` | DarkGreen | Background while pressed |
-| `MousePressedForeground` | `Brush` | White | Foreground while pressed |
-| `DisabledBackground` | `Brush` | `UrbanUI.Brush.Control.Fill.Disabled` (from the style) | Background while disabled |
-| `DisabledForeground` | `Brush` | `UrbanUI.Brush.Text.Disabled` (from the style) | Foreground while disabled |
 | `TextStyle` | `TextDecorationCollection` | `null` | Decorations of the text, for example underline |
 | `IconPath` | `Geometry` | `null` | Icon. Without one, only the content shows |
 | `PressedIconPath` | `Geometry` | `null` | Icon while pressed |
 | `IconMargin` | `Thickness` | `0` | Space around the icon |
-| `IconColor` | `Brush` | Green | Icon fill |
-| `MouseEnterIconColor` | `Brush` | White | Icon fill under the pointer |
-| `PressedIconColor` | `Brush` | Gray | Icon fill while pressed |
-| `DisabledIconColor` | `Brush` | `UrbanUI.Brush.Text.Disabled` (from the style) | Icon fill while disabled |
+| `IconColor` | `Brush` | `null` (follows theme) | Icon fill. When null, the style sets it from the theme |
 | `PathIconWidth` | `double` | `12` | Icon width |
 | `PathIconHeight` | `double` | `12` | Icon height |
 
-The green and white defaults only matter without `ButtonAppearance`; set the brushes you need in that case.
+All colors now follow the theme tokens by default. Set `Background`, `Foreground` and `IconColor` to override them.
 
 ### Events
 

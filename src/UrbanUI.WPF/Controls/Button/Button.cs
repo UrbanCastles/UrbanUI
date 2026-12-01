@@ -1,7 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using UrbanUI.WPF.Themes;
 
 namespace UrbanUI.WPF.Controls
 {
@@ -11,60 +10,6 @@ namespace UrbanUI.WPF.Controls
    public partial class Button : System.Windows.Controls.Button
    {
       #region Dependency Properties
-
-      #region DP: MouseEnterBackground
-      public Brush MouseEnterBackground
-      {
-         get { return (Brush)GetValue(MouseEnterBackgroundProperty); }
-         set { SetValue(MouseEnterBackgroundProperty, value); }
-      }
-      public static readonly DependencyProperty MouseEnterBackgroundProperty = DependencyProperty.Register(nameof(MouseEnterBackground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.Green));
-      #endregion DP: MouseEnterBackground
-
-      #region DP: MouseEnterForeground
-      public Brush MouseEnterForeground
-      {
-         get { return (Brush)GetValue(MouseEnterForegroundProperty); }
-         set { SetValue(MouseEnterForegroundProperty, value); }
-      }
-      public static readonly DependencyProperty MouseEnterForegroundProperty = DependencyProperty.Register(nameof(MouseEnterForeground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.White));
-      #endregion DP: MouseEnterForeground
-
-      #region DP: MousePressedBackground
-      public Brush MousePressedBackground
-      {
-         get { return (Brush)GetValue(MousePressedBackgroundProperty); }
-         set { SetValue(MousePressedBackgroundProperty, value); }
-      }
-      public static readonly DependencyProperty MousePressedBackgroundProperty = DependencyProperty.Register(nameof(MousePressedBackground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.DarkGreen));
-      #endregion DP: MousePressedBackground
-
-      #region DP: MousePressedForeground
-      public Brush MousePressedForeground
-      {
-         get { return (Brush)GetValue(MousePressedForegroundProperty); }
-         set { SetValue(MousePressedForegroundProperty, value); }
-      }
-      public static readonly DependencyProperty MousePressedForegroundProperty = DependencyProperty.Register(nameof(MousePressedForeground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.White));
-      #endregion DP: MousePressedForeground
-
-      #region DP: DisabledBackground
-      public Brush DisabledBackground
-      {
-         get { return (Brush)GetValue(DisabledBackgroundProperty); }
-         set { SetValue(DisabledBackgroundProperty, value); }
-      }
-      public static readonly DependencyProperty DisabledBackgroundProperty = DependencyProperty.Register(nameof(DisabledBackground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.DarkGray));
-      #endregion DP: DisabledBackground
-
-      #region DP: DisabledForeground
-      public Brush DisabledForeground
-      {
-         get { return (Brush)GetValue(DisabledForegroundProperty); }
-         set { SetValue(DisabledForegroundProperty, value); }
-      }
-      public static readonly DependencyProperty DisabledForegroundProperty = DependencyProperty.Register(nameof(DisabledForeground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.Gray));
-      #endregion DP: DisabledForeground
 
       #region DP: CornerRadius
       public CornerRadius CornerRadius
@@ -127,37 +72,8 @@ namespace UrbanUI.WPF.Controls
          get { return (Brush)GetValue(IconColorProperty); }
          set { SetValue(IconColorProperty, value); }
       }
-      public static readonly DependencyProperty IconColorProperty = DependencyProperty.Register(nameof(IconColor), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.Green));
+      public static readonly DependencyProperty IconColorProperty = DependencyProperty.Register(nameof(IconColor), typeof(Brush), typeof(Button), new PropertyMetadata(null));
       #endregion DP: IconColor
-
-      #region DP: PressedIconColor
-      public Brush PressedIconColor
-      {
-         get { return (Brush)GetValue(PressedIconColorProperty); }
-         set { SetValue(PressedIconColorProperty, value); }
-      }
-
-      public static readonly DependencyProperty PressedIconColorProperty = DependencyProperty.Register(nameof(PressedIconColor), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.Gray));
-      #endregion DP: PressedIconColor
-
-      #region DP: MouseEnterIconColor
-      public Brush MouseEnterIconColor
-      {
-         get { return (Brush)GetValue(MouseEnterIconColorProperty); }
-         set { SetValue(MouseEnterIconColorProperty, value); }
-      }
-
-      public static readonly DependencyProperty MouseEnterIconColorProperty = DependencyProperty.Register(nameof(MouseEnterIconColor), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.White));
-      #endregion DP: MouseEnterIconColor
-
-      #region DP: DisabledIconColor
-      public Brush DisabledIconColor
-      {
-         get { return (Brush)GetValue(DisabledIconColorProperty); }
-         set { SetValue(DisabledIconColorProperty, value); }
-      }
-      public static readonly DependencyProperty DisabledIconColorProperty = DependencyProperty.Register(nameof(DisabledIconColor), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.LightGray));
-      #endregion DP: DisabledIconColor
 
       #region DP: PathIconWidth
       public double PathIconWidth
@@ -179,82 +95,16 @@ namespace UrbanUI.WPF.Controls
 
       #endregion Dependency Properties
 
-      private Border _mainBorder;
-      private PathIconer _iconControl;
-      private ContentPresenter _contentHost;
-
-      private bool _manuallyTriggerUIEvents = false;
       static Button()
       {
          //DefaultStyleKeyProperty.OverrideMetadata(typeof(FlatButton), new FrameworkPropertyMetadata(typeof(FlatButton)));
       }
 
-
-
       #region On Apply Template
       public override void OnApplyTemplate()
       {
          base.OnApplyTemplate();
-
-         _mainBorder = GetTemplateChild("PART_mainBorder") as Border;
-         _iconControl = GetTemplateChild("PART_iconControl") as PathIconer;
-         _contentHost = GetTemplateChild("PART_contentHost") as ContentPresenter;
-
-
-         if (_mainBorder != null && _iconControl != null)
-         {
-
-            this.MouseEnter += delegate
-            {
-               if(_manuallyTriggerUIEvents)
-               {
-                  _mainBorder.Background = this.MouseEnterBackground;
-                  //_iconControl.Fill = this.MouseEnterIconColor;
-               }
-            };
-
-            this.MouseLeave += delegate
-            {
-               if (_manuallyTriggerUIEvents)
-               {
-                  _mainBorder.Background = this.Background;
-                  //_iconControl.Fill = this.IconColor;
-               }
-            };
-
-            this.MouseLeftButtonDown += delegate
-            {
-               if (_manuallyTriggerUIEvents)
-               {
-                  _mainBorder.Background = this.MousePressedBackground;
-                  _iconControl.Fill = this.PressedIconColor;
-                  _iconControl.DataPath = this.PressedIconPath == null ? this.IconPath : this.PressedIconPath;
-               }
-            };
-
-            this.MouseLeftButtonUp += delegate
-            {
-               if (_manuallyTriggerUIEvents)
-               {
-                  _mainBorder.Background = this.Background;
-                  _iconControl.Fill = this.IconColor;
-                  _iconControl.DataPath = this.IconPath;
-               }
-            };
-         }
       }
       #endregion On Apply Template
-
-
-      #region Manually Invoke IsMouseOver And IsPressed
-      internal void EnableManualMouseTriggerUIEvents()
-      {
-         _manuallyTriggerUIEvents = true;
-      }
-      internal void DisableManualMouseTriggerUIEvents()
-      {
-         _manuallyTriggerUIEvents = false;
-      }
-      #endregion  Manually Invoke IsMouseOverAndIsPressed
    }
 }

@@ -209,7 +209,7 @@ namespace UrbanUI.WPF.Tests.Theming
                after.ApplyTemplate();
                Assert.AreSame(before.Background, after.Background);
                Assert.AreSame(before.minimizeButton.IconColor, after.minimizeButton.IconColor);
-               Assert.AreSame(before.minimizeButton.MouseEnterBackground, after.minimizeButton.MouseEnterBackground);
+               // State-color properties (MouseEnterBackground, etc.) removed in 0.12 - triggers use DynamicResource directly
                ThemeManager.ApplyTheme(UrbanThemeMode.Light, Accent);
                Assert.AreSame(before.Background, after.Background);
                Assert.AreSame(before.minimizeButton.IconColor, after.minimizeButton.IconColor);

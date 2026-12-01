@@ -20,9 +20,7 @@
             <TextBlock Name="titleText" Text="{Binding TitleText, ElementName=jumbotronControl}" HorizontalAlignment="Left" Margin="0,0,0,4" FontSize="20" FontWeight="Bold" TextWrapping="WrapWithOverflow" Foreground="{Binding Foreground, ElementName=jumbotronControl}"/>
             <TextBlock Name="messageText" Text="{Binding MessageText, ElementName=jumbotronControl}" HorizontalAlignment="Left" Margin="0,0,0,4" FontSize="14" FontWeight="Light" TextWrapping="WrapWithOverflow" Foreground="{Binding Foreground, ElementName=jumbotronControl}"/>
             <local:Button x:Name="mainButton" Content="{Binding ButtonText, ElementName=jumbotronControl}" MinWidth="100" HorizontalAlignment="Left" CornerRadius="6" FontSize="12" FontWeight="Light" Height="30"
-                              MousePressedBackground="{Binding ButtonPressedBackground, ElementName=jumbotronControl}" MousePressedForeground="{Binding ButtonPressedForeground, ElementName=jumbotronControl}"
-                              MouseEnterBackground="{Binding ButtonHighlightBackground, ElementName=jumbotronControl}"
-                              Background="{Binding ButtonBackground, ElementName=jumbotronControl}" Foreground="{Binding ButtonForeground, ElementName=jumbotronControl}"  Click="mainButton_Click"/>
+                              ButtonAppearance="Primary" Click="mainButton_Click"/>
         </StackPanel>
     </Grid>
 </UserControl>

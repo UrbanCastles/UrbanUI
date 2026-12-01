@@ -5,6 +5,9 @@
 - Documentation for the Immersive title bar style with Glass/AcrylicBlur backdrop. The combination was supported since 0.9.1 and covered by the test `GlassStillSeesThroughWithImmersive`, now documented in urbanwindow.md, glass.md and Controls/Window/README.md.
 - Showcase sample window demonstrating `TitleBarStyle="Immersive"` with `UrbanUI.Style.GlassWindow` and `Backdrop="AcrylicBlur"` on the Window Styles page.
 
+### Changed
+- Default colors of Button, MenuItem, SideBarMenuItem, Card, Jumbotron and UrbanWindow now follow the theme. Hard-coded Brushes.Green, Brushes.White and similar defaults are removed from DependencyProperty metadata; the control styles set theme tokens instead. Local values set by apps still win.
+
 ## 0.11.0
 ### Changed
 - UrbanWindow, Card, Menu, MenuItem, SideBarMenuItem, Jumbotron, CollapsibleStackPane, SlideUpGrid, RichTextBox, HighlightMarker, Button and ScrollViewer read the UrbanUI tokens. ThemeManager.ApplyTheme, SetAccent and ApplyTheme(ThemeDefinition) change all of them, open or new, at run time with no opt-in flag. A color set on a control still wins.

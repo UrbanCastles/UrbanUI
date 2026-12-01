@@ -62,11 +62,7 @@ namespace UrbanUI.WPF.Controls
                    sidebarMenuTtem.selectionMarkerBorder.ToggleOff();
              }
 
-             sidebarMenuTtem.mainBorder.Background = sidebarMenuTtem.IsActiveSelected ? sidebarMenuTtem.MouseHighlightColor : sidebarMenuTtem.ItemBackground;
-             sidebarMenuTtem.SetIconDetails(sidebarMenuTtem.IsActiveSelected ? sidebarMenuTtem.FocusedIconPath : sidebarMenuTtem.IconPath,
-                                            sidebarMenuTtem.IsActiveSelected ? sidebarMenuTtem.FocusIconColor : sidebarMenuTtem.IconColor);
-             sidebarMenuTtem.menuTextBlock.Foreground = sidebarMenuTtem.IsActiveSelected ? sidebarMenuTtem.FocusTextColor : sidebarMenuTtem.TextForeground;
-
+             sidebarMenuTtem.UpdateVisualState();
              sidebarMenuTtem.RaiseCustomEvent();
           })));
       #endregion DP: IsActiveSelected
@@ -80,11 +76,7 @@ namespace UrbanUI.WPF.Controls
 
       // Using a DependencyProperty as the backing store for FocusMarkerColor.  This enables animation, styling, binding, etc...
       public static readonly DependencyProperty FocusMarkerColorProperty =
-          DependencyProperty.Register("FocusMarkerColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(Brushes.Green, new PropertyChangedCallback((d, t) =>
-          {
-             var sidebarMenuItem = (SideBarMenuItem)d;
-
-          })));
+          DependencyProperty.Register("FocusMarkerColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(null));
       #endregion DP: FocusMarkerColor
 
       #region DP: FocusMarkerCornerRadius
@@ -150,7 +142,7 @@ namespace UrbanUI.WPF.Controls
 
       // Using a DependencyProperty as the backing store for Color.  This enables animation, styling, binding, etc...
       public static readonly DependencyProperty IconColorProperty =
-          DependencyProperty.Register("IconColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(Brushes.Green, new PropertyChangedCallback((d, t) =>
+          DependencyProperty.Register("IconColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(null, new PropertyChangedCallback((d, t) =>
           {
              var sideBarMenuItem = (SideBarMenuItem)d;
              sideBarMenuItem.SetIconDetails();
@@ -167,10 +159,7 @@ namespace UrbanUI.WPF.Controls
       }
 
       public static readonly DependencyProperty FocusIconColorProperty =
-          DependencyProperty.Register("FocusIconColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(Brushes.Gray, new PropertyChangedCallback((d, t) =>
-          {
-             var sideBarMenuItem = (SideBarMenuItem)d;
-          })));
+          DependencyProperty.Register("FocusIconColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(null));
 
 
       #endregion DP:FocusIconColor
@@ -182,7 +171,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(MouseHighlightColorProperty, value); }
       }
 
-      public static readonly DependencyProperty MouseHighlightColorProperty = DependencyProperty.Register("MouseHighlightColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(Brushes.LightGray));
+      public static readonly DependencyProperty MouseHighlightColorProperty = DependencyProperty.Register("MouseHighlightColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(null));
 
       [Obsolete("Use MouseHighlightColorProperty.")]
       public static readonly DependencyProperty MouseHightlightColorProperty = MouseHighlightColorProperty;
@@ -203,7 +192,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(IconHighlightColorProperty, value); }
       }
 
-      public static readonly DependencyProperty IconHighlightColorProperty = DependencyProperty.Register("IconHighlightColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(Brushes.Black));
+      public static readonly DependencyProperty IconHighlightColorProperty = DependencyProperty.Register("IconHighlightColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(null));
 
       [Obsolete("Use IconHighlightColorProperty.")]
       public static readonly DependencyProperty IconHightlightColorProperty = IconHighlightColorProperty;
@@ -224,7 +213,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(TextHighlightColorProperty, value); }
       }
 
-      public static readonly DependencyProperty TextHighlightColorProperty = DependencyProperty.Register("TextHighlightColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(Brushes.White));
+      public static readonly DependencyProperty TextHighlightColorProperty = DependencyProperty.Register("TextHighlightColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(null));
 
       [Obsolete("Use TextHighlightColorProperty.")]
       public static readonly DependencyProperty TextHightlightColorProperty = TextHighlightColorProperty;
@@ -245,7 +234,7 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(FocusTextColorProperty, value); }
       }
 
-      public static readonly DependencyProperty FocusTextColorProperty = DependencyProperty.Register("FocusTextColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(Brushes.White));
+      public static readonly DependencyProperty FocusTextColorProperty = DependencyProperty.Register("FocusTextColor", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(null));
       #endregion DP: FocusTextColor
 
       #region DP: ItemBackground
@@ -255,10 +244,10 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(ItemBackgroundProperty, value); }
       }
 
-      public static readonly DependencyProperty ItemBackgroundProperty = DependencyProperty.Register("ItemBackground", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(Brushes.Gray, new PropertyChangedCallback((d, t) =>
+      public static readonly DependencyProperty ItemBackgroundProperty = DependencyProperty.Register("ItemBackground", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(null, new PropertyChangedCallback((d, t) =>
       {
          var sideBarMenuItem = (SideBarMenuItem)d;
-         sideBarMenuItem.mainBorder.Background = sideBarMenuItem.IsMouseEntered ? sideBarMenuItem.MouseHighlightColor : sideBarMenuItem.ItemBackground;
+         sideBarMenuItem.UpdateVisualState();
       })));
       #endregion DP: ItemBackground
 
@@ -269,10 +258,10 @@ namespace UrbanUI.WPF.Controls
          set { SetValue(TextForegroundProperty, value); }
       }
 
-      public static readonly DependencyProperty TextForegroundProperty = DependencyProperty.Register("TextForeground", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(Brushes.Gray, new PropertyChangedCallback((d, t) =>
+      public static readonly DependencyProperty TextForegroundProperty = DependencyProperty.Register("TextForeground", typeof(Brush), typeof(SideBarMenuItem), new PropertyMetadata(null, new PropertyChangedCallback((d, t) =>
       {
          var sideBarMenuItem = (SideBarMenuItem)d;
-         sideBarMenuItem.menuTextBlock.Foreground = sideBarMenuItem.IsMouseEntered ? sideBarMenuItem.TextHighlightColor : sideBarMenuItem.TextForeground;
+         sideBarMenuItem.UpdateVisualState();
       })));
       #endregion DP: TextForeground
 
@@ -492,6 +481,32 @@ namespace UrbanUI.WPF.Controls
          SetResourceReference(TextHighlightColorProperty, UrbanResourceKeys.TextPrimaryBrush);
       }
 
+      private Brush ResolveThemeBrush(string key)
+      {
+         return TryFindResource(key) as Brush;
+      }
+
+      private void UpdateVisualState()
+      {
+         if (IsActiveSelected)
+         {
+            mainBorder.Background = MouseHighlightColor ?? ResolveThemeBrush(UrbanResourceKeys.ControlFillHoverBrush);
+            SetIconDetails(FocusedIconPath, FocusIconColor ?? ResolveThemeBrush(UrbanResourceKeys.AccentTextBrush));
+            menuTextBlock.Foreground = FocusTextColor ?? ResolveThemeBrush(UrbanResourceKeys.AccentTextBrush);
+         }
+         else if (IsMouseEntered)
+         {
+            mainBorder.Background = MouseHighlightColor ?? ResolveThemeBrush(UrbanResourceKeys.ControlFillHoverBrush);
+            SetIconDetails(string.Empty, IconHighlightColor ?? ResolveThemeBrush(UrbanResourceKeys.TextPrimaryBrush));
+            menuTextBlock.Foreground = TextHighlightColor ?? ResolveThemeBrush(UrbanResourceKeys.TextPrimaryBrush);
+         }
+         else
+         {
+            mainBorder.Background = ItemBackground ?? ResolveThemeBrush(UrbanResourceKeys.SurfacePaneBrush);
+            SetIconDetails(string.Empty, IconColor ?? ResolveThemeBrush(UrbanResourceKeys.TextSecondaryBrush));
+            menuTextBlock.Foreground = TextForeground ?? ResolveThemeBrush(UrbanResourceKeys.TextSecondaryBrush);
+         }
+      }
 
 
 
@@ -549,7 +564,7 @@ namespace UrbanUI.WPF.Controls
       private void SetIconDetails(string iconPath = null, Brush iconColor = null, bool? FlipVertically = null, bool? FlipHorizontally = null)
       {
          this.iconControl.DataPath = PathGeometryTool.TryParse(string.IsNullOrWhiteSpace(iconPath) ? IconPath : iconPath);
-         this.iconControl.Fill = iconColor == null ?IconColor : iconColor;
+         this.iconControl.Fill = iconColor ?? IconColor ?? ResolveThemeBrush(UrbanResourceKeys.TextSecondaryBrush);
          //this.iconControl.FlipVertically = FlipVertically == null ? FlipIconVertically : FlipVertically.Value;
          //this.iconControl.FlipHorizontally = FlipVertically == null ? FlipIconHorizontally : FlipVertically.Value;
       }
@@ -578,24 +593,13 @@ namespace UrbanUI.WPF.Controls
       private void sideBarMenuItem_MouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
       {
          this.IsMouseEntered = true;
-
-         if (!this.IsActiveSelected)
-         {
-            this.mainBorder.Background = this.MouseHighlightColor;
-            this.SetIconDetails(string.Empty, this.IconHighlightColor);
-            this.menuTextBlock.Foreground = this.TextHighlightColor;
-         }
+         UpdateVisualState();
       }
 
       private void sideBarMenuItem_MouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
       {
          this.IsMouseEntered = false;
-         if (!this.IsActiveSelected)
-         {
-            this.mainBorder.Background = this.ItemBackground;
-            this.SetIconDetails(string.Empty, this.IconColor);
-            this.menuTextBlock.Foreground = this.TextForeground;
-         }
+         UpdateVisualState();
       }
       #endregion Default Events
 

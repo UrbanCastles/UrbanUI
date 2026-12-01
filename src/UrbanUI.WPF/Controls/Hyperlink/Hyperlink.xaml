@@ -56,22 +56,20 @@
 
         <ControlTemplate.Triggers>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter TargetName="PART_contentHost" Property="TextElement.Foreground" Value="{Binding Path=DisabledForeground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:Hyperlink}}}" />
-                <Setter TargetName="PART_mainBorder" Property="Background" Value="{Binding Path=DisabledBackground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:Hyperlink}}}" />
-                <Setter TargetName="PART_iconControl" Property="Fill" Value="{Binding Path=DisabledIconColor, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:Hyperlink}}}" />
+                <Setter TargetName="PART_contentHost" Property="TextElement.Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="Transparent" />
+                <Setter TargetName="PART_iconControl" Property="Fill" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
             </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="PART_mainBorder" Property="Background" Value="{Binding Path=MouseEnterBackground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:Hyperlink}}}"/>
-                <Setter TargetName="PART_iconControl" Property="Fill" Value="{Binding Path=MouseEnterIconColor, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:Hyperlink}}}"/>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}"/>
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
-                <Setter TargetName="PART_mainBorder" Property="Background" Value="{Binding Path=MousePressedBackground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:Hyperlink}}}"/>
-                <Setter TargetName="PART_iconControl" Property="Fill" Value="{Binding Path=PressedIconColor, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:Hyperlink}}}"/>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}"/>
                 <Setter TargetName="PART_iconControl" Property="DataPath" Value="{Binding Path=PressedIconPath, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:Hyperlink}}}"/>
             </Trigger>
-            <DataTrigger Binding="{Binding PressedIconPath}" Value="{x:Null}">
+            <Trigger Property="PressedIconPath" Value="{x:Null}">
                 <Setter TargetName="PART_iconControl" Property="DataPath" Value="{Binding Path=IconPath, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:Hyperlink}}}"/>
-            </DataTrigger>
+            </Trigger>
 
             <Trigger Property="IconPath" Value="{x:Null}">
                 <Setter TargetName="PART_iconControl" Property="Margin" Value="0" />
@@ -82,118 +80,190 @@
             <Trigger Property="ButtonAppearance" Value="Transparent">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
-                <Setter Property="MouseEnterForeground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
-                <Setter Property="MousePressedForeground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
-                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}" />
-                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
                 <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
-                <Setter Property="MouseEnterIconColor" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
-                <Setter Property="PressedIconColor" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
             </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Transparent" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Transparent" />
+                    <Condition Property="IsPressed" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
+            </MultiTrigger>
 
             <!--  PRIMARY  -->
             <Trigger Property="ButtonAppearance" Value="Primary">
                 <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Accent}" />
                 <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Accent.Foreground}" />
-                <Setter Property="MouseEnterForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Foreground}" />
-                <Setter Property="MousePressedForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Foreground}" />
-                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Accent.Hover}" />
-                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Accent.Pressed}" />
                 <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Foreground}" />
-                <Setter Property="MouseEnterIconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Foreground}" />
-                <Setter Property="PressedIconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Foreground}" />
             </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Primary" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Accent.Hover}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Primary" />
+                    <Condition Property="IsPressed" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Accent.Pressed}" />
+            </MultiTrigger>
 
             <!--  SECONDARY  -->
             <Trigger Property="ButtonAppearance" Value="Secondary">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
-                <Setter Property="MouseEnterForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
-                <Setter Property="MousePressedForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
-                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}" />
-                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
                 <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
-                <Setter Property="MouseEnterIconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
-                <Setter Property="PressedIconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
             </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Secondary" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Secondary" />
+                    <Condition Property="IsPressed" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
+            </MultiTrigger>
 
             <!--  SUCCESS  -->
             <Trigger Property="ButtonAppearance" Value="Success">
                 <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Success.Background}" />
                 <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Status.Success.Foreground}" />
-                <Setter Property="MouseEnterForeground" Value="{DynamicResource UrbanUI.Brush.Status.Success.Foreground}" />
-                <Setter Property="MousePressedForeground" Value="{DynamicResource UrbanUI.Brush.Status.Success.Foreground}" />
-                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Status.Success.Background.Hover}" />
-                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Status.Success.Background.Pressed}" />
                 <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Status.Success.Foreground}" />
-                <Setter Property="MouseEnterIconColor" Value="{DynamicResource UrbanUI.Brush.Status.Success.Foreground}" />
-                <Setter Property="PressedIconColor" Value="{DynamicResource UrbanUI.Brush.Status.Success.Foreground}" />
             </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Success" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Success.Background.Hover}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Success" />
+                    <Condition Property="IsPressed" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Success.Background.Pressed}" />
+            </MultiTrigger>
 
             <!--  INFORMATION  -->
             <Trigger Property="ButtonAppearance" Value="Information">
                 <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Info.Background}" />
                 <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Status.Info.Foreground}" />
-                <Setter Property="MouseEnterForeground" Value="{DynamicResource UrbanUI.Brush.Status.Info.Foreground}" />
-                <Setter Property="MousePressedForeground" Value="{DynamicResource UrbanUI.Brush.Status.Info.Foreground}" />
-                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Status.Info.Background.Hover}" />
-                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Status.Info.Background.Pressed}" />
                 <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Status.Info.Foreground}" />
-                <Setter Property="MouseEnterIconColor" Value="{DynamicResource UrbanUI.Brush.Status.Info.Foreground}" />
-                <Setter Property="PressedIconColor" Value="{DynamicResource UrbanUI.Brush.Status.Info.Foreground}" />
             </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Information" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Info.Background.Hover}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Information" />
+                    <Condition Property="IsPressed" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Info.Background.Pressed}" />
+            </MultiTrigger>
 
             <!--  WARNING  -->
             <Trigger Property="ButtonAppearance" Value="Warning">
                 <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Warning.Background}" />
                 <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Status.Warning.Foreground}" />
-                <Setter Property="MouseEnterForeground" Value="{DynamicResource UrbanUI.Brush.Status.Warning.Foreground}" />
-                <Setter Property="MousePressedForeground" Value="{DynamicResource UrbanUI.Brush.Status.Warning.Foreground}" />
-                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Status.Warning.Background.Hover}" />
-                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Status.Warning.Background.Pressed}" />
                 <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Status.Warning.Foreground}" />
-                <Setter Property="MouseEnterIconColor" Value="{DynamicResource UrbanUI.Brush.Status.Warning.Foreground}" />
-                <Setter Property="PressedIconColor" Value="{DynamicResource UrbanUI.Brush.Status.Warning.Foreground}" />
             </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Warning" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Warning.Background.Hover}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Warning" />
+                    <Condition Property="IsPressed" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Warning.Background.Pressed}" />
+            </MultiTrigger>
 
             <!--  DANGER  -->
             <Trigger Property="ButtonAppearance" Value="Danger">
                 <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Danger.Background}" />
                 <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Status.Danger.Foreground}" />
-                <Setter Property="MouseEnterForeground" Value="{DynamicResource UrbanUI.Brush.Status.Danger.Foreground}" />
-                <Setter Property="MousePressedForeground" Value="{DynamicResource UrbanUI.Brush.Status.Danger.Foreground}" />
-                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Status.Danger.Background.Hover}" />
-                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Status.Danger.Background.Pressed}" />
                 <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Status.Danger.Foreground}" />
-                <Setter Property="MouseEnterIconColor" Value="{DynamicResource UrbanUI.Brush.Status.Danger.Foreground}" />
-                <Setter Property="PressedIconColor" Value="{DynamicResource UrbanUI.Brush.Status.Danger.Foreground}" />
             </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Danger" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Danger.Background.Hover}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Danger" />
+                    <Condition Property="IsPressed" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Status.Danger.Background.Pressed}" />
+            </MultiTrigger>
 
             <!--  LIGHT  -->
             <Trigger Property="ButtonAppearance" Value="Light">
                 <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Appearance.Light.Background}" />
                 <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Appearance.Light.Foreground}" />
-                <Setter Property="MouseEnterForeground" Value="{DynamicResource UrbanUI.Brush.Appearance.Light.Foreground}" />
-                <Setter Property="MousePressedForeground" Value="{DynamicResource UrbanUI.Brush.Appearance.Light.Foreground}" />
-                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Appearance.Light.Background.Hover}" />
-                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Appearance.Light.Background.Pressed}" />
                 <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Appearance.Light.Foreground}" />
-                <Setter Property="MouseEnterIconColor" Value="{DynamicResource UrbanUI.Brush.Appearance.Light.Foreground}" />
-                <Setter Property="PressedIconColor" Value="{DynamicResource UrbanUI.Brush.Appearance.Light.Foreground}" />
             </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Light" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Appearance.Light.Background.Hover}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Light" />
+                    <Condition Property="IsPressed" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Appearance.Light.Background.Pressed}" />
+            </MultiTrigger>
 
             <!--  DARK  -->
             <Trigger Property="ButtonAppearance" Value="Dark">
                 <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Appearance.Dark.Background}" />
                 <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Appearance.Dark.Foreground}" />
-                <Setter Property="MouseEnterForeground" Value="{DynamicResource UrbanUI.Brush.Appearance.Dark.Foreground}" />
-                <Setter Property="MousePressedForeground" Value="{DynamicResource UrbanUI.Brush.Appearance.Dark.Foreground}" />
-                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Appearance.Dark.Background.Hover}" />
-                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Appearance.Dark.Background.Pressed}" />
                 <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Appearance.Dark.Foreground}" />
-                <Setter Property="MouseEnterIconColor" Value="{DynamicResource UrbanUI.Brush.Appearance.Dark.Foreground}" />
-                <Setter Property="PressedIconColor" Value="{DynamicResource UrbanUI.Brush.Appearance.Dark.Foreground}" />
             </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Dark" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Appearance.Dark.Background.Hover}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ButtonAppearance" Value="Dark" />
+                    <Condition Property="IsPressed" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Appearance.Dark.Background.Pressed}" />
+            </MultiTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -204,9 +274,6 @@
         <Setter Property="PathIconWidth" Value="14"/>
         <Setter Property="PathIconHeight" Value="14"/>
         <Setter Property="ButtonAppearance" Value="Secondary"/>
-        <Setter Property="DisabledBackground" Value="Transparent"/>
-        <Setter Property="DisabledForeground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}"/>
-        <Setter Property="DisabledIconColor" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}"/>
         <Setter Property="OverridesDefaultStyle" Value="True"/>
         <Setter Property="IconPath" Value="M363 363c59 0 106 -48 106 -107s-47 -107 -106 -107h-86v41h86c36 0 66 30 66 66s-30 66 -66 66h-86v41h86zM171 235v42h170v-42h-170zM83 256c0 -36 30 -66 66 -66h86v-41h-86c-59 0 -106 48 -106 107s47 107 106 107h86v-41h-86c-36 0 -66 -30 -66 -66z"/>
         <Setter Property="IconMargin" Value="0,0,10,0"/>

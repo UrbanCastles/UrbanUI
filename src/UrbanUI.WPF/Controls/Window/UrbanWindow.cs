@@ -545,13 +545,10 @@ namespace UrbanUI.WPF.Controls
       #endregion Window Attribute Forcing
 
       #region Manual Hover and Pressed Triggering
-      //Due to blockage of HwndSourceHook, manually adding hover and press functions for buttons here
+      //The template now handles hover and pressed states through triggers
       private void AddPressedAndHoveredFunctions()
       {
-         minimizeButton?.EnableManualMouseTriggerUIEvents();
-         maximizeButton?.EnableManualMouseTriggerUIEvents();
-         restoreButton?.EnableManualMouseTriggerUIEvents();
-         closeButton?.EnableManualMouseTriggerUIEvents();
+         // No longer needed - template triggers handle hover/pressed states
       }
       #endregion Manual Hover and Pressed Triggering
 
@@ -725,27 +722,28 @@ namespace UrbanUI.WPF.Controls
 
       /// <summary>
       /// Colors the title and the caption buttons from the UrbanUI tokens, so they follow <see cref="ThemeManager"/> changes without
-      /// further calls. The close button keeps its red hover colors.
+      /// further calls. The close button uses a special style with red hover colors.
       /// </summary>
       private void ApplyThemeCaptionColors()
       {
-         foreach (Button winButton in new[] { minimizeButton, maximizeButton, restoreButton, closeButton })
+         foreach (Button winButton in new[] { minimizeButton, maximizeButton, restoreButton })
          {
             if (winButton == null)
             {
                continue;
             }
-            winButton.Background = System.Windows.Media.Brushes.Transparent;
-            winButton.SetResourceReference(Button.MouseEnterBackgroundProperty, UrbanResourceKeys.ControlFillHoverBrush);
-            winButton.SetResourceReference(Button.MousePressedBackgroundProperty, UrbanResourceKeys.AccentSubtleBrush);
-            winButton.SetResourceReference(Button.MouseEnterIconColorProperty, UrbanResourceKeys.TextSecondaryBrush);
-            winButton.SetResourceReference(Button.IconColorProperty, UrbanResourceKeys.TextSecondaryBrush);
-            winButton.SetResourceReference(Button.PressedIconColorProperty, UrbanResourceKeys.TextSecondaryBrush);
+            // Clear any locally set colors so the style's setters take effect
+            winButton.ClearValue(Button.BackgroundProperty);
+            winButton.ClearValue(Button.IconColorProperty);
+            winButton.Resources.Remove(UrbanResourceKeys.ControlSubtleHoverBrush);
+            winButton.Resources.Remove(UrbanResourceKeys.ControlSubtlePressedBrush);
+            winButton.SetResourceReference(FrameworkElement.StyleProperty, "UrbanUI.Style.CaptionButton");
          }
          if (closeButton != null)
          {
-            closeButton.SetResourceReference(Button.MouseEnterBackgroundProperty, UrbanResourceKeys.CaptionCloseHoverBrush);
-            closeButton.SetResourceReference(Button.MouseEnterIconColorProperty, UrbanResourceKeys.CaptionCloseForegroundBrush);
+            closeButton.ClearValue(Button.BackgroundProperty);
+            closeButton.ClearValue(Button.IconColorProperty);
+            closeButton.SetResourceReference(FrameworkElement.StyleProperty, "UrbanUI.Style.CaptionCloseButton");
          }
          if (windowTitle != null)
          {
