@@ -97,7 +97,6 @@ A `Control`.
 | `EffectiveUseStroke` | `bool` | (computed) | Read-only. Whether the icon is currently rendered using stroke. Computed from `RenderMode` and the geometry |
 | `Stroke` | `Brush` | `null` | Explicit stroke brush (falls back to `Fill` when null) |
 | `StrokeThickness` | `double` | `1.5` | Stroke width when rendering with stroke |
-| `UseStroke` | `bool` | (n/a) | Obsolete. Use `RenderMode` instead. Setting true maps to `RenderMode="Stroke"`; false maps to `RenderMode="Fill"` |
 
 ### Events
 
@@ -121,7 +120,6 @@ Style `UrbanUI.WPF.PathIconerStyle`, template `UrbanUI.WPF.PathIconControlTempla
 
 | Obsolete | Use instead |
 |---|---|
-| `UseStroke` | `RenderMode`. Setting `UseStroke="True"` maps to `RenderMode="Stroke"`; `UseStroke="False"` maps to `RenderMode="Fill"`. For auto-detection, use `RenderMode="Auto"` (the default). |
 
 ## Related controls
 

@@ -111,18 +111,6 @@ namespace UrbanUI.WPF.Controls
       public static readonly DependencyProperty EffectiveUseStrokeProperty = EffectiveUseStrokePropertyKey.DependencyProperty;
       #endregion DP: EffectiveUseStroke
 
-      #region DP: UseStroke (obsolete compatibility)
-      /// <summary>
-      /// Gets or sets whether to render using stroke instead of fill. Use <see cref="RenderMode"/> instead.
-      /// Setting this to true sets RenderMode to Stroke; false sets it to Fill.
-      /// </summary>
-      [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-      public bool UseStroke
-      {
-         get { return RenderMode == IconRenderMode.Stroke; }
-         set { RenderMode = value ? IconRenderMode.Stroke : IconRenderMode.Fill; }
-      }
-      #endregion DP: UseStroke
 
       private void UpdateEffectiveRenderMode()
       {
