@@ -545,10 +545,18 @@ namespace UrbanUI.WPF.Controls
       #endregion Window Attribute Forcing
 
       #region Manual Hover and Pressed Triggering
-      //The template now handles hover and pressed states through triggers
+      /// <summary>
+      /// Enables manual hover and pressed state handling for caption buttons. WPF's IsMouseOver triggers
+      /// don't work for caption buttons because Win32 intercepts the mouse events for non-client area handling.
+      /// NativeWindowInterop raises Mouse.MouseEnterEvent on the buttons, and this mode makes Button respond
+      /// to those events by updating its background from local Resources.
+      /// </summary>
       private void AddPressedAndHoveredFunctions()
       {
-         // No longer needed - template triggers handle hover/pressed states
+         minimizeButton?.EnableCaptionButtonMode();
+         maximizeButton?.EnableCaptionButtonMode();
+         restoreButton?.EnableCaptionButtonMode();
+         closeButton?.EnableCaptionButtonMode();
       }
       #endregion Manual Hover and Pressed Triggering
 
@@ -726,6 +734,13 @@ namespace UrbanUI.WPF.Controls
       /// </summary>
       private void ApplyThemeCaptionColors()
       {
+         // Set up hover/pressed brushes from theme tokens for the manual hover handling
+         var hoverBrush = TryFindResource(UrbanResourceKeys.ControlSubtleHoverBrush) as Brush;
+         var pressedBrush = TryFindResource(UrbanResourceKeys.ControlSubtlePressedBrush) as Brush;
+         var closeHoverBrush = TryFindResource(UrbanResourceKeys.CaptionCloseHoverBrush) as Brush;
+         var closePressedBrush = closeHoverBrush; // Close uses same color for hover and pressed
+         var closeIconBrush = TryFindResource(UrbanResourceKeys.CaptionCloseForegroundBrush) as Brush;
+
          foreach (Button winButton in new[] { minimizeButton, maximizeButton, restoreButton })
          {
             if (winButton == null)
@@ -735,15 +750,29 @@ namespace UrbanUI.WPF.Controls
             // Clear any locally set colors so the style's setters take effect
             winButton.ClearValue(Button.BackgroundProperty);
             winButton.ClearValue(Button.IconColorProperty);
-            winButton.Resources.Remove(UrbanResourceKeys.ControlSubtleHoverBrush);
-            winButton.Resources.Remove(UrbanResourceKeys.ControlSubtlePressedBrush);
+            // Set hover/pressed brushes for manual caption button handling
+            if (hoverBrush != null)
+               winButton.Resources[UrbanResourceKeys.ControlSubtleHoverBrush] = hoverBrush;
+            if (pressedBrush != null)
+               winButton.Resources[UrbanResourceKeys.ControlSubtlePressedBrush] = pressedBrush;
             winButton.SetResourceReference(FrameworkElement.StyleProperty, "UrbanUI.Style.CaptionButton");
+            // Refresh visual state to pick up the new theme colors
+            winButton.RefreshCaptionButtonVisuals();
          }
          if (closeButton != null)
          {
             closeButton.ClearValue(Button.BackgroundProperty);
             closeButton.ClearValue(Button.IconColorProperty);
+            // Close button uses red hover colors and white icon
+            if (closeHoverBrush != null)
+               closeButton.Resources[UrbanResourceKeys.ControlSubtleHoverBrush] = closeHoverBrush;
+            if (closePressedBrush != null)
+               closeButton.Resources[UrbanResourceKeys.ControlSubtlePressedBrush] = closePressedBrush;
+            if (closeIconBrush != null)
+               closeButton.Resources[UrbanResourceKeys.CaptionCloseForegroundBrush] = closeIconBrush;
             closeButton.SetResourceReference(FrameworkElement.StyleProperty, "UrbanUI.Style.CaptionCloseButton");
+            // Refresh visual state to pick up the new theme colors
+            closeButton.RefreshCaptionButtonVisuals();
          }
          if (windowTitle != null)
          {
@@ -772,6 +801,7 @@ namespace UrbanUI.WPF.Controls
       private void OnThemeManagerChanged(object sender, ThemeChangedEventArgs e)
       {
          _chrome?.SetDarkMode(ThemeManager.IsActualModeDark);
+         ApplyThemeCaptionColors();
          UpdateTitleBarColors();
       }
       #endregion Themeing

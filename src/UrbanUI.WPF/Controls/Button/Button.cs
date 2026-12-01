@@ -1,6 +1,8 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
+using UrbanUI.WPF.Themes;
 
 namespace UrbanUI.WPF.Controls
 {
@@ -95,6 +97,12 @@ namespace UrbanUI.WPF.Controls
 
       #endregion Dependency Properties
 
+      private Border _mainBorder;
+      private PathIconer _iconControl;
+      private bool _captionButtonMode;
+      private bool _isHovered;
+      private bool _isPressed;
+
       static Button()
       {
          //DefaultStyleKeyProperty.OverrideMetadata(typeof(FlatButton), new FrameworkPropertyMetadata(typeof(FlatButton)));
@@ -104,7 +112,115 @@ namespace UrbanUI.WPF.Controls
       public override void OnApplyTemplate()
       {
          base.OnApplyTemplate();
+         _mainBorder = GetTemplateChild("PART_mainBorder") as Border;
+         _iconControl = GetTemplateChild("PART_iconControl") as PathIconer;
       }
       #endregion On Apply Template
+
+      #region Caption Button Manual Hover
+      /// <summary>
+      /// Enables manual hover and pressed state handling for caption buttons. When enabled, the button
+      /// updates its background from local Resources when mouse events are raised by NativeWindowInterop.
+      /// Call this after setting the hover/pressed brushes in button.Resources.
+      /// </summary>
+      internal void EnableCaptionButtonMode()
+      {
+         if (_captionButtonMode)
+            return;
+         _captionButtonMode = true;
+         MouseEnter += CaptionButton_MouseEnter;
+         MouseLeave += CaptionButton_MouseLeave;
+         PreviewMouseLeftButtonDown += CaptionButton_MouseDown;
+         PreviewMouseLeftButtonUp += CaptionButton_MouseUp;
+      }
+
+      /// <summary>
+      /// Disables manual hover handling and restores normal trigger-based behavior.
+      /// </summary>
+      internal void DisableCaptionButtonMode()
+      {
+         if (!_captionButtonMode)
+            return;
+         _captionButtonMode = false;
+         MouseEnter -= CaptionButton_MouseEnter;
+         MouseLeave -= CaptionButton_MouseLeave;
+         PreviewMouseLeftButtonDown -= CaptionButton_MouseDown;
+         PreviewMouseLeftButtonUp -= CaptionButton_MouseUp;
+         _isHovered = false;
+         _isPressed = false;
+         UpdateCaptionButtonBackground();
+      }
+
+      private void CaptionButton_MouseEnter(object sender, MouseEventArgs e)
+      {
+         _isHovered = true;
+         UpdateCaptionButtonBackground();
+      }
+
+      private void CaptionButton_MouseLeave(object sender, MouseEventArgs e)
+      {
+         _isHovered = false;
+         _isPressed = false;
+         UpdateCaptionButtonBackground();
+      }
+
+      private void CaptionButton_MouseDown(object sender, MouseButtonEventArgs e)
+      {
+         _isPressed = true;
+         UpdateCaptionButtonBackground();
+      }
+
+      private void CaptionButton_MouseUp(object sender, MouseButtonEventArgs e)
+      {
+         _isPressed = false;
+         UpdateCaptionButtonBackground();
+      }
+
+      private void UpdateCaptionButtonBackground()
+      {
+         if (_mainBorder == null)
+            return;
+
+         // Check if this button has a close icon brush set in its own Resources (only close button has this)
+         bool isCloseButton = Resources.Contains(UrbanResourceKeys.CaptionCloseForegroundBrush);
+         Brush closeIconBrush = isCloseButton ? Resources[UrbanResourceKeys.CaptionCloseForegroundBrush] as Brush : null;
+
+         if (_isPressed)
+         {
+            var pressedBrush = TryFindResource(UrbanResourceKeys.ControlSubtlePressedBrush) as Brush;
+            _mainBorder.Background = pressedBrush ?? Background;
+            // Update icon for pressed state only for close button
+            if (closeIconBrush != null && _iconControl != null)
+               _iconControl.Fill = closeIconBrush;
+         }
+         else if (_isHovered)
+         {
+            var hoverBrush = TryFindResource(UrbanResourceKeys.ControlSubtleHoverBrush) as Brush;
+            _mainBorder.Background = hoverBrush ?? Background;
+            // Update icon for hover state only for close button
+            if (closeIconBrush != null && _iconControl != null)
+               _iconControl.Fill = closeIconBrush;
+         }
+         else
+         {
+            _mainBorder.Background = Background;
+            // Restore original icon color
+            if (_iconControl != null)
+               _iconControl.Fill = IconColor;
+         }
+      }
+
+      /// <summary>
+      /// Refreshes the caption button's visual state from its current Resources. Called when the
+      /// UrbanWindow updates the hover/pressed brushes.
+      /// </summary>
+      internal void RefreshCaptionButtonVisuals()
+      {
+         if (_captionButtonMode)
+         {
+            UpdateCaptionButtonBackground();
+         }
+      }
+      #endregion Caption Button Manual Hover
    }
 }

@@ -12,15 +12,75 @@ namespace UrbanUI.WPF.Tests.ControlTests
     public class PathIconerTests
     {
         [TestMethod]
-        public void PathIconer_DefaultsToStrokeMode()
+        public void PathIconer_DefaultsToAutoMode()
         {
             WpfTestHost.Run(() =>
             {
                 var icon = new PathIconer();
                 PartAssert.Init(icon);
                 
-                Assert.IsTrue(icon.UseStroke, "PathIconer should default to UseStroke=True");
-                Assert.AreEqual(1.4, icon.StrokeThickness, "Default stroke thickness should be 1.4");
+                Assert.AreEqual(IconRenderMode.Auto, icon.RenderMode, "PathIconer should default to RenderMode=Auto");
+                Assert.AreEqual(1.5, icon.StrokeThickness, "Default stroke thickness should be 1.5");
+            });
+        }
+
+        [TestMethod]
+        public void PathIconer_AutoDetectsLineGeometry()
+        {
+            WpfTestHost.Run(() =>
+            {
+                // UrbanIcons.Settings is a line-based icon (has open figures or negligible area)
+                var icon = new PathIconer
+                {
+                    DataPath = UrbanIcons.Settings,
+                    RenderMode = IconRenderMode.Auto
+                };
+                PartAssert.Init(icon);
+                
+                Assert.IsTrue(icon.EffectiveUseStroke, "Settings icon should auto-detect as stroke-based");
+            });
+        }
+
+        [TestMethod]
+        public void PathIconer_AutoDetectsFilledGeometry()
+        {
+            WpfTestHost.Run(() =>
+            {
+                // A filled rectangle has significant area
+                var filledGeometry = Geometry.Parse("M0,0 L100,0 L100,100 L0,100 Z");
+                var icon = new PathIconer
+                {
+                    DataPath = filledGeometry,
+                    RenderMode = IconRenderMode.Auto
+                };
+                PartAssert.Init(icon);
+                
+                Assert.IsFalse(icon.EffectiveUseStroke, "Filled rectangle should auto-detect as fill-based");
+            });
+        }
+
+        [TestMethod]
+        public void PathIconer_CaptionIconsUseFill()
+        {
+            WpfTestHost.Run(() =>
+            {
+                // The caption button icons (minimize, maximize, close) are filled geometries
+                // These are the same paths used in UrbanWindow.xaml
+                var minimizeIcon = Geometry.Parse("M2048 819v205H0V819h2048z");
+                var maximizeIcon = Geometry.Parse("M3 3v10h10V3H3zm9 9H4V4h8v8z");
+                var closeIcon = Geometry.Parse("m1169 1024l879 879l-145 145l-879-879l-879 879L0 1903l879-879L0 145L145 0l879 879L1903 0l145 145l-879 879z");
+                
+                foreach (var geometry in new[] { minimizeIcon, maximizeIcon, closeIcon })
+                {
+                    var icon = new PathIconer
+                    {
+                        DataPath = geometry,
+                        RenderMode = IconRenderMode.Auto
+                    };
+                    PartAssert.Init(icon);
+                    
+                    Assert.IsFalse(icon.EffectiveUseStroke, $"Caption icon should auto-detect as fill-based (area={geometry.GetArea()})");
+                }
             });
         }
 
@@ -34,8 +94,7 @@ namespace UrbanUI.WPF.Tests.ControlTests
                 {
                     DataPath = UrbanIcons.Settings,
                     Fill = Brushes.White,
-                    UseStroke = true,
-                    StrokeThickness = 1.4,
+                    RenderMode = IconRenderMode.Auto,
                     Width = 24,
                     Height = 24
                 };
@@ -59,7 +118,7 @@ namespace UrbanUI.WPF.Tests.ControlTests
                 {
                     DataPath = filledGeometry,
                     Fill = Brushes.Red,
-                    UseStroke = false,
+                    RenderMode = IconRenderMode.Fill,
                     Width = 20,
                     Height = 20
                 };
@@ -69,6 +128,47 @@ namespace UrbanUI.WPF.Tests.ControlTests
                 // Render to bitmap and check it has non-empty pixels
                 var bitmap = RenderToBitmap(icon, 20, 20);
                 Assert.IsTrue(HasNonTransparentPixels(bitmap), "PathIconer in fill mode should render visible pixels");
+            });
+        }
+
+        [TestMethod]
+        public void PathIconer_ExplicitStrokeModeWorks()
+        {
+            WpfTestHost.Run(() =>
+            {
+                // Force stroke mode on a filled geometry
+                var filledGeometry = Geometry.Parse("M0,0 L10,0 L10,10 L0,10 Z");
+                var icon = new PathIconer
+                {
+                    DataPath = filledGeometry,
+                    Fill = Brushes.Red,
+                    RenderMode = IconRenderMode.Stroke,
+                    Width = 20,
+                    Height = 20
+                };
+                PartAssert.Init(icon);
+                
+                Assert.IsTrue(icon.EffectiveUseStroke, "Explicit Stroke mode should override auto-detection");
+            });
+        }
+
+        [TestMethod]
+        public void PathIconer_ExplicitFillModeWorks()
+        {
+            WpfTestHost.Run(() =>
+            {
+                // Force fill mode on a line-based geometry
+                var icon = new PathIconer
+                {
+                    DataPath = UrbanIcons.Settings,
+                    Fill = Brushes.Red,
+                    RenderMode = IconRenderMode.Fill,
+                    Width = 20,
+                    Height = 20
+                };
+                PartAssert.Init(icon);
+                
+                Assert.IsFalse(icon.EffectiveUseStroke, "Explicit Fill mode should override auto-detection");
             });
         }
 

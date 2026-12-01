@@ -98,6 +98,7 @@ namespace UrbanUI.WPF.Tests.Weather
             WpfTestHost.Run(() =>
             {
                 var gauge = CreateWeatherGauge();
+                LoadWeatherResources(gauge);
                 SetProperty(gauge, "Value", 50.0);
                 SetProperty(gauge, "Minimum", 0.0);
                 SetProperty(gauge, "Maximum", 100.0);
@@ -107,14 +108,8 @@ namespace UrbanUI.WPF.Tests.Weather
                 ApplyTemplateAndLayout(gauge);
                 WpfTestHost.Layout(gauge, 80, 80);
 
-                // Weather controls need their resource dictionaries loaded from the sample project
-                // Skip render assertion if template didn't apply (control draws nothing without it)
                 var bitmap = RenderToBitmap(gauge, 80, 80);
-                if (!HasNonTransparentPixels(bitmap))
-                {
-                    // Template may not have applied without the Weather sample's resources
-                    Assert.Inconclusive("WeatherGauge template not applied - resources may not be loaded");
-                }
+                Assert.IsTrue(HasNonTransparentPixels(bitmap), "WeatherGauge should render visible pixels");
             });
         }
 
@@ -124,6 +119,7 @@ namespace UrbanUI.WPF.Tests.Weather
             WpfTestHost.Run(() =>
             {
                 var compass = CreateWindCompass();
+                LoadWeatherResources(compass);
                 SetProperty(compass, "Direction", 90.0);
                 SetProperty(compass, "Speed", 20.0);
                 compass.Width = 80;
@@ -133,10 +129,7 @@ namespace UrbanUI.WPF.Tests.Weather
                 WpfTestHost.Layout(compass, 80, 80);
 
                 var bitmap = RenderToBitmap(compass, 80, 80);
-                if (!HasNonTransparentPixels(bitmap))
-                {
-                    Assert.Inconclusive("WindCompass template not applied - resources may not be loaded");
-                }
+                Assert.IsTrue(HasNonTransparentPixels(bitmap), "WindCompass should render visible pixels");
             });
         }
 
@@ -146,6 +139,7 @@ namespace UrbanUI.WPF.Tests.Weather
             WpfTestHost.Run(() =>
             {
                 var sunArc = CreateSunArc();
+                LoadWeatherResources(sunArc);
                 SetProperty(sunArc, "Sunrise", new TimeSpan(6, 5, 0));
                 SetProperty(sunArc, "Sunset", new TimeSpan(17, 24, 0));
                 SetProperty(sunArc, "CurrentTime", new TimeSpan(12, 0, 0));
@@ -156,10 +150,7 @@ namespace UrbanUI.WPF.Tests.Weather
                 WpfTestHost.Layout(sunArc, 120, 70);
 
                 var bitmap = RenderToBitmap(sunArc, 120, 70);
-                if (!HasNonTransparentPixels(bitmap))
-                {
-                    Assert.Inconclusive("SunArc template not applied - resources may not be loaded");
-                }
+                Assert.IsTrue(HasNonTransparentPixels(bitmap), "SunArc should render visible pixels");
             });
         }
 
@@ -169,6 +160,7 @@ namespace UrbanUI.WPF.Tests.Weather
             WpfTestHost.Run(() =>
             {
                 var sunArc = CreateSunArc();
+                LoadWeatherResources(sunArc);
                 SetProperty(sunArc, "Sunrise", new TimeSpan(6, 0, 0));
                 SetProperty(sunArc, "Sunset", new TimeSpan(18, 0, 0));
                 SetProperty(sunArc, "CurrentTime", new TimeSpan(12, 0, 0));
@@ -180,11 +172,7 @@ namespace UrbanUI.WPF.Tests.Weather
 
                 var bitmap = RenderToBitmap(sunArc, 120, 70);
                 
-                // Skip if template didn't apply
-                if (!HasNonTransparentPixels(bitmap))
-                {
-                    Assert.Inconclusive("SunArc template not applied - resources may not be loaded");
-                }
+                Assert.IsTrue(HasNonTransparentPixels(bitmap), "SunArc should render visible pixels");
                 
                 // Find the topmost and bottommost non-transparent pixels
                 int topY = FindTopmostPixelY(bitmap);
@@ -195,6 +183,22 @@ namespace UrbanUI.WPF.Tests.Weather
                 int midY = (int)(sunArc.Height / 2);
                 Assert.IsTrue(topY < midY, $"Arc top ({topY}) should be above the midpoint ({midY}) - arc should arch upward");
             });
+        }
+
+        private static void LoadWeatherResources(FrameworkElement element)
+        {
+            try
+            {
+                var resourceDict = new ResourceDictionary 
+                { 
+                    Source = new Uri("pack://application:,,,/UrbanUI.Weather;component/Themes/WeatherResources.xaml") 
+                };
+                element.Resources.MergedDictionaries.Add(resourceDict);
+            }
+            catch (Exception)
+            {
+                // Resource loading may fail if assembly not found in test context
+            }
         }
 
         private static FrameworkElement CreateWeatherGauge()

@@ -167,12 +167,12 @@
         </StackPanel>
         <StackPanel x:Name="Sample_PathIconer" HorizontalAlignment="Left">
             <StackPanel Orientation="Horizontal">
-                <!-- Stroke-based icon (default for line geometries like UrbanIcons) -->
+                <!-- Auto mode: stroke for line geometries like UrbanIcons -->
                 <urban:PathIconer DataPath="{x:Static urban:UrbanIcons.Settings}"
                                   Width="24" Height="24" Margin="0,0,16,0"/>
-                <!-- Filled icon -->
+                <!-- Explicit fill mode for solid icons -->
                 <urban:PathIconer DataPath="M12,21 C12,21 3,14 3,8.5 A4.5,4.5 0 0 1 12,6.5 A4.5,4.5 0 0 1 21,8.5 C21,14 12,21 12,21 Z"
-                                  UseStroke="False"
+                                  RenderMode="Fill"
                                   Fill="{DynamicResource UrbanUI.Brush.Status.Danger.Foreground}"
                                   Width="{DynamicResource UrbanUI.Size.Icon.Large}" Height="{DynamicResource UrbanUI.Size.Icon.Large}"/>
             </StackPanel>
