@@ -1,9 +1,10 @@
-﻿using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Windows;
+using System.Windows.Media;
 using System.Windows.Resources;
 using UrbanUI.WPF.Diagnostics;
 using UrbanUI.WPF.Themes;
@@ -65,19 +66,20 @@ namespace UrbanUI.WPF.Tools
             return;
          }
 
-         var result = JsonConvert.DeserializeObject<ThemeList>(json);
+         var root = MiniJson.Parse(json) as Dictionary<string, object>;
          var themes = new List<Theme>();
          bool skipped = false;
-         if (result != null && result.themes != null)
+         List<object> items = MiniJson.GetList(root, "themes");
+         if (items != null)
          {
-            foreach (var theme in result.themes)
+            foreach (object item in items)
             {
+               Theme theme = ReadTheme(item as Dictionary<string, object>);
                if (theme == null || string.IsNullOrEmpty(theme.Key))
                {
                   skipped = true;
                   continue;
                }
-
                themes.Add(theme);
             }
          }
@@ -88,6 +90,42 @@ namespace UrbanUI.WPF.Tools
          }
 
          availableThemes = themes;
+      }
+      private static Theme ReadTheme(Dictionary<string, object> source)
+      {
+         if (source == null)
+         {
+            return null;
+         }
+         var theme = new Theme
+         {
+            Key = MiniJson.GetString(source, "Key"),
+            Name = MiniJson.GetString(source, "Name"),
+            Details = MiniJson.GetString(source, "Details"),
+            IsDarkTheme = MiniJson.GetBool(source, "IsDarkTheme")
+         };
+         var converter = new BrushConverter();
+         foreach (PropertyInfo property in typeof(Theme).GetProperties(BindingFlags.Public | BindingFlags.Instance))
+         {
+            if (property.PropertyType != typeof(Brush))
+            {
+               continue;
+            }
+            string text = MiniJson.GetString(source, property.Name);
+            if (string.IsNullOrWhiteSpace(text))
+            {
+               continue;
+            }
+            try
+            {
+               property.SetValue(theme, (Brush)converter.ConvertFromInvariantString(text), null);
+            }
+            catch (Exception ex) when (ex is FormatException || ex is NotSupportedException || ex is ArgumentException)
+            {
+               throw new FormatException("Property '" + property.Name + "' is not a valid color: " + text, ex);
+            }
+         }
+         return theme;
       }
       #endregion Load Themes
    }

@@ -1,5 +1,4 @@
-﻿using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -43,11 +42,40 @@ namespace UrbanUI.WPF.Tools
             }
          }
 
-         if(!string.IsNullOrWhiteSpace(fileContent))
+         LoadIconsFromJson(fileContent);
+      }
+      internal void LoadIconsFromJson(string json)
+      {
+         if (string.IsNullOrWhiteSpace(json))
          {
-            var result = JsonConvert.DeserializeObject<CustomIcons>(fileContent);
-            availableIcons = result.icons;
+            return;
          }
+         var root = MiniJson.Parse(json) as Dictionary<string, object>;
+         var icons = new List<Icon>();
+         List<object> items = MiniJson.GetList(root, "icons");
+         if (items != null)
+         {
+            foreach (object item in items)
+            {
+               var source = item as Dictionary<string, object>;
+               if (source == null)
+               {
+                  icons.Add(null);
+                  continue;
+               }
+               icons.Add(new Icon
+               {
+                  Name = MiniJson.GetString(source, "Name"),
+                  StrokePath = MiniJson.GetString(source, "StrokePath"),
+                  FilledPath = MiniJson.GetString(source, "FilledPath"),
+                  Width = MiniJson.GetDouble(source, "Width"),
+                  Height = MiniJson.GetDouble(source, "Height"),
+                  FlipX = MiniJson.GetBool(source, "FlipX"),
+                  FlipY = MiniJson.GetBool(source, "FlipY")
+               });
+            }
+         }
+         availableIcons = icons;
       }
       #endregion Load Icons
    }

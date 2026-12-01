@@ -18,9 +18,4 @@ namespace UrbanUI.WPF.Themes
       public bool FlipX { get; set; }
       public bool FlipY { get; set; }
    }
-
-   class CustomIcons
-   {
-      public List<Icon> icons = new List<Icon>();
-   }
 }

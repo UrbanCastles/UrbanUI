@@ -28,9 +28,4 @@ namespace UrbanUI.WPF.Themes
       public Brush DisabledBackground { get; set; }
       public Brush DisabledForeground { get; set; }
    }
-
-   class ThemeList
-   {
-      public List<Theme> themes = new List<Theme>();
-   }
 }
