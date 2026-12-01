@@ -1,4 +1,15 @@
 # CollapsibleStackPane
+Deprecated since 0.9.2. Use [Expander](../Expander/README.md). It stays until 1.0.
+
+| CollapsibleStackPane | Expander |
+|---|---|
+| `Text` | `Header` |
+| `IsExpanded` (default `true`) | `IsExpanded` (default `false`, set it explicitly) |
+| `AnimationSpeed` (milliseconds) | `AnimationDuration` (a `Duration`, for example `0:0:0.25`) |
+| header `ItemBackground`, `ItemForeground` and hover color | `HeaderBackground`, `HeaderForeground` and `HeaderHoverBackground` |
+| `Background` of the pane | `ContentBackground` |
+
+See [migration-0.9.md](../../../../docs/migration-0.9.md).
 
 A header that expands and collapses the content under it, with a rotating arrow and a height animation. One of the original UrbanUI controls.
 
@@ -43,6 +54,17 @@ private void ApplyTheme(Theme theme)
 ```
 
 ## CollapsibleStackPane
+Deprecated since 0.9.2. Use [Expander](../Expander/README.md). It stays until 1.0.
+
+| CollapsibleStackPane | Expander |
+|---|---|
+| `Text` | `Header` |
+| `IsExpanded` (default `true`) | `IsExpanded` (default `false`, set it explicitly) |
+| `AnimationSpeed` (milliseconds) | `AnimationDuration` (a `Duration`, for example `0:0:0.25`) |
+| header `ItemBackground`, `ItemForeground` and hover color | `HeaderBackground`, `HeaderForeground` and `HeaderHoverBackground` |
+| `Background` of the pane | `ContentBackground` |
+
+See [migration-0.9.md](../../../../docs/migration-0.9.md).
 
 A `UserControl` that implements the legacy `ITheme` interface. Its `Content` is the collapsible part.
 

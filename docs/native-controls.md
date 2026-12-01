@@ -139,7 +139,7 @@ Tokens: `Brush.Surface.Layer`, `Brush.Control.Stroke`, `Brush.Text.Primary`, `Co
 
 ## Expander
 
-A header row with a chevron over a `Surface.Layer` panel.
+A header row with a chevron over a `Surface.Layer` panel. All four `ExpandDirection` values work, and the arrow can sit on either side.
 
 ```xml
 <Expander Header="Details" IsExpanded="True" Width="240" Style="{StaticResource UrbanUI.Style.Expander}">
@@ -147,7 +147,7 @@ A header row with a chevron over a `Surface.Layer` panel.
 </Expander>
 ```
 
-Tokens: `Brush.Surface.Layer`, `Brush.Control.Stroke`, `Brush.Control.Fill.Hover`, `Brush.Text.Primary`, `.Secondary` and `.Disabled`, `CornerRadius.Control`. Keyboard: Space and Enter toggle the header. It is the keyboard-friendly choice for collapsible sections (see [CollapsibleStackPane](../src/UrbanUI.WPF/Controls/CollapsibleStackPane/README.md)).
+Tokens: `Brush.Surface.Layer`, `Brush.Control.Stroke`, `Brush.Control.Fill.Hover`, `Brush.Control.Fill.Pressed`, `Brush.Text.Primary`, `.Secondary` and `.Disabled`, `CornerRadius.Control`. The header is a tab stop and Space toggles it. The `ExpanderAssist` attached properties (`HeaderBackground`, `HeaderForeground`, `HeaderHoverBackground`, `HeaderPressedBackground`, `ArrowBrush`, `ArrowPosition`, `ContentBackground`, `CornerRadius`, `HeaderPadding`, `ContentPadding`) restyle a stock Expander. The stock one does not animate. For animation, Enter to toggle and the same properties as ordinary properties, use `urban:Expander` (see [Expander](../src/UrbanUI.WPF/Controls/Expander/README.md)). It replaces `CollapsibleStackPane`.
 
 ## TextBox and PasswordBox
 

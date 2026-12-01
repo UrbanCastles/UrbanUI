@@ -93,6 +93,7 @@ The single XML namespace `https://github.com/UrbanCastles/UrbanUI` maps every co
 - [Liquid glass](docs/glass.md): the `LiquidGlass` control, its limits and its performance.
 - [Theming](docs/theming.md): tokens, `ThemeManager`, accents, custom themes and the legacy JSON themes.
 - [Styled stock controls](docs/native-controls.md): `StyleNativeControls` and the keyed styles.
+- [Migrating to 0.9.2](docs/migration-0.9.md): `CollapsibleStackPane` to `Expander`, with a before and an after.
 - [Migrating from 0.8.x](docs/migration-0.8.md): every visible change, with a before and an after.
 - [Showcase](#showcase): the gallery app with every control.
 
@@ -110,10 +111,11 @@ Each control has a README with a minimal example, scenarios with binding and com
 | [Button](src/UrbanUI.WPF/Controls/Button/README.md) | Flat button with theme-aware appearances and an optional icon | <img src="docs/images/button-light.png" width="160" alt="Button"> |
 | [Card](src/UrbanUI.WPF/Controls/Card/README.md) | Clickable content card with image, title and texts | <img src="docs/images/card-light.png" width="160" alt="Card"> |
 | [ClipBorder](src/UrbanUI.WPF/Controls/ClipBorder/README.md) | Border that clips its child to its rounded corners | <img src="docs/images/clipborder-light.png" width="160" alt="ClipBorder"> |
-| [CollapsibleStackPane](src/UrbanUI.WPF/Controls/CollapsibleStackPane/README.md) | Header that expands and collapses its content | <img src="docs/images/collapsiblestackpane-light.png" width="160" alt="CollapsibleStackPane"> |
+| [CollapsibleStackPane](src/UrbanUI.WPF/Controls/CollapsibleStackPane/README.md) | Deprecated, use Expander | <img src="docs/images/collapsiblestackpane-light.png" width="160" alt="CollapsibleStackPane"> |
 | [CommandPalette](src/UrbanUI.WPF/Controls/CommandPalette/README.md) | Keyboard-driven command search with fuzzy matching | Opens in a popup; see the showcase |
 | [ContentDialog](src/UrbanUI.WPF/Controls/ContentDialog/README.md) | In-window modal dialog with an awaitable result | <img src="docs/images/contentdialog-light.png" width="160" alt="ContentDialog"> |
 | [ContentPresenter](src/UrbanUI.WPF/Controls/ContentPresenter/README.md) | Content presenter that raises `ContentChanged` | <img src="docs/images/contentpresenter-light.png" width="160" alt="ContentPresenter"> |
+| [Expander](src/UrbanUI.WPF/Controls/Expander/README.md) | Header that expands and collapses its content, with customizable colors and animation | <img src="docs/images/expander-light.png" width="160" alt="Expander"> |
 | [Hyperlink](src/UrbanUI.WPF/Controls/Hyperlink/README.md) | Link button for web and mail addresses | <img src="docs/images/hyperlink-light.png" width="160" alt="Hyperlink"> |
 | [InfoBar](src/UrbanUI.WPF/Controls/InfoBar/README.md) | Inline status message with severity, action and close button | <img src="docs/images/infobar-light.png" width="160" alt="InfoBar"> |
 | [Jumbotron](src/UrbanUI.WPF/Controls/Jumbotron/README.md) | Large banner with a call to action | <img src="docs/images/jumbotron-light.png" width="160" alt="Jumbotron"> |

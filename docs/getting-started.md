@@ -96,5 +96,6 @@ private void OnDarkModeToggled(bool dark)
 - [urbanwindow.md](urbanwindow.md): title bar content, every window material, the fallback matrix.
 - [theming.md](theming.md): tokens, accents and custom themes.
 - [glass.md](glass.md): `LiquidGlass` panels.
+- [migration-0.9.md](migration-0.9.md) if you use `CollapsibleStackPane`.
 - [migration-0.8.md](migration-0.8.md) if you are upgrading.
 - Run the showcase with `dotnet run --project samples\UrbanUI.Showcase` to see every control live.
