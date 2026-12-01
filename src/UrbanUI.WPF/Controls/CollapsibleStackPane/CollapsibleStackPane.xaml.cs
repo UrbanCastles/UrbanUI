@@ -8,6 +8,8 @@ using UrbanUI.WPF.Tools;
 
 namespace UrbanUI.WPF.Controls
 {
+   /// <summary>A collapsible section with a header. Deprecated, use <see cref="Expander"/>; it stays until 1.0.</summary>
+   [Obsolete("CollapsibleStackPane is deprecated and will be removed in 1.0. Use UrbanUI.WPF.Controls.Expander instead.")]
    [TemplatePart(Name = "contentGrid", Type = typeof(Grid))]
    [TemplatePart(Name = "collapseController", Type = typeof(SideBarMenuItem))]
    public partial class CollapsibleStackPane : UserControl, ITheme
