@@ -3,14 +3,21 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using System.Windows;
+using System.Windows.Controls;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using UrbanUI.Weather;
+using UrbanUI.WPF.Controls;
+using UrbanUI.WPF.Tests.Infrastructure;
+using UrbanUI.WPF.Themes;
 
 namespace UrbanUI.WPF.Tests.Weather
 {
     [TestClass]
     public class WeatherTranslucencyTests
     {
-        private const double MaxTintOpacity = 0.30;
+        private const double DarkModeTintOpacity = 0.18;
+        private const double LightModeTintOpacity = 0.85;
         private const double MaxSkyOpacity = 0.40;
         private const int MaxSurfaceAlpha = 100;
 
@@ -23,17 +30,61 @@ namespace UrbanUI.WPF.Tests.Weather
         }
 
         [TestMethod]
-        public void WindowTintOpacityIsBelowThreshold()
+        public void DarkModeWindowTintOpacityIsTranslucent()
         {
-            var mainWindowPath = Path.Combine(GetWeatherSamplePath(), "MainWindow.xaml");
-            var content = File.ReadAllText(mainWindowPath);
+            WpfTestHost.Run(() =>
+            {
+                // Add the converter that App.xaml would add
+                if (Application.Current?.Resources["BoolToVisibilityConverter"] == null)
+                {
+                    Application.Current.Resources.Add("BoolToVisibilityConverter", new BooleanToVisibilityConverter());
+                }
 
-            var tintMatch = Regex.Match(content, @"BackdropTintOpacity\s*=\s*""([^""]+)""");
-            Assert.IsTrue(tintMatch.Success, "MainWindow should have BackdropTintOpacity set");
+                // Apply Dark mode to get translucent window
+                ThemeManager.ApplyTheme(UrbanThemeMode.Dark);
 
-            var tintOpacity = double.Parse(tintMatch.Groups[1].Value);
-            Assert.IsTrue(tintOpacity <= MaxTintOpacity, 
-                $"BackdropTintOpacity ({tintOpacity}) should be <= {MaxTintOpacity} for visible acrylic");
+                UrbanWindow window = null;
+                try
+                {
+                    window = new MainWindow();
+                    Assert.AreEqual(DarkModeTintOpacity, window.BackdropTintOpacity, 0.001,
+                        $"Dark mode BackdropTintOpacity should be {DarkModeTintOpacity} for visible acrylic");
+                }
+                finally
+                {
+                    if (window != null)
+                        WpfTestHost.CloseWindow(window);
+                }
+            });
+        }
+
+        [TestMethod]
+        public void LightModeWindowTintOpacityIsDense()
+        {
+            WpfTestHost.Run(() =>
+            {
+                // Add the converter that App.xaml would add
+                if (Application.Current?.Resources["BoolToVisibilityConverter"] == null)
+                {
+                    Application.Current.Resources.Add("BoolToVisibilityConverter", new BooleanToVisibilityConverter());
+                }
+
+                // Apply Light mode which needs denser tint for readability
+                ThemeManager.ApplyTheme(UrbanThemeMode.Light);
+
+                UrbanWindow window = null;
+                try
+                {
+                    window = new MainWindow();
+                    Assert.AreEqual(LightModeTintOpacity, window.BackdropTintOpacity, 0.001,
+                        $"Light mode BackdropTintOpacity should be {LightModeTintOpacity} for text readability");
+                }
+                finally
+                {
+                    if (window != null)
+                        WpfTestHost.CloseWindow(window);
+                }
+            });
         }
 
         [TestMethod]
@@ -106,6 +157,16 @@ namespace UrbanUI.WPF.Tests.Weather
                 Assert.IsFalse(bg.Contains("Surface.Pane") && !bg.Contains("Frosted"),
                     "CitiesPanelBorder should use a translucent frosted background, not opaque Surface.Pane");
             }
+        }
+
+        [TestCleanup]
+        public void Cleanup()
+        {
+            // Reset to default theme after tests
+            WpfTestHost.Run(() =>
+            {
+                ThemeManager.ApplyTheme(UrbanThemeMode.Dark);
+            });
         }
     }
 }

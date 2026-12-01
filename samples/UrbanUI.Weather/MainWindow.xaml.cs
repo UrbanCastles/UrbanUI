@@ -49,6 +49,11 @@ namespace UrbanUI.Weather
             CitiesPanelView.DataContext = _citiesViewModel;
             SettingsPanelView.DataContext = _settingsViewModel;
             
+            // Apply the current theme's visuals (opacity, sky colors) at startup.
+            // The theme may have been applied before this window existed (e.g. saved Light mode).
+            UpdateSkyForTheme(ThemeManager.ActualMode);
+            UpdateWindowVisuals(ThemeManager.ActualMode);
+            
             Loaded += OnLoaded;
             SizeChanged += OnSizeChanged;
             Closed += OnWindowClosed;

@@ -9,7 +9,6 @@
                    WindowStartupLocation="CenterScreen"
                    Style="{DynamicResource UrbanUI.Style.GlassWindow}"
                    Backdrop="AcrylicBlur"
-                   BackdropTintOpacity="0.18"
                    TitleBarStyle="Immersive">
     <urban:UrbanWindow.Resources>
         <!-- Theme-aware translucent frosted surface for cards (uses Surface.Layer with alpha) -->
