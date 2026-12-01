@@ -99,10 +99,14 @@ namespace UrbanUI.Showcase.Infrastructure
             Summary = "Cards, settings rows, avatars and containers.",
             Covers = new[]
             {
-               typeof(Card), typeof(SettingsCard), typeof(Avatar), typeof(CollapsibleStackPane), typeof(Jumbotron), typeof(SlideUpGrid),
-               typeof(ClipBorder), typeof(WPF.Controls.ScrollViewer), typeof(WPF.Controls.ContentPresenter)
+               typeof(Card), typeof(SettingsCard), typeof(Avatar), typeof(WPF.Controls.Expander), typeof(Jumbotron), typeof(SlideUpGrid),
+               typeof(ClipBorder), typeof(WPF.Controls.ScrollViewer), typeof(WPF.Controls.ContentPresenter),
+               // Listed so the catalog covers the deprecated control until 1.0.
+#pragma warning disable CS0618
+               typeof(CollapsibleStackPane)
+#pragma warning restore CS0618
             },
-            Keywords = new[] { "card", "avatar", "expander", "container", "scroll", "hero" }
+            Keywords = new[] { "card", "avatar", "expander", "collapse", "accordion", "container", "scroll", "hero" }
          },
          new CatalogEntry
          {
