@@ -9,3 +9,4 @@ ProjectEvaluation
 artifacts/
 TestResults/
 *.local.md
+.agents/

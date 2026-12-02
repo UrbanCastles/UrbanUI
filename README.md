@@ -94,6 +94,8 @@ The single XML namespace `https://github.com/UrbanCastles/UrbanUI` maps every co
 - [Liquid glass](docs/glass.md): the `LiquidGlass` control, its limits and its performance.
 - [Theming](docs/theming.md): tokens, `ThemeManager`, accents, custom themes and theme files.
 - [Styled stock controls](docs/native-controls.md): `StyleNativeControls` and the keyed styles.
+- [Analyzers](docs/analyzers.md): build-time resource key checker.
+- [Migrating to 0.12.0](docs/migration-0.12.md): `Jumbotron` and `SideBarMenuItem` are deprecated; default control colors now follow the theme.
 - [Migrating to 0.11.0](docs/migration-0.11.md): the `Theme` object and `ThemesTool` are removed, and every control follows `ThemeManager`.
 - [Migrating to 0.10.0](docs/migration-0.10.md): theme files replace the JSON themes, and the Newtonsoft.Json dependency is gone.
 - [Migrating to 0.9.2](docs/migration-0.9.md): `CollapsibleStackPane` to `Expander`, with a before and an after.

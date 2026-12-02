@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.12.0
 ### Added
 - Build-time resource key checker: the package ships an MSBuild target that scans XAML for `{DynamicResource UrbanUI.*}` and `{StaticResource UrbanUI.*}` references and reports unknown keys as build warnings (UUI0001). Catches typos like `UrbanUI.Brush.Acent` before run time. Set `UrbanUICheckResourceKeys=false` to disable. See [docs/analyzers.md](docs/analyzers.md).
 - Documentation for the Immersive title bar style with Glass/AcrylicBlur backdrop. The combination was supported since 0.9.1 and covered by the test `GlassStillSeesThroughWithImmersive`, now documented in urbanwindow.md, glass.md and Controls/Window/README.md.
