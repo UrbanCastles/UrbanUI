@@ -1,6 +1,6 @@
-# Seperator
+# Separator
 
-An implicit style for the stock `Separator`: a plain line drawn from the separator's own `Background`, without the default margins and bevel. This folder holds a style only (the folder name keeps its original spelling).
+An implicit style for the stock `Separator`: a plain line drawn from the separator's own `Background`, without the default margins and bevel.
 
 ## Purpose and when to use it
 
@@ -18,7 +18,7 @@ The style is implicit, so a stock `Separator` is all you need.
 </StackPanel>
 ```
 
-<img src="../../../../docs/images/seperator-light.png" alt="Separator in the Light theme" width="288"> <img src="../../../../docs/images/seperator-dark.png" alt="Separator in the Dark theme" width="288">
+<img src="../../../../docs/images/separator-light.png" alt="Separator in the Light theme" width="288"> <img src="../../../../docs/images/separator-dark.png" alt="Separator in the Dark theme" width="288">
 
 ## Scenarios
 
@@ -57,7 +57,7 @@ Not focusable. Screen readers see a separator element.
 
 ## Obsolete aliases
 
-None.
+The folder was renamed from `Seperator` to `Separator` in 0.12. The pack URI in Generic.xaml was updated; if your code referenced the old path directly, update it to `Controls/Separator/Separator.xaml`.
 
 ## Related controls
 

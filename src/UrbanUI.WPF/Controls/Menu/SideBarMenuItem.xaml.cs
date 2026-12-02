@@ -10,8 +10,13 @@ using System.Windows.Media.Animation;
 namespace UrbanUI.WPF.Controls
 {
    /// <summary>
-   /// Interaction logic for SideBarMenuItem.xaml
+   /// A single icon-and-text button for a side bar.
    /// </summary>
+   /// <remarks>
+   /// Deprecated since 0.12. Use NavigationView instead. This control will be removed in 1.0.
+   /// See migration-0.12.md.
+   /// </remarks>
+   [System.Obsolete("SideBarMenuItem is deprecated and will be removed in 1.0. Use NavigationView instead.")]
    public partial class SideBarMenuItem : UserControl
    {
       #region Custom Properties

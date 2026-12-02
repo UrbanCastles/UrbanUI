@@ -13,6 +13,12 @@
 - Caption button hover and pressed overlays use higher alpha values (0x33 and 0x26) for better visibility on transparent and blurred title bars.
 - Control.Stroke in Light mode is now #BFBFBF (was #E0E0E0), making borders on Secondary buttons and other controls more visible against white backgrounds.
 - GlassWindow with AcrylicBlur backdrop uses a higher auto tint opacity (0.85) in Light mode when no explicit BackdropTintOpacity is set, ensuring dark text remains readable over any desktop.
+- Separator folder and file renamed from `Seperator` to `Separator` (correct spelling). Pack URI in Generic.xaml updated.
+
+### Deprecated
+- `Jumbotron` is obsolete and will be removed in 1.0. Use a Card or a Grid with `UrbanUI.Text.*` styles instead. See [docs/migration-0.12.md](docs/migration-0.12.md).
+- `SideBarMenuItem` is obsolete and will be removed in 1.0. Use `NavigationView` instead. See [docs/migration-0.12.md](docs/migration-0.12.md).
+- `CollapsibleStackPane` message updated to clarify removal in 1.0.
 
 ### Fixed
 - PathIconer renders line-based UrbanIcons (Settings, Dismiss, etc.) correctly by using stroke instead of fill.

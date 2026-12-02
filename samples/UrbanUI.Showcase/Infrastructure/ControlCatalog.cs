@@ -75,7 +75,11 @@ namespace UrbanUI.Showcase.Infrastructure
             Covers = new[]
             {
                typeof(NavigationView), typeof(NavigationViewItem), typeof(NavigationViewList), typeof(TabView), typeof(TabViewItem),
-               typeof(BreadcrumbBar), typeof(BreadcrumbBarItem), typeof(WPF.Controls.Menu), typeof(WPF.Controls.MenuItem), typeof(SideBarMenuItem)
+               typeof(BreadcrumbBar), typeof(BreadcrumbBarItem), typeof(WPF.Controls.Menu), typeof(WPF.Controls.MenuItem),
+               // SideBarMenuItem is deprecated; kept for catalog coverage until 1.0.
+#pragma warning disable CS0618
+               typeof(SideBarMenuItem)
+#pragma warning restore CS0618
             },
             Keywords = new[] { "tabs", "breadcrumb", "menu", "sidebar", "pane" }
          },
@@ -99,7 +103,12 @@ namespace UrbanUI.Showcase.Infrastructure
             Summary = "Cards, settings rows, avatars and containers.",
             Covers = new[]
             {
-               typeof(Card), typeof(SettingsCard), typeof(Avatar), typeof(WPF.Controls.Expander), typeof(Jumbotron), typeof(SlideUpGrid),
+               typeof(Card), typeof(SettingsCard), typeof(Avatar), typeof(WPF.Controls.Expander),
+               // Jumbotron is deprecated; kept for catalog coverage until 1.0.
+#pragma warning disable CS0618
+               typeof(Jumbotron),
+#pragma warning restore CS0618
+               typeof(SlideUpGrid),
                typeof(ClipBorder), typeof(WPF.Controls.ScrollViewer), typeof(WPF.Controls.ContentPresenter),
                // Listed so the catalog covers the deprecated control until 1.0.
 #pragma warning disable CS0618

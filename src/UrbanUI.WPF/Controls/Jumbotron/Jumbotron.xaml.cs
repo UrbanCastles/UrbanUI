@@ -6,8 +6,13 @@ using System.Windows.Media;
 namespace UrbanUI.WPF.Controls
 {
    /// <summary>
-   /// Interaction logic for Jumbotron.xaml
+   /// A large banner with a background picture, a header, an intro line, a title, a message and one call-to-action button.
    /// </summary>
+   /// <remarks>
+   /// Deprecated since 0.12. Use a Card or a Grid with UrbanUI.Text.* styles instead. This control will be removed in 1.0.
+   /// See migration-0.12.md.
+   /// </remarks>
+   [System.Obsolete("Jumbotron is deprecated and will be removed in 1.0. Use a Card or a Grid with UrbanUI.Text.* styles instead.")]
    public partial class Jumbotron : UserControl
    {
       #region Dependency Properties
