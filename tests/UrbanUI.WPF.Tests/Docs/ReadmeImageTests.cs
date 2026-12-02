@@ -181,7 +181,9 @@ namespace UrbanUI.WPF.Tests.Docs
                var tempDir = Path.Combine(Path.GetTempPath(), "UrbanUI.Weather.Tests", Guid.NewGuid().ToString());
                Directory.CreateDirectory(tempDir);
                var mockCache = new TempFolderCacheService(tempDir);
-               var mockSettings = new TempFolderSettingsService(tempDir);
+               // Map the theme mode to the settings string so ApplyThemeFromSettings matches
+               var settingsTheme = mode == UrbanThemeMode.Light ? "Light" : "Dark";
+               var mockSettings = new TempFolderSettingsService(tempDir, settingsTheme);
                var fixtureHandler = new FixtureHttpMessageHandler();
                var httpClient = new HttpClient(fixtureHandler) { BaseAddress = new Uri("https://api.open-meteo.com/") };
                httpClient.DefaultRequestHeaders.Add("User-Agent", "UrbanUI.Weather/1.0 (Educational sample app)");
@@ -338,14 +340,15 @@ namespace UrbanUI.WPF.Tests.Docs
       private readonly string _settingsPath;
       private WeatherSettings _settings;
 
-      public TempFolderSettingsService(string tempDir)
+      public TempFolderSettingsService(string tempDir, string themeMode = "Auto")
       {
          _settingsPath = Path.Combine(tempDir, "settings.json");
          _settings = new WeatherSettings
          {
             LastCity = new CityInfo { Name = "Manila", Latitude = 14.5995, Longitude = 120.9842, Country = "Philippines", Admin1 = "Metro Manila" },
             TemperatureUnit = "Celsius",
-            TimeFormat = "24h"
+            TimeFormat = "24h",
+            ThemeMode = themeMode
          };
          _settings.SavedCities.Add(_settings.LastCity);
       }
