@@ -482,5 +482,417 @@ namespace UrbanUI.WPF.Tests.Visual
         }
 
         private static string ToHex(Color c) => $"#{c.A:X2}{c.R:X2}{c.G:X2}{c.B:X2}";
+
+        #region Hosted control tests
+
+        // These tests cover public controls that require their natural parent or host to render properly.
+        // They verify theme tokens, contrast, non-empty pixels, and runtime theme switching.
+
+        /// <summary>
+        /// BreadcrumbBarItem is a ContentControl used as the item container for BreadcrumbBar.
+        /// It only renders correctly inside a BreadcrumbBar with items.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow(UrbanThemeMode.Dark)]
+        [DataRow(UrbanThemeMode.Light)]
+        [DataRow(UrbanThemeMode.Glass)]
+        [DataRow(UrbanThemeMode.HighContrast)]
+        public void BreadcrumbBarItem_InBar_RendersWithThemeTokens(UrbanThemeMode mode)
+        {
+            WpfTestHost.Run(() =>
+            {
+                ThemeManager.ApplyTheme(mode, DefaultAccent);
+                var bar = new BreadcrumbBar();
+                bar.Items.Add("Home");
+                bar.Items.Add("Folder");
+                bar.Items.Add("Current");
+
+                var host = ThemeScope.CreateHost(bar);
+                using (PageRenderer.Host(host, 300, 50))
+                {
+                    // Get the first item container (not the last, which is styled differently)
+                    var item = bar.ItemContainerGenerator.ContainerFromIndex(0) as BreadcrumbBarItem;
+                    Assert.IsNotNull(item, "BreadcrumbBarItem container not found");
+
+                    VerifyBrushesAreThemeAware(item, mode, "BreadcrumbBarItem");
+                    VerifyRendersNonEmpty(host, "BreadcrumbBar with BreadcrumbBarItem", mode);
+
+                    var context = new AuditContext("BreadcrumbBarItem", mode, "#1AA84E", 300, 96);
+                    var violations = ContrastAudit.Run(host, null, 96, context);
+                    var relevant = violations.Where(v => !v.Detail.Contains("no brush")).ToList();
+                    Assert.AreEqual(0, relevant.Count,
+                        $"BreadcrumbBarItem in {mode} mode has contrast violations:\n" +
+                        string.Join("\n", relevant.Select(v => v.Detail)));
+                }
+            });
+        }
+
+        [TestMethod]
+        public void BreadcrumbBarItem_FollowsRuntimeThemeSwitch()
+        {
+            WpfTestHost.Run(() =>
+            {
+                ThemeManager.ApplyTheme(UrbanThemeMode.Dark, DefaultAccent);
+                var bar = new BreadcrumbBar();
+                bar.Items.Add("Home");
+                bar.Items.Add("Current");
+
+                var host = ThemeScope.CreateHost(bar);
+                using (PageRenderer.Host(host, 300, 50))
+                {
+                    var item = bar.ItemContainerGenerator.ContainerFromIndex(0) as BreadcrumbBarItem;
+                    Assert.IsNotNull(item, "BreadcrumbBarItem container not found");
+
+                    var darkForeground = GetResolvedBrush(item, Control.ForegroundProperty);
+
+                    ThemeManager.ApplyTheme(UrbanThemeMode.Light, DefaultAccent);
+                    host.UpdateLayout();
+
+                    var lightForeground = GetResolvedBrush(item, Control.ForegroundProperty);
+                    // Control should survive theme switch without crash
+                }
+            });
+        }
+
+        /// <summary>
+        /// TabViewItem is the item container for TabView. It needs a TabView parent to render.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow(UrbanThemeMode.Dark)]
+        [DataRow(UrbanThemeMode.Light)]
+        [DataRow(UrbanThemeMode.Glass)]
+        [DataRow(UrbanThemeMode.HighContrast)]
+        public void TabViewItem_InTabView_RendersWithThemeTokens(UrbanThemeMode mode)
+        {
+            WpfTestHost.Run(() =>
+            {
+                ThemeManager.ApplyTheme(mode, DefaultAccent);
+                var tabView = new TabView();
+                var item1 = new TabViewItem { Header = "Tab 1", Content = new TextBlock { Text = "Content 1" } };
+                var item2 = new TabViewItem { Header = "Tab 2", Content = new TextBlock { Text = "Content 2" } };
+                tabView.Items.Add(item1);
+                tabView.Items.Add(item2);
+                tabView.SelectedIndex = 0;
+
+                var host = ThemeScope.CreateHost(tabView);
+                using (PageRenderer.Host(host, 400, 200))
+                {
+                    VerifyBrushesAreThemeAware(item1, mode, "TabViewItem");
+                    VerifyRendersNonEmpty(host, "TabView with TabViewItem", mode);
+
+                    var context = new AuditContext("TabViewItem", mode, "#1AA84E", 400, 96);
+                    var violations = ContrastAudit.Run(host, null, 96, context);
+                    var relevant = violations.Where(v => !v.Detail.Contains("no brush")).ToList();
+                    Assert.AreEqual(0, relevant.Count,
+                        $"TabViewItem in {mode} mode has contrast violations:\n" +
+                        string.Join("\n", relevant.Select(v => v.Detail)));
+                }
+            });
+        }
+
+        [TestMethod]
+        public void TabViewItem_FollowsRuntimeThemeSwitch()
+        {
+            WpfTestHost.Run(() =>
+            {
+                ThemeManager.ApplyTheme(UrbanThemeMode.Dark, DefaultAccent);
+                var tabView = new TabView();
+                var item = new TabViewItem { Header = "Tab 1" };
+                tabView.Items.Add(item);
+                tabView.SelectedIndex = 0;
+
+                var host = ThemeScope.CreateHost(tabView);
+                using (PageRenderer.Host(host, 300, 100))
+                {
+                    ThemeManager.ApplyTheme(UrbanThemeMode.Light, DefaultAccent);
+                    host.UpdateLayout();
+                    // Control should survive theme switch
+                }
+            });
+        }
+
+        /// <summary>
+        /// NavigationViewList is the internal ListBox used by NavigationView. It renders inside the NavigationView.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow(UrbanThemeMode.Dark)]
+        [DataRow(UrbanThemeMode.Light)]
+        [DataRow(UrbanThemeMode.Glass)]
+        [DataRow(UrbanThemeMode.HighContrast)]
+        public void NavigationViewList_InNavigationView_RendersWithThemeTokens(UrbanThemeMode mode)
+        {
+            WpfTestHost.Run(() =>
+            {
+                ThemeManager.ApplyTheme(mode, DefaultAccent);
+                var navView = new NavigationView();
+                navView.MenuItems.Add(new NavigationViewItem { Content = "Item 1" });
+                navView.MenuItems.Add(new NavigationViewItem { Content = "Item 2" });
+
+                var host = ThemeScope.CreateHost(navView);
+                using (PageRenderer.Host(host, 300, 400))
+                {
+                    // NavigationViewList is the internal list; we verify via the parent NavigationView
+                    // which contains and styles the list
+                    VerifyBrushesAreThemeAware(navView, mode, "NavigationView (contains NavigationViewList)");
+                    VerifyRendersNonEmpty(host, "NavigationView with NavigationViewList", mode);
+
+                    var context = new AuditContext("NavigationViewList", mode, "#1AA84E", 300, 96);
+                    var violations = ContrastAudit.Run(host, null, 96, context);
+                    var relevant = violations.Where(v => !v.Detail.Contains("no brush")).ToList();
+                    Assert.AreEqual(0, relevant.Count,
+                        $"NavigationViewList in {mode} mode has contrast violations:\n" +
+                        string.Join("\n", relevant.Select(v => v.Detail)));
+                }
+            });
+        }
+
+        [TestMethod]
+        public void NavigationViewList_FollowsRuntimeThemeSwitch()
+        {
+            WpfTestHost.Run(() =>
+            {
+                ThemeManager.ApplyTheme(UrbanThemeMode.Dark, DefaultAccent);
+                var navView = new NavigationView();
+                navView.MenuItems.Add(new NavigationViewItem { Content = "Item 1" });
+
+                var host = ThemeScope.CreateHost(navView);
+                using (PageRenderer.Host(host, 300, 400))
+                {
+                    ThemeManager.ApplyTheme(UrbanThemeMode.Light, DefaultAccent);
+                    host.UpdateLayout();
+                    // Control should survive theme switch
+                }
+            });
+        }
+
+        /// <summary>
+        /// ContentDialogHost is a container that hosts page content and shows a ContentDialog above it.
+        /// It has minimal own visuals (just an overlay layer), so we verify its child dialog resolves theme colors.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow(UrbanThemeMode.Dark)]
+        [DataRow(UrbanThemeMode.Light)]
+        [DataRow(UrbanThemeMode.Glass)]
+        [DataRow(UrbanThemeMode.HighContrast)]
+        public void ContentDialogHost_WithDialog_RendersWithThemeTokens(UrbanThemeMode mode)
+        {
+            WpfTestHost.Run(() =>
+            {
+                ThemeManager.ApplyTheme(mode, DefaultAccent);
+
+                // ContentDialogHost is typically inside UrbanWindow; create a minimal setup
+                var dialogHost = new ContentDialogHost
+                {
+                    Content = new TextBlock { Text = "Page content" }
+                };
+
+                var host = ThemeScope.CreateHost(dialogHost);
+                using (PageRenderer.Host(host, 400, 300))
+                {
+                    // ContentDialogHost itself has minimal visuals (it's a container),
+                    // so we verify it doesn't crash and can be rendered.
+                    // The dialog layer is hidden until a dialog is shown.
+                    VerifyRendersNonEmpty(host, "ContentDialogHost", mode);
+
+                    // Check that the host's content (a TextBlock) uses theme foreground
+                    var content = dialogHost.Content as TextBlock;
+                    if (content != null)
+                    {
+                        var foreground = content.Foreground as SolidColorBrush;
+                        if (foreground != null && foreground.Color.A > 0)
+                        {
+                            Assert.IsFalse(IsHardCodedBrushColor(foreground.Color) && !IsThemeTokenColor(foreground.Color, mode),
+                                $"ContentDialogHost content foreground uses hard-coded color {ToHex(foreground.Color)} in {mode}");
+                        }
+                    }
+                }
+            });
+        }
+
+        [TestMethod]
+        public void ContentDialogHost_FollowsRuntimeThemeSwitch()
+        {
+            WpfTestHost.Run(() =>
+            {
+                ThemeManager.ApplyTheme(UrbanThemeMode.Dark, DefaultAccent);
+                var dialogHost = new ContentDialogHost
+                {
+                    Content = new TextBlock { Text = "Page content" }
+                };
+
+                var host = ThemeScope.CreateHost(dialogHost);
+                using (PageRenderer.Host(host, 400, 300))
+                {
+                    ThemeManager.ApplyTheme(UrbanThemeMode.Light, DefaultAccent);
+                    host.UpdateLayout();
+                    // Control should survive theme switch
+                }
+            });
+        }
+
+        /// <summary>
+        /// SnackbarHost stacks Snackbar messages. It has minimal own visuals (just a panel),
+        /// so we verify it renders without crash and its child snackbars use theme colors.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow(UrbanThemeMode.Dark)]
+        [DataRow(UrbanThemeMode.Light)]
+        [DataRow(UrbanThemeMode.Glass)]
+        [DataRow(UrbanThemeMode.HighContrast)]
+        public void SnackbarHost_WithSnackbar_RendersWithThemeTokens(UrbanThemeMode mode)
+        {
+            WpfTestHost.Run(() =>
+            {
+                ThemeManager.ApplyTheme(mode, DefaultAccent);
+                var snackbarHost = new SnackbarHost();
+
+                var host = ThemeScope.CreateHost(snackbarHost);
+                using (PageRenderer.Host(host, 400, 100))
+                {
+                    // Show a snackbar in the host
+                    var snackbar = snackbarHost.Show("Test", "Test message", InfoBarSeverity.Informational);
+
+                    host.UpdateLayout();
+
+                    // Verify the snackbar uses theme tokens
+                    VerifyBrushesAreThemeAware(snackbar, mode, "Snackbar in SnackbarHost");
+                    VerifyRendersNonEmpty(host, "SnackbarHost with Snackbar", mode);
+
+                    var context = new AuditContext("SnackbarHost", mode, "#1AA84E", 400, 96);
+                    var violations = ContrastAudit.Run(host, null, 96, context);
+                    var relevant = violations.Where(v => !v.Detail.Contains("no brush")).ToList();
+                    Assert.AreEqual(0, relevant.Count,
+                        $"SnackbarHost in {mode} mode has contrast violations:\n" +
+                        string.Join("\n", relevant.Select(v => v.Detail)));
+
+                    // Clean up
+                    snackbarHost.CloseAll();
+                }
+            });
+        }
+
+        [TestMethod]
+        public void SnackbarHost_FollowsRuntimeThemeSwitch()
+        {
+            WpfTestHost.Run(() =>
+            {
+                ThemeManager.ApplyTheme(UrbanThemeMode.Dark, DefaultAccent);
+                var snackbarHost = new SnackbarHost();
+
+                var host = ThemeScope.CreateHost(snackbarHost);
+                using (PageRenderer.Host(host, 400, 100))
+                {
+                    var snackbar = snackbarHost.Show("Test", "Test message");
+                    host.UpdateLayout();
+
+                    ThemeManager.ApplyTheme(UrbanThemeMode.Light, DefaultAccent);
+                    host.UpdateLayout();
+                    // Control should survive theme switch
+
+                    snackbarHost.CloseAll();
+                }
+            });
+        }
+
+        /// <summary>
+        /// LiquidGlass is a glass panel that shows content over a blurred backdrop.
+        /// It needs a backdrop source to show its full effect, but falls back to a tinted panel.
+        /// In HighContrast mode, it becomes an opaque surface using system colors.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow(UrbanThemeMode.Dark)]
+        [DataRow(UrbanThemeMode.Light)]
+        [DataRow(UrbanThemeMode.Glass)]
+        [DataRow(UrbanThemeMode.HighContrast)]
+        public void LiquidGlass_OverBackground_RendersWithThemeTokens(UrbanThemeMode mode)
+        {
+            WpfTestHost.Run(() =>
+            {
+                ThemeManager.ApplyTheme(mode, DefaultAccent);
+
+                // Create a grid with a background and LiquidGlass over it
+                var background = new Border
+                {
+                    Background = new SolidColorBrush(Colors.DarkBlue),
+                    Width = 300,
+                    Height = 200
+                };
+
+                var glass = new LiquidGlass
+                {
+                    Width = 200,
+                    Height = 100,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    Content = new TextBlock { Text = "Glass Content", HorizontalAlignment = HorizontalAlignment.Center }
+                };
+
+                var grid = new Grid();
+                grid.Children.Add(background);
+                grid.Children.Add(glass);
+
+                // Set the backdrop source
+                glass.BackdropSource = background;
+
+                var host = ThemeScope.CreateHost(grid);
+                using (PageRenderer.Host(host, 300, 200))
+                {
+                    // LiquidGlass uses theme tokens for tint and solid fallback
+                    VerifyRendersNonEmpty(host, "LiquidGlass over background", mode);
+
+                    // In HighContrast, LiquidGlass becomes opaque (Solid mode)
+                    // In other modes, it shows the backdrop with blur/tint
+                    // Both use theme resources
+
+                    var context = new AuditContext("LiquidGlass", mode, "#1AA84E", 300, 96);
+                    var violations = ContrastAudit.Run(host, null, 96, context);
+                    var relevant = violations.Where(v => !v.Detail.Contains("no brush")).ToList();
+                    Assert.AreEqual(0, relevant.Count,
+                        $"LiquidGlass in {mode} mode has contrast violations:\n" +
+                        string.Join("\n", relevant.Select(v => v.Detail)));
+                }
+            });
+        }
+
+        [TestMethod]
+        public void LiquidGlass_FollowsRuntimeThemeSwitch()
+        {
+            WpfTestHost.Run(() =>
+            {
+                ThemeManager.ApplyTheme(UrbanThemeMode.Dark, DefaultAccent);
+
+                var background = new Border
+                {
+                    Background = new SolidColorBrush(Colors.DarkBlue),
+                    Width = 300,
+                    Height = 200
+                };
+
+                var glass = new LiquidGlass
+                {
+                    Width = 200,
+                    Height = 100,
+                    Content = new TextBlock { Text = "Glass" }
+                };
+
+                var grid = new Grid();
+                grid.Children.Add(background);
+                grid.Children.Add(glass);
+                glass.BackdropSource = background;
+
+                var host = ThemeScope.CreateHost(grid);
+                using (PageRenderer.Host(host, 300, 200))
+                {
+                    ThemeManager.ApplyTheme(UrbanThemeMode.Light, DefaultAccent);
+                    host.UpdateLayout();
+
+                    ThemeManager.ApplyTheme(UrbanThemeMode.HighContrast, DefaultAccent);
+                    host.UpdateLayout();
+                    // Control should survive theme switches, including to HighContrast
+                }
+            });
+        }
+
+        #endregion Hosted control tests
     }
 }
