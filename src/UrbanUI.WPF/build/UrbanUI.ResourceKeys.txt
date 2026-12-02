@@ -1,6 +1,6 @@
 # UrbanUI Resource Keys
-# This file is generated from the library source and shipped with the NuGet package.
-# It lists all valid UrbanUI.* resource keys that can be referenced in XAML.
+# Generated from the library source at pack time.
+# Lists all valid UrbanUI.* resource keys that can be referenced in XAML.
 # See docs/theming.md for details on each key group.
 UrbanUI.Brush.Accent
 UrbanUI.Brush.Accent.Foreground

@@ -65,6 +65,66 @@
     <None Include="build\UrbanUI.ResourceKeys.txt" Pack="true" PackagePath="build\" />
   </ItemGroup>
 
+  <!-- Generate the resource key list from XAML files at pack time (runs once, outer build only) -->
+  <UsingTask TaskName="GenerateResourceKeyList" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <XamlFiles ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <OutputFile ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.Collections.Generic" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs">
+<![CDATA[
+// Extract all x:Key="UrbanUI.X" values from XAML, excluding internal UrbanUI.WPF.* keys
+var keys = new SortedSet<string>(StringComparer.Ordinal);
+var keyPattern = new Regex(@"x:Key\s*=\s*""(UrbanUI\.(?!WPF\.)[A-Za-z0-9_.]+)""", RegexOptions.Compiled);
+
+foreach (var item in XamlFiles)
+{
+    var filePath = item.GetMetadata("FullPath");
+    if (!File.Exists(filePath))
+        continue;
+
+    var content = File.ReadAllText(filePath);
+    foreach (Match match in keyPattern.Matches(content))
+    {
+        keys.Add(match.Groups[1].Value);
+    }
+}
+
+// Write keys to output file
+var lines = new List<string>
+{
+    "# UrbanUI Resource Keys",
+    "# Generated from the library source at pack time.",
+    "# Lists all valid UrbanUI.* resource keys that can be referenced in XAML.",
+    "# See docs/theming.md for details on each key group."
+};
+lines.AddRange(keys);
+
+Directory.CreateDirectory(Path.GetDirectoryName(OutputFile));
+File.WriteAllLines(OutputFile, lines);
+Log.LogMessage(MessageImportance.High, "Generated {0} resource keys to {1}", keys.Count, OutputFile);
+]]>
+      </Code>
+    </Task>
+  </UsingTask>
+
+  <!-- Only run generation in the outer build (TargetFramework is empty when multi-targeting outer build) -->
+  <Target Name="GenerateUrbanUIResourceKeys" BeforeTargets="DispatchToInnerBuilds;Build;GenerateNuspec"
+          Condition="'$(TargetFramework)' == '' or '$(TargetFrameworks)' == ''">
+    <ItemGroup>
+      <_UrbanUIXamlFiles Include="$(MSBuildThisFileDirectory)Themes\**\*.xaml" />
+      <_UrbanUIXamlFiles Include="$(MSBuildThisFileDirectory)Controls\**\*.xaml" />
+    </ItemGroup>
+    <GenerateResourceKeyList
+        XamlFiles="@(_UrbanUIXamlFiles)"
+        OutputFile="$(MSBuildThisFileDirectory)build\UrbanUI.ResourceKeys.txt" />
+  </Target>
+
   <!-- Precompiled ps_2_0 bytecode of the LiquidGlass shader (see tools\ShaderBuild). The .hlsl and .sha256 files stay unpacked. -->
   <ItemGroup>
     <None Remove="Controls\LiquidGlass\Shaders\LiquidGlass.ps" />
