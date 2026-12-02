@@ -36,15 +36,9 @@ private void OnJumbotronClick(object sender, RoutedEventArgs e)
 
 Hook it with `Banner.Click += OnJumbotronClick;`. `Click` is a bubbling routed event.
 
-### Custom button colors
+### Following the theme
 
-```xml
-<urban:Jumbotron TitleText="Release 0.9" ButtonText="Read the notes"
-                 ButtonBackground="{DynamicResource UrbanUI.Brush.Accent}" ButtonForeground="{DynamicResource UrbanUI.Brush.Accent.Foreground}"
-                 ButtonHighlightBackground="{DynamicResource UrbanUI.Brush.Accent.Hover}" ButtonPressedBackground="{DynamicResource UrbanUI.Brush.Accent.Pressed}"/>
-```
-
-A brush you set this way wins over the theme and stays when the theme changes. Leave it unset to follow the theme.
+The button colors follow the theme tokens automatically. Text and button colors update when the theme changes.
 
 ## Jumbotron
 
@@ -61,12 +55,8 @@ A `UserControl` that takes `Foreground` and the button brushes from the theme to
 | `ButtonText` | `string` | empty | Text of the button |
 | `ImageSource` | `ImageSource` | `null` | Background picture, filled to the banner |
 | `ImageOpacity` | `double` | `1` | Opacity of the picture |
-| `ButtonBackground` | `Brush` | White | Button background (default `UrbanUI.Brush.Surface.Pane`) |
-| `ButtonForeground` | `Brush` | White | Button text |
-| `ButtonHighlightBackground` | `Brush` | White | Button background under the pointer |
-| `ButtonHighlightForeground` | `Brush` | White | Button text under the pointer |
-| `ButtonPressedBackground` | `Brush` | Gray | Button background while pressed |
-| `ButtonPressedForeground` | `Brush` | White | Button text while pressed |
+
+The button colors now follow the theme tokens. Text uses `Text.Primary`, the button uses `Surface.Pane`, `Control.Fill.Hover` and `Accent.Subtle`.
 
 ### Events
 

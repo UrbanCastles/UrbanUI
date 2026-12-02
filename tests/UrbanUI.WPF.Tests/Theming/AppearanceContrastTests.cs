@@ -66,44 +66,81 @@ namespace UrbanUI.WPF.Tests.Theming
          WpfTestHost.Layout(host, 240, 60);
          Assert.IsNotNull(button.Template, button.GetType().Name + " has no template.");
          string what = mode + " " + button.GetType().Name + " " + appearance;
-         var states = new[]
-         {
-            new KeyValuePair<string, Brush>("Background", button.Background),
-            new KeyValuePair<string, Brush>("MouseEnterBackground", button.MouseEnterBackground),
-            new KeyValuePair<string, Brush>("MousePressedBackground", button.MousePressedBackground)
-         };
-         var texts = new[]
-         {
-            new KeyValuePair<string, Brush>("Foreground", button.Foreground),
-            new KeyValuePair<string, Brush>("MouseEnterForeground", button.MouseEnterForeground),
-            new KeyValuePair<string, Brush>("MousePressedForeground", button.MousePressedForeground)
-         };
-         var icons = new[]
-         {
-            new KeyValuePair<string, Brush>("IconColor", button.IconColor),
-            new KeyValuePair<string, Brush>("MouseEnterIconColor", button.MouseEnterIconColor),
-            new KeyValuePair<string, Brush>("PressedIconColor", button.PressedIconColor)
-         };
+
+         // Get the actual colors used by the button template based on appearance
+         // The foreground and icon colors stay constant during hover/pressed for each appearance
+         Brush foreground = button.Foreground;
+         Brush iconColor = button.IconColor ?? (Brush)Application.Current.FindResource(UrbanResourceKeys.TextSecondaryBrush);
+
+         // Get appearance-specific backgrounds
+         Brush restBackground = button.Background;
+         Brush hoverBackground = GetAppearanceHoverBackground(appearance);
+         Brush pressedBackground = GetAppearancePressedBackground(appearance);
+
          foreach (string surfaceKey in new[] { UrbanResourceKeys.SurfaceWindowColor, UrbanResourceKeys.SurfaceLayerColor })
          {
             var surface = (Color)Application.Current.FindResource(surfaceKey);
-            foreach (KeyValuePair<string, Brush> state in states)
+            
+            // Check rest state
+            Color restBg = Over(Solid(restBackground, what + " Background"), surface);
+            if (mode != UrbanThemeMode.HighContrast)
             {
-               Color background = Over(Solid(state.Value, what + " " + state.Key), surface);
-               if (mode != UrbanThemeMode.HighContrast)
-               {
-                  foreach (KeyValuePair<string, Brush> text in texts)
-                  {
-                     Expect(Over(Solid(text.Value, what + " " + text.Key), background), background, TextLimit, what + " " + text.Key + " on " + state.Key + " over " + surfaceKey, failures);
-                  }
-               }
-               foreach (KeyValuePair<string, Brush> icon in icons)
-               {
-                  Expect(Over(Solid(icon.Value, what + " " + icon.Key), background), background, IconLimit, what + " " + icon.Key + " on " + state.Key + " over " + surfaceKey, failures);
-               }
+               Expect(Over(Solid(foreground, what + " Foreground"), restBg), restBg, TextLimit, what + " Foreground on Background over " + surfaceKey, failures);
             }
+            Expect(Over(Solid(iconColor, what + " IconColor"), restBg), restBg, IconLimit, what + " IconColor on Background over " + surfaceKey, failures);
+            
+            // Check hover state - foreground and icon stay the same, only background changes
+            Color hoverBg = Over(Solid(hoverBackground, what + " HoverBackground"), surface);
+            if (mode != UrbanThemeMode.HighContrast)
+            {
+               Expect(Over(Solid(foreground, what + " Foreground"), hoverBg), hoverBg, TextLimit, what + " Foreground on HoverBackground over " + surfaceKey, failures);
+            }
+            Expect(Over(Solid(iconColor, what + " IconColor"), hoverBg), hoverBg, IconLimit, what + " IconColor on HoverBackground over " + surfaceKey, failures);
+            
+            // Check pressed state - foreground and icon stay the same, only background changes
+            Color pressedBg = Over(Solid(pressedBackground, what + " PressedBackground"), surface);
+            if (mode != UrbanThemeMode.HighContrast)
+            {
+               Expect(Over(Solid(foreground, what + " Foreground"), pressedBg), pressedBg, TextLimit, what + " Foreground on PressedBackground over " + surfaceKey, failures);
+            }
+            Expect(Over(Solid(iconColor, what + " IconColor"), pressedBg), pressedBg, IconLimit, what + " IconColor on PressedBackground over " + surfaceKey, failures);
          }
       }
+
+      private static Brush GetAppearanceHoverBackground(ButtonAppearance appearance)
+      {
+         return appearance switch
+         {
+            ButtonAppearance.Primary => (Brush)Application.Current.FindResource(UrbanResourceKeys.AccentHoverBrush),
+            ButtonAppearance.Secondary => (Brush)Application.Current.FindResource(UrbanResourceKeys.ControlSubtleHoverBrush),
+            ButtonAppearance.Transparent => (Brush)Application.Current.FindResource(UrbanResourceKeys.ControlSubtleHoverBrush),
+            ButtonAppearance.Success => (Brush)Application.Current.FindResource(UrbanResourceKeys.StatusSuccessBackgroundHoverBrush),
+            ButtonAppearance.Information => (Brush)Application.Current.FindResource(UrbanResourceKeys.StatusInfoBackgroundHoverBrush),
+            ButtonAppearance.Warning => (Brush)Application.Current.FindResource(UrbanResourceKeys.StatusWarningBackgroundHoverBrush),
+            ButtonAppearance.Danger => (Brush)Application.Current.FindResource(UrbanResourceKeys.StatusDangerBackgroundHoverBrush),
+            ButtonAppearance.Light => (Brush)Application.Current.FindResource(UrbanResourceKeys.AppearanceLightBackgroundHoverBrush),
+            ButtonAppearance.Dark => (Brush)Application.Current.FindResource(UrbanResourceKeys.AppearanceDarkBackgroundHoverBrush),
+            _ => (Brush)Application.Current.FindResource(UrbanResourceKeys.ControlSubtleHoverBrush)
+         };
+      }
+
+      private static Brush GetAppearancePressedBackground(ButtonAppearance appearance)
+      {
+         return appearance switch
+         {
+            ButtonAppearance.Primary => (Brush)Application.Current.FindResource(UrbanResourceKeys.AccentPressedBrush),
+            ButtonAppearance.Secondary => (Brush)Application.Current.FindResource(UrbanResourceKeys.ControlSubtlePressedBrush),
+            ButtonAppearance.Transparent => (Brush)Application.Current.FindResource(UrbanResourceKeys.ControlSubtlePressedBrush),
+            ButtonAppearance.Success => (Brush)Application.Current.FindResource(UrbanResourceKeys.StatusSuccessBackgroundPressedBrush),
+            ButtonAppearance.Information => (Brush)Application.Current.FindResource(UrbanResourceKeys.StatusInfoBackgroundPressedBrush),
+            ButtonAppearance.Warning => (Brush)Application.Current.FindResource(UrbanResourceKeys.StatusWarningBackgroundPressedBrush),
+            ButtonAppearance.Danger => (Brush)Application.Current.FindResource(UrbanResourceKeys.StatusDangerBackgroundPressedBrush),
+            ButtonAppearance.Light => (Brush)Application.Current.FindResource(UrbanResourceKeys.AppearanceLightBackgroundPressedBrush),
+            ButtonAppearance.Dark => (Brush)Application.Current.FindResource(UrbanResourceKeys.AppearanceDarkBackgroundPressedBrush),
+            _ => (Brush)Application.Current.FindResource(UrbanResourceKeys.ControlSubtlePressedBrush)
+         };
+      }
+
       private static void Expect(Color foreground, Color background, double limit, string what, List<string> failures)
       {
          double ratio = ColorMath.ContrastRatio(foreground, background);

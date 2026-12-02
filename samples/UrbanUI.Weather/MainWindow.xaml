@@ -1,0 +1,123 @@
+<urban:UrbanWindow x:Class="UrbanUI.Weather.MainWindow"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   xmlns:controls="clr-namespace:UrbanUI.Weather.Controls"
+                   xmlns:views="clr-namespace:UrbanUI.Weather.Views"
+                   x:Name="Root"
+                   Title="UrbanUI Weather" Width="1100" Height="720" MinWidth="420" MinHeight="560"
+                   WindowStartupLocation="CenterScreen"
+                   Style="{DynamicResource UrbanUI.Style.GlassWindow}"
+                   Backdrop="AcrylicBlur"
+                   TitleBarStyle="Immersive">
+    <urban:UrbanWindow.Resources>
+        <!-- Theme-aware translucent frosted surface for cards (uses Surface.Layer with alpha) -->
+        <SolidColorBrush x:Key="Weather.Brush.FrostedSurface" Color="{DynamicResource UrbanUI.Color.Surface.Layer}"/>
+        <!-- Theme-aware translucent pane (uses Surface.Pane with alpha for dark, opaque for light) -->
+        <SolidColorBrush x:Key="Weather.Brush.FrostedPane" Color="{DynamicResource UrbanUI.Color.Surface.Pane}"/>
+    </urban:UrbanWindow.Resources>
+    
+    <Grid x:Name="RootGrid">
+        <!-- Animated sky background - sits behind all content with low opacity -->
+        <controls:SkyBackground x:Name="SkyBg"
+                                Condition="{Binding Condition, FallbackValue=Clear}"
+                                TimeOfDay="Day"
+                                AnimationsEnabled="True"
+                                Panel.ZIndex="-1"/>
+        
+        <!-- Main content overlay -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="CitiesPanelColumn" Width="280"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- Cities panel (left side) - translucent frosted pane -->
+            <Border x:Name="CitiesPanelBorder"
+                    Grid.Column="0"
+                    Background="{StaticResource Weather.Brush.FrostedPane}"
+                    Padding="{Binding TitleBarInset, ElementName=Root}"
+                    BorderBrush="{DynamicResource UrbanUI.Brush.Divider}"
+                    BorderThickness="0,0,1,0">
+                <Grid>
+                    <views:CitiesPanel x:Name="CitiesPanelView"/>
+                    <views:SettingsPanel x:Name="SettingsPanelView" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+            
+            <!-- Main weather content -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <StackPanel x:Name="ContentStack" Margin="{Binding TitleBarInset, ElementName=Root}">
+                        <!-- Loading indicator with ProgressRing -->
+                        <Border x:Name="LoadingBorder"
+                                Height="200"
+                                Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <urban:ProgressRing Width="40" Height="40" IsActive="{Binding IsLoading}"/>
+                                <TextBlock Text="Loading weather data..."
+                                           Style="{DynamicResource UrbanUI.Text.Body}"
+                                           Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,16,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- Offline indicator -->
+                        <Border x:Name="OfflineBorder"
+                                Height="200"
+                                Visibility="{Binding IsOffline, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Path Data="{x:Static urban:UrbanIcons.Warning}"
+                                      Stroke="{DynamicResource UrbanUI.Brush.Status.Warning.Foreground}"
+                                      StrokeThickness="1.5"
+                                      Width="32" Height="32"
+                                      Stretch="Uniform"
+                                      HorizontalAlignment="Center"
+                                      Margin="0,0,0,12"/>
+                                <TextBlock Text="Unable to load weather data"
+                                           Style="{DynamicResource UrbanUI.Text.Subtitle}"
+                                           Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,0,0,8"/>
+                                <TextBlock Text="Check your connection and try again"
+                                           Style="{DynamicResource UrbanUI.Text.Body}"
+                                           Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- Weather content -->
+                        <StackPanel x:Name="WeatherContent">
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsLoading}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsOffline}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            
+                            <views:HeroSection DataContext="{Binding}"/>
+                            <views:HourlySection DataContext="{Binding}"/>
+                            <views:ForecastSection DataContext="{Binding}"/>
+                            <views:DetailTilesSection DataContext="{Binding}"/>
+                            
+                            <!-- Open-Meteo credit -->
+                            <urban:Hyperlink Content="Weather data by Open-Meteo.com"
+                                             Link="https://open-meteo.com/"
+                                             HorizontalAlignment="Center"
+                                             Margin="20,16,20,20"
+                                             ButtonAppearance="Transparent"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</urban:UrbanWindow>

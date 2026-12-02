@@ -101,25 +101,12 @@ A `System.Windows.Controls.Menu`. Its top-level items take their colors from the
 
 ## MenuItem
 
-A `System.Windows.Controls.MenuItem` with icons, state brushes, a focus marker and themed drop-downs. `Header`, `Command`, `IsCheckable`, `IsChecked` and `InputGestureText` work as usual. The defaults below are the property defaults; the menu style replaces most colors with theme tokens.
-
+A `System.Windows.Controls.MenuItem` with icons, a focus marker and themed drop-downs. `Header`, `Command`, `IsCheckable`, `IsChecked` and `InputGestureText` work as usual. Colors left unset come from the theme: the menu style sets them from UrbanUI tokens and the template switches them for the hover, pressed, checked and disabled states, so they follow `ThemeManager` at run time. A value you set on the item wins.
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `Background` | `Brush` | Transparent | Background at rest (a new property that hides the inherited one) |
-| `Foreground` | `Brush` | White | Text at rest (a new property that hides the inherited one) |
-| `MouseEnterBackground` | `Brush` | `#106EBE` | Background under the pointer |
-| `MousePressedBackground` | `Brush` | `#005A9E` | Background while pressed |
-| `CheckedBackground` | `Brush` | `#005A9E` | Background while checked |
-| `DisabledBackground` | `Brush` | Transparent | Background while disabled |
-| `MouseEnterForeground` | `Brush` | White | Text under the pointer |
-| `MousePressedForeground` | `Brush` | White | Text while pressed |
-| `CheckedForeground` | `Brush` | White | Text while checked |
-| `DisabledForeground` | `Brush` | LightGray | Text while disabled |
-| `IconColor` | `Brush` | White | Icon fill |
-| `MouseEnterIconColor` | `Brush` | White | Icon under the pointer |
-| `PressedIconColor` | `Brush` | Gray | Icon while pressed |
-| `CheckedIconColor` | `Brush` | White | Icon while checked |
-| `DisabledIconColor` | `Brush` | LightGray | Icon while disabled |
+| `Background` | `Brush` | token `Surface.Pane` | Background at rest. Hover, pressed and checked backgrounds come from the template |
+| `Foreground` | `Brush` | token `Text.Secondary` (`Text.Primary` in drop-downs) | Text at rest. Hover, checked and disabled text come from the template |
+| `IconColor` | `Brush` | token `Text.Secondary` | Icon fill at rest. Hover, pressed, checked and disabled icon colors come from the template |
 | `IconPath` | `Geometry` | `null` | Icon |
 | `PressedIconPath` | `Geometry` | `null` | Icon while pressed |
 | `CheckedIconPath` | `Geometry` | `null` | Icon while checked |
@@ -127,18 +114,19 @@ A `System.Windows.Controls.MenuItem` with icons, state brushes, a focus marker a
 | `IconMargin` | `Thickness` | `4` | Space around the icon |
 | `PathIconWidth` | `double` | `12` | Icon width |
 | `PathIconHeight` | `double` | `12` | Icon height |
-| `FocusMarkerColor` | `Brush` | `#3BD4F8` | Color of the selection marker |
+| `FocusMarkerColor` | `Brush` | token `Accent` | Color of the selection marker |
 | `FocusMarkerCornerRadius` | `CornerRadius` | `4` | Corners of the selection marker |
 | `CornerRadius` | `CornerRadius` | `0` | Corners of the item |
 | `TextStyle` | `TextDecorationCollection` | `null` | Decorations of the header text |
 | `ShowTopLevelHeaderArrow` | `bool` | `true` | Whether a top-level item with children shows an arrow |
-| `PopupBackground` | `Brush` | White | Drop-down background |
-| `PopupBorderBrush` | `Brush` | `#ECECEC` | Drop-down outline |
+| `PopupBackground` | `Brush` | theme drop-down surface | Drop-down background |
+| `PopupBorderBrush` | `Brush` | theme drop-down outline | Drop-down outline |
 | `PopupBorderThickness` | `Thickness` | `1` | Drop-down outline thickness |
 | `PopupCornerRadius` | `CornerRadius` | `2` | Drop-down corners |
 | `CheckedType` | `MenuItemCheckedType` | `Check` | How a checked item is marked |
 | `HoldUncheckingWhenGrouped` | `bool` | `false` | In a `MenuItemGrouper` group, keeps the item checked when it is clicked again |
 
+The state colors `MouseEnterBackground`, `MousePressedBackground`, `CheckedBackground`, `DisabledBackground`, `MouseEnterForeground`, `MousePressedForeground`, `CheckedForeground`, `DisabledForeground`, `MouseEnterIconColor`, `PressedIconColor`, `CheckedIconColor` and `DisabledIconColor` were removed in 0.12. To change a state color, override its token in the item's `Resources`; see [migration-0.12.md](../../../../docs/migration-0.12.md).
 ## MenuItemCheckedType
 
 | Value | Description |

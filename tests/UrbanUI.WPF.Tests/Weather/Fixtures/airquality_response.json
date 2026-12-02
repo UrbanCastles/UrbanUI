@@ -1,0 +1,16 @@
+{
+  "latitude": 14.5995,
+  "longitude": 120.9842,
+  "timezone": "Asia/Manila",
+  "current": {
+    "time": "2024-01-15T14:00",
+    "european_aqi": 42,
+    "us_aqi": 65,
+    "pm10": 35.2,
+    "pm2_5": 18.5,
+    "carbon_monoxide": 320.0,
+    "nitrogen_dioxide": 25.8,
+    "sulphur_dioxide": 8.2,
+    "ozone": 55.3
+  }
+}

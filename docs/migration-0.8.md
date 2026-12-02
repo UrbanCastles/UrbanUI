@@ -35,13 +35,13 @@ The XAML stays the same:
 <urban:Button Content="Save" ButtonAppearance="Primary"/>
 ```
 
-To keep a fixed color, leave `ButtonAppearance` unset and set the brushes:
+To keep a fixed color, leave `ButtonAppearance` unset and set `Background` and `Foreground`:
 
 ```xml
-<urban:Button Content="Save" Background="#337AB7" Foreground="White"
-              MouseEnterBackground="#286090" MousePressedBackground="#204D74"
-              MouseEnterForeground="White" MousePressedForeground="White"/>
+<urban:Button Content="Save" Background="#337AB7" Foreground="White"/>
 ```
+
+Hover and pressed states now use computed variations of your colors.
 
 ## PathIconer is no longer white by default
 

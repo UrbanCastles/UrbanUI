@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using UrbanUI.WPF.Themes;
 
@@ -11,60 +12,6 @@ namespace UrbanUI.WPF.Controls
    public partial class Button : System.Windows.Controls.Button
    {
       #region Dependency Properties
-
-      #region DP: MouseEnterBackground
-      public Brush MouseEnterBackground
-      {
-         get { return (Brush)GetValue(MouseEnterBackgroundProperty); }
-         set { SetValue(MouseEnterBackgroundProperty, value); }
-      }
-      public static readonly DependencyProperty MouseEnterBackgroundProperty = DependencyProperty.Register(nameof(MouseEnterBackground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.Green));
-      #endregion DP: MouseEnterBackground
-
-      #region DP: MouseEnterForeground
-      public Brush MouseEnterForeground
-      {
-         get { return (Brush)GetValue(MouseEnterForegroundProperty); }
-         set { SetValue(MouseEnterForegroundProperty, value); }
-      }
-      public static readonly DependencyProperty MouseEnterForegroundProperty = DependencyProperty.Register(nameof(MouseEnterForeground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.White));
-      #endregion DP: MouseEnterForeground
-
-      #region DP: MousePressedBackground
-      public Brush MousePressedBackground
-      {
-         get { return (Brush)GetValue(MousePressedBackgroundProperty); }
-         set { SetValue(MousePressedBackgroundProperty, value); }
-      }
-      public static readonly DependencyProperty MousePressedBackgroundProperty = DependencyProperty.Register(nameof(MousePressedBackground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.DarkGreen));
-      #endregion DP: MousePressedBackground
-
-      #region DP: MousePressedForeground
-      public Brush MousePressedForeground
-      {
-         get { return (Brush)GetValue(MousePressedForegroundProperty); }
-         set { SetValue(MousePressedForegroundProperty, value); }
-      }
-      public static readonly DependencyProperty MousePressedForegroundProperty = DependencyProperty.Register(nameof(MousePressedForeground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.White));
-      #endregion DP: MousePressedForeground
-
-      #region DP: DisabledBackground
-      public Brush DisabledBackground
-      {
-         get { return (Brush)GetValue(DisabledBackgroundProperty); }
-         set { SetValue(DisabledBackgroundProperty, value); }
-      }
-      public static readonly DependencyProperty DisabledBackgroundProperty = DependencyProperty.Register(nameof(DisabledBackground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.DarkGray));
-      #endregion DP: DisabledBackground
-
-      #region DP: DisabledForeground
-      public Brush DisabledForeground
-      {
-         get { return (Brush)GetValue(DisabledForegroundProperty); }
-         set { SetValue(DisabledForegroundProperty, value); }
-      }
-      public static readonly DependencyProperty DisabledForegroundProperty = DependencyProperty.Register(nameof(DisabledForeground), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.Gray));
-      #endregion DP: DisabledForeground
 
       #region DP: CornerRadius
       public CornerRadius CornerRadius
@@ -127,37 +74,8 @@ namespace UrbanUI.WPF.Controls
          get { return (Brush)GetValue(IconColorProperty); }
          set { SetValue(IconColorProperty, value); }
       }
-      public static readonly DependencyProperty IconColorProperty = DependencyProperty.Register(nameof(IconColor), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.Green));
+      public static readonly DependencyProperty IconColorProperty = DependencyProperty.Register(nameof(IconColor), typeof(Brush), typeof(Button), new PropertyMetadata(null));
       #endregion DP: IconColor
-
-      #region DP: PressedIconColor
-      public Brush PressedIconColor
-      {
-         get { return (Brush)GetValue(PressedIconColorProperty); }
-         set { SetValue(PressedIconColorProperty, value); }
-      }
-
-      public static readonly DependencyProperty PressedIconColorProperty = DependencyProperty.Register(nameof(PressedIconColor), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.Gray));
-      #endregion DP: PressedIconColor
-
-      #region DP: MouseEnterIconColor
-      public Brush MouseEnterIconColor
-      {
-         get { return (Brush)GetValue(MouseEnterIconColorProperty); }
-         set { SetValue(MouseEnterIconColorProperty, value); }
-      }
-
-      public static readonly DependencyProperty MouseEnterIconColorProperty = DependencyProperty.Register(nameof(MouseEnterIconColor), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.White));
-      #endregion DP: MouseEnterIconColor
-
-      #region DP: DisabledIconColor
-      public Brush DisabledIconColor
-      {
-         get { return (Brush)GetValue(DisabledIconColorProperty); }
-         set { SetValue(DisabledIconColorProperty, value); }
-      }
-      public static readonly DependencyProperty DisabledIconColorProperty = DependencyProperty.Register(nameof(DisabledIconColor), typeof(Brush), typeof(Button), new PropertyMetadata(Brushes.LightGray));
-      #endregion DP: DisabledIconColor
 
       #region DP: PathIconWidth
       public double PathIconWidth
@@ -181,80 +99,128 @@ namespace UrbanUI.WPF.Controls
 
       private Border _mainBorder;
       private PathIconer _iconControl;
-      private ContentPresenter _contentHost;
+      private bool _captionButtonMode;
+      private bool _isHovered;
+      private bool _isPressed;
 
-      private bool _manuallyTriggerUIEvents = false;
       static Button()
       {
          //DefaultStyleKeyProperty.OverrideMetadata(typeof(FlatButton), new FrameworkPropertyMetadata(typeof(FlatButton)));
       }
 
-
-
       #region On Apply Template
       public override void OnApplyTemplate()
       {
          base.OnApplyTemplate();
-
          _mainBorder = GetTemplateChild("PART_mainBorder") as Border;
          _iconControl = GetTemplateChild("PART_iconControl") as PathIconer;
-         _contentHost = GetTemplateChild("PART_contentHost") as ContentPresenter;
-
-
-         if (_mainBorder != null && _iconControl != null)
-         {
-
-            this.MouseEnter += delegate
-            {
-               if(_manuallyTriggerUIEvents)
-               {
-                  _mainBorder.Background = this.MouseEnterBackground;
-                  //_iconControl.Fill = this.MouseEnterIconColor;
-               }
-            };
-
-            this.MouseLeave += delegate
-            {
-               if (_manuallyTriggerUIEvents)
-               {
-                  _mainBorder.Background = this.Background;
-                  //_iconControl.Fill = this.IconColor;
-               }
-            };
-
-            this.MouseLeftButtonDown += delegate
-            {
-               if (_manuallyTriggerUIEvents)
-               {
-                  _mainBorder.Background = this.MousePressedBackground;
-                  _iconControl.Fill = this.PressedIconColor;
-                  _iconControl.DataPath = this.PressedIconPath == null ? this.IconPath : this.PressedIconPath;
-               }
-            };
-
-            this.MouseLeftButtonUp += delegate
-            {
-               if (_manuallyTriggerUIEvents)
-               {
-                  _mainBorder.Background = this.Background;
-                  _iconControl.Fill = this.IconColor;
-                  _iconControl.DataPath = this.IconPath;
-               }
-            };
-         }
       }
       #endregion On Apply Template
 
+      #region Caption Button Manual Hover
+      /// <summary>
+      /// Enables manual hover and pressed state handling for caption buttons. When enabled, the button
+      /// updates its background from local Resources when mouse events are raised by NativeWindowInterop.
+      /// Call this after setting the hover/pressed brushes in button.Resources.
+      /// </summary>
+      internal void EnableCaptionButtonMode()
+      {
+         if (_captionButtonMode)
+            return;
+         _captionButtonMode = true;
+         MouseEnter += CaptionButton_MouseEnter;
+         MouseLeave += CaptionButton_MouseLeave;
+         PreviewMouseLeftButtonDown += CaptionButton_MouseDown;
+         PreviewMouseLeftButtonUp += CaptionButton_MouseUp;
+      }
 
-      #region Manually Invoke IsMouseOver And IsPressed
-      internal void EnableManualMouseTriggerUIEvents()
+      /// <summary>
+      /// Disables manual hover handling and restores normal trigger-based behavior.
+      /// </summary>
+      internal void DisableCaptionButtonMode()
       {
-         _manuallyTriggerUIEvents = true;
+         if (!_captionButtonMode)
+            return;
+         _captionButtonMode = false;
+         MouseEnter -= CaptionButton_MouseEnter;
+         MouseLeave -= CaptionButton_MouseLeave;
+         PreviewMouseLeftButtonDown -= CaptionButton_MouseDown;
+         PreviewMouseLeftButtonUp -= CaptionButton_MouseUp;
+         _isHovered = false;
+         _isPressed = false;
+         UpdateCaptionButtonBackground();
       }
-      internal void DisableManualMouseTriggerUIEvents()
+
+      private void CaptionButton_MouseEnter(object sender, MouseEventArgs e)
       {
-         _manuallyTriggerUIEvents = false;
+         _isHovered = true;
+         UpdateCaptionButtonBackground();
       }
-      #endregion  Manually Invoke IsMouseOverAndIsPressed
+
+      private void CaptionButton_MouseLeave(object sender, MouseEventArgs e)
+      {
+         _isHovered = false;
+         _isPressed = false;
+         UpdateCaptionButtonBackground();
+      }
+
+      private void CaptionButton_MouseDown(object sender, MouseButtonEventArgs e)
+      {
+         _isPressed = true;
+         UpdateCaptionButtonBackground();
+      }
+
+      private void CaptionButton_MouseUp(object sender, MouseButtonEventArgs e)
+      {
+         _isPressed = false;
+         UpdateCaptionButtonBackground();
+      }
+
+      private void UpdateCaptionButtonBackground()
+      {
+         if (_mainBorder == null)
+            return;
+
+         // Check if this button has a close icon brush set in its own Resources (only close button has this)
+         bool isCloseButton = Resources.Contains(UrbanResourceKeys.CaptionCloseForegroundBrush);
+         Brush closeIconBrush = isCloseButton ? Resources[UrbanResourceKeys.CaptionCloseForegroundBrush] as Brush : null;
+
+         if (_isPressed)
+         {
+            var pressedBrush = TryFindResource(UrbanResourceKeys.ControlSubtlePressedBrush) as Brush;
+            _mainBorder.Background = pressedBrush ?? Background;
+            // Update icon for pressed state only for close button
+            if (closeIconBrush != null && _iconControl != null)
+               _iconControl.Fill = closeIconBrush;
+         }
+         else if (_isHovered)
+         {
+            var hoverBrush = TryFindResource(UrbanResourceKeys.ControlSubtleHoverBrush) as Brush;
+            _mainBorder.Background = hoverBrush ?? Background;
+            // Update icon for hover state only for close button
+            if (closeIconBrush != null && _iconControl != null)
+               _iconControl.Fill = closeIconBrush;
+         }
+         else
+         {
+            _mainBorder.Background = Background;
+            // Restore original icon color
+            if (_iconControl != null)
+               _iconControl.Fill = IconColor;
+         }
+      }
+
+      /// <summary>
+      /// Refreshes the caption button's visual state from its current Resources. Called when the
+      /// UrbanWindow updates the hover/pressed brushes.
+      /// </summary>
+      internal void RefreshCaptionButtonVisuals()
+      {
+         if (_captionButtonMode)
+         {
+            UpdateCaptionButtonBackground();
+         }
+      }
+      #endregion Caption Button Manual Hover
    }
 }

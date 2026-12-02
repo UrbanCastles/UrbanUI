@@ -351,14 +351,19 @@
 
 
             <Trigger Property="IsHighlighted" Value="True">
-                <Setter TargetName="Border" Property="Background" Value="{Binding Path=MouseEnterBackground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Hover}" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
+                <Setter TargetName="IconPathElement" Property="Fill" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
-                <Setter TargetName="Border" Property="Background" Value="{Binding Path=MousePressedBackground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Accent.Subtle}" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
+                <Setter TargetName="IconPathElement" Property="Fill" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Foreground" Value="{Binding Path=DisabledForeground, RelativeSource={RelativeSource Mode=Self}}" />
-                <Setter TargetName="Border" Property="Background" Value="{Binding Path=DisabledBackground, RelativeSource={RelativeSource Mode=Self}}" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Disabled}" />
+                <Setter TargetName="IconPathElement" Property="Fill" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
             </Trigger>
 
         </ControlTemplate.Triggers>
@@ -563,22 +568,27 @@
                     <Condition Binding="{Binding Path=IsCheckable, RelativeSource={RelativeSource Mode=Self}}" Value="True" />
                 </MultiDataTrigger.Conditions>
                 <MultiDataTrigger.Setters>
-                    <Setter TargetName="Border" Property="Background" Value="{Binding Path=CheckedBackground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
-                    <Setter Property="Foreground" Value="{Binding Path=CheckedForeground, RelativeSource={RelativeSource Mode=Self}}" />
+                    <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Accent.Subtle}" />
+                    <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
                     <Setter TargetName="IconPathElement" Property="DataPath" Value="{Binding Path=CheckedIconPath, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
-                    <Setter TargetName="IconPathElement" Property="Fill" Value="{Binding Path=CheckedIconColor, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
+                    <Setter TargetName="IconPathElement" Property="Fill" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
                 </MultiDataTrigger.Setters>
             </MultiDataTrigger>
 
             <Trigger Property="IsHighlighted" Value="True">
-                <Setter TargetName="Border" Property="Background" Value="{Binding Path=MouseEnterBackground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Hover}" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
+                <Setter TargetName="IconPathElement" Property="Fill" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
-                <Setter TargetName="Border" Property="Background" Value="{Binding Path=MousePressedBackground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Accent.Subtle}" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
+                <Setter TargetName="IconPathElement" Property="Fill" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Foreground" Value="{Binding Path=DisabledForeground, RelativeSource={RelativeSource Mode=Self}}" />
-                <Setter TargetName="Border" Property="Background" Value="{Binding Path=DisabledBackground, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Disabled}" />
+                <Setter TargetName="IconPathElement" Property="Fill" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
             </Trigger>
 
         </ControlTemplate.Triggers>
@@ -780,10 +790,10 @@
                     <Condition Binding="{Binding Path=IsCheckable, RelativeSource={RelativeSource Mode=Self}}" Value="True" />
                 </MultiDataTrigger.Conditions>
                 <MultiDataTrigger.Setters>
-                    <Setter TargetName="Border" Property="Background" Value="{Binding Path=CheckedBackground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
-                    <Setter Property="Foreground" Value="{Binding Path=CheckedForeground, RelativeSource={RelativeSource Mode=Self}}" />
+                    <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
+                    <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
                     <Setter TargetName="IconPathElement" Property="DataPath" Value="{Binding Path=CheckedIconPath, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
-                    <Setter TargetName="IconPathElement" Property="Fill" Value="{Binding Path=CheckedIconColor, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
+                    <Setter TargetName="IconPathElement" Property="Fill" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
                 </MultiDataTrigger.Setters>
             </MultiDataTrigger>
 
@@ -793,15 +803,15 @@
             </Trigger>
 
             <Trigger Property="IsHighlighted" Value="True">
-                <Setter TargetName="Border" Property="Background" Value="{Binding Path=MouseEnterBackground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}" />
             </Trigger>
 
             <Trigger Property="IsPressed" Value="True">
-                <Setter TargetName="Border" Property="Background" Value="{Binding Path=MousePressedBackground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Foreground" Value="{Binding Path=DisabledForeground, RelativeSource={RelativeSource Mode=Self}}" />
-                <Setter TargetName="Border" Property="Background" Value="{Binding Path=DisabledBackground, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Disabled}" />
             </Trigger>
 
             <Trigger Property="InputGestureText" Value="">
@@ -1017,14 +1027,14 @@
             </MultiDataTrigger>
 
             <Trigger Property="IsHighlighted" Value="True">
-                <Setter TargetName="Border" Property="Background" Value="{Binding Path=MouseEnterBackground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}" />
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
-                <Setter TargetName="Border" Property="Background" Value="{Binding Path=MousePressedBackground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:MenuItem}}}" />
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Foreground" Value="{Binding Path=DisabledForeground, RelativeSource={RelativeSource Mode=Self}}" />
-                <Setter TargetName="Border" Property="Background" Value="{Binding Path=DisabledBackground, RelativeSource={RelativeSource Mode=Self}}" />
+                <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Disabled}" />
             </Trigger>
 
         </ControlTemplate.Triggers>
@@ -1041,45 +1051,23 @@
                 <Setter Property="Template" Value="{StaticResource MenuItem.TopLevelHeaderControlTemplateStyle}" />
                 <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Surface.Pane}" />
                 <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
-                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Hover}" />
-                <Setter Property="MouseEnterForeground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
-                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Accent.Subtle}" />
-                <Setter Property="MousePressedForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
-                <Setter Property="CheckedBackground" Value="{DynamicResource UrbanUI.Brush.Accent.Subtle}" />
-                <Setter Property="CheckedForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
                 <Setter Property="FocusMarkerColor" Value="{DynamicResource UrbanUI.Brush.Accent}" />
                 <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
-                <Setter Property="MouseEnterIconColor" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
-                <Setter Property="PressedIconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
-                <Setter Property="CheckedIconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
             </Trigger>
             <Trigger Property="Role" Value="TopLevelItem">
                 <Setter Property="Template" Value="{StaticResource MenuItem.TopLevelItemControlTemplateStyle}" />
                 <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Surface.Pane}" />
                 <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
-                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Hover}" />
-                <Setter Property="MouseEnterForeground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
-                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Accent.Subtle}" />
-                <Setter Property="MousePressedForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
-                <Setter Property="CheckedBackground" Value="{DynamicResource UrbanUI.Brush.Accent.Subtle}" />
-                <Setter Property="CheckedForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
                 <Setter Property="FocusMarkerColor" Value="{DynamicResource UrbanUI.Brush.Accent}" />
                 <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
-                <Setter Property="MouseEnterIconColor" Value="{DynamicResource UrbanUI.Brush.Text.Secondary}" />
-                <Setter Property="PressedIconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
-                <Setter Property="CheckedIconColor" Value="{DynamicResource UrbanUI.Brush.Accent.Text}" />
             </Trigger>
             <Trigger Property="Role" Value="SubmenuHeader">
                 <Setter Property="Template" Value="{StaticResource MenuItem.SubMenuHeaderControlTemplateStyle}" />
                 <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
-                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}" />
-                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
             </Trigger>
             <Trigger Property="Role" Value="SubmenuItem">
                 <Setter Property="Template" Value="{StaticResource MenuItem.SubMenuItemControlTemplateStyle}" />
                 <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}" />
-                <Setter Property="MouseEnterBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Hover}" />
-                <Setter Property="MousePressedBackground" Value="{DynamicResource UrbanUI.Brush.Control.Subtle.Pressed}" />
             </Trigger>
         </Style.Triggers>
     </Style>

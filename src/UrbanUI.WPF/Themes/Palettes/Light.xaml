@@ -40,7 +40,7 @@
     <SolidColorBrush x:Key="UrbanUI.Brush.Control.Fill.Pressed" Color="{StaticResource UrbanUI.Color.Control.Fill.Pressed}"/>
     <Color x:Key="UrbanUI.Color.Control.Fill.Disabled">#FFF5F5F5</Color>
     <SolidColorBrush x:Key="UrbanUI.Brush.Control.Fill.Disabled" Color="{StaticResource UrbanUI.Color.Control.Fill.Disabled}"/>
-    <Color x:Key="UrbanUI.Color.Control.Stroke">#FFE0E0E0</Color>
+    <Color x:Key="UrbanUI.Color.Control.Stroke">#FFBFBFBF</Color>
     <SolidColorBrush x:Key="UrbanUI.Brush.Control.Stroke" Color="{StaticResource UrbanUI.Color.Control.Stroke}"/>
     <Color x:Key="UrbanUI.Color.Control.StrokeStrong">#FF8A8A8A</Color>
     <SolidColorBrush x:Key="UrbanUI.Brush.Control.StrokeStrong" Color="{StaticResource UrbanUI.Color.Control.StrokeStrong}"/>

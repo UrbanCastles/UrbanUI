@@ -1,0 +1,72 @@
+<UserControl x:Class="UrbanUI.Weather.Views.ForecastSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+             xmlns:wx="clr-namespace:UrbanUI.Weather.Controls">
+    
+    <!-- Theme-aware translucent card for 10-day forecast -->
+    <Border Margin="20,12,20,0"
+            Background="{DynamicResource UrbanUI.Brush.Surface.Layer}"
+            BorderBrush="{DynamicResource UrbanUI.Brush.Control.Stroke}"
+            BorderThickness="1"
+            CornerRadius="{DynamicResource UrbanUI.CornerRadius.Overlay}"
+            Padding="16">
+        <StackPanel>
+            <TextBlock Text="10-Day Forecast"
+                       Style="{DynamicResource UrbanUI.Text.Subtitle}"
+                       Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                       Margin="0,0,0,12"/>
+            
+            <ItemsControl ItemsSource="{Binding DailyForecast}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="0,8"
+                                BorderBrush="{DynamicResource UrbanUI.Brush.Divider}"
+                                BorderThickness="0,0,0,1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="32"/>
+                                    <ColumnDefinition Width="*" MinWidth="120"/>
+                                    <ColumnDefinition Width="80"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <TextBlock Grid.Column="0"
+                                           Text="{Binding Day}"
+                                           Style="{DynamicResource UrbanUI.Text.Body}"
+                                           Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"
+                                           VerticalAlignment="Center"/>
+                                
+                                <Path Grid.Column="1"
+                                      Data="{Binding IconPath}"
+                                      Fill="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                                      Width="20" Height="20"
+                                      Stretch="Uniform"
+                                      VerticalAlignment="Center"
+                                      HorizontalAlignment="Center"/>
+                                
+                                <wx:TemperatureRangeBar Grid.Column="2"
+                                                       Minimum="-20" Maximum="40"
+                                                       LowValue="{Binding Low}"
+                                                       HighValue="{Binding High}"
+                                                       BarHeight="6"
+                                                       VerticalAlignment="Center"
+                                                       Margin="12,0"/>
+                                
+                                <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding LowText}"
+                                               Style="{DynamicResource UrbanUI.Text.Body}"
+                                               Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"
+                                               Margin="0,0,8,0"/>
+                                    <TextBlock Text="{Binding HighText}"
+                                               Style="{DynamicResource UrbanUI.Text.BodyStrong}"
+                                               Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </Border>
+</UserControl>

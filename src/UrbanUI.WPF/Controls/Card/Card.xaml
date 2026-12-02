@@ -15,20 +15,22 @@
                     <RowDefinition Height="auto"/>
                 </Grid.RowDefinitions>
 
-                <local:Button x:Name="PART_mainBorderButton" 
-                          FocusVisualStyle="{DynamicResource UrbanUI.Style.FocusVisual}"
+                <local:ClipBorder x:Name="PART_mainBorder"
                           CornerRadius="{TemplateBinding CornerRadius}"
                           Background="{TemplateBinding Background}"
-                          Foreground="{TemplateBinding Foreground}"
-                          DisabledBackground="{TemplateBinding DisabledBackground}"
-                          DisabledForeground="{TemplateBinding DisabledForeground}"
-                          MouseEnterBackground="{TemplateBinding MouseHoverBackground}"
-                          MouseEnterForeground="{TemplateBinding MouseHoverForeground}"
-                          MousePressedBackground="{TemplateBinding PressedBackground}"
-                          MousePressedForeground="{TemplateBinding PressedForeground}"
                           IsEnabled="{TemplateBinding IsEnabled}"
                           BorderBrush="{TemplateBinding BorderBrush}"
                           BorderThickness="{TemplateBinding BorderThickness}"
+                          Grid.RowSpan="2"/>
+
+                <local:Button x:Name="PART_mainBorderButton" 
+                          FocusVisualStyle="{DynamicResource UrbanUI.Style.FocusVisual}"
+                          CornerRadius="{TemplateBinding CornerRadius}"
+                          Background="Transparent"
+                          Foreground="{TemplateBinding Foreground}"
+                          IsEnabled="{TemplateBinding IsEnabled}"
+                          BorderBrush="Transparent"
+                          BorderThickness="0"
                           Grid.RowSpan="2"/>
 
 
@@ -94,9 +96,16 @@
 
         <ControlTemplate.Triggers>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter TargetName="PART_titleText" Property="Foreground" Value="{Binding Path=DisabledForeground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:Card}}}" />
-                <Setter TargetName="PART_subtext" Property="Foreground" Value="{Binding Path=DisabledForeground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:Card}}}" />
-                <Setter TargetName="PART_messageText" Property="Foreground" Value="{Binding Path=DisabledForeground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:Card}}}" />
+                <Setter TargetName="PART_titleText" Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
+                <Setter TargetName="PART_subtext" Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
+                <Setter TargetName="PART_messageText" Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}" />
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Disabled}" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Hover}" />
+            </Trigger>
+            <Trigger SourceName="PART_mainBorderButton" Property="IsPressed" Value="True">
+                <Setter TargetName="PART_mainBorder" Property="Background" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Pressed}" />
             </Trigger>
         </ControlTemplate.Triggers>
         
@@ -107,12 +116,7 @@
         <Setter Property="Template" Value="{StaticResource CardControlTemplateStyle}"/>
         <Setter Property="Background" Value="{DynamicResource UrbanUI.Brush.Surface.Layer}"/>
         <Setter Property="Foreground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
-        <Setter Property="MouseHoverBackground" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Hover}"/>
-        <Setter Property="MouseHoverForeground" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
-        <Setter Property="PressedBackground" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Pressed}"/>
-        <Setter Property="PressedForeground" Value="{DynamicResource UrbanUI.Brush.Accent.Text}"/>
-        <Setter Property="DisabledBackground" Value="{DynamicResource UrbanUI.Brush.Control.Fill.Disabled}"/>
-        <Setter Property="DisabledForeground" Value="{DynamicResource UrbanUI.Brush.Text.Disabled}"/>
+        <Setter Property="IconColor" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
     </Style>
 
     <Style BasedOn="{StaticResource UrbanUI.WPF.CardDefaultStyle}" TargetType="{x:Type local:Card}"/>

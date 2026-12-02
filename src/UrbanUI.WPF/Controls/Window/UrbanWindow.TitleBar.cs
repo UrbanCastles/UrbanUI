@@ -273,7 +273,9 @@ namespace UrbanUI.WPF.Controls
          {
             return null;
          }
-         Color? picked = TitleBarColors.PickForeground(TitleBarBackground ?? (IsBackdropActive ? null : Background));
+         // For Immersive style with a backdrop, use the backdrop tint or window Background to pick contrast colors
+         Brush backgroundForPick = TitleBarBackground ?? (IsBackdropActive ? (BackdropTint ?? Background) : Background);
+         Color? picked = TitleBarColors.PickForeground(backgroundForPick);
          if (picked == null)
          {
             return null;
@@ -296,21 +298,18 @@ namespace UrbanUI.WPF.Controls
             {
                continue;
             }
+            // Set base colors - template triggers handle hover/pressed via tokens, but we override with computed values
             button.Background = Brushes.Transparent;
             button.IconColor = foreground;
-            button.MouseEnterIconColor = foreground;
-            button.PressedIconColor = foreground;
-            button.MouseEnterBackground = hover;
-            button.MousePressedBackground = pressed;
+            // Override hover/pressed tokens locally for this button to use computed contrast colors
+            button.Resources[UrbanResourceKeys.ControlSubtleHoverBrush] = hover;
+            button.Resources[UrbanResourceKeys.ControlSubtlePressedBrush] = pressed;
          }
          if (closeButton != null)
          {
             closeButton.Background = Brushes.Transparent;
             closeButton.IconColor = foreground;
-            closeButton.PressedIconColor = foreground;
-            closeButton.SetResourceReference(Button.MouseEnterBackgroundProperty, UrbanResourceKeys.CaptionCloseHoverBrush);
-            closeButton.SetResourceReference(Button.MousePressedBackgroundProperty, UrbanResourceKeys.CaptionCloseHoverBrush);
-            closeButton.SetResourceReference(Button.MouseEnterIconColorProperty, UrbanResourceKeys.CaptionCloseForegroundBrush);
+            // Close button uses theme tokens for its red hover - no override needed
          }
          if (windowTitle != null)
          {

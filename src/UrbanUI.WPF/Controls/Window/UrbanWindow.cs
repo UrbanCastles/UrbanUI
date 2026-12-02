@@ -545,13 +545,18 @@ namespace UrbanUI.WPF.Controls
       #endregion Window Attribute Forcing
 
       #region Manual Hover and Pressed Triggering
-      //Due to blockage of HwndSourceHook, manually adding hover and press functions for buttons here
+      /// <summary>
+      /// Enables manual hover and pressed state handling for caption buttons. WPF's IsMouseOver triggers
+      /// don't work for caption buttons because Win32 intercepts the mouse events for non-client area handling.
+      /// NativeWindowInterop raises Mouse.MouseEnterEvent on the buttons, and this mode makes Button respond
+      /// to those events by updating its background from local Resources.
+      /// </summary>
       private void AddPressedAndHoveredFunctions()
       {
-         minimizeButton?.EnableManualMouseTriggerUIEvents();
-         maximizeButton?.EnableManualMouseTriggerUIEvents();
-         restoreButton?.EnableManualMouseTriggerUIEvents();
-         closeButton?.EnableManualMouseTriggerUIEvents();
+         minimizeButton?.EnableCaptionButtonMode();
+         maximizeButton?.EnableCaptionButtonMode();
+         restoreButton?.EnableCaptionButtonMode();
+         closeButton?.EnableCaptionButtonMode();
       }
       #endregion Manual Hover and Pressed Triggering
 
@@ -670,7 +675,19 @@ namespace UrbanUI.WPF.Controls
          else
          {
             double requested = BackdropTintOpacity;
-            tint = double.IsNaN(requested) ? _autoTintOpacity : requested;
+            if (double.IsNaN(requested))
+            {
+               // Auto tint: use higher opacity in Light mode so text remains readable
+               tint = _autoTintOpacity;
+               if (!ThemeManager.IsActualModeDark && tint < 0.85 && _backdropMechanism == BackdropMechanism.AccentBlur)
+               {
+                  tint = 0.85;
+               }
+            }
+            else
+            {
+               tint = requested;
+            }
          }
          SetValue(ActualBackdropTintOpacityPropertyKey, tint);
          Brush backdropTint = BackdropTint;
@@ -725,27 +742,49 @@ namespace UrbanUI.WPF.Controls
 
       /// <summary>
       /// Colors the title and the caption buttons from the UrbanUI tokens, so they follow <see cref="ThemeManager"/> changes without
-      /// further calls. The close button keeps its red hover colors.
+      /// further calls. The close button uses a special style with red hover colors.
       /// </summary>
       private void ApplyThemeCaptionColors()
       {
-         foreach (Button winButton in new[] { minimizeButton, maximizeButton, restoreButton, closeButton })
+         // Set up hover/pressed brushes from theme tokens for the manual hover handling
+         var hoverBrush = TryFindResource(UrbanResourceKeys.ControlSubtleHoverBrush) as Brush;
+         var pressedBrush = TryFindResource(UrbanResourceKeys.ControlSubtlePressedBrush) as Brush;
+         var closeHoverBrush = TryFindResource(UrbanResourceKeys.CaptionCloseHoverBrush) as Brush;
+         var closePressedBrush = closeHoverBrush; // Close uses same color for hover and pressed
+         var closeIconBrush = TryFindResource(UrbanResourceKeys.CaptionCloseForegroundBrush) as Brush;
+
+         foreach (Button winButton in new[] { minimizeButton, maximizeButton, restoreButton })
          {
             if (winButton == null)
             {
                continue;
             }
-            winButton.Background = System.Windows.Media.Brushes.Transparent;
-            winButton.SetResourceReference(Button.MouseEnterBackgroundProperty, UrbanResourceKeys.ControlFillHoverBrush);
-            winButton.SetResourceReference(Button.MousePressedBackgroundProperty, UrbanResourceKeys.AccentSubtleBrush);
-            winButton.SetResourceReference(Button.MouseEnterIconColorProperty, UrbanResourceKeys.TextSecondaryBrush);
-            winButton.SetResourceReference(Button.IconColorProperty, UrbanResourceKeys.TextSecondaryBrush);
-            winButton.SetResourceReference(Button.PressedIconColorProperty, UrbanResourceKeys.TextSecondaryBrush);
+            // Clear any locally set colors so the style's setters take effect
+            winButton.ClearValue(Button.BackgroundProperty);
+            winButton.ClearValue(Button.IconColorProperty);
+            // Set hover/pressed brushes for manual caption button handling
+            if (hoverBrush != null)
+               winButton.Resources[UrbanResourceKeys.ControlSubtleHoverBrush] = hoverBrush;
+            if (pressedBrush != null)
+               winButton.Resources[UrbanResourceKeys.ControlSubtlePressedBrush] = pressedBrush;
+            winButton.SetResourceReference(FrameworkElement.StyleProperty, "UrbanUI.Style.CaptionButton");
+            // Refresh visual state to pick up the new theme colors
+            winButton.RefreshCaptionButtonVisuals();
          }
          if (closeButton != null)
          {
-            closeButton.SetResourceReference(Button.MouseEnterBackgroundProperty, UrbanResourceKeys.CaptionCloseHoverBrush);
-            closeButton.SetResourceReference(Button.MouseEnterIconColorProperty, UrbanResourceKeys.CaptionCloseForegroundBrush);
+            closeButton.ClearValue(Button.BackgroundProperty);
+            closeButton.ClearValue(Button.IconColorProperty);
+            // Close button uses red hover colors and white icon
+            if (closeHoverBrush != null)
+               closeButton.Resources[UrbanResourceKeys.ControlSubtleHoverBrush] = closeHoverBrush;
+            if (closePressedBrush != null)
+               closeButton.Resources[UrbanResourceKeys.ControlSubtlePressedBrush] = closePressedBrush;
+            if (closeIconBrush != null)
+               closeButton.Resources[UrbanResourceKeys.CaptionCloseForegroundBrush] = closeIconBrush;
+            closeButton.SetResourceReference(FrameworkElement.StyleProperty, "UrbanUI.Style.CaptionCloseButton");
+            // Refresh visual state to pick up the new theme colors
+            closeButton.RefreshCaptionButtonVisuals();
          }
          if (windowTitle != null)
          {
@@ -774,7 +813,9 @@ namespace UrbanUI.WPF.Controls
       private void OnThemeManagerChanged(object sender, ThemeChangedEventArgs e)
       {
          _chrome?.SetDarkMode(ThemeManager.IsActualModeDark);
+         ApplyThemeCaptionColors();
          UpdateTitleBarColors();
+         UpdateTint();
       }
       #endregion Themeing
 

@@ -1,7 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using UrbanUI.WPF.Themes;
 
 namespace UrbanUI.WPF.Controls
 {
@@ -71,66 +70,6 @@ namespace UrbanUI.WPF.Controls
       public static readonly DependencyProperty MessageTextProperty = DependencyProperty.Register("MessageText", typeof(string), typeof(Card), new PropertyMetadata(null));
       #endregion DP: MessageText
 
-      #region DP: MouseHoverBackground
-      public Brush MouseHoverBackground
-      {
-         get { return (Brush)GetValue(MouseHoverBackgroundProperty); }
-         set { SetValue(MouseHoverBackgroundProperty, value); }
-      }
-
-      public static readonly DependencyProperty MouseHoverBackgroundProperty = DependencyProperty.Register(nameof(MouseHoverBackground), typeof(Brush), typeof(Card), new PropertyMetadata(Brushes.LightGray));
-      #endregion  DP: MouseHoverBackground
-
-      #region DP: MouseHoverForeground
-      public Brush MouseHoverForeground
-      {
-         get { return (Brush)GetValue(MouseHoverForegroundProperty); }
-         set { SetValue(MouseHoverForegroundProperty, value); }
-      }
-
-      public static readonly DependencyProperty MouseHoverForegroundProperty = DependencyProperty.Register(nameof(MouseHoverForeground), typeof(Brush), typeof(Card), new PropertyMetadata(Brushes.White));
-      #endregion  DP: MouseHoverForeground
-
-      #region DP: PressedBackground
-      public Brush PressedBackground
-      {
-         get { return (Brush)GetValue(PressedBackgroundProperty); }
-         set { SetValue(PressedBackgroundProperty, value); }
-      }
-
-      public static readonly DependencyProperty PressedBackgroundProperty = DependencyProperty.Register(nameof(PressedBackground), typeof(Brush), typeof(Card), new PropertyMetadata(Brushes.Gray));
-      #endregion  DP: PressedBackground
-
-      #region DP: PressedForeground
-      public Brush PressedForeground
-      {
-         get { return (Brush)GetValue(PressedForegroundProperty); }
-         set { SetValue(PressedForegroundProperty, value); }
-      }
-
-      public static readonly DependencyProperty PressedForegroundProperty = DependencyProperty.Register(nameof(PressedForeground), typeof(Brush), typeof(Card), new PropertyMetadata(Brushes.White));
-      #endregion  DP: PressedForeground
-
-      #region DP: DisabledBackground
-      public Brush DisabledBackground
-      {
-         get { return (Brush)GetValue(DisabledBackgroundProperty); }
-         set { SetValue(DisabledBackgroundProperty, value); }
-      }
-
-      public static readonly DependencyProperty DisabledBackgroundProperty = DependencyProperty.Register(nameof(DisabledBackground), typeof(Brush), typeof(Card), new PropertyMetadata(Brushes.Gray));
-      #endregion  DP: DisabledBackground
-
-      #region DP: DisabledForeground
-      public Brush DisabledForeground
-      {
-         get { return (Brush)GetValue(DisabledForegroundProperty); }
-         set { SetValue(DisabledForegroundProperty, value); }
-      }
-
-      public static readonly DependencyProperty DisabledForegroundProperty = DependencyProperty.Register(nameof(DisabledForeground), typeof(Brush), typeof(Card), new PropertyMetadata(Brushes.LightGray));
-      #endregion  DP: DisabledForeground
-
       #region DP: IconPath
       public Geometry IconPath
       {
@@ -146,7 +85,7 @@ namespace UrbanUI.WPF.Controls
          get { return (Brush)GetValue(IconColorProperty); }
          set { SetValue(IconColorProperty, value); }
       }
-      public static readonly DependencyProperty IconColorProperty = DependencyProperty.Register(nameof(IconColor), typeof(Brush), typeof(Card), new PropertyMetadata(Brushes.White));
+      public static readonly DependencyProperty IconColorProperty = DependencyProperty.Register(nameof(IconColor), typeof(Brush), typeof(Card), new PropertyMetadata(null));
       #endregion DP: IconColor
 
       #region DP: IconBorderMinWidth

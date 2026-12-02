@@ -1,0 +1,20 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Colors used by the sample's weather visuals. They read on the dark and glass surfaces of the app. -->
+    <Color x:Key="Weather.Color.Temperature.Cold">#FF3498DB</Color>
+    <SolidColorBrush x:Key="Weather.Brush.Temperature.Cold" Color="{StaticResource Weather.Color.Temperature.Cold}"/>
+    <Color x:Key="Weather.Color.Temperature.Warm">#FFE67E22</Color>
+    <SolidColorBrush x:Key="Weather.Brush.Temperature.Warm" Color="{StaticResource Weather.Color.Temperature.Warm}"/>
+    <Color x:Key="Weather.Color.Sun.Rise">#FFF1C40F</Color>
+    <SolidColorBrush x:Key="Weather.Brush.Sun.Rise" Color="{StaticResource Weather.Color.Sun.Rise}"/>
+    <Color x:Key="Weather.Color.Sun.Set">#FFE74C3C</Color>
+    <SolidColorBrush x:Key="Weather.Brush.Sun.Set" Color="{StaticResource Weather.Color.Sun.Set}"/>
+    <CornerRadius x:Key="Weather.CornerRadius.TemperatureBar">3</CornerRadius>
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/UrbanUI.Weather;component/Controls/TemperatureRangeBar.xaml"/>
+        <ResourceDictionary Source="/UrbanUI.Weather;component/Controls/WeatherGauge.xaml"/>
+        <ResourceDictionary Source="/UrbanUI.Weather;component/Controls/SunArc.xaml"/>
+        <ResourceDictionary Source="/UrbanUI.Weather;component/Controls/WindCompass.xaml"/>
+        <ResourceDictionary Source="/UrbanUI.Weather;component/Controls/HourlyStrip.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

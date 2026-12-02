@@ -63,6 +63,26 @@ Without an `Icon` of your own the window shows the UrbanUI mark, a green tile wi
 | `Immersive` | The content and the background start at the top edge. The title row is transparent, so only the icon, the title, `TitleBarContent` and the caption buttons are drawn over your content |
 | `Tabs` | Like `Immersive`, with the icon, the title and `TitleBarContent` hidden, so a tab strip can sit next to the caption buttons |
 
+### Immersive with glass
+
+The immersive styles work with any backdrop, including `AcrylicBlur` and the `GlassWindow` preset. The transparent title row floats over the see-through glass, so the desktop shows through where content is translucent and behind the title row. Combine `TitleBarStyle="Immersive"` with `Style="{DynamicResource UrbanUI.Style.GlassWindow}"` and `Backdrop="AcrylicBlur"` for a full-bleed glass window with a transparent title bar.
+
+```xml
+<urban:UrbanWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:urban="https://github.com/UrbanCastles/UrbanUI"
+                   x:Name="Root"
+                   Title="Immersive Glass" TitleBarStyle="Immersive"
+                   Style="{DynamicResource UrbanUI.Style.GlassWindow}"
+                   Backdrop="AcrylicBlur">
+    <Grid Margin="{Binding TitleBarInset, ElementName=Root}">
+        <TextBlock Text="Content below the transparent title row, over the glass"/>
+    </Grid>
+</urban:UrbanWindow>
+```
+
+Use `UrbanUI.Brush.Surface.Pane` for panels that should let the blur show through; it is transparent in the Glass palette. The Window Styles page in the Showcase has an immersive glass sample.
+
 ### Content under the title bar
 
 In `Immersive` and `Tabs`, Windows itself moves the window from the title row: empty space there drags, double-click maximizes and restores, the window snaps, and right-click opens the system menu. Your content in that row counts as empty space unless you mark it with `WindowChrome.IsHitTestVisibleInChrome="True"`; marked elements and everything inside them get the mouse as usual. `TitleBarContent` and the caption buttons are always clickable, and the 8 px resize border at the top edge still resizes.

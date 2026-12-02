@@ -3,7 +3,6 @@ using System;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Media;
-using UrbanUI.WPF.Themes;
 
 namespace UrbanUI.WPF.Controls
 {
@@ -11,145 +10,15 @@ namespace UrbanUI.WPF.Controls
    {
       #region Dependency Properties
 
-      #region DP: Background
-      public new Brush Background
+      #region DP: CornerRadius
+      public CornerRadius CornerRadius
       {
-         get { return (Brush)GetValue(BackgroundProperty); }
-         set { SetValue(BackgroundProperty, value); }
-      }
-      public static new readonly DependencyProperty BackgroundProperty = DependencyProperty.Register("Background", typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.Transparent));
-
-
-      #endregion DP: Background
-
-      #region DP: MouseEnterBackground
-      public Brush MouseEnterBackground
-      {
-         get { return (Brush)GetValue(MouseEnterBackgroundProperty); }
-         set { SetValue(MouseEnterBackgroundProperty, value); }
-      }
-      public static readonly DependencyProperty MouseEnterBackgroundProperty = DependencyProperty.Register(nameof(MouseEnterBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(BrushCache.Frozen("#106ebe")));
-      #endregion DP: MouseEnterBackground
-
-      #region DP: MousePressedBackground
-      public Brush MousePressedBackground
-      {
-         get { return (Brush)GetValue(MousePressedBackgroundProperty); }
-         set { SetValue(MousePressedBackgroundProperty, value); }
-      }
-      public static readonly DependencyProperty MousePressedBackgroundProperty = DependencyProperty.Register(nameof(MousePressedBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(BrushCache.Frozen("#005a9e")));
-      #endregion DP: MousePressedBackground
-
-      #region DP: CheckedBackground
-      public Brush CheckedBackground
-      {
-         get { return (Brush)GetValue(CheckedBackgroundProperty); }
-         set { SetValue(CheckedBackgroundProperty, value); }
-      }
-      public static readonly DependencyProperty CheckedBackgroundProperty = DependencyProperty.Register(nameof(CheckedBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(BrushCache.Frozen("#005a9e")));
-      #endregion DP: CheckedBackground
-
-      #region DP: DisabledBackground
-      public Brush DisabledBackground
-      {
-         get { return (Brush)GetValue(DisabledBackgroundProperty); }
-         set { SetValue(DisabledBackgroundProperty, value); }
-      }
-      public static readonly DependencyProperty DisabledBackgroundProperty = DependencyProperty.Register(nameof(DisabledBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.Transparent));
-      #endregion DP: DisabledBackground
-
-      #region DP: Foreground
-      public new Brush Foreground
-      {
-         get { return (Brush)GetValue(ForegroundProperty); }
-         set { SetValue(ForegroundProperty, value); }
-      }
-      public static new readonly DependencyProperty ForegroundProperty = DependencyProperty.Register("Foreground", typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.White));
-      #endregion DP: Foreground
-
-      #region DP: MouseEnterForeground
-      public Brush MouseEnterForeground
-      {
-         get { return (Brush)GetValue(MouseEnterForegroundProperty); }
-         set { SetValue(MouseEnterForegroundProperty, value); }
-      }
-      public static readonly DependencyProperty MouseEnterForegroundProperty = DependencyProperty.Register(nameof(MouseEnterForeground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.White));
-      #endregion DP: MouseEnterForeground
-
-      #region DP: MousePressedForeground
-      public Brush MousePressedForeground
-      {
-         get { return (Brush)GetValue(MousePressedForegroundProperty); }
-         set { SetValue(MousePressedForegroundProperty, value); }
-      }
-      public static readonly DependencyProperty MousePressedForegroundProperty = DependencyProperty.Register(nameof(MousePressedForeground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.White));
-      #endregion DP: MousePressedForeground
-
-      #region DP: CheckedForeground
-      public Brush CheckedForeground
-      {
-         get { return (Brush)GetValue(CheckedForegroundProperty); }
-         set { SetValue(CheckedForegroundProperty, value); }
-      }
-      public static readonly DependencyProperty CheckedForegroundProperty = DependencyProperty.Register(nameof(CheckedForeground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.White));
-      #endregion DP: CheckedForeground
-
-      #region DP: DisabledForeground
-      public Brush DisabledForeground
-      {
-         get { return (Brush)GetValue(DisabledForegroundProperty); }
-         set { SetValue(DisabledForegroundProperty, value); }
-      }
-      public static readonly DependencyProperty DisabledForegroundProperty = DependencyProperty.Register(nameof(DisabledForeground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.LightGray));
-      #endregion DP: DisabledForeground
-
-      #region DP: IconColor
-      public Brush IconColor
-      {
-         get { return (Brush)GetValue(IconColorProperty); }
-         set { SetValue(IconColorProperty, value); }
-      }
-      public static readonly DependencyProperty IconColorProperty = DependencyProperty.Register(nameof(IconColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.White));
-      #endregion DP: IconColor
-
-      #region DP: MouseEnterIconColor
-      public Brush MouseEnterIconColor
-      {
-         get { return (Brush)GetValue(MouseEnterIconColorProperty); }
-         set { SetValue(MouseEnterIconColorProperty, value); }
+         get { return (CornerRadius)GetValue(CornerRadiusProperty); }
+         set { SetValue(CornerRadiusProperty, value); }
       }
 
-      public static readonly DependencyProperty MouseEnterIconColorProperty = DependencyProperty.Register(nameof(MouseEnterIconColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.White));
-      #endregion DP: MouseEnterIconColor
-
-      #region DP: PressedIconColor
-      public Brush PressedIconColor
-      {
-         get { return (Brush)GetValue(PressedIconColorProperty); }
-         set { SetValue(PressedIconColorProperty, value); }
-      }
-
-      public static readonly DependencyProperty PressedIconColorProperty = DependencyProperty.Register(nameof(PressedIconColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.Gray));
-      #endregion DP: PressedIconColor
-
-      #region DP: CheckedIconColor
-      public Brush CheckedIconColor
-      {
-         get { return (Brush)GetValue(CheckedIconColorProperty); }
-         set { SetValue(CheckedIconColorProperty, value); }
-      }
-
-      public static readonly DependencyProperty CheckedIconColorProperty = DependencyProperty.Register(nameof(CheckedIconColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.White));
-      #endregion DP: CheckedIconColor
-
-      #region DP: DisabledIconColor
-      public Brush DisabledIconColor
-      {
-         get { return (Brush)GetValue(DisabledIconColorProperty); }
-         set { SetValue(DisabledIconColorProperty, value); }
-      }
-      public static readonly DependencyProperty DisabledIconColorProperty = DependencyProperty.Register(nameof(DisabledIconColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.LightGray));
-      #endregion DP: DisabledIconColor
+      public static readonly DependencyProperty CornerRadiusProperty = DependencyProperty.Register(nameof(CornerRadius), typeof(CornerRadius), typeof(MenuItem), new PropertyMetadata(new CornerRadius(0)));
+      #endregion DP: CornerRadius
 
       #region DP: FocusMarkerColor
       public Brush FocusMarkerColor
@@ -157,7 +26,7 @@ namespace UrbanUI.WPF.Controls
          get { return (Brush)GetValue(FocusMarkerColorProperty); }
          set { SetValue(FocusMarkerColorProperty, value); }
       }
-      public static readonly DependencyProperty FocusMarkerColorProperty = DependencyProperty.Register(nameof(FocusMarkerColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata(BrushCache.Frozen("#3bd4f8")));
+      public static readonly DependencyProperty FocusMarkerColorProperty = DependencyProperty.Register(nameof(FocusMarkerColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata(null));
       #endregion DP: FocusMarkerColor
 
       #region DP: IconPath
@@ -188,15 +57,14 @@ namespace UrbanUI.WPF.Controls
       public static readonly DependencyProperty CheckedIconPathProperty = DependencyProperty.Register(nameof(CheckedIconPath), typeof(Geometry), typeof(MenuItem), new PropertyMetadata(null));
       #endregion DP: CheckedIconPath
 
-      #region DP: CornerRadius
-      public CornerRadius CornerRadius
+      #region DP: IconColor
+      public Brush IconColor
       {
-         get { return (CornerRadius)GetValue(CornerRadiusProperty); }
-         set { SetValue(CornerRadiusProperty, value); }
+         get { return (Brush)GetValue(IconColorProperty); }
+         set { SetValue(IconColorProperty, value); }
       }
-
-      public static readonly DependencyProperty CornerRadiusProperty = DependencyProperty.Register(nameof(CornerRadius), typeof(CornerRadius), typeof(MenuItem), new PropertyMetadata(new CornerRadius(0)));
-      #endregion DP: CornerRadius
+      public static readonly DependencyProperty IconColorProperty = DependencyProperty.Register(nameof(IconColor), typeof(Brush), typeof(MenuItem), new PropertyMetadata(null));
+      #endregion DP: IconColor
 
       #region DP: TextStyle
       public TextDecorationCollection TextStyle
@@ -278,7 +146,7 @@ namespace UrbanUI.WPF.Controls
          get { return (Brush)GetValue(PopupBackgroundProperty); }
          set { SetValue(PopupBackgroundProperty, value); }
       }
-      public static readonly DependencyProperty PopupBackgroundProperty = DependencyProperty.Register(nameof(PopupBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(Brushes.White));
+      public static readonly DependencyProperty PopupBackgroundProperty = DependencyProperty.Register(nameof(PopupBackground), typeof(Brush), typeof(MenuItem), new PropertyMetadata(null));
       #endregion DP: PopupBackground
 
       #region DP: PopupBorderBrush
@@ -287,7 +155,7 @@ namespace UrbanUI.WPF.Controls
          get { return (Brush)GetValue(PopupBorderBrushProperty); }
          set { SetValue(PopupBorderBrushProperty, value); }
       }
-      public static readonly DependencyProperty PopupBorderBrushProperty = DependencyProperty.Register(nameof(PopupBorderBrush), typeof(Brush), typeof(MenuItem), new PropertyMetadata(BrushCache.Frozen("#ECECEC")));
+      public static readonly DependencyProperty PopupBorderBrushProperty = DependencyProperty.Register(nameof(PopupBorderBrush), typeof(Brush), typeof(MenuItem), new PropertyMetadata(null));
       #endregion DP: PopupBorderBrush
 
       #region DP: PopupBorderThickness

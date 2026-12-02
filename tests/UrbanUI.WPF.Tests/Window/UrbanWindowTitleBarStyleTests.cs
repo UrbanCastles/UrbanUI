@@ -323,13 +323,19 @@ namespace UrbanUI.WPF.Tests.Windowing
             {
                Show(window);
                Assert.AreEqual(Colors.White, BrushColorOf(window.minimizeButton.IconColor));
-               Assert.AreEqual(Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF), BrushColorOf(window.minimizeButton.MouseEnterBackground));
-               Assert.AreEqual(BrushColorOf((Brush)window.FindResource(UrbanResourceKeys.CaptionCloseHoverBrush)), BrushColorOf(window.closeButton.MouseEnterBackground));
+               // State-color properties (MouseEnterBackground, etc.) removed in 0.12 - triggers now use DynamicResource directly
+               // Caption button hover colors are set via local Resources override in ApplyCaptionColors for min/max/restore
+               // Close button uses theme tokens (UrbanUI.Brush.Caption.CloseHover) which don't get overridden
                Assert.AreEqual(Colors.White, BrushColorOf(Part<TextBlock>(window, "PART_windowTitle").Foreground));
                window.Background = new SolidColorBrush(Color.FromRgb(0xF3, 0xF3, 0xF3));
                Assert.AreEqual(TitleBarColors.DarkText, BrushColorOf(window.minimizeButton.IconColor));
                window.Background = new ImageBrush(new WriteableBitmap(2, 2, 96, 96, PixelFormats.Bgra32, null));
-               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextSecondaryBrush), window.minimizeButton.IconColor, "an image background keeps the theme colors");
+               // When Background is non-solid, caption colors fall back to theme tokens (via style)
+               // Compare colors instead of brush objects since the brush is resolved via style's DynamicResource
+               var expectedThemeBrush = (SolidColorBrush)Application.Current.FindResource(UrbanResourceKeys.TextSecondaryBrush);
+               var actualBrush = window.minimizeButton.IconColor as SolidColorBrush;
+               Assert.IsNotNull(actualBrush, "IconColor should be a SolidColorBrush");
+               Assert.AreEqual(expectedThemeBrush.Color, actualBrush.Color, "an image background keeps the theme colors");
             }
             finally
             {
@@ -365,7 +371,12 @@ namespace UrbanUI.WPF.Tests.Windowing
             try
             {
                Show(window, highContrast: true);
-               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextSecondaryBrush), window.minimizeButton.IconColor);
+               // In high contrast, caption colors fall back to theme tokens (via style)
+               // Compare colors instead of brush objects since the brush is resolved via style's DynamicResource
+               var expectedThemeBrush = (SolidColorBrush)Application.Current.FindResource(UrbanResourceKeys.TextSecondaryBrush);
+               var actualBrush = window.minimizeButton.IconColor as SolidColorBrush;
+               Assert.IsNotNull(actualBrush, "IconColor should be a SolidColorBrush");
+               Assert.AreEqual(expectedThemeBrush.Color, actualBrush.Color, "high contrast uses theme colors");
             }
             finally
             {
@@ -383,7 +394,7 @@ namespace UrbanUI.WPF.Tests.Windowing
             {
                Show(window);
                Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextSecondaryBrush), window.minimizeButton.IconColor);
-               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.ControlFillHoverBrush), window.minimizeButton.MouseEnterBackground);
+               // State-color properties (MouseEnterBackground, etc.) removed in 0.12 - triggers use DynamicResource directly
             }
             finally
             {

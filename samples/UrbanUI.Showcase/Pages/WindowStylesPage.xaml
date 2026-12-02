@@ -30,7 +30,10 @@
                     <urban:SettingsCard Header="Background" Description="Any brush runs under the title bar" HeaderIcon="{x:Static urban:UrbanIcons.Palette}" Margin="0,0,0,12">
                         <ComboBox x:Name="ImmersiveBackgroundBox" Width="160"/>
                     </urban:SettingsCard>
-                    <urban:Button x:Name="OpenImmersive" Content="Open the immersive window" HorizontalAlignment="Left" Padding="16,6"/>
+                    <StackPanel Orientation="Horizontal">
+                        <urban:Button x:Name="OpenImmersive" Content="Open the immersive window" HorizontalAlignment="Left" Padding="16,6" Margin="0,0,12,0"/>
+                        <urban:Button x:Name="OpenImmersiveGlass" Content="Open immersive glass" HorizontalAlignment="Left" Padding="16,6"/>
+                    </StackPanel>
                 </StackPanel>
                 <sc:ExampleBlock.Xaml><![CDATA[
 <Grid.Resources>

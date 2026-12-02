@@ -1,7 +1,6 @@
 ﻿using UrbanUI.WPF.Themes;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
 using System.Windows.Media;
 
 namespace UrbanUI.WPF.Controls
@@ -108,78 +107,6 @@ namespace UrbanUI.WPF.Controls
           DependencyProperty.Register("ButtonText", typeof(string), typeof(Jumbotron), new PropertyMetadata(string.Empty));
       #endregion DP: ButtonText
 
-      #region DP: ButtonBackground
-      public Brush ButtonBackground
-      {
-         get { return (Brush)GetValue(ButtonBackgroundProperty); }
-         set { SetValue(ButtonBackgroundProperty, value); }
-      }
-
-      // Using a DependencyProperty as the backing store for ButtonBackground.  This enables animation, styling, binding, etc...
-      public static readonly DependencyProperty ButtonBackgroundProperty =
-          DependencyProperty.Register("ButtonBackground", typeof(Brush), typeof(Jumbotron), new PropertyMetadata(Brushes.White));
-      #endregion  DP: ButtonBackground
-
-      #region DP: ButtonForeground
-      public Brush ButtonForeground
-      {
-         get { return (Brush)GetValue(ButtonForegroundProperty); }
-         set { SetValue(ButtonForegroundProperty, value); }
-      }
-
-      // Using a DependencyProperty as the backing store for ButtonForeground.  This enables animation, styling, binding, etc...
-      public static readonly DependencyProperty ButtonForegroundProperty =
-          DependencyProperty.Register("ButtonForeground", typeof(Brush), typeof(Jumbotron), new PropertyMetadata(Brushes.White));
-      #endregion  DP: ButtonForeground
-
-      #region DP: ButtonPressedBackground
-      public Brush ButtonPressedBackground
-      {
-         get { return (Brush)GetValue(ButtonPressedBackgroundProperty); }
-         set { SetValue(ButtonPressedBackgroundProperty, value); }
-      }
-
-      // Using a DependencyProperty as the backing store for ButtonPressedBackground.  This enables animation, styling, binding, etc...
-      public static readonly DependencyProperty ButtonPressedBackgroundProperty =
-          DependencyProperty.Register("ButtonPressedBackground", typeof(Brush), typeof(Jumbotron), new PropertyMetadata(Brushes.Gray));
-      #endregion  DP: ButtonPressedBackground
-
-      #region DP: ButtonPressedForeground
-      public Brush ButtonPressedForeground
-      {
-         get { return (Brush)GetValue(ButtonPressedForegroundProperty); }
-         set { SetValue(ButtonPressedForegroundProperty, value); }
-      }
-
-      // Using a DependencyProperty as the backing store for ButtonPressedForeground.  This enables animation, styling, binding, etc...
-      public static readonly DependencyProperty ButtonPressedForegroundProperty =
-          DependencyProperty.Register("ButtonPressedForeground", typeof(Brush), typeof(Jumbotron), new PropertyMetadata(Brushes.White));
-      #endregion  DP: ButtonPressedForeground
-
-      #region DP: ButtonHighlightBackground
-      public Brush ButtonHighlightBackground
-      {
-         get { return (Brush)GetValue(ButtonHighlightBackgroundProperty); }
-         set { SetValue(ButtonHighlightBackgroundProperty, value); }
-      }
-
-      // Using a DependencyProperty as the backing store for ButtonHighlightBackground.  This enables animation, styling, binding, etc...
-      public static readonly DependencyProperty ButtonHighlightBackgroundProperty =
-          DependencyProperty.Register("ButtonHighlightBackground", typeof(Brush), typeof(Jumbotron), new PropertyMetadata(Brushes.White));
-      #endregion  DP: ButtonHighlightBackground
-
-      #region DP: ButtonHighlightForeground
-      public Brush ButtonHighlightForeground
-      {
-         get { return (Brush)GetValue(ButtonHighlightForegroundProperty); }
-         set { SetValue(ButtonHighlightForegroundProperty, value); }
-      }
-
-      // Using a DependencyProperty as the backing store for ButtonHighlightForeground.  This enables animation, styling, binding, etc...
-      public static readonly DependencyProperty ButtonHighlightForegroundProperty =
-          DependencyProperty.Register("ButtonHighlightForeground", typeof(Brush), typeof(Jumbotron), new PropertyMetadata(Brushes.White));
-      #endregion  DP: ButtonHighlightForeground
-
       #endregion Dependency Properties
 
       #region Routing Events
@@ -206,12 +133,6 @@ namespace UrbanUI.WPF.Controls
          InitializeComponent();
 
          SetResourceReference(ForegroundProperty, UrbanResourceKeys.TextPrimaryBrush);
-         SetResourceReference(ButtonBackgroundProperty, UrbanResourceKeys.SurfacePaneBrush);
-         SetResourceReference(ButtonForegroundProperty, UrbanResourceKeys.TextSecondaryBrush);
-         SetResourceReference(ButtonPressedBackgroundProperty, UrbanResourceKeys.AccentSubtleBrush);
-         SetResourceReference(ButtonPressedForegroundProperty, UrbanResourceKeys.AccentTextBrush);
-         SetResourceReference(ButtonHighlightBackgroundProperty, UrbanResourceKeys.ControlFillHoverBrush);
-         SetResourceReference(ButtonHighlightForegroundProperty, UrbanResourceKeys.TextPrimaryBrush);
       }
 
 

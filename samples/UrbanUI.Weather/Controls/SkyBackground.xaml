@@ -1,0 +1,19 @@
+<UserControl x:Class="UrbanUI.Weather.Controls.SkyBackground"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <Grid ClipToBounds="True">
+        <!-- Sky gradient background - low opacity to let acrylic show through -->
+        <Rectangle x:Name="SkyRectangle" Opacity="0.30">
+            <Rectangle.Fill>
+                <LinearGradientBrush x:Name="SkyGradient" StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop x:Name="TopStop" Color="#3498db" Offset="0"/>
+                    <GradientStop x:Name="BottomStop" Color="#87ceeb" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        
+        <!-- Particle canvas for clouds, rain, snow, stars - behind content with low Z-index -->
+        <Canvas x:Name="ParticleCanvas" Panel.ZIndex="-1"/>
+    </Grid>
+</UserControl>

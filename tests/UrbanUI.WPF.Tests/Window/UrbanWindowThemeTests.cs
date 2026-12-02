@@ -93,7 +93,7 @@ namespace UrbanUI.WPF.Tests.Windowing
                var title = Part<TextBlock>(window, "PART_windowTitle");
                Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextPrimaryBrush), title.Foreground);
                Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextSecondaryBrush), window.minimizeButton.IconColor);
-               Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.ControlFillHoverBrush), window.minimizeButton.MouseEnterBackground);
+               // State-color properties (MouseEnterBackground, etc.) removed in 0.12 - triggers use DynamicResource directly
                ThemeManager.ApplyTheme(UrbanThemeMode.Dark);
                Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextPrimaryBrush), title.Foreground);
                Assert.AreSame(Application.Current.FindResource(UrbanResourceKeys.TextSecondaryBrush), window.minimizeButton.IconColor);

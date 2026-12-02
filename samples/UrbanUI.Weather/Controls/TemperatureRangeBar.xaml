@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:UrbanUI.Weather.Controls">
+    <ControlTemplate x:Key="Weather.TemperatureRangeBarTemplate" TargetType="{x:Type local:TemperatureRangeBar}">
+        <Grid Height="{TemplateBinding BarHeight}" VerticalAlignment="Center">
+            <!-- Track (full width, uses Control.Stroke for subtle contrast) -->
+            <Border x:Name="PART_Track"
+                    Background="{TemplateBinding TrackBrush}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    HorizontalAlignment="Stretch"/>
+            <!-- Range bar (from low to high) -->
+            <Border x:Name="PART_Range"
+                    Background="{TemplateBinding RangeBrush}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    HorizontalAlignment="Left"/>
+            <!-- Current temperature marker -->
+            <Ellipse x:Name="PART_CurrentMarker"
+                     Width="12" Height="12"
+                     Fill="{TemplateBinding CurrentMarkerBrush}"
+                     HorizontalAlignment="Left"
+                     Visibility="Collapsed"/>
+        </Grid>
+    </ControlTemplate>
+    <Style x:Key="Weather.TemperatureRangeBarStyle" TargetType="{x:Type local:TemperatureRangeBar}">
+        <!-- Use Control.Stroke for a subtle track visible in both themes -->
+        <Setter Property="TrackBrush" Value="{DynamicResource UrbanUI.Brush.Control.Stroke}"/>
+        <Setter Property="RangeBrush">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                    <GradientStop Color="#5DA3D9" Offset="0"/>
+                    <GradientStop Color="#F5A623" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="CurrentMarkerBrush" Value="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
+        <Setter Property="Template" Value="{StaticResource Weather.TemperatureRangeBarTemplate}"/>
+    </Style>
+    <Style TargetType="{x:Type local:TemperatureRangeBar}" BasedOn="{StaticResource Weather.TemperatureRangeBarStyle}"/>
+</ResourceDictionary>

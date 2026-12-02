@@ -86,22 +86,18 @@ A `Control` whose default style sets `Background`, `Foreground` and the hover, p
 | `ImageMargin` | `Thickness` | `0` | Space around the image area |
 | `ImageBorderCornerRadius` | `CornerRadius` | `10` | Corners of the image area |
 | `IconPath` | `Geometry` | `null` | Icon in the image area |
-| `IconColor` | `Brush` | White | Icon fill |
+| `IconColor` | `Brush` | token `Text.Primary` | Icon fill |
 | `IconBorderMinWidth` | `double` | `0` | Smallest width of the icon area |
 | `IconBorderMinHeight` | `double` | `0` | Smallest height of the icon area |
 | `CornerRadius` | `CornerRadius` | `10` | Corners of the card |
-| `MouseHoverBackground` | `Brush` | LightGray | Background under the pointer (default style: `UrbanUI.Brush.Control.Fill.Hover`) |
-| `MouseHoverForeground` | `Brush` | White | Foreground under the pointer |
-| `PressedBackground` | `Brush` | Gray | Background while pressed |
-| `PressedForeground` | `Brush` | White | Foreground while pressed |
-| `DisabledBackground` | `Brush` | Gray | Background while disabled |
-| `DisabledForeground` | `Brush` | LightGray | Foreground while disabled |
 | `SubTextFontSize` | `double` | `12` | Size of `SubText` |
 | `SubTextFontWeight` | `FontWeight` | `Normal` | Weight of `SubText` |
 | `SubTextFontStyle` | `FontStyle` | `Normal` | Style of `SubText` |
 | `MessageTextFontSize` | `double` | `10` | Size of `MessageText` |
 | `MessageTextFontWeight` | `FontWeight` | `Light` | Weight of `MessageText` |
 | `MessageTextFontStyle` | `FontStyle` | `Italic` | Style of `MessageText` |
+
+Hover, pressed and disabled colors come from the card template and follow the theme. `MouseHoverBackground`, `MouseHoverForeground`, `PressedBackground`, `PressedForeground`, `DisabledBackground` and `DisabledForeground` were removed in 0.12; see [migration-0.12.md](../../../../docs/migration-0.12.md).
 
 ### Events
 
