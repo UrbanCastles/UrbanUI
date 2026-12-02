@@ -140,6 +140,8 @@ A `DependencyObject` that only carries the attached property `GroupName` (`GetGr
 
 ## SideBarMenuItem
 
+> **Deprecated since 0.12.** Use [NavigationView](../NavigationView/README.md) instead. This control will be removed in 1.0. See [migration-0.12.md](../../../../docs/migration-0.12.md).
+
 A `UserControl` for one side bar entry: an icon (`PathIconer`), a text and a selection marker. Its colors come from the theme tokens. It has `RotateIcon(double milliseconds, double rotationAngle)` to animate its icon.
 
 ### Properties

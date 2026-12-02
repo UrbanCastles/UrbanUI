@@ -196,7 +196,7 @@
                            Text="UrbanUI scroll bars are slim until you reach for them. This text is long enough to scroll inside the frame, so the bar appears and grows when the pointer moves over it, then shrinks back when it leaves."/>
             </urban:ScrollViewer>
         </StackPanel>
-        <StackPanel x:Name="Sample_Seperator" HorizontalAlignment="Left">
+        <StackPanel x:Name="Sample_Separator" HorizontalAlignment="Left">
             <StackPanel Width="240">
                 <TextBlock Text="Above"/>
                 <Separator Height="1" Margin="0,12" Background="{DynamicResource UrbanUI.Brush.Divider}"/>

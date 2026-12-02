@@ -8,6 +8,8 @@ using UrbanUI.WPF.Controls;
 using UrbanUI.WPF.Tests.Infrastructure;
 using UrbanUI.WPF.Themes;
 
+#pragma warning disable CS0618 // Tests cover deprecated controls until they are removed in 1.0
+
 namespace UrbanUI.WPF.Tests.Theming
 {
     /// <summary>

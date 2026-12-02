@@ -5,6 +5,7 @@ using System.Windows.Media;
 using UrbanUI.Weather.Services;
 using UrbanUI.Weather.ViewModels;
 using UrbanUI.WPF.Controls;
+using UrbanUI.WPF.Controls.Window;
 using UrbanUI.WPF.Themes;
 
 namespace UrbanUI.Weather
@@ -163,15 +164,30 @@ namespace UrbanUI.Weather
 
         private void UpdateWindowVisuals(UrbanThemeMode actualMode)
         {
-            // Update the backdrop tint opacity based on theme
-            // Light mode needs a denser tint so dark text reads over any desktop
-            if (actualMode == UrbanThemeMode.Light)
+            // Update the backdrop and tint based on theme
+            if (actualMode == UrbanThemeMode.HighContrast)
             {
+                // HighContrast: turn off translucency entirely for accessibility
+                // - Use None backdrop (solid opaque window)
+                // - Set tint opacity to 1.0 (fully opaque)
+                // - Sky layer will use system colors via theme tokens
+                Backdrop = WindowBackdropType.None;
+                BackdropTintOpacity = 1.0;
+                SkyBg.Opacity = 0; // Hide the decorative sky completely
+            }
+            else if (actualMode == UrbanThemeMode.Light)
+            {
+                // Light mode needs a denser tint so dark text reads over any desktop
+                Backdrop = WindowBackdropType.AcrylicBlur;
                 BackdropTintOpacity = 0.85;
+                SkyBg.Opacity = 0.35;
             }
             else
             {
+                // Dark and Glass modes use translucent backdrop
+                Backdrop = WindowBackdropType.AcrylicBlur;
                 BackdropTintOpacity = 0.18;
+                SkyBg.Opacity = 0.35;
             }
         }
 

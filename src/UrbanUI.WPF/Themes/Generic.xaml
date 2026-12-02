@@ -16,7 +16,7 @@
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/Card/Card.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/ScrollViewer/ScrollViewer.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/ScrollBar/ScrollBar.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/Seperator/Seperator.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/Separator/Separator.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/Menu/MenuItem.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/Menu/Menu.xaml" />
         <ResourceDictionary Source="pack://application:,,,/UrbanUI.WPF;component/Controls/RichTextBox/RichTextBox.xaml" />

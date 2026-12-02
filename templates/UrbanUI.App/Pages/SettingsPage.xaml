@@ -1,0 +1,29 @@
+<UserControl x:Class="UrbanUI.App.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="32">
+        <StackPanel MaxWidth="600" HorizontalAlignment="Left">
+            <TextBlock Text="Settings" Style="{DynamicResource UrbanUI.Text.Title}" Margin="0,0,0,8"/>
+            <TextBlock Text="Customize your app" Style="{DynamicResource UrbanUI.Text.Body}" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}" Margin="0,0,0,24"/>
+
+            <urban:SettingsCard Header="Theme" Description="Choose between light, dark and system themes" Margin="0,0,0,12">
+                <ComboBox x:Name="ThemeComboBox" Width="150" SelectionChanged="OnThemeChanged">
+                    <ComboBoxItem Content="System" Tag="System" IsSelected="True"/>
+                    <ComboBoxItem Content="Dark" Tag="Dark"/>
+                    <ComboBoxItem Content="Light" Tag="Light"/>
+                </ComboBox>
+            </urban:SettingsCard>
+
+            <urban:SettingsCard Header="Accent" Description="Select the accent color for your app" Margin="0,0,0,12">
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="24" Height="24" CornerRadius="4" Margin="0,0,4,0" Background="#1AA84E" Cursor="Hand" MouseLeftButtonDown="OnAccentClick" Tag="#1AA84E"/>
+                    <Border Width="24" Height="24" CornerRadius="4" Margin="0,0,4,0" Background="#0078D4" Cursor="Hand" MouseLeftButtonDown="OnAccentClick" Tag="#0078D4"/>
+                    <Border Width="24" Height="24" CornerRadius="4" Margin="0,0,4,0" Background="#E81123" Cursor="Hand" MouseLeftButtonDown="OnAccentClick" Tag="#E81123"/>
+                    <Border Width="24" Height="24" CornerRadius="4" Margin="0,0,4,0" Background="#FF8C00" Cursor="Hand" MouseLeftButtonDown="OnAccentClick" Tag="#FF8C00"/>
+                    <Border Width="24" Height="24" CornerRadius="4" Margin="0" Background="#8764B8" Cursor="Hand" MouseLeftButtonDown="OnAccentClick" Tag="#8764B8"/>
+                </StackPanel>
+            </urban:SettingsCard>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

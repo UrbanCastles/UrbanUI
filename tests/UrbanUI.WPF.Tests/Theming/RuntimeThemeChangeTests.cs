@@ -15,6 +15,8 @@ using MenuItem = UrbanUI.WPF.Controls.MenuItem;
 using RichTextBox = UrbanUI.WPF.Controls.RichTextBox;
 using ScrollViewer = UrbanUI.WPF.Controls.ScrollViewer;
 
+#pragma warning disable CS0618 // Tests cover deprecated controls until they are removed in 1.0
+
 namespace UrbanUI.WPF.Tests.Theming
 {
    /// <summary>

@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Reymark Cruz Urbano",
+  "classifications": ["WPF", "Desktop", "Windows"],
+  "identity": "UrbanUI.App",
+  "name": "UrbanUI WPF App",
+  "shortName": "urbanui-app",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "UrbanUI.App",
+  "preferNameDirectory": true,
+  "symbols": {
+    "UrbanUIVersion": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "0.12.0",
+      "description": "The UrbanUI.WPF NuGet package version",
+      "replaces": "URBANUI_VERSION"
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": ["bin/**", "obj/**"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Jumbotron
 
+> **Deprecated since 0.12.** Use a [Card](../Card/README.md) or a Grid with `UrbanUI.Text.*` styles instead. This control will be removed in 1.0. See [migration-0.12.md](../../../../docs/migration-0.12.md).
+
 A large banner with a background picture, a header, an intro line, a title, a message and one call-to-action button. One of the original UrbanUI controls.
 
 ## Purpose and when to use it

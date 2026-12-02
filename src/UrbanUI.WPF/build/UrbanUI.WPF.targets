@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UrbanUI Resource Key Checker
+  
+  Scans XAML files for DynamicResource and StaticResource references to UrbanUI.*
+  keys and reports unknown keys as build warnings. This catches typos and uses of
+  removed keys at build time instead of at runtime.
+  
+  Set UrbanUICheckResourceKeys to false in your project to disable the check.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <UrbanUICheckResourceKeys Condition="'$(UrbanUICheckResourceKeys)' == ''">true</UrbanUICheckResourceKeys>
+  </PropertyGroup>
+
+  <UsingTask TaskName="CheckUrbanUIResourceKeys" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <XamlFiles ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <KnownKeysFile ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.Collections.Generic" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs">
+<![CDATA[
+// Load known keys
+var knownKeys = new HashSet<string>(StringComparer.Ordinal);
+if (File.Exists(KnownKeysFile))
+{
+    foreach (var line in File.ReadAllLines(KnownKeysFile))
+    {
+        var trimmed = line.Trim();
+        if (!string.IsNullOrEmpty(trimmed) && !trimmed.StartsWith("#"))
+            knownKeys.Add(trimmed);
+    }
+}
+
+if (knownKeys.Count == 0)
+{
+    Log.LogWarning("UUI0000", null, null, null, 0, 0, 0, 0,
+        "UrbanUI resource key list not found or empty at: " + KnownKeysFile);
+    return true;
+}
+
+// Patterns for resource references
+// Matches {DynamicResource UrbanUI.X} or {StaticResource UrbanUI.X}
+// Also matches x:Key="UrbanUI.X" and Style="{DynamicResource UrbanUI.X}"
+// Patterns for resource references - only match public UrbanUI keys (not internal UrbanUI.WPF.* keys)
+// Matches {DynamicResource UrbanUI.X} or {StaticResource UrbanUI.X} but not UrbanUI.WPF.X
+var resourcePattern = new Regex(
+    @"\{(?:DynamicResource|StaticResource)\s+(UrbanUI\.(?!WPF\.)[A-Za-z0-9_.]+)\s*\}",
+    RegexOptions.Compiled);
+var basedOnPattern = new Regex(
+    @"BasedOn\s*=\s*""\{(?:DynamicResource|StaticResource)\s+(UrbanUI\.(?!WPF\.)[A-Za-z0-9_.]+)\s*\}""",
+    RegexOptions.Compiled);
+
+foreach (var item in XamlFiles)
+{
+    var filePath = item.GetMetadata("FullPath");
+    if (!File.Exists(filePath))
+        continue;
+
+    var lines = File.ReadAllLines(filePath);
+    for (int i = 0; i < lines.Length; i++)
+    {
+        var line = lines[i];
+        int lineNumber = i + 1;
+
+        // Check DynamicResource and StaticResource
+        foreach (Match match in resourcePattern.Matches(line))
+        {
+            var key = match.Groups[1].Value;
+            if (!knownKeys.Contains(key))
+            {
+                int col = match.Groups[1].Index + 1;
+                Log.LogWarning("UUI0001", null, null, filePath, lineNumber, col, lineNumber, col + key.Length,
+                    "'{0}' is not an UrbanUI resource key. Check for typos or see docs/theming.md for valid keys.", key);
+            }
+        }
+
+        // Check x:Key definitions (usually in the library itself, but apps might extend)
+        // Skip this check as it creates false positives for app-defined keys
+        
+        // Check BasedOn references
+        foreach (Match match in basedOnPattern.Matches(line))
+        {
+            var key = match.Groups[1].Value;
+            if (!knownKeys.Contains(key))
+            {
+                int col = match.Groups[1].Index + 1;
+                Log.LogWarning("UUI0001", null, null, filePath, lineNumber, col, lineNumber, col + key.Length,
+                    "'{0}' is not an UrbanUI resource key. Check for typos or see docs/theming.md for valid keys.", key);
+            }
+        }
+    }
+}
+]]>
+      </Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="CheckUrbanUIResourceKeys" 
+          BeforeTargets="XamlPreCompile"
+          Condition="'$(UrbanUICheckResourceKeys)' == 'true' and '@(Page)' != ''">
+    <CheckUrbanUIResourceKeys 
+        XamlFiles="@(Page)"
+        KnownKeysFile="$(MSBuildThisFileDirectory)UrbanUI.ResourceKeys.txt" />
+  </Target>
+</Project>

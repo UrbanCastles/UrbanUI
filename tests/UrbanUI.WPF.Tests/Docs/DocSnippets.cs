@@ -17,6 +17,9 @@ using UrbanUI.WPF.Controls.Window;
 using UrbanUI.WPF.Diagnostics;
 using UrbanUI.WPF.Themes;
 using UrbanUI.WPF.Tools;
+
+#pragma warning disable CS0618 // Doc snippets cover deprecated controls until they are removed in 1.0
+
 // The C# blocks of the docs, copied as they are into regions named "doc: <file> #<n>". DocSnippetTests checks that each
 // block matches its region, so a doc example that stops compiling breaks the build. The code around the regions only
 // supplies what an example takes for granted, such as a named element or a helper method. Nothing here runs.

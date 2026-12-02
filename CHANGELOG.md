@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.12.0
 ### Added
+- Build-time resource key checker: the package ships an MSBuild target that scans XAML for `{DynamicResource UrbanUI.*}` and `{StaticResource UrbanUI.*}` references and reports unknown keys as build warnings (UUI0001). Catches typos like `UrbanUI.Brush.Acent` before run time. Set `UrbanUICheckResourceKeys=false` to disable. See [docs/analyzers.md](docs/analyzers.md).
 - Documentation for the Immersive title bar style with Glass/AcrylicBlur backdrop. The combination was supported since 0.9.1 and covered by the test `GlassStillSeesThroughWithImmersive`, now documented in urbanwindow.md, glass.md and Controls/Window/README.md.
 - Showcase sample window demonstrating `TitleBarStyle="Immersive"` with `UrbanUI.Style.GlassWindow` and `Backdrop="AcrylicBlur"` on the Window Styles page.
 - PathIconer has `RenderMode` (`Auto`, `Fill`, `Stroke`; default `Auto`), `Stroke` and `StrokeThickness` (default 1.5), and a read-only `EffectiveUseStroke`. In `Auto`, icons made only of open lines (such as `UrbanIcons.Settings`) are drawn as round-capped strokes and every other icon is filled as before, so existing icons and the window caption glyphs keep their look.
@@ -13,6 +14,12 @@
 - Caption button hover and pressed overlays use higher alpha values (0x33 and 0x26) for better visibility on transparent and blurred title bars.
 - Control.Stroke in Light mode is now #BFBFBF (was #E0E0E0), making borders on Secondary buttons and other controls more visible against white backgrounds.
 - GlassWindow with AcrylicBlur backdrop uses a higher auto tint opacity (0.85) in Light mode when no explicit BackdropTintOpacity is set, ensuring dark text remains readable over any desktop.
+- Separator folder and file renamed from `Seperator` to `Separator` (correct spelling). Pack URI in Generic.xaml updated.
+
+### Deprecated
+- `Jumbotron` is obsolete and will be removed in 1.0. Use a Card or a Grid with `UrbanUI.Text.*` styles instead. See [docs/migration-0.12.md](docs/migration-0.12.md).
+- `SideBarMenuItem` is obsolete and will be removed in 1.0. Use `NavigationView` instead. See [docs/migration-0.12.md](docs/migration-0.12.md).
+- `CollapsibleStackPane` message updated to clarify removal in 1.0.
 
 ### Fixed
 - PathIconer renders line-based UrbanIcons (Settings, Dismiss, etc.) correctly by using stroke instead of fill.

@@ -1,0 +1,18 @@
+<UserControl x:Class="UrbanUI.App.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="32">
+        <StackPanel MaxWidth="600" HorizontalAlignment="Left">
+            <TextBlock Text="Dashboard" Style="{DynamicResource UrbanUI.Text.Title}" Margin="0,0,0,8"/>
+            <TextBlock Text="Monitor your app's activity" Style="{DynamicResource UrbanUI.Text.Body}" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}" Margin="0,0,0,24"/>
+
+            <urban:SettingsCard Header="Status" Description="Everything is running smoothly" Margin="0,0,0,12">
+                <urban:Badge Text="Active" Appearance="Success"/>
+            </urban:SettingsCard>
+            <urban:SettingsCard Header="Version" Description="App version information" Margin="0,0,0,12">
+                <TextBlock Text="1.0.0" Style="{DynamicResource UrbanUI.Text.Body}"/>
+            </urban:SettingsCard>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
