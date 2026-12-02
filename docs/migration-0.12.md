@@ -93,23 +93,25 @@ The following controls are marked `[Obsolete]` in 0.12 and will be removed in 1.
 #### After (0.12+)
 
 ```xml
-<urban:Card Width="560" Height="220" Padding="24">
+<Border Width="560" Height="220" Padding="24"
+        Background="{DynamicResource UrbanUI.Brush.Surface.Layer}"
+        CornerRadius="8">
     <StackPanel VerticalAlignment="Center">
         <TextBlock Text="Welcome" FontSize="20" FontWeight="Bold"
-                   Style="{DynamicResource UrbanUI.Text.Title}"/>
+                   Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
         <TextBlock Text="Build something sleek" FontSize="16" FontWeight="Light" Margin="0,8,0,0"
-                   Style="{DynamicResource UrbanUI.Text.Subtitle}"/>
+                   Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
         <TextBlock Text="UrbanUI" FontSize="20" FontWeight="Bold" Margin="0,4,0,0"
-                   Style="{DynamicResource UrbanUI.Text.Title}"/>
+                   Foreground="{DynamicResource UrbanUI.Brush.Text.Primary}"/>
         <TextBlock Text="Modern controls for WPF." FontSize="14" FontWeight="Light" Margin="0,4,0,0"
-                   Style="{DynamicResource UrbanUI.Text.Body}"/>
+                   Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}"/>
         <urban:Button Content="Get started" ButtonAppearance="Primary" Margin="0,12,0,0"
                       HorizontalAlignment="Left" CornerRadius="6"/>
     </StackPanel>
-</urban:Card>
+</Border>
 ```
 
-The `Card` with text styles gives you more layout flexibility and follows the theme tokens. For a background image, set `Card.Background` to an `ImageBrush`.
+A `Border` or `Grid` with theme tokens gives you full layout control. For a background image, set the `Background` to an `ImageBrush`. For a clickable card, use `urban:Card` with `TitleText`, `SubText` and `MessageText`.
 
 ### SideBarMenuItem
 

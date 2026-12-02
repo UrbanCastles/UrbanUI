@@ -130,7 +130,7 @@ Each control has a README with a minimal example, scenarios with binding and com
 | [RichTextBox](src/UrbanUI.WPF/Controls/RichTextBox/README.md) | Themed rich text box with a read-only selectable mode | <img src="docs/images/richtextbox-light.png" width="160" alt="RichTextBox"> |
 | [ScrollBar](src/UrbanUI.WPF/Controls/ScrollBar/README.md) | Thin overlay scroll bar that grows under the pointer | <img src="docs/images/scrollbar-light.png" width="160" alt="ScrollBar"> |
 | [ScrollViewer](src/UrbanUI.WPF/Controls/ScrollViewer/README.md) | Scroll viewer with the overlay scroll bars | <img src="docs/images/scrollviewer-light.png" width="160" alt="ScrollViewer"> |
-| [Separator](src/UrbanUI.WPF/Controls/Seperator/README.md) | Plain themed separator line | <img src="docs/images/seperator-light.png" width="160" alt="Separator"> |
+| [Separator](src/UrbanUI.WPF/Controls/Separator/README.md) | Plain themed separator line | <img src="docs/images/separator-light.png" width="160" alt="Separator"> |
 | [Settings](src/UrbanUI.WPF/Controls/Settings/README.md) | `ControlsDictionary`: the styles, tokens and palette | Resources only |
 | [SettingsCard](src/UrbanUI.WPF/Controls/SettingsCard/README.md) | Settings row with icon, header, description and a control | <img src="docs/images/settingscard-light.png" width="160" alt="SettingsCard"> |
 | [Skeleton](src/UrbanUI.WPF/Controls/Skeleton/README.md) | Loading placeholder with a shimmer | <img src="docs/images/skeleton-light.png" width="160" alt="Skeleton"> |
