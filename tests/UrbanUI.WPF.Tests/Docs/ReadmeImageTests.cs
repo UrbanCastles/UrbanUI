@@ -1,10 +1,24 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using UrbanUI.Showcase;
 using UrbanUI.Showcase.Pages;
+using UrbanUI.Weather.Models;
+using UrbanUI.Weather.Services;
+using UrbanUI.Weather.ViewModels;
+using UrbanUI.WPF.Controls;
+using UrbanUI.WPF.Controls.Window;
 using UrbanUI.WPF.Tests.Infrastructure;
 using UrbanUI.WPF.Tests.Theming;
 using UrbanUI.WPF.Tests.Visual;
@@ -120,6 +134,151 @@ namespace UrbanUI.WPF.Tests.Docs
       {
          CompareSampleWindow("readme-immersive-sample", () => new ImmersiveSampleWindow { Width = Width, Height = Height });
       }
+      [TestMethod]
+      public void WeatherDarkMatchesItsImage()
+      {
+         if (TestWindow.IsHeadless)
+         {
+            Assert.Inconclusive("README images need a shown window; they are skipped with " + TestWindow.HeadlessVariable + "=1.");
+         }
+         CompareWeatherWindow("readme-weather-dark", UrbanThemeMode.Glass, Color.FromRgb(0xFF, 0xFF, 0xFF));
+      }
+
+      [TestMethod]
+      public void WeatherLightMatchesItsImage()
+      {
+         if (TestWindow.IsHeadless)
+         {
+            Assert.Inconclusive("README images need a shown window; they are skipped with " + TestWindow.HeadlessVariable + "=1.");
+         }
+         CompareWeatherWindow("readme-weather-light", UrbanThemeMode.Light, Color.FromRgb(0x1F, 0x1F, 0x1F));
+      }
+
+      /// <summary>Renders the Weather sample window with injected fixture data using the real MainWindow.</summary>
+      private void CompareWeatherWindow(string name, UrbanThemeMode mode, Color accent)
+      {
+         const double WeatherWidth = 1100;
+         const double WeatherHeight = 720;
+         const double WeatherDpi = 96;
+         var loadTimeout = TimeSpan.FromSeconds(20);
+
+         DocImageSupport.Compare(TestContext, name, () =>
+         {
+            BitmapSource bitmap = null;
+            ThemeScope.Apply(mode, accent, () =>
+            {
+               // Add the Weather app's resources (converters and control styles like HourlyStrip)
+               if (Application.Current?.Resources["BoolToVisibilityConverter"] == null)
+               {
+                  Application.Current.Resources.Add("BoolToVisibilityConverter", new BooleanToVisibilityConverter());
+               }
+               var weatherResources = new ResourceDictionary { Source = new Uri("pack://application:,,,/UrbanUI.Weather;component/Themes/WeatherResources.xaml", UriKind.Absolute) };
+               Application.Current.Resources.MergedDictionaries.Add(weatherResources);
+
+               ResourceDictionary resourcesToRemove = weatherResources;
+
+               // Create services with mock HTTP that returns fixture data
+               var tempDir = Path.Combine(Path.GetTempPath(), "UrbanUI.Weather.Tests", Guid.NewGuid().ToString());
+               Directory.CreateDirectory(tempDir);
+               var mockCache = new TempFolderCacheService(tempDir);
+               var mockSettings = new TempFolderSettingsService(tempDir);
+               var fixtureHandler = new FixtureHttpMessageHandler();
+               var httpClient = new HttpClient(fixtureHandler) { BaseAddress = new Uri("https://api.open-meteo.com/") };
+               httpClient.DefaultRequestHeaders.Add("User-Agent", "UrbanUI.Weather/1.0 (Educational sample app)");
+               var fixtureClient = new OpenMeteoClient(mockCache, httpClient);
+
+               // Fixed clock at 2pm for daytime sky
+               Func<DateTime> fixedClock = () => new DateTime(2024, 1, 15, 14, 0, 0);
+
+               // Create the real MainWindow with injected services
+               var window = new UrbanUI.Weather.MainWindow(fixtureClient, mockCache, mockSettings, fixedClock);
+               window.Width = WeatherWidth;
+               window.Height = WeatherHeight;
+
+               try
+               {
+                  DocImageSupport.UseFixedBackdropEnvironment(window);
+                  
+                  // Turn off animations for deterministic rendering
+                  window.SkyBackgroundControl.AnimationsEnabled = false;
+
+                  TestWindow.ShowWindow(window);
+
+                  // Pump the dispatcher until the view model finishes loading or timeout
+                  bool loaded = PumpUntilLoaded(window.WeatherViewModel, loadTimeout);
+                  if (!loaded)
+                  {
+                     Assert.Fail("Weather data did not load within " + loadTimeout.TotalSeconds + " seconds.");
+                  }
+
+                  // Extra layout passes to ensure all controls are rendered
+                  window.UpdateLayout();
+                  TestWindow.Pump();
+                  window.UpdateLayout();
+                  TestWindow.Pump();
+
+                  bitmap = PageRenderer.Snapshot(window, Wallpaper(mode == UrbanThemeMode.Light ? UrbanThemeMode.Light : UrbanThemeMode.Dark), WeatherDpi);
+               }
+               finally
+               {
+                  WpfTestHost.CloseWindow(window);
+                  Application.Current.Resources.MergedDictionaries.Remove(resourcesToRemove);
+                  try { Directory.Delete(tempDir, true); } catch { }
+               }
+            });
+            return bitmap;
+         });
+      }
+
+      /// <summary>Pumps the dispatcher until the view model reports loaded (IsLoading == false and data present), or timeout.</summary>
+      private static bool PumpUntilLoaded(WeatherViewModel viewModel, TimeSpan timeout)
+      {
+         var frame = new System.Windows.Threading.DispatcherFrame();
+         bool completed = false;
+         var timer = new System.Windows.Threading.DispatcherTimer
+         {
+            Interval = TimeSpan.FromMilliseconds(50)
+         };
+         var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+
+         timer.Tick += (s, e) =>
+         {
+            // Check if loaded (not loading and has data)
+            if (!viewModel.IsLoading && viewModel.HourlyForecast.Count > 0)
+            {
+               completed = true;
+               timer.Stop();
+               frame.Continue = false;
+            }
+            else if (stopwatch.Elapsed > timeout)
+            {
+               timer.Stop();
+               frame.Continue = false;
+            }
+         };
+
+         timer.Start();
+         System.Windows.Threading.Dispatcher.PushFrame(frame);
+         return completed;
+      }
+
+      /// <summary>Finds a child element by name in the visual tree.</summary>
+      private static T FindChild<T>(DependencyObject parent, string name) where T : FrameworkElement
+      {
+         if (parent == null) return null;
+         int count = VisualTreeHelper.GetChildrenCount(parent);
+         for (int i = 0; i < count; i++)
+         {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is T element && element.Name == name)
+               return element;
+            var result = FindChild<T>(child, name);
+            if (result != null)
+               return result;
+         }
+         return null;
+      }
+
       /// <summary>Renders a sample window in the Dark theme with the showcase tokens over the stand-in wallpaper.</summary>
       private void CompareSampleWindow(string name, System.Func<UrbanUI.WPF.Controls.UrbanWindow> create)
       {
@@ -170,6 +329,85 @@ namespace UrbanUI.WPF.Tests.Docs
          var brush = new DrawingBrush(group) { Stretch = Stretch.Fill };
          brush.Freeze();
          return brush;
+      }
+   }
+
+   /// <summary>Returns fixture data as a mock settings service for Weather tests, using a temp folder.</summary>
+   internal class TempFolderSettingsService : SettingsService
+   {
+      private readonly string _settingsPath;
+      private WeatherSettings _settings;
+
+      public TempFolderSettingsService(string tempDir)
+      {
+         _settingsPath = Path.Combine(tempDir, "settings.json");
+         _settings = new WeatherSettings
+         {
+            LastCity = new CityInfo { Name = "Manila", Latitude = 14.5995, Longitude = 120.9842, Country = "Philippines", Admin1 = "Metro Manila" },
+            TemperatureUnit = "Celsius",
+            TimeFormat = "24h"
+         };
+         _settings.SavedCities.Add(_settings.LastCity);
+      }
+
+      public override WeatherSettings Load() => _settings;
+      public override void Save(WeatherSettings settings) => _settings = settings;
+   }
+
+   /// <summary>Cache service that uses a temp folder instead of the user's %LOCALAPPDATA%.</summary>
+   internal class TempFolderCacheService : CacheService
+   {
+      public TempFolderCacheService(string tempDir)
+      {
+         // CacheService will use temporary in-memory cache; we just need an instance
+      }
+
+      public override WeatherData GetWeatherData(string key) => null;
+      public override void SetWeatherData(string key, WeatherData data) { }
+      public override AirQualityData GetAirQualityData(string key) => null;
+      public override void SetAirQualityData(string key, AirQualityData data) { }
+   }
+
+   /// <summary>HTTP message handler that returns fixture JSON by URL pattern.</summary>
+   internal class FixtureHttpMessageHandler : HttpMessageHandler
+   {
+      private readonly string _forecastJson;
+      private readonly string _airQualityJson;
+      private readonly string _geocodingJson;
+
+      public FixtureHttpMessageHandler()
+      {
+         _forecastJson = LoadFixture("forecast_response.json");
+         _airQualityJson = LoadFixture("airquality_response.json");
+         _geocodingJson = LoadFixture("geocoding_response.json");
+      }
+
+      private static string LoadFixture(string filename)
+      {
+         var assembly = Assembly.GetExecutingAssembly();
+         var location = Path.GetDirectoryName(assembly.Location)!;
+         var testsRoot = Path.GetFullPath(Path.Combine(location, "..", "..", ".."));
+         var path = Path.Combine(testsRoot, "Weather", "Fixtures", filename);
+         return File.ReadAllText(path);
+      }
+
+      protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+      {
+         string json;
+         var url = request.RequestUri?.ToString() ?? "";
+
+         if (url.Contains("air-quality"))
+            json = _airQualityJson;
+         else if (url.Contains("geocoding") || url.Contains("search"))
+            json = _geocodingJson;
+         else
+            json = _forecastJson;
+
+         return Task.FromResult(new HttpResponseMessage
+         {
+            StatusCode = HttpStatusCode.OK,
+            Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json")
+         });
       }
    }
 }

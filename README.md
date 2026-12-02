@@ -276,6 +276,14 @@ Manual checklist:
 - Look at the title bar icon at 125% and 150%: it should be sharp, not blurred.
 - Leave the Liquid Glass page idle and watch the GPU use in Task Manager. It should stay near idle apart from the skyline twinkle.
 
+## Samples
+
+| Sample | Description |
+|---|---|
+| [Weather](samples/UrbanUI.Weather/README.md) | A weather app with real-time data from Open-Meteo, demonstrating glass backdrops, animated backgrounds and responsive layouts |
+
+<img src="docs/images/readme-weather-dark.png" width="900" alt="Weather sample in Glass/Dark theme">
+
 ## Building and testing
 
 ```bash

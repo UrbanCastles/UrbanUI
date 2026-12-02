@@ -2,6 +2,14 @@
 
 A sample weather application demonstrating UrbanUI WPF controls with real-time weather data from Open-Meteo.
 
+<p align="center">
+  <img src="../../docs/images/readme-weather-dark.png" alt="Weather app in Glass/Dark theme" width="900" />
+</p>
+
+<p align="center">
+  <img src="../../docs/images/readme-weather-light.png" alt="Weather app in Light theme" width="900" />
+</p>
+
 ## Features
 
 - Real-time weather data from Open-Meteo API

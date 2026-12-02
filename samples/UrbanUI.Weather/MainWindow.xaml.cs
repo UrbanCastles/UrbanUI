@@ -17,24 +17,33 @@ namespace UrbanUI.Weather
         private readonly CitiesViewModel _citiesViewModel;
         private readonly SettingsViewModel _settingsViewModel;
         private readonly SettingsService _settingsService;
+        private readonly Func<DateTime> _clock;
 
         /// <summary>White accent for Dark, Glass and Auto modes.</summary>
         private static readonly Color WhiteAccent = Color.FromRgb(0xFF, 0xFF, 0xFF);
         /// <summary>Near-black accent for Light mode where white would be invisible.</summary>
         private static readonly Color LightModeAccent = Color.FromRgb(0x1F, 0x1F, 0x1F);
 
-        public MainWindow()
+        public MainWindow() : this(null, null, null, null)
+        {
+        }
+
+        /// <summary>
+        /// Internal constructor for testing with injected services. Pass null for any service to use the default.
+        /// </summary>
+        internal MainWindow(OpenMeteoClient? openMeteoClient, CacheService? cacheService, SettingsService? settingsService, Func<DateTime>? clock)
         {
             InitializeComponent();
             
-            // Initialize services
-            var cacheService = new CacheService();
-            _settingsService = new SettingsService();
-            var openMeteoClient = new OpenMeteoClient(cacheService);
+            // Initialize services (use provided or create defaults)
+            var cache = cacheService ?? new CacheService();
+            _settingsService = settingsService ?? new SettingsService();
+            var client = openMeteoClient ?? new OpenMeteoClient(cache);
+            _clock = clock ?? (() => DateTime.Now);
             
             // Initialize view models
-            _weatherViewModel = new WeatherViewModel(openMeteoClient, _settingsService);
-            _citiesViewModel = new CitiesViewModel(openMeteoClient, _settingsService);
+            _weatherViewModel = new WeatherViewModel(client, _settingsService);
+            _citiesViewModel = new CitiesViewModel(client, _settingsService);
             _settingsViewModel = new SettingsViewModel(_settingsService);
             
             // Wire up events
@@ -59,6 +68,12 @@ namespace UrbanUI.Weather
             SizeChanged += OnSizeChanged;
             Closed += OnWindowClosed;
         }
+
+        /// <summary>Gets the weather view model for testing.</summary>
+        internal WeatherViewModel WeatherViewModel => _weatherViewModel;
+
+        /// <summary>Gets the sky background control for testing.</summary>
+        internal Controls.SkyBackground SkyBackgroundControl => SkyBg;
 
         private void OnWindowClosed(object? sender, EventArgs e)
         {
@@ -101,7 +116,7 @@ namespace UrbanUI.Weather
 
         private void UpdateTimeOfDay()
         {
-            var hour = DateTime.Now.Hour;
+            var hour = _clock().Hour;
             if (hour >= 6 && hour < 18)
                 SkyBg.TimeOfDay = "Day";
             else
