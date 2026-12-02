@@ -1,0 +1,15 @@
+<UserControl x:Class="UrbanUI.App.HomePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:urban="https://github.com/UrbanCastles/UrbanUI">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="32">
+        <StackPanel MaxWidth="600" HorizontalAlignment="Left">
+            <TextBlock Text="Welcome" Style="{DynamicResource UrbanUI.Text.Title}" Margin="0,0,0,8"/>
+            <TextBlock Text="Your UrbanUI app is ready. Start building!" Style="{DynamicResource UrbanUI.Text.Body}" Foreground="{DynamicResource UrbanUI.Brush.Text.Secondary}" Margin="0,0,0,24"/>
+
+            <urban:Card TitleText="Get started" SubText="Explore the UrbanUI controls and documentation" Margin="0,0,0,12"/>
+            <urban:Card TitleText="Customize" SubText="Change themes, accents and window styles" Margin="0,0,0,12"/>
+            <urban:Card TitleText="Build" SubText="Create your app with modern WPF controls"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

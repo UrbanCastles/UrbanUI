@@ -89,6 +89,7 @@ The single XML namespace `https://github.com/UrbanCastles/UrbanUI` maps every co
 ## Guides
 
 - [Getting started](docs/getting-started.md): install, App.xaml and a first `UrbanWindow`.
+- [Starter template](docs/starter-template.md): `dotnet new urbanui-app` creates a ready-to-run app.
 - [UrbanWindow](docs/urbanwindow.md): title bar content, every window material, tint, corners and the fallback matrix.
 - [Liquid glass](docs/glass.md): the `LiquidGlass` control, its limits and its performance.
 - [Theming](docs/theming.md): tokens, `ThemeManager`, accents, custom themes and theme files.
