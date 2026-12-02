@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using UrbanUI.Weather;
 using UrbanUI.WPF.Controls;
+using UrbanUI.WPF.Controls.Window;
 using UrbanUI.WPF.Tests.Infrastructure;
 using UrbanUI.WPF.Themes;
 
@@ -157,6 +158,75 @@ namespace UrbanUI.WPF.Tests.Weather
                 Assert.IsFalse(bg.Contains("Surface.Pane") && !bg.Contains("Frosted"),
                     "CitiesPanelBorder should use a translucent frosted background, not opaque Surface.Pane");
             }
+        }
+
+        [TestMethod]
+        public void HighContrastModeDisablesTranslucency()
+        {
+            WpfTestHost.Run(() =>
+            {
+                // Add the converter that App.xaml would add
+                if (Application.Current?.Resources["BoolToVisibilityConverter"] == null)
+                {
+                    Application.Current.Resources.Add("BoolToVisibilityConverter", new BooleanToVisibilityConverter());
+                }
+
+                // Apply HighContrast mode which requires opaque windows for accessibility
+                ThemeManager.ApplyTheme(UrbanThemeMode.HighContrast);
+
+                UrbanWindow window = null;
+                try
+                {
+                    window = new MainWindow();
+
+                    // HighContrast must have fully opaque tint for accessibility
+                    Assert.AreEqual(1.0, window.BackdropTintOpacity, 0.001,
+                        "HighContrast mode BackdropTintOpacity should be 1.0 (fully opaque)");
+
+                    // HighContrast must disable the backdrop (use None)
+                    Assert.AreEqual(WindowBackdropType.None, window.Backdrop,
+                        "HighContrast mode should disable backdrop (set to None)");
+                }
+                finally
+                {
+                    if (window != null)
+                        WpfTestHost.CloseWindow(window);
+                }
+            });
+        }
+
+        [TestMethod]
+        public void HighContrastModeHidesSkyBackground()
+        {
+            WpfTestHost.Run(() =>
+            {
+                // Add the converter that App.xaml would add
+                if (Application.Current?.Resources["BoolToVisibilityConverter"] == null)
+                {
+                    Application.Current.Resources.Add("BoolToVisibilityConverter", new BooleanToVisibilityConverter());
+                }
+
+                // Apply HighContrast mode
+                ThemeManager.ApplyTheme(UrbanThemeMode.HighContrast);
+
+                MainWindow window = null;
+                try
+                {
+                    window = new MainWindow();
+                    window.ApplyTemplate();
+
+                    // The sky background should be hidden (Opacity 0) in HighContrast
+                    var skyBg = window.FindName("SkyBg") as FrameworkElement;
+                    Assert.IsNotNull(skyBg, "SkyBg element should exist");
+                    Assert.AreEqual(0.0, skyBg.Opacity, 0.001,
+                        "SkyBackground should be hidden (Opacity=0) in HighContrast mode");
+                }
+                finally
+                {
+                    if (window != null)
+                        WpfTestHost.CloseWindow(window);
+                }
+            });
         }
 
         [TestCleanup]
