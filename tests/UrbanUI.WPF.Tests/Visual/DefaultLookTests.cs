@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Windows;
@@ -25,6 +26,47 @@ namespace UrbanUI.WPF.Tests.Visual
     {
         private static readonly Color DefaultAccent = Color.FromRgb(0x1A, 0xA8, 0x4E);
         private static readonly UrbanThemeMode[] AllModes = { UrbanThemeMode.Dark, UrbanThemeMode.Light, UrbanThemeMode.Glass, UrbanThemeMode.HighContrast };
+
+        /// <summary>
+        /// All known UrbanUI color token keys, loaded via reflection from UrbanResourceKeys.
+        /// Used to verify controls are using theme tokens rather than hard-coded colors.
+        /// </summary>
+        private static readonly HashSet<string> AllColorTokenKeys = GetAllColorTokenKeys();
+
+        /// <summary>
+        /// All known system color values for HighContrast mode verification.
+        /// </summary>
+        private static readonly HashSet<Color> SystemColorValues = GetSystemColorValues();
+
+        private static HashSet<string> GetAllColorTokenKeys()
+        {
+            var keys = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var field in typeof(UrbanResourceKeys).GetFields(BindingFlags.Public | BindingFlags.Static))
+            {
+                if (field.FieldType == typeof(string) && field.Name.EndsWith("Color", StringComparison.Ordinal))
+                {
+                    if (field.GetValue(null) is string key)
+                    {
+                        keys.Add(key);
+                    }
+                }
+            }
+            return keys;
+        }
+
+        private static HashSet<Color> GetSystemColorValues()
+        {
+            var colors = new HashSet<Color>();
+            // Add all SystemColors values used in HighContrast mode
+            foreach (var property in typeof(SystemColors).GetProperties(BindingFlags.Public | BindingFlags.Static))
+            {
+                if (property.PropertyType == typeof(Color) && property.Name.EndsWith("Color", StringComparison.Ordinal))
+                {
+                    colors.Add((Color)property.GetValue(null));
+                }
+            }
+            return colors;
+        }
 
         /// <summary>
         /// Known public control types from UrbanUI.WPF. We enumerate these explicitly since
@@ -154,6 +196,20 @@ namespace UrbanUI.WPF.Tests.Visual
 
                     // Verify the control renders non-empty pixels
                     VerifyRendersNonEmpty(host, typeName, mode);
+
+                    // Verify text contrast meets thresholds
+                    var context = new AuditContext(typeName, mode, "#1AA84E", 200, 96);
+                    var violations = ContrastAudit.Run(host, null, 96, context);
+                    if (violations.Count > 0)
+                    {
+                        // Filter out violations for empty or minimal controls
+                        var relevant = violations.Where(v => !v.Detail.Contains("no brush")).ToList();
+                        if (relevant.Count > 0)
+                        {
+                            Assert.Fail($"{typeName} in {mode} mode has contrast violations:\n" +
+                                string.Join("\n", relevant.Select(v => v.Detail)));
+                        }
+                    }
                 }
             });
         }
@@ -258,48 +314,105 @@ namespace UrbanUI.WPF.Tests.Visual
 
         private static bool IsHardCodedBrushColor(Color color)
         {
-            // Hard-coded colors like Brushes.Green, Brushes.Red etc.
-            // These are fully opaque (A=255) named colors that wouldn't come from a theme
-            var hardCodedColors = new[]
+            // Check all named colors from the Colors struct (via Brushes class equivalents).
+            // This catches common defaults like Brushes.White, Brushes.Black, Brushes.Gray etc.
+            // Note: The more robust check is HardcodedColorDefaultsTests.cs which scans PropertyMetadata;
+            // this runtime check supplements it by catching resolved hard-coded brushes.
+            var namedColors = new HashSet<Color>
             {
-                Colors.Green, Colors.Red, Colors.Blue, Colors.Yellow, Colors.Orange,
-                Colors.Purple, Colors.Pink, Colors.Cyan, Colors.Magenta
+                // Grayscale (most commonly used hard-coded defaults)
+                Colors.Black, Colors.White, Colors.Gray, Colors.DarkGray, Colors.LightGray,
+                Colors.Silver, Colors.DimGray, Colors.SlateGray, Colors.LightSlateGray,
+                Colors.Gainsboro, Colors.WhiteSmoke,
+                // Primary colors
+                Colors.Red, Colors.Green, Colors.Blue,
+                Colors.Yellow, Colors.Cyan, Colors.Magenta,
+                // Common accent colors
+                Colors.Orange, Colors.Purple, Colors.Pink, Colors.Lime,
+                Colors.Aqua, Colors.Navy, Colors.Teal, Colors.Maroon,
+                Colors.Olive, Colors.Fuchsia,
+                // Browns and earth tones
+                Colors.Brown, Colors.Chocolate, Colors.SaddleBrown, Colors.Sienna,
+                Colors.Tan, Colors.Beige, Colors.Wheat, Colors.BurlyWood,
+                // Reds and pinks
+                Colors.Crimson, Colors.DarkRed, Colors.IndianRed,
+                Colors.LightCoral, Colors.Salmon, Colors.DarkSalmon, Colors.LightSalmon,
+                Colors.Coral, Colors.Tomato, Colors.OrangeRed, Colors.HotPink,
+                Colors.DeepPink, Colors.MediumVioletRed, Colors.PaleVioletRed,
+                // Oranges and yellows
+                Colors.DarkOrange, Colors.Gold, Colors.Goldenrod, Colors.DarkGoldenrod,
+                Colors.LightGoldenrodYellow, Colors.LemonChiffon, Colors.LightYellow,
+                Colors.PapayaWhip, Colors.Moccasin, Colors.PeachPuff, Colors.Khaki, Colors.DarkKhaki,
+                // Greens
+                Colors.DarkGreen, Colors.ForestGreen, Colors.SeaGreen, Colors.MediumSeaGreen,
+                Colors.LightSeaGreen, Colors.DarkSeaGreen, Colors.SpringGreen, Colors.MediumSpringGreen,
+                Colors.LawnGreen, Colors.GreenYellow, Colors.YellowGreen, Colors.LimeGreen,
+                Colors.LightGreen, Colors.PaleGreen, Colors.DarkOliveGreen, Colors.OliveDrab,
+                // Blues
+                Colors.DarkBlue, Colors.MediumBlue, Colors.MidnightBlue, Colors.RoyalBlue,
+                Colors.SteelBlue, Colors.DodgerBlue, Colors.DeepSkyBlue, Colors.CornflowerBlue,
+                Colors.SkyBlue, Colors.LightSkyBlue, Colors.LightBlue, Colors.PowderBlue,
+                Colors.LightSteelBlue, Colors.AliceBlue, Colors.Azure, Colors.Aquamarine,
+                Colors.MediumAquamarine, Colors.PaleTurquoise, Colors.Turquoise, Colors.MediumTurquoise,
+                Colors.DarkTurquoise, Colors.CadetBlue, Colors.DarkCyan,
+                // Purples and violets
+                Colors.Indigo, Colors.DarkViolet, Colors.DarkOrchid, Colors.MediumOrchid,
+                Colors.Orchid, Colors.Violet, Colors.Plum, Colors.Thistle, Colors.Lavender,
+                Colors.BlueViolet, Colors.MediumPurple, Colors.SlateBlue, Colors.MediumSlateBlue,
+                Colors.DarkSlateBlue, Colors.DarkMagenta,
+                // Whites and near-whites
+                Colors.Snow, Colors.Honeydew, Colors.MintCream, Colors.FloralWhite,
+                Colors.GhostWhite, Colors.Ivory, Colors.AntiqueWhite, Colors.Linen,
+                Colors.LavenderBlush, Colors.MistyRose, Colors.OldLace,
+                Colors.Cornsilk, Colors.BlanchedAlmond, Colors.Bisque, Colors.NavajoWhite,
+                // Blacks and dark grays
+                Colors.DarkSlateGray
             };
-            return hardCodedColors.Any(c => c == color);
+            return namedColors.Contains(color);
         }
 
         private static bool IsThemeTokenColor(Color color, UrbanThemeMode mode)
         {
-            // Check if the color matches any theme token for the current mode
-            var tokenPrefixes = new[] { "UrbanUI.Color.", "UrbanUI.Brush." };
+            // Check if the color matches any theme token for the current mode.
+            // Uses reflection-gathered token keys from UrbanResourceKeys.
             var app = Application.Current;
 
-            foreach (string prefix in tokenPrefixes)
+            foreach (string key in AllColorTokenKeys)
             {
-                // Sample some key tokens
-                var keys = new[]
-                {
-                    UrbanResourceKeys.AccentColor, UrbanResourceKeys.TextPrimaryColor,
-                    UrbanResourceKeys.TextSecondaryColor, UrbanResourceKeys.SurfaceWindowColor,
-                    UrbanResourceKeys.SurfaceLayerColor, UrbanResourceKeys.ControlFillColor
-                };
+                var resource = app.TryFindResource(key);
+                if (resource is Color tokenColor && tokenColor == color)
+                    return true;
+                if (resource is SolidColorBrush brush && brush.Color == color)
+                    return true;
+            }
 
-                foreach (string key in keys)
+            // For HighContrast, also check if it's a valid system color
+            if (mode == UrbanThemeMode.HighContrast)
+            {
+                // Refresh system colors in case they changed and check
+                if (IsSystemColor(color))
+                    return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Checks if a color matches one of the Windows system colors.
+        /// In HighContrast mode, controls should use system colors that respond to theme changes.
+        /// </summary>
+        private static bool IsSystemColor(Color color)
+        {
+            // Check against all system color properties
+            foreach (var property in typeof(SystemColors).GetProperties(BindingFlags.Public | BindingFlags.Static))
+            {
+                if (property.PropertyType == typeof(Color) && property.Name.EndsWith("Color", StringComparison.Ordinal))
                 {
-                    var resource = app.TryFindResource(key);
-                    if (resource is Color tokenColor && tokenColor == color)
-                        return true;
-                    if (resource is SolidColorBrush brush && brush.Color == color)
+                    var systemColor = (Color)property.GetValue(null);
+                    if (systemColor == color)
                         return true;
                 }
             }
-
-            // For HighContrast, also check system colors
-            if (mode == UrbanThemeMode.HighContrast)
-            {
-                return true; // System colors are always OK in high contrast
-            }
-
             return false;
         }
 
