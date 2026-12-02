@@ -59,6 +59,12 @@
     <InternalsVisibleTo Include="UrbanUI.WPF.Tests" />
   </ItemGroup>
 
+  <!-- Build targets and resource key list shipped with the package -->
+  <ItemGroup>
+    <None Include="build\UrbanUI.WPF.targets" Pack="true" PackagePath="build\" />
+    <None Include="build\UrbanUI.ResourceKeys.txt" Pack="true" PackagePath="build\" />
+  </ItemGroup>
+
   <!-- Precompiled ps_2_0 bytecode of the LiquidGlass shader (see tools\ShaderBuild). The .hlsl and .sha256 files stay unpacked. -->
   <ItemGroup>
     <None Remove="Controls\LiquidGlass\Shaders\LiquidGlass.ps" />
